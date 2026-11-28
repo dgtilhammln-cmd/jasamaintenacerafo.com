@@ -1728,7 +1728,7 @@
                                     </svg>
                                 </div>
                             </div>
-                            <div class="mse-stat-val">{{ $stat1Val }}</div>
+                            <div class="mse-stat-val" data-counter="{{ $stat1Val }}">0</div>
                             <div class="mse-stat-title">{{ $stat1Label }}</div>
                         </div>
                     </div>
@@ -1755,7 +1755,7 @@
                                     </svg>
                                 </div>
                             </div>
-                            <div class="mse-stat-val">{{ $stat2Val }}</div>
+                            <div class="mse-stat-val" data-counter="{{ $stat2Val }}">0</div>
                             <div class="mse-stat-title">{{ $stat2Label }}</div>
                         </div>
                     </div>
@@ -1783,7 +1783,7 @@
                                     </svg>
                                 </div>
                             </div>
-                            <div class="mse-stat-val">{{ $stat3Val }}</div>
+                            <div class="mse-stat-val" data-counter="{{ $stat3Val }}">0</div>
                             <div class="mse-stat-title">{{ $stat3Label }}</div>
                         </div>
                     </div>
@@ -1809,7 +1809,7 @@
                                     </svg>
                                 </div>
                             </div>
-                            <div class="mse-stat-val">{{ $stat4Val }}</div>
+                            <div class="mse-stat-val" data-counter="{{ $stat4Val }}">0</div>
                             <div class="mse-stat-title">{{ $stat4Label }}</div>
                         </div>
                     </div>
@@ -1830,7 +1830,7 @@
                                     </svg>
                                 </div>
                             </div>
-                            <div class="mse-stat-val">{{ $stat5Val }}</div>
+                            <div class="mse-stat-val" data-counter="{{ $stat5Val }}">0</div>
                             <div class="mse-stat-title">{{ $stat5Label }}</div>
                         </div>
                     </div>
@@ -1979,11 +1979,17 @@
         border-right: 1px solid #E5E7EB;
         overflow: hidden;
         text-decoration: none;
-        cursor: default;
-        transition: all 0.35s ease;
+        cursor: pointer;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+        will-change: transform, box-shadow;
     }
     .mse-stat-card:last-child {
         border-right: none;
+    }
+    .mse-stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+        z-index: 10;
     }
 
     /* Dark image background on hover */
@@ -1993,17 +1999,21 @@
         background-size: cover;
         background-position: center;
         opacity: 0;
-        transition: opacity 0.35s ease;
+        transform: scale(1.08);
+        transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         z-index: 0;
+        pointer-events: none;
     }
     .mse-stat-card-bg::after {
         content: '';
         position: absolute;
         inset: 0;
         background: rgba(17, 24, 39, 0.88);
+        transition: background 0.4s ease;
     }
     .mse-stat-card:hover .mse-stat-card-bg {
         opacity: 1;
+        transform: scale(1);
     }
 
     /* Bottom Industrial Safety Hazard Tape */
@@ -2021,12 +2031,15 @@
             #111827 8px,
             #111827 16px
         );
+        transform: scaleX(0);
+        transform-origin: left;
         opacity: 0;
-        transition: opacity 0.35s ease;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
         z-index: 5;
     }
     .mse-stat-card:hover::after {
         opacity: 1;
+        transform: scaleX(1);
     }
 
     .mse-stat-content {
@@ -2057,11 +2070,11 @@
     }
     .mse-badge-wings {
         fill: #DC2626;
-        transition: fill 0.35s ease;
+        transition: fill 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .mse-badge-shield {
         fill: #111827;
-        transition: fill 0.35s ease;
+        transition: fill 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .mse-badge-icon {
         position: relative;
@@ -2070,6 +2083,10 @@
         align-items: center;
         justify-content: center;
         margin-top: -3px;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mse-stat-card:hover .mse-badge-icon {
+        transform: scale(1.08);
     }
 
     /* Hover Badge Transformation (Image 3) */
@@ -2089,10 +2106,11 @@
         line-height: 1;
         margin: 0 0 0.5rem;
         letter-spacing: -0.02em;
-        transition: color 0.35s ease;
+        transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .mse-stat-card:hover .mse-stat-val {
         color: #FFFFFF;
+        transform: scale(1.05);
     }
 
     .mse-stat-title {
@@ -2102,7 +2120,7 @@
         color: #374151;
         margin: 0;
         line-height: 1.35;
-        transition: color 0.35s ease;
+        transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         white-space: nowrap;
     }
     .mse-stat-card:hover .mse-stat-title {
@@ -2162,6 +2180,81 @@
         .mse-about-col { flex-direction: column; }
     }
     </style>
+
+    {{-- Auto Count-Up Animation on Scroll (~3 detik) --}}
+    <script>
+    (function() {
+        function initStatsCounter() {
+            var statsWrap = document.querySelector('.mse-stats-wrapper');
+            if (!statsWrap) return;
+
+            var animated = false;
+
+            function runCountUp() {
+                if (animated) return;
+                animated = true;
+
+                var counters = statsWrap.querySelectorAll('.mse-stat-val[data-counter]');
+                var duration = 2800; // ~3 detik cepat di awal, melambat presisi di akhir
+
+                counters.forEach(function(el) {
+                    var rawVal = el.getAttribute('data-counter') || el.textContent.trim();
+                    var match = rawVal.match(/^([^\d]*)([\d,.]+)([^\d]*)$/);
+                    if (!match) return;
+
+                    var prefix = match[1] || '';
+                    var numStr = match[2].replace(/,/g, '');
+                    var target = parseFloat(numStr);
+                    var suffix = match[3] || '';
+
+                    if (isNaN(target)) return;
+
+                    var startTime = null;
+
+                    function step(timestamp) {
+                        if (!startTime) startTime = timestamp;
+                        var progress = Math.min((timestamp - startTime) / duration, 1);
+
+                        // Ease-out cubic: cepat di awal, melambat mulus ke angka total
+                        var easeOut = 1 - Math.pow(1 - progress, 3);
+                        var current = Math.floor(easeOut * target);
+
+                        el.textContent = prefix + current.toLocaleString('id-ID') + suffix;
+
+                        if (progress < 1) {
+                            requestAnimationFrame(step);
+                        } else {
+                            el.textContent = rawVal;
+                        }
+                    }
+
+                    requestAnimationFrame(step);
+                });
+            }
+
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            runCountUp();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15 });
+
+                observer.observe(statsWrap);
+            } else {
+                runCountUp();
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initStatsCounter);
+        } else {
+            initStatsCounter();
+        }
+    })();
+    </script>
 
 
     {{-- ════ PRODUCTS (CATALOG STYLE) ════ --}}
