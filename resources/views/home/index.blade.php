@@ -566,8 +566,8 @@
         }
 
         /* ═══════════════════════════════════════
-           MOBILE HERO — Full Bleed Image Layout
-           ═══════════════════════════════════════ */
+               MOBILE HERO — Full Bleed Image Layout
+               ═══════════════════════════════════════ */
         @media (max-width: 768px) {
 
             /* Section becomes the banner — full-height, image as background */
@@ -599,13 +599,11 @@
                 position: absolute;
                 inset: 0;
                 z-index: 1;
-                background: linear-gradient(
-                    160deg,
-                    rgba(1, 4, 10, 0.98) 0%,
-                    rgba(3, 8, 20, 0.92) 40%,
-                    rgba(5, 12, 26, 0.80) 75%,
-                    rgba(5, 12, 26, 0.50) 100%
-                );
+                background: linear-gradient(160deg,
+                        rgba(1, 4, 10, 0.98) 0%,
+                        rgba(3, 8, 20, 0.92) 40%,
+                        rgba(5, 12, 26, 0.80) 75%,
+                        rgba(5, 12, 26, 0.50) 100%);
                 pointer-events: none;
             }
 
@@ -642,7 +640,7 @@
                 font-weight: 700;
                 letter-spacing: 0.1em;
                 text-transform: uppercase;
-                color: rgba(255,255,255,0.85);
+                color: rgba(255, 255, 255, 0.85);
             }
 
             .cv-hero-mob-badge::before {
@@ -662,12 +660,12 @@
                 letter-spacing: -0.025em;
                 margin: 0;
                 white-space: pre-line;
-                text-shadow: 0 2px 14px rgba(0,0,0,0.5);
+                text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
             }
 
             .cv-hero-mob-desc {
                 font-size: 0.83rem;
-                color: rgba(255,255,255,0.85);
+                color: rgba(255, 255, 255, 0.85);
                 line-height: 1.55;
                 margin: 0;
                 padding-left: 0.85rem;
@@ -698,10 +696,14 @@
             }
 
             .cv-hero-mob-btn-primary {
-                background: linear-gradient({{ $settings['hero_btn_primary_dir'] ?? '135deg' }}, {{ $settings['hero_btn_primary_start'] ?? '#00D68F' }}, {{ $settings['hero_btn_primary_end'] ?? '#00A664' }});
+                background: linear-gradient({{ $settings['hero_btn_primary_dir'] ?? '135deg' }},
+                        {{ $settings['hero_btn_primary_start'] ?? '#00D68F' }}
+                        ,
+                        {{ $settings['hero_btn_primary_end'] ?? '#00A664' }}
+                    );
                 color: #ffffff !important;
                 border: none;
-                box-shadow: 0 6px 20px rgba(0,166,100,0.45);
+                box-shadow: 0 6px 20px rgba(0, 166, 100, 0.45);
             }
 
             .cv-hero-mob-btn-primary:hover {
@@ -710,15 +712,21 @@
             }
 
             .cv-hero-mob-btn-outline {
-                background: linear-gradient(135deg, {{ $settings['hero_btn_secondary_start'] ?? 'rgba(255,255,255,0.18)' }}, {{ $settings['hero_btn_secondary_end'] ?? 'rgba(255,255,255,0.08)' }});
+                background: linear-gradient(135deg,
+                        {{ $settings['hero_btn_secondary_start'] ?? 'rgba(255,255,255,0.18)' }}
+                        ,
+                        {{ $settings['hero_btn_secondary_end'] ?? 'rgba(255,255,255,0.08)' }}
+                    );
                 color: #ffffff !important;
-                border: 1.5px solid {{ $settings['hero_btn_secondary_border'] ?? 'rgba(255,255,255,0.45)' }};
+                border: 1.5px solid
+                    {{ $settings['hero_btn_secondary_border'] ?? 'rgba(255,255,255,0.45)' }}
+                ;
                 backdrop-filter: blur(8px);
                 -webkit-backdrop-filter: blur(8px);
             }
 
             .cv-hero-mob-btn-outline:hover {
-                background: rgba(255,255,255,0.25);
+                background: rgba(255, 255, 255, 0.25);
                 color: #ffffff !important;
             }
 
@@ -731,9 +739,10 @@
             }
 
             .cv-hero-mob-dots span {
-                width: 6px; height: 6px;
+                width: 6px;
+                height: 6px;
                 border-radius: 50%;
-                background: rgba(255,255,255,0.35);
+                background: rgba(255, 255, 255, 0.35);
                 display: inline-block;
                 transition: all 0.3s;
             }
@@ -1253,17 +1262,22 @@
 
         .cv-marquee-container::before {
             left: 0;
-            background: linear-gradient(to right, rgba(255,255,255,1), rgba(255,255,255,0));
+            background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
         }
 
         .cv-marquee-container::after {
             right: 0;
-            background: linear-gradient(to left, rgba(255,255,255,1), rgba(255,255,255,0));
+            background: linear-gradient(to left, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
         }
 
         @keyframes scrollLeftSlow {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
         }
 
         .cv-marquee-track {
@@ -1308,11 +1322,28 @@
         }
 
         @media (max-width: 768px) {
-            .cv-clients-section { padding: 1.25rem 0 1.5rem; }
-            .cv-marquee-track { gap: 2.25rem; animation-duration: 25s; }
-            .cv-client-minimal-item { height: 38px; }
-            .cv-client-logo-img { max-height: 36px; max-width: 120px; }
-            .cv-marquee-container::before, .cv-marquee-container::after { width: 50px; }
+            .cv-clients-section {
+                padding: 1.25rem 0 1.5rem;
+            }
+
+            .cv-marquee-track {
+                gap: 2.25rem;
+                animation-duration: 25s;
+            }
+
+            .cv-client-minimal-item {
+                height: 38px;
+            }
+
+            .cv-client-logo-img {
+                max-height: 36px;
+                max-width: 120px;
+            }
+
+            .cv-marquee-container::before,
+            .cv-marquee-container::after {
+                width: 50px;
+            }
         }
 
         /* RESPONSIVE */
@@ -1387,9 +1418,10 @@
         {{-- Mobile background image element (hidden on desktop) --}}
         @if($mobBgUrl)
             <img id="cv-hero-mob-bg-img" class="cv-hero-mob-bg" src="{{ $mobBgUrl }}" alt="Banner" aria-hidden="true"
-                 loading="eager" fetchpriority="high" decoding="auto">
+                loading="eager" fetchpriority="high" decoding="auto">
         @else
-            <div id="cv-hero-mob-bg-img" class="cv-hero-mob-bg" style="background: linear-gradient(135deg, #005F41 0%, #00875A 50%, #004D34 100%);"></div>
+            <div id="cv-hero-mob-bg-img" class="cv-hero-mob-bg"
+                style="background: linear-gradient(135deg, #005F41 0%, #00875A 50%, #004D34 100%);"></div>
         @endif
         <div class="cv-hero-mob-grad" aria-hidden="true"></div>
 
@@ -1407,17 +1439,31 @@
                 </p>
                 <div class="cv-hero-mob-ctas">
                     <a href="{{ route('products') }}" class="cv-hero-mob-btn cv-hero-mob-btn-primary">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+                            viewBox="0 0 24 24">
+                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <path d="M16 10a4 4 0 01-8 0" />
+                        </svg>
                         Lihat Katalog
                     </a>
                     @if($waPhone)
-                        <a href="https://wa.me/{{ $waPhone }}" target="_blank" rel="noopener" class="cv-hero-mob-btn cv-hero-mob-btn-outline">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+                        <a href="https://wa.me/{{ $waPhone }}" target="_blank" rel="noopener"
+                            class="cv-hero-mob-btn cv-hero-mob-btn-outline">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                            </svg>
                             Hubungi Kami
                         </a>
                     @else
                         <a href="{{ url('/kontak') }}" class="cv-hero-mob-btn cv-hero-mob-btn-outline">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+                                viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
                             Hubungi Kami
                         </a>
                     @endif
@@ -1436,7 +1482,8 @@
             <div class="cv-hero-top">
                 <div class="cv-hero-top-left">
                     <div class="cv-hero-badge" id="hero-badge">
-                        {{ $firstSlide->subtitle ?? 'Trusted Tableware Distributor' }}</div>
+                        {{ $firstSlide->subtitle ?? 'Trusted Tableware Distributor' }}
+                    </div>
                     <h1 class="cv-hero-title" id="hero-title">
                         {{ $firstSlide ? $firstSlide->title : "Peralatan Makan Berkualitas\nuntuk Rumah & Bisnis Anda" }}
                     </h1>
@@ -1488,9 +1535,10 @@
                                             @if($slide->image_mobile)
                                                 <source media="(max-width: 768px)" srcset="{{ asset('storage/' . $slide->image_mobile) }}">
                                             @endif
-                                            <img src="{{ asset('storage/' . ($slide->image ?? $slide->image_mobile)) }}" class="cv-banner-uploaded-img"
-                                                alt="{{ $slide->title }}"
-                                                @if($loop->first) loading="eager" fetchpriority="high" decoding="auto" @else loading="lazy" decoding="async" @endif>
+                                            <img src="{{ asset('storage/' . ($slide->image ?? $slide->image_mobile)) }}"
+                                                class="cv-banner-uploaded-img" alt="{{ $slide->title }}" @if($loop->first)
+                                                loading="eager" fetchpriority="high" decoding="auto" @else loading="lazy"
+                                                decoding="async" @endif>
                                         </picture>
                                     @else
                                         <div class="cv-banner-bg"
@@ -1536,8 +1584,7 @@
                                                     }
                                                     $pillPhoneDisplay = !empty($settings['phone_number']) ? $settings['phone_number'] : (!empty($settings['company_phone']) ? $settings['company_phone'] : '0818-0589-0181');
                                                 @endphp
-                                                <a href="https://wa.me/{{ $pillPhoneClean }}"
-                                                    target="_blank" class="cv-banner-pill">
+                                                <a href="https://wa.me/{{ $pillPhoneClean }}" target="_blank" class="cv-banner-pill">
                                                     <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"
                                                         viewBox="0 0 24 24">
                                                         <path
@@ -1581,8 +1628,7 @@
                                             </svg>
                                             <span>{{ request()->getHost() ?? 'pusatpiringkeramik.com' }}</span>
                                         </a>
-                                        <a href="https://wa.me/{{ $pillPhoneClean }}"
-                                            target="_blank" class="cv-banner-pill">
+                                        <a href="https://wa.me/{{ $pillPhoneClean }}" target="_blank" class="cv-banner-pill">
                                             <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"
                                                 viewBox="0 0 24 24">
                                                 <path
@@ -1628,28 +1674,29 @@
 
     {{-- ════ ABOUT SECTION (INDUSTRIAL GEOMETRIC) ════ --}}
     @php
-        $aboutBadgeText    = $settings['about_badge_text']    ?? 'Who We Are';
-        $aboutHeadLine1    = $settings['about_heading_line1'] ?? 'Solusi Maintenance';
-        $aboutHeadLine2    = $settings['about_heading_line2'] ?? 'Transformator Profesional';
-        $aboutDesc         = $settings['about_desc']          ?? 'PT Mardika Sarana Engineering menyediakan layanan perawatan dan pemeliharaan transformator berkualitas tinggi, berpengalaman lebih dari 10 tahun melayani industri dan utilitas di seluruh Indonesia.';
-        $aboutClientTagline= $settings['about_client_tagline']?? 'Dipercaya ratusan klien industri dan utilitas di seluruh Indonesia';
-        $aboutFeatImage    = !empty($settings['about_featured_image']) ? asset('storage/'.$settings['about_featured_image']) : asset('images/about-featured-default.jpg');
-        $aboutFloatingBadge= $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 2013';
-        $stat1Val   = $settings['about_stat1_val'] ?? '44+';
+        $aboutBadgeText = $settings['about_badge_text'] ?? 'Who We Are';
+        $aboutHeadLine1 = $settings['about_heading_line1'] ?? 'Solusi Maintenance';
+        $aboutHeadLine2 = $settings['about_heading_line2'] ?? 'Transformator Profesional';
+        $aboutDesc = $settings['about_desc'] ?? 'PT Mardika Sarana Engineering menyediakan layanan perawatan dan pemeliharaan transformator berkualitas tinggi, berpengalaman lebih dari 10 tahun melayani industri dan utilitas di seluruh Indonesia.';
+        $aboutClientTagline = $settings['about_client_tagline'] ?? 'Dipercaya ratusan klien industri dan utilitas di seluruh Indonesia';
+        $aboutFeatImage = !empty($settings['about_featured_image']) ? asset('storage/' . $settings['about_featured_image']) : asset('images/about-featured-default.jpg');
+        $aboutFloatingBadge = $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 2013';
+        $stat1Val = $settings['about_stat1_val'] ?? '44+';
         $stat1Label = $settings['about_stat1_label'] ?? 'Years Experience';
-        $stat2Val   = $settings['about_stat2_val'] ?? '459+';
+        $stat2Val = $settings['about_stat2_val'] ?? '459+';
         $stat2Label = $settings['about_stat2_label'] ?? 'Projects Completed';
-        $stat3Val   = $settings['about_stat3_val'] ?? '173+';
+        $stat3Val = $settings['about_stat3_val'] ?? '173+';
         $stat3Label = $settings['about_stat3_label'] ?? 'Total Clients';
-        $stat4Val   = $settings['about_stat4_val'] ?? '0';
+        $stat4Val = $settings['about_stat4_val'] ?? '0';
         $stat4Label = $settings['about_stat4_label'] ?? 'Projects On Going';
-        $stat5Val   = $settings['about_stat5_val'] ?? '258+';
+        $stat5Val = $settings['about_stat5_val'] ?? '258+';
         $stat5Label = $settings['about_stat5_label'] ?? 'Total Locations';
-        $statsHoverBg = !empty($settings['about_stats_hover_bg']) ? asset('storage/'.$settings['about_stats_hover_bg']) : asset('images/stats-hover-bg-default.jpg');
-        $aboutSectionBg    = $settings['page_home_about_bg'] ?? '#ffffff';
+        $statsHoverBg = !empty($settings['about_stats_hover_bg']) ? asset('storage/' . $settings['about_stats_hover_bg']) : asset('images/stats-hover-bg-default.jpg');
+        $aboutSectionBg = $settings['page_home_about_bg'] ?? '#ffffff';
     @endphp
 
-    <section id="tentang" class="mse-about-section" style="background:{{ $aboutSectionBg }}; padding:5rem 0; position:relative; z-index:2;">
+    <section id="tentang" class="mse-about-section"
+        style="background:{{ $aboutSectionBg }}; padding:5rem 0; position:relative; z-index:2;">
         <div class="container">
 
             {{-- ROW ATAS: 2 Kolom --}}
@@ -1674,21 +1721,22 @@
 
                     {{-- Logo Klien --}}
                     @if($clients && $clients->count() > 0)
-                    <div class="mse-clients-row">
-                        @foreach($clients->take(5) as $cl)
-                            <div class="mse-client-circle" title="{{ $cl->name }}">
-                                @if($cl->logo)
-                                    <img src="{{ asset('storage/'.$cl->logo) }}" alt="{{ $cl->alt_text ?? $cl->name }}" loading="lazy">
-                                @else
-                                    <span>{{ strtoupper(substr($cl->name,0,1)) }}</span>
-                                @endif
-                            </div>
-                        @endforeach
-                        @if($clients->count() > 5)
-                            <div class="mse-client-circle mse-client-plus">+{{ $clients->count()-5 }}</div>
-                        @endif
-                    </div>
-                    <p class="mse-client-tagline">{{ $aboutClientTagline }}</p>
+                        <div class="mse-clients-row">
+                            @foreach($clients->take(5) as $cl)
+                                <div class="mse-client-circle" title="{{ $cl->name }}">
+                                    @if($cl->logo)
+                                        <img src="{{ asset('storage/' . $cl->logo) }}" alt="{{ $cl->alt_text ?? $cl->name }}"
+                                            loading="lazy">
+                                    @else
+                                        <span>{{ strtoupper(substr($cl->name, 0, 1)) }}</span>
+                                    @endif
+                                </div>
+                            @endforeach
+                            @if($clients->count() > 5)
+                                <div class="mse-client-circle mse-client-plus">+{{ $clients->count() - 5 }}</div>
+                            @endif
+                        </div>
+                        <p class="mse-client-tagline">{{ $aboutClientTagline }}</p>
                     @endif
                 </div>
 
@@ -1718,13 +1766,16 @@
                                     <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
                                 </svg>
                                 <div class="mse-badge-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2"/>
-                                        <path d="M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/>
-                                        <path d="M4 22h16"/>
-                                        <path d="M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34"/>
-                                        <path d="M6 3h12v7a6 6 0 0 1-12 0V3z"/>
-                                        <polygon points="12 6.5 13.09 8.7 15.5 9.06 13.75 10.77 14.16 13.17 12 12.03 9.84 13.17 10.25 10.77 8.5 9.06 10.91 8.7 12 6.5" fill="#FFFFFF"/>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2" />
+                                        <path d="M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2" />
+                                        <path d="M4 22h16" />
+                                        <path d="M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34" />
+                                        <path d="M6 3h12v7a6 6 0 0 1-12 0V3z" />
+                                        <polygon
+                                            points="12 6.5 13.09 8.7 15.5 9.06 13.75 10.77 14.16 13.17 12 12.03 9.84 13.17 10.25 10.77 8.5 9.06 10.91 8.7 12 6.5"
+                                            fill="#FFFFFF" />
                                     </svg>
                                 </div>
                             </div>
@@ -1743,15 +1794,16 @@
                                     <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
                                 </svg>
                                 <div class="mse-badge-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M14 2H6a2 2 0 0 0-2 2v4"/>
-                                        <rect x="10" y="2" width="10" height="7" rx="1"/>
-                                        <line x1="12" y1="4.5" x2="16" y2="4.5"/>
-                                        <path d="m11 14 2 2 4-4"/>
-                                        <path d="m4 17 4-4 2.5 2.5a2 2 0 0 0 2.8 0L17 12"/>
-                                        <path d="m20 17-3-3"/>
-                                        <path d="M4 21l3.5-3.5"/>
-                                        <path d="M20 21l-3.5-3.5"/>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v4" />
+                                        <rect x="10" y="2" width="10" height="7" rx="1" />
+                                        <line x1="12" y1="4.5" x2="16" y2="4.5" />
+                                        <path d="m11 14 2 2 4-4" />
+                                        <path d="m4 17 4-4 2.5 2.5a2 2 0 0 0 2.8 0L17 12" />
+                                        <path d="m20 17-3-3" />
+                                        <path d="M4 21l3.5-3.5" />
+                                        <path d="M20 21l-3.5-3.5" />
                                     </svg>
                                 </div>
                             </div>
@@ -1770,16 +1822,23 @@
                                     <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
                                 </svg>
                                 <div class="mse-badge-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <polygon points="12 2 12.8 3.8 14.8 4.1 13.4 5.5 13.7 7.5 12 6.5 10.3 7.5 10.6 5.5 9.2 4.1 11.2 3.8 12 2" fill="#FFFFFF"/>
-                                        <polygon points="6 4 6.6 5.3 8.1 5.5 7 6.6 7.3 8 6 7.3 4.7 8 5 6.6 3.9 5.5 5.4 5.3 6 4" fill="#FFFFFF"/>
-                                        <polygon points="18 4 18.6 5.3 20.1 5.5 19 6.6 19.3 8 18 7.3 16.7 8 17 6.6 15.9 5.5 17.4 5.3 18 4" fill="#FFFFFF"/>
-                                        <circle cx="12" cy="11.5" r="2.5"/>
-                                        <path d="M7 21v-2a4 4 0 0 1 8 0v2"/>
-                                        <circle cx="4.5" cy="13.5" r="1.8"/>
-                                        <path d="M1 21v-1.5a3 3 0 0 1 4.5-2.2"/>
-                                        <circle cx="19.5" cy="13.5" r="1.8"/>
-                                        <path d="M23 21v-1.5a3 3 0 0 0-4.5-2.2"/>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon
+                                            points="12 2 12.8 3.8 14.8 4.1 13.4 5.5 13.7 7.5 12 6.5 10.3 7.5 10.6 5.5 9.2 4.1 11.2 3.8 12 2"
+                                            fill="#FFFFFF" />
+                                        <polygon
+                                            points="6 4 6.6 5.3 8.1 5.5 7 6.6 7.3 8 6 7.3 4.7 8 5 6.6 3.9 5.5 5.4 5.3 6 4"
+                                            fill="#FFFFFF" />
+                                        <polygon
+                                            points="18 4 18.6 5.3 20.1 5.5 19 6.6 19.3 8 18 7.3 16.7 8 17 6.6 15.9 5.5 17.4 5.3 18 4"
+                                            fill="#FFFFFF" />
+                                        <circle cx="12" cy="11.5" r="2.5" />
+                                        <path d="M7 21v-2a4 4 0 0 1 8 0v2" />
+                                        <circle cx="4.5" cy="13.5" r="1.8" />
+                                        <path d="M1 21v-1.5a3 3 0 0 1 4.5-2.2" />
+                                        <circle cx="19.5" cy="13.5" r="1.8" />
+                                        <path d="M23 21v-1.5a3 3 0 0 0-4.5-2.2" />
                                     </svg>
                                 </div>
                             </div>
@@ -1798,14 +1857,15 @@
                                     <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
                                 </svg>
                                 <div class="mse-badge-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M6 9a6 6 0 0 1 12 0"/>
-                                        <path d="M4 10h16"/>
-                                        <path d="M12 3v7"/>
-                                        <circle cx="12" cy="13" r="2.8"/>
-                                        <path d="M6 21v-2a4 4 0 0 1 8 0v2"/>
-                                        <path d="M9 19v2"/>
-                                        <path d="M15 19v2"/>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 9a6 6 0 0 1 12 0" />
+                                        <path d="M4 10h16" />
+                                        <path d="M12 3v7" />
+                                        <circle cx="12" cy="13" r="2.8" />
+                                        <path d="M6 21v-2a4 4 0 0 1 8 0v2" />
+                                        <path d="M9 19v2" />
+                                        <path d="M15 19v2" />
                                     </svg>
                                 </div>
                             </div>
@@ -1824,9 +1884,10 @@
                                     <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
                                 </svg>
                                 <div class="mse-badge-icon">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-                                        <circle cx="12" cy="9" r="3"/>
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                                        <circle cx="12" cy="9" r="3" />
                                     </svg>
                                 </div>
                             </div>
@@ -1842,418 +1903,483 @@
     </section>
 
     <style>
-    /* ══ ABOUT SECTION INDUSTRIAL GEOMETRIC ══ */
-    .mse-about-section * { box-sizing: border-box; }
+        /* ══ ABOUT SECTION INDUSTRIAL GEOMETRIC ══ */
+        .mse-about-section * {
+            box-sizing: border-box;
+        }
 
-    /* ── TOP GRID ── */
-    .mse-about-top {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
-        align-items: center;
-        margin-bottom: 4rem;
-    }
+        /* ── TOP GRID ── */
+        .mse-about-top {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
 
-    /* ── BADGE ── */
-    .mse-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 0.8rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #374151;
-        margin-bottom: 1.25rem;
-    }
-    .mse-badge-dot {
-        width: 8px;
-        height: 8px;
-        background: #DC2626;
-        border-radius: 50%;
-        flex-shrink: 0;
-    }
+        /* ── BADGE ── */
+        .mse-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #374151;
+            margin-bottom: 1.25rem;
+        }
 
-    /* ── HEADING ── */
-    .mse-about-heading {
-        font-size: clamp(1.75rem, 3.2vw, 2.8rem);
-        font-weight: 400;
-        line-height: 1.15;
-        letter-spacing: -0.02em;
-        color: #0f172a;
-        margin: 0 0 1.25rem;
-    }
-    .mse-about-heading strong { font-weight: 700; }
+        .mse-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: #DC2626;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
 
-    /* ── DESC ── */
-    .mse-about-desc {
-        font-size: 0.97rem;
-        line-height: 1.7;
-        color: #475569;
-        margin: 0 0 1.75rem;
-        max-width: 480px;
-    }
+        /* ── HEADING ── */
+        .mse-about-heading {
+            font-size: clamp(1.75rem, 3.2vw, 2.8rem);
+            font-weight: 400;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+            margin: 0 0 1.25rem;
+        }
 
-    /* ── CLIENT CIRCLES ── */
-    .mse-clients-row {
-        display: flex;
-        align-items: center;
-        margin-bottom: 0.6rem;
-        padding-left: 0;
-    }
-    .mse-client-circle {
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        border: 2px solid #fff;
-        overflow: hidden;
-        background: #e2e8f0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.75rem;
-        font-weight: 700;
-        color: #334155;
-        margin-right: -8px;
-        flex-shrink: 0;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.12);
-    }
-    .mse-client-circle img { width:100%; height:100%; object-fit:cover; }
-    .mse-client-plus { background: #DC2626; color: #fff; font-size: 0.65rem; }
-    .mse-client-tagline {
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: #374151;
-        margin: 0;
-        padding-left: 4px;
-    }
+        .mse-about-heading strong {
+            font-weight: 700;
+        }
 
-    /* ── RIGHT IMAGE ── */
-    .mse-about-imgwrap {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 4/3;
-    }
-    .mse-about-feat-img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 0;
-        display: block;
-    }
-    .mse-floating-badge {
-        position: absolute;
-        bottom: 0;
-        right: 0;
-        background: #DC2626;
-        color: #fff;
-        font-size: 0.8rem;
-        font-weight: 600;
-        padding: 0.75rem 1.1rem;
-        border-radius: 0;
-        max-width: 180px;
-        line-height: 1.4;
-    }
+        /* ── DESC ── */
+        .mse-about-desc {
+            font-size: 0.97rem;
+            line-height: 1.7;
+            color: #475569;
+            margin: 0 0 1.75rem;
+            max-width: 480px;
+        }
+
+        /* ── CLIENT CIRCLES ── */
+        .mse-clients-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.6rem;
+            padding-left: 0;
+        }
+
+        .mse-client-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            overflow: hidden;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #334155;
+            margin-right: -8px;
+            flex-shrink: 0;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+        }
+
+        .mse-client-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mse-client-plus {
+            background: #DC2626;
+            color: #fff;
+            font-size: 0.65rem;
+        }
+
+        .mse-client-tagline {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #374151;
+            margin: 0;
+            padding-left: 4px;
+        }
+
+        /* ── RIGHT IMAGE ── */
+        .mse-about-imgwrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/3;
+        }
+
+        .mse-about-feat-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0;
+            display: block;
+        }
+
+        .mse-floating-badge {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background: #DC2626;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.75rem 1.1rem;
+            border-radius: 0;
+            max-width: 180px;
+            line-height: 1.4;
+        }
 
         /* ── STATS COUNTER 5 CARDS (Image 1 & Hover Image 3) ── */
-    .mse-stats-wrapper {
-        padding-top: 3.5rem;
-        border-top: 1px solid #E5E7EB;
-    }
-    .mse-stats-grid {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        border: 1px solid #E5E7EB;
-        background: #FFFFFF;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
-    }
-    .mse-stat-card {
-        background: #FFFFFF;
-        padding: 2.25rem 1.25rem 2rem;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        border-right: 1px solid #E5E7EB;
-        overflow: hidden;
-        text-decoration: none;
-        cursor: pointer;
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
-        will-change: transform, box-shadow;
-    }
-    .mse-stat-card:last-child {
-        border-right: none;
-    }
-    .mse-stat-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
-        z-index: 10;
-    }
-
-    /* Dark image background on hover */
-    .mse-stat-card-bg {
-        position: absolute;
-        inset: 0;
-        background-size: cover;
-        background-position: center;
-        opacity: 0;
-        transform: scale(1.08);
-        transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        z-index: 0;
-        pointer-events: none;
-    }
-    .mse-stat-card-bg::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: rgba(17, 24, 39, 0.88);
-        transition: background 0.4s ease;
-    }
-    .mse-stat-card:hover .mse-stat-card-bg {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    /* Bottom Industrial Safety Hazard Tape */
-    .mse-stat-card::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        height: 6px;
-        background: repeating-linear-gradient(
-            -45deg,
-            #F97316,
-            #F97316 8px,
-            #111827 8px,
-            #111827 16px
-        );
-        transform: scaleX(0);
-        transform-origin: left;
-        opacity: 0;
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-        z-index: 5;
-    }
-    .mse-stat-card:hover::after {
-        opacity: 1;
-        transform: scaleX(1);
-    }
-
-    .mse-stat-content {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-    }
-
-    /* Shield Badge with Wings */
-    .mse-badge-wrap {
-        position: relative;
-        width: 70px;
-        height: 60px;
-        margin: 0 auto 1.35rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    .mse-badge-svg {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 1;
-    }
-    .mse-badge-wings {
-        fill: #DC2626;
-        transition: fill 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .mse-badge-shield {
-        fill: #111827;
-        transition: fill 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .mse-badge-icon {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-top: -3px;
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .mse-stat-card:hover .mse-badge-icon {
-        transform: scale(1.08);
-    }
-
-    /* Hover Badge Transformation (Image 3) */
-    .mse-stat-card:hover .mse-badge-wings {
-        fill: #FFFFFF;
-    }
-    .mse-stat-card:hover .mse-badge-shield {
-        fill: #DC2626;
-    }
-
-    /* Values & Labels */
-    .mse-stat-val {
-        font-family: 'Montserrat', sans-serif;
-        font-size: clamp(1.85rem, 2.4vw, 2.3rem);
-        font-weight: 700;
-        color: #DC2626;
-        line-height: 1;
-        margin: 0 0 0.5rem;
-        letter-spacing: -0.02em;
-        transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .mse-stat-card:hover .mse-stat-val {
-        color: #FFFFFF;
-        transform: scale(1.05);
-    }
-
-    .mse-stat-title {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 0.88rem;
-        font-weight: 600;
-        color: #374151;
-        margin: 0;
-        line-height: 1.35;
-        transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        white-space: nowrap;
-    }
-    .mse-stat-card:hover .mse-stat-title {
-        color: #FFFFFF;
-    }
-
-    /* ══ RESPONSIVE ══ */
-    @media (max-width: 1024px) {
-        .mse-about-top { gap: 2rem; }
-    }
-    @media (max-width: 768px) {
-        .mse-about-top {
-            grid-template-columns: 1fr;
-            gap: 2rem;
-        }
-        .mse-about-left { order: 1; }
-        .mse-about-right { order: 2; }
-        .mse-about-desc { max-width: 100%; }
-        .mse-about-imgwrap { aspect-ratio: 16/9; }
-        
         .mse-stats-wrapper {
-            margin-top: 2.5rem;
-            padding-top: 1.5rem;
+            padding-top: 3.5rem;
+            border-top: 1px solid #E5E7EB;
         }
+
         .mse-stats-grid {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
             border: 1px solid #E5E7EB;
-            scrollbar-width: thin;
-            scrollbar-color: #DC2626 #F1F5F9;
+            background: #FFFFFF;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
         }
-        .mse-stats-grid::-webkit-scrollbar {
-            height: 5px;
-        }
-        .mse-stats-grid::-webkit-scrollbar-thumb {
-            background: #DC2626;
-            border-radius: 4px;
-        }
+
         .mse-stat-card {
-            flex: 0 0 205px;
-            min-width: 205px;
-            scroll-snap-align: start;
-            border-right: 1px solid #E5E7EB !important;
-            padding: 2rem 1rem 1.75rem;
+            background: #FFFFFF;
+            padding: 2.25rem 1.25rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border-right: 1px solid #E5E7EB;
+            overflow: hidden;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
+            will-change: transform, box-shadow;
         }
+
         .mse-stat-card:last-child {
-            border-right: none !important;
+            border-right: none;
         }
-    }
-    @media (max-width: 480px) {
-        .mse-about-section { padding: 3.5rem 0; }
-        .mse-about-top { margin-bottom: 2rem; }
-    }
-        .mse-about-top { margin-bottom: 2.5rem; }
-        .mse-about-col { flex-direction: column; }
-    }
+
+        .mse-stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+            z-index: 10;
+        }
+
+        /* Dark image background on hover */
+        .mse-stat-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.08);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .mse-stat-card-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.88);
+            transition: background 0.4s ease;
+        }
+
+        .mse-stat-card:hover .mse-stat-card-bg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Bottom Industrial Safety Hazard Tape */
+        .mse-stat-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: repeating-linear-gradient(-45deg,
+                    #F97316,
+                    #F97316 8px,
+                    #111827 8px,
+                    #111827 16px);
+            transform: scaleX(0);
+            transform-origin: left;
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+            z-index: 5;
+        }
+
+        .mse-stat-card:hover::after {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+
+        .mse-stat-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Shield Badge with Wings */
+        .mse-badge-wrap {
+            position: relative;
+            width: 70px;
+            height: 60px;
+            margin: 0 auto 1.35rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mse-badge-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .mse-badge-wings {
+            fill: #DC2626;
+            transition: fill 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mse-badge-shield {
+            fill: #111827;
+            transition: fill 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mse-badge-icon {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -3px;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mse-stat-card:hover .mse-badge-icon {
+            transform: scale(1.08);
+        }
+
+        /* Hover Badge Transformation (Image 3) */
+        .mse-stat-card:hover .mse-badge-wings {
+            fill: #FFFFFF;
+        }
+
+        .mse-stat-card:hover .mse-badge-shield {
+            fill: #DC2626;
+        }
+
+        /* Values & Labels */
+        .mse-stat-val {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.85rem, 2.4vw, 2.3rem);
+            font-weight: 700;
+            color: #DC2626;
+            line-height: 1;
+            margin: 0 0 0.5rem;
+            letter-spacing: -0.02em;
+            transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .mse-stat-card:hover .mse-stat-val {
+            color: #FFFFFF;
+            transform: scale(1.05);
+        }
+
+        .mse-stat-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #374151;
+            margin: 0;
+            line-height: 1.35;
+            transition: color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            white-space: nowrap;
+        }
+
+        .mse-stat-card:hover .mse-stat-title {
+            color: #FFFFFF;
+        }
+
+        /* ══ RESPONSIVE ══ */
+        @media (max-width: 1024px) {
+            .mse-about-top {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mse-about-top {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .mse-about-left {
+                order: 1;
+            }
+
+            .mse-about-right {
+                order: 2;
+            }
+
+            .mse-about-desc {
+                max-width: 100%;
+            }
+
+            .mse-about-imgwrap {
+                aspect-ratio: 16/9;
+            }
+
+            .mse-stats-wrapper {
+                margin-top: 2.5rem;
+                padding-top: 1.5rem;
+            }
+
+            .mse-stats-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                border: 1px solid #E5E7EB;
+                scrollbar-width: thin;
+                scrollbar-color: #DC2626 #F1F5F9;
+            }
+
+            .mse-stats-grid::-webkit-scrollbar {
+                height: 5px;
+            }
+
+            .mse-stats-grid::-webkit-scrollbar-thumb {
+                background: #DC2626;
+                border-radius: 4px;
+            }
+
+            .mse-stat-card {
+                flex: 0 0 205px;
+                min-width: 205px;
+                scroll-snap-align: start;
+                border-right: 1px solid #E5E7EB !important;
+                padding: 2rem 1rem 1.75rem;
+            }
+
+            .mse-stat-card:last-child {
+                border-right: none !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mse-about-section {
+                padding: 3.5rem 0;
+            }
+
+            .mse-about-top {
+                margin-bottom: 2rem;
+            }
+        }
+
+        .mse-about-top {
+            margin-bottom: 2.5rem;
+        }
+
+        .mse-about-col {
+            flex-direction: column;
+        }
+        }
     </style>
 
     {{-- Auto Count-Up Animation on Scroll (~3 detik) --}}
     <script>
-    (function() {
-        function initStatsCounter() {
-            var statsWrap = document.querySelector('.mse-stats-wrapper');
-            if (!statsWrap) return;
+        (function () {
+            function initStatsCounter() {
+                var statsWrap = document.querySelector('.mse-stats-wrapper');
+                if (!statsWrap) return;
 
-            var animated = false;
+                var animated = false;
 
-            function runCountUp() {
-                if (animated) return;
-                animated = true;
+                function runCountUp() {
+                    if (animated) return;
+                    animated = true;
 
-                var counters = statsWrap.querySelectorAll('.mse-stat-val[data-counter]');
-                var duration = 2800; // ~3 detik cepat di awal, melambat presisi di akhir
+                    var counters = statsWrap.querySelectorAll('.mse-stat-val[data-counter]');
+                    var duration = 2800; // ~3 detik cepat di awal, melambat presisi di akhir
 
-                counters.forEach(function(el) {
-                    var rawVal = el.getAttribute('data-counter') || el.textContent.trim();
-                    var match = rawVal.match(/^([^\d]*)([\d,.]+)([^\d]*)$/);
-                    if (!match) return;
+                    counters.forEach(function (el) {
+                        var rawVal = el.getAttribute('data-counter') || el.textContent.trim();
+                        var match = rawVal.match(/^([^\d]*)([\d,.]+)([^\d]*)$/);
+                        if (!match) return;
 
-                    var prefix = match[1] || '';
-                    var numStr = match[2].replace(/,/g, '');
-                    var target = parseFloat(numStr);
-                    var suffix = match[3] || '';
+                        var prefix = match[1] || '';
+                        var numStr = match[2].replace(/,/g, '');
+                        var target = parseFloat(numStr);
+                        var suffix = match[3] || '';
 
-                    if (isNaN(target)) return;
+                        if (isNaN(target)) return;
 
-                    var startTime = null;
+                        var startTime = null;
 
-                    function step(timestamp) {
-                        if (!startTime) startTime = timestamp;
-                        var progress = Math.min((timestamp - startTime) / duration, 1);
+                        function step(timestamp) {
+                            if (!startTime) startTime = timestamp;
+                            var progress = Math.min((timestamp - startTime) / duration, 1);
 
-                        // Ease-out cubic: cepat di awal, melambat mulus ke angka total
-                        var easeOut = 1 - Math.pow(1 - progress, 3);
-                        var current = Math.floor(easeOut * target);
+                            // Ease-out cubic: cepat di awal, melambat mulus ke angka total
+                            var easeOut = 1 - Math.pow(1 - progress, 3);
+                            var current = Math.floor(easeOut * target);
 
-                        el.textContent = prefix + current.toLocaleString('id-ID') + suffix;
+                            el.textContent = prefix + current.toLocaleString('id-ID') + suffix;
 
-                        if (progress < 1) {
-                            requestAnimationFrame(step);
-                        } else {
-                            el.textContent = rawVal;
+                            if (progress < 1) {
+                                requestAnimationFrame(step);
+                            } else {
+                                el.textContent = rawVal;
+                            }
                         }
-                    }
 
-                    requestAnimationFrame(step);
-                });
-            }
-
-            if ('IntersectionObserver' in window) {
-                var observer = new IntersectionObserver(function(entries) {
-                    entries.forEach(function(entry) {
-                        if (entry.isIntersecting) {
-                            runCountUp();
-                            observer.unobserve(entry.target);
-                        }
+                        requestAnimationFrame(step);
                     });
-                }, { threshold: 0.15 });
+                }
 
-                observer.observe(statsWrap);
-            } else {
-                runCountUp();
+                if ('IntersectionObserver' in window) {
+                    var observer = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                runCountUp();
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.15 });
+
+                    observer.observe(statsWrap);
+                } else {
+                    runCountUp();
+                }
             }
-        }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initStatsCounter);
-        } else {
-            initStatsCounter();
-        }
-    })();
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initStatsCounter);
+            } else {
+                initStatsCounter();
+            }
+        })();
     </script>
 
 
@@ -2270,23 +2396,24 @@
         }
 
         @php
-            $bgImg    = !empty($settings['page_home_product_bg_image']) ? asset('storage/'.$settings['page_home_product_bg_image']) : null;
-            $bgOpacity = (float)($settings['page_home_product_bg_opacity'] ?? 0.25);
+            $bgImg = !empty($settings['page_home_product_bg_image']) ? asset('storage/' . $settings['page_home_product_bg_image']) : null;
+            $bgOpacity = (float) ($settings['page_home_product_bg_opacity'] ?? 0.25);
         @endphp
 
         @if($bgImg)
-        .cv-catalog-section::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: url('{{ $bgImg }}') center/cover no-repeat;
-            opacity: {{ $bgOpacity }};
-            z-index: 0;
-            pointer-events: none;
-        }
-        @endif
+            .cv-catalog-section::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: url('{{ $bgImg }}') center/cover no-repeat;
+                opacity:
+                    {{ $bgOpacity }}
+                ;
+                z-index: 0;
+                pointer-events: none;
+            }
 
-        .cv-catalog-section > * {
+        @endif .cv-catalog-section>* {
             position: relative;
             z-index: 1;
         }
@@ -2361,10 +2488,12 @@
         }
 
         @php
-            $cols = (int)($settings['product_grid_cols'] ?? 4);
-            if ($cols < 1) $cols = 4;
-            $rows = (int)($settings['product_grid_rows'] ?? 2);
-            if ($rows < 1) $rows = 2;
+            $cols = (int) ($settings['product_grid_cols'] ?? 4);
+            if ($cols < 1)
+                $cols = 4;
+            $rows = (int) ($settings['product_grid_rows'] ?? 2);
+            if ($rows < 1)
+                $rows = 2;
         @endphp
 
         .cv-catalog-grid {
@@ -2518,8 +2647,8 @@
         }
 
         /* ══════════════════════════════════════════════════
-           STYLE 2: LANDSCAPE POLYGON CARD (SESUAI GAMBAR)
-           ══════════════════════════════════════════════════ */
+               STYLE 2: LANDSCAPE POLYGON CARD (SESUAI GAMBAR)
+               ══════════════════════════════════════════════════ */
         .cv-catalog-grid.is-style2 {
             display: grid;
             grid-template-columns: repeat({{ $cols }}, minmax(0, 1fr));
@@ -2763,9 +2892,15 @@
 
         /* Single CTA Button - GEOMETRIC INDUSTRIAL */
         .cv-catalog-btn-single {
-            background: {{ !empty($settings['page_home_product_btn_bg']) ? $settings['page_home_product_btn_bg'] : 'linear-gradient(135deg, #DC2626 0%, #991B1B 100%)' }} !important;
-            color: {{ !empty($settings['page_home_product_btn_text']) ? $settings['page_home_product_btn_text'] : '#ffffff' }} !important;
-            border: 2px solid {{ !empty($settings['page_home_product_btn_border']) ? $settings['page_home_product_btn_border'] : '#DC2626' }} !important;
+            background:
+                {{ !empty($settings['page_home_product_btn_bg']) ? $settings['page_home_product_btn_bg'] : 'linear-gradient(135deg, #DC2626 0%, #991B1B 100%)' }}
+                !important;
+            color:
+                {{ !empty($settings['page_home_product_btn_text']) ? $settings['page_home_product_btn_text'] : '#ffffff' }}
+                !important;
+            border: 2px solid
+                {{ !empty($settings['page_home_product_btn_border']) ? $settings['page_home_product_btn_border'] : '#DC2626' }}
+                !important;
             padding: 0.85rem 2.2rem;
             border-radius: 0 !important;
             font-size: 0.875rem;
@@ -2781,9 +2916,15 @@
         }
 
         .cv-catalog-btn-single:hover {
-            background: {{ !empty($settings['page_home_product_btn_text']) ? $settings['page_home_product_btn_text'] : 'linear-gradient(135deg, #EF4444 0%, #B91C1C 100%)' }} !important;
-            color: {{ !empty($settings['page_home_product_btn_bg']) ? $settings['page_home_product_btn_bg'] : '#ffffff' }} !important;
-            border-color: {{ !empty($settings['page_home_product_btn_text']) ? $settings['page_home_product_btn_text'] : '#EF4444' }} !important;
+            background:
+                {{ !empty($settings['page_home_product_btn_text']) ? $settings['page_home_product_btn_text'] : 'linear-gradient(135deg, #EF4444 0%, #B91C1C 100%)' }}
+                !important;
+            color:
+                {{ !empty($settings['page_home_product_btn_bg']) ? $settings['page_home_product_btn_bg'] : '#ffffff' }}
+                !important;
+            border-color:
+                {{ !empty($settings['page_home_product_btn_text']) ? $settings['page_home_product_btn_text'] : '#EF4444' }}
+                !important;
             transform: translateY(-2px);
             box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
         }
@@ -2820,204 +2961,210 @@
             }
         }
 
-        @media (max-width: 860px) {
-            .cv-catalog-section {
-                padding: 3.5rem 0 2.5rem;
-            }
+            @media (max-width: 860px) {
+                .cv-catalog-section {
+                    padding: 3.5rem 0 2.5rem;
+                }
 
-            .cv-catalog-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1.25rem;
-                margin-bottom: 2rem;
-            }
+                .cv-catalog-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 1.25rem;
+                    margin-bottom: 2rem;
+                }
 
-            .cv-catalog-header-right {
-                flex-direction: column;
-                align-items: flex-start;
-                text-align: left;
-                width: 100%;
-                gap: 1.25rem;
-            }
+                .cv-catalog-header-right {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    text-align: left;
+                    width: 100%;
+                    gap: 1.25rem;
+                }
 
-            .cv-catalog-right-info {
-                text-align: left;
-                max-width: 100%;
-            }
+                .cv-catalog-right-info {
+                    text-align: left;
+                    max-width: 100%;
+                }
 
-            .cv-catalog-header-action {
-                width: 100%;
-            }
+                .cv-catalog-header-action {
+                    width: 100%;
+                }
 
-            .cv-catalog-scroll {
-                grid-template-columns: repeat(4, 78vw);
-            }
+                .cv-catalog-scroll {
+                    grid-template-columns: repeat(4, 78vw);
+                }
 
-            .cv-cat-card {
-                min-height: 260px;
+                .cv-cat-card {
+                    min-height: 260px;
+                }
             }
-        }
     </style>
 
     <section class="cv-catalog-section" id="produk">
 
         {{-- Header: Title left, description and CTA button right --}}
         <div class="cv-catalog-header">
-            <div class="cv-catalog-header-left">
-                <h2 class="cv-catalog-title">{!! nl2br(e($settings['product_section_title'] ?? "Katalog Produk\nKami")) !!}</h2>
-            </div>
-            <div class="cv-catalog-header-right">
-                <div class="cv-catalog-right-info">
-                    <p>{{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'solusi cat') ? $settings['product_section_desc'] : 'Solusi piring keramik dan tableware premium terpercaya untuk hotel, restoran, dan katering di Indonesia.' }}
-                    </p>
-                    <small>{{ $settings['product_section_note'] ?? 'Tersedia berbagai varian dan spesifikasi' }}</small>
+                <div class="cv-catalog-header-left">
+                    <h2 class="cv-catalog-title">
+                        {!! nl2br(e($settings['product_section_title'] ?? "Katalog Produk\nKami")) !!}</h2>
                 </div>
-                @php
-                    $catalogBtnUrl = trim($settings['product_cta1_url'] ?? '');
-                    if (empty($catalogBtnUrl) || $catalogBtnUrl === '/produk' || $catalogBtnUrl === '#') {
-                        $catalogBtnUrl = route('products');
-                    }
-                @endphp
-                <div class="cv-catalog-header-action">
-                    <a href="{{ $catalogBtnUrl }}" class="cv-catalog-btn-single">
-                        {{ $settings['product_cta1_text'] ?? 'Ke Katalog Produk' }}
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <polyline points="9 18 15 12 9 6" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        {{-- Cards Track --}}
-        {{-- Cards Grid (Configurable Rows & Columns & Styles) --}}
-        @php
-            $cardStyle = $settings['product_card_style'] ?? 'style1';
-            $industrialIcons = [
-                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M13 7l6 4v10M9 9v.01M9 13v.01M9 17v.01M17 13v.01M17 17v.01"/></svg>',
-                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6a2 2 0 0 0-2 2z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/><polyline points="9 9 10 9 11 9"/></svg>',
-                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
-                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>',
-                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
-                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
-            ];
-        @endphp
-
-        <div class="cv-catalog-grid {{ $cardStyle === 'style2' ? 'is-style2' : '' }}">
-            @if($products->count())
-                @foreach($products as $product)
+                <div class="cv-catalog-header-right">
+                    <div class="cv-catalog-right-info">
+                        <p>{{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'solusi cat') ? $settings['product_section_desc'] : 'Solusi piring keramik dan tableware premium terpercaya untuk hotel, restoran, dan katering di Indonesia.' }}
+                        </p>
+                        <small>{{ $settings['product_section_note'] ?? 'Tersedia berbagai varian dan spesifikasi' }}</small>
+                    </div>
                     @php
-                        $shortDesc = !empty($product->short_desc)
-                            ? $product->short_desc
-                            : Str::limit(strip_tags($product->description ?? ''), 141);
-                        if (mb_strlen($shortDesc) > 141) {
-                            $shortDesc = mb_substr($shortDesc, 0, 138) . '...';
-                        }
-
-                        $nameLower = strtolower($product->name ?? '');
-                        if (str_contains($nameLower, 'sipil') || str_contains($nameLower, 'gedung') || str_contains($nameLower, 'bangunan')) {
-                            $curIcon = $industrialIcons[1];
-                        } elseif (str_contains($nameLower, 'listrik') || str_contains($nameLower, 'instalasi') || str_contains($nameLower, 'gardu') || str_contains($nameLower, 'panel')) {
-                            $curIcon = $industrialIcons[2];
-                        } elseif (str_contains($nameLower, 'oli') || str_contains($nameLower, 'minyak') || str_contains($nameLower, 'purifikasi') || str_contains($nameLower, 'filtrasi')) {
-                            $curIcon = $industrialIcons[0];
-                        } elseif (str_contains($nameLower, 'test') || str_contains($nameLower, 'dga') || str_contains($nameLower, 'uji')) {
-                            $curIcon = $industrialIcons[5];
-                        } elseif (str_contains($nameLower, 'tegangan') || str_contains($nameLower, 'trafo') || str_contains($nameLower, 'transformator')) {
-                            $curIcon = $industrialIcons[3];
-                        } else {
-                            $curIcon = $industrialIcons[$loop->index % count($industrialIcons)];
+                        $catalogBtnUrl = trim($settings['product_cta1_url'] ?? '');
+                        if (empty($catalogBtnUrl) || $catalogBtnUrl === '/produk' || $catalogBtnUrl === '#') {
+                            $catalogBtnUrl = route('products');
                         }
                     @endphp
-
-                    @if($cardStyle === 'style2')
-                        {{-- ═══ STYLE 2: LANDSCAPE POLYGON CARD (SESUAI GAMBAR REFERENSI) ═══ --}}
-                        <a href="{{ route('products.show', $product->slug) }}" class="cv-card2">
-                            {{-- Red Number Badge 01, 02, 03.. --}}
-                            <div class="cv-card2-badge">{{ sprintf('%02d', $loop->iteration) }}</div>
-
-                            {{-- Chamfered Shape Container --}}
-                            <div class="cv-card2-inner">
-                                {{-- Top: Title & Description --}}
-                                <div class="cv-card2-content">
-                                    <h3 class="cv-card2-title">{{ $product->name }}</h3>
-                                    <p class="cv-card2-desc">{{ $shortDesc }}</p>
-                                </div>
-
-                                {{-- Bottom: Landscape 16:9 Image (1280x720) + Floating Icon + Red Arrow Button --}}
-                                <div class="cv-card2-media">
-                                    <div class="cv-card2-icon-badge" aria-hidden="true">
-                                        {!! $curIcon !!}
-                                    </div>
-
-                                    <div class="cv-card2-img-box">
-                                        <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
-                                    </div>
-
-                                    <div class="cv-card2-arrow-btn" aria-hidden="true" title="Lihat Detail Produk">
-                                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
+                    <div class="cv-catalog-header-action">
+                        <a href="{{ $catalogBtnUrl }}" class="cv-catalog-btn-single">
+                            {{ $settings['product_cta1_text'] ?? '' }}
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
+                                viewBox="0 0 24 24">
+                                <polyline points="9 18 15 12 9 6" />
+                            </svg>
                         </a>
-                    @else
-                        {{-- ═══ STYLE 1: KOTAK INDUSTRIAL 1:1 ═══ --}}
-                        <a href="{{ route('products.show', $product->slug) }}" class="cv-cat-card">
-                            <div class="cv-cat-card-img-wrap">
-                                <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
-
-                                @if(($product->rating && $product->rating > 0) || !empty($product->sold_count) || ($product->price && $product->price > 0))
-                                    <div class="cv-cat-card-badge-top">
-                                        @if(($product->rating && $product->rating > 0) || !empty($product->sold_count))
-                                            <div style="background:#0F172A; color:#ffffff; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:0 !important; display:inline-flex; align-items:center; gap:4px; border:1px solid #334155;">
-                                                @if($product->rating && $product->rating > 0)
-                                                    <span style="color:#F59E0B;">★</span>
-                                                    <span>{{ number_format($product->rating, 1) }}</span>
-                                                @endif
-                                                @if(($product->rating && $product->rating > 0) && !empty($product->sold_count))
-                                                    <span style="opacity:0.4; margin:0 1px;">•</span>
-                                                @endif
-                                                @if(!empty($product->sold_count))
-                                                    <span style="color:#E2E8F0;">{{ $product->sold_count }} terjual</span>
-                                                @endif
-                                            </div>
-                                        @endif
-                                        @if($product->price && $product->price > 0)
-                                            <div style="background:#DC2626; color:#ffffff; font-size:0.75rem; font-weight:800; padding:3px 8px; border-radius:0 !important; margin-left:auto;">
-                                                {{ $product->formatted_price }}
-                                            </div>
-                                        @endif
-                                    </div>
-                                @endif
-                            </div>
-
-                            <div class="cv-cat-card-body">
-                                <div>
-                                    <div class="cv-cat-card-name">{{ $product->name }}</div>
-                                    <div class="cv-cat-card-desc">{{ $shortDesc }}</div>
-                                </div>
-                                <div class="cv-cat-card-footer">
-                                    <span class="cv-cat-card-arrow-btn" aria-hidden="true" title="Lihat Detail Produk">
-                                        {{-- Arrow kanan --}}
-                                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
-                                        </svg>
-                                    </span>
-                                </div>
-                            </div>
-                        </a>
-                    @endif
-                @endforeach
-            @else
-                <div style="grid-column: 1 / -1; text-align: center; color: #94A3B8; padding: 3rem 0; font-size: 0.95rem;">
-                    Belum ada produk yang dipilih atau tersedia.
+                    </div>
                 </div>
-            @endif
-        </div>
+            </div>
+
+            {{-- Cards Track --}}
+            {{-- Cards Grid (Configurable Rows & Columns & Styles) --}}
+            @php
+                $cardStyle = $settings['product_card_style'] ?? 'style1';
+                $industrialIcons = [
+                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M13 7l6 4v10M9 9v.01M9 13v.01M9 17v.01M17 13v.01M17 17v.01"/></svg>',
+                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6a2 2 0 0 0-2 2z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/><polyline points="9 9 10 9 11 9"/></svg>',
+                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>',
+                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+                    '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+                ];
+            @endphp
+
+            <div class="cv-catalog-grid {{ $cardStyle === 'style2' ? 'is-style2' : '' }}">
+                @if($products->count())
+                    @foreach($products as $product)
+                        @php
+                            $shortDesc = !empty($product->short_desc)
+                                ? $product->short_desc
+                                : Str::limit(strip_tags($product->description ?? ''), 141);
+                            if (mb_strlen($shortDesc) > 141) {
+                                $shortDesc = mb_substr($shortDesc, 0, 138) . '...';
+                            }
+
+                            $nameLower = strtolower($product->name ?? '');
+                            if (str_contains($nameLower, 'sipil') || str_contains($nameLower, 'gedung') || str_contains($nameLower, 'bangunan')) {
+                                $curIcon = $industrialIcons[1];
+                            } elseif (str_contains($nameLower, 'listrik') || str_contains($nameLower, 'instalasi') || str_contains($nameLower, 'gardu') || str_contains($nameLower, 'panel')) {
+                                $curIcon = $industrialIcons[2];
+                            } elseif (str_contains($nameLower, 'oli') || str_contains($nameLower, 'minyak') || str_contains($nameLower, 'purifikasi') || str_contains($nameLower, 'filtrasi')) {
+                                $curIcon = $industrialIcons[0];
+                            } elseif (str_contains($nameLower, 'test') || str_contains($nameLower, 'dga') || str_contains($nameLower, 'uji')) {
+                                $curIcon = $industrialIcons[5];
+                            } elseif (str_contains($nameLower, 'tegangan') || str_contains($nameLower, 'trafo') || str_contains($nameLower, 'transformator')) {
+                                $curIcon = $industrialIcons[3];
+                            } else {
+                                $curIcon = $industrialIcons[$loop->index % count($industrialIcons)];
+                            }
+                        @endphp
+
+                        @if($cardStyle === 'style2')
+                            {{-- ═══ STYLE 2: LANDSCAPE POLYGON CARD (SESUAI GAMBAR REFERENSI) ═══ --}}
+                            <a href="{{ route('products.show', $product->slug) }}" class="cv-card2">
+                                {{-- Red Number Badge 01, 02, 03.. --}}
+                                <div class="cv-card2-badge">{{ sprintf('%02d', $loop->iteration) }}</div>
+
+                                {{-- Chamfered Shape Container --}}
+                                <div class="cv-card2-inner">
+                                    {{-- Top: Title & Description --}}
+                                    <div class="cv-card2-content">
+                                        <h3 class="cv-card2-title">{{ $product->name }}</h3>
+                                        <p class="cv-card2-desc">{{ $shortDesc }}</p>
+                                    </div>
+
+                                    {{-- Bottom: Landscape 16:9 Image (1280x720) + Floating Icon + Red Arrow Button --}}
+                                    <div class="cv-card2-media">
+                                        <div class="cv-card2-icon-badge" aria-hidden="true">
+                                            {!! $curIcon !!}
+                                        </div>
+
+                                        <div class="cv-card2-img-box">
+                                            <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
+                                        </div>
+
+                                        <div class="cv-card2-arrow-btn" aria-hidden="true" title="Lihat Detail Produk">
+                                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        @else
+                            {{-- ═══ STYLE 1: KOTAK INDUSTRIAL 1:1 ═══ --}}
+                            <a href="{{ route('products.show', $product->slug) }}" class="cv-cat-card">
+                                <div class="cv-cat-card-img-wrap">
+                                    <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
+
+                                    @if(($product->rating && $product->rating > 0) || !empty($product->sold_count) || ($product->price && $product->price > 0))
+                                        <div class="cv-cat-card-badge-top">
+                                            @if(($product->rating && $product->rating > 0) || !empty($product->sold_count))
+                                                <div
+                                                    style="background:#0F172A; color:#ffffff; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:0 !important; display:inline-flex; align-items:center; gap:4px; border:1px solid #334155;">
+                                                    @if($product->rating && $product->rating > 0)
+                                                        <span style="color:#F59E0B;">★</span>
+                                                        <span>{{ number_format($product->rating, 1) }}</span>
+                                                    @endif
+                                                    @if(($product->rating && $product->rating > 0) && !empty($product->sold_count))
+                                                        <span style="opacity:0.4; margin:0 1px;">•</span>
+                                                    @endif
+                                                    @if(!empty($product->sold_count))
+                                                        <span style="color:#E2E8F0;">{{ $product->sold_count }} terjual</span>
+                                                    @endif
+                                                </div>
+                                            @endif
+                                            @if($product->price && $product->price > 0)
+                                                <div
+                                                    style="background:#DC2626; color:#ffffff; font-size:0.75rem; font-weight:800; padding:3px 8px; border-radius:0 !important; margin-left:auto;">
+                                                    {{ $product->formatted_price }}
+                                                </div>
+                                            @endif
+                                        </div>
+                                    @endif
+                                </div>
+
+                                <div class="cv-cat-card-body">
+                                    <div>
+                                        <div class="cv-cat-card-name">{{ $product->name }}</div>
+                                        <div class="cv-cat-card-desc">{{ $shortDesc }}</div>
+                                    </div>
+                                    <div class="cv-cat-card-footer">
+                                        <span class="cv-cat-card-arrow-btn" aria-hidden="true" title="Lihat Detail Produk">
+                                            {{-- Arrow kanan --}}
+                                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"
+                                                viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                </div>
+                            </a>
+                        @endif
+                    @endforeach
+                @else
+                    <div style="grid-column: 1 / -1; text-align: center; color: #94A3B8; padding: 3rem 0; font-size: 0.95rem;">
+                        Belum ada produk yang dipilih atau tersedia.
+                    </div>
+                @endif
+            </div>
     </section>
 
     <script>
@@ -3105,7 +3252,9 @@
             $ghovRgba1 = "rgba({$ghr}, {$ghg}, {$ghb}, 0.9)";
         @endphp
         .cv-gallery-card-v2:hover .cv-gallery-overlay-v2 {
-            background: linear-gradient(to top, {{ $ghovRgba1 }} 0%, rgba(15, 23, 42, 0) 70%);
+            background: linear-gradient(to top,
+                    {{ $ghovRgba1 }}
+                    0%, rgba(15, 23, 42, 0) 70%);
         }
 
         .cv-gallery-meta-v2 {
@@ -3284,12 +3433,16 @@
 
     {{-- ════ GALLERY PREVIEW (PREMIUM) ════ --}}
     @if(isset($gallery) && $gallery->filter(fn($item) => !empty($item->image))->count() > 0)
-        <section class="cv-gallery-premium" id="galeri" style="background: {{ \App\Models\Setting::get('page_home_gallery_bg') ?? '#FFFFFF' }};">
+        <section class="cv-gallery-premium" id="galeri"
+            style="background: {{ \App\Models\Setting::get('page_home_gallery_bg') ?? '#FFFFFF' }};">
             <div class="cv-gallery-inner">
                 <div class="cv-gallery-header">
                     <div>
-                        <div class="cv-adv-section-label">{{ \App\Models\Setting::get('gallery_section_label') ?? 'GALERI' }}</div>
-                        <h2 class="cv-adv-section-title" style="margin-top:0.75rem;">{!! nl2br(e(\App\Models\Setting::get('gallery_section_title') ?? "Bukti Nyata\ndi Lapangan")) !!}</h2>
+                        <div class="cv-adv-section-label">{{ \App\Models\Setting::get('gallery_section_label') ?? 'GALERI' }}
+                        </div>
+                        <h2 class="cv-adv-section-title" style="margin-top:0.75rem;">
+                            {!! nl2br(e(\App\Models\Setting::get('gallery_section_title') ?? "Bukti Nyata\ndi Lapangan")) !!}
+                        </h2>
                     </div>
                     <a href="{{ route('gallery') }}" class="btn-ghost"
                         style="color:#0F172A; border-color:#E2E8F0; background:#F8FAFC;">
@@ -3568,10 +3721,10 @@
         $kotaBgSolid = $settings['page_home_kota_bg'] ?? '#0F172A';
         $kotaBgGradient = $settings['kota_bg_gradient'] ?? 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)';
         $effectiveKotaBgStyle = ($kotaBgType === 'gradient') ? "background: {$kotaBgGradient};" : "background-color: {$kotaBgSolid};";
-        
+
         $kotaTitleColor = $settings['page_home_kota_title_color'] ?? '#FFFFFF';
         $kotaDescColor = $settings['kota_desc_color'] ?? '#94A3B8';
-        
+
         $kotaStatIconColor = $settings['kota_stat_icon_color'] ?? '#E2E8F0';
         $kotaStatTitleColor = $settings['kota_stat_title_color'] ?? '#FFFFFF';
         $kotaStatSubColor = $settings['kota_stat_sub_color'] ?? '#64748B';
@@ -3606,12 +3759,14 @@
                 style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 1rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
                 {{-- Stat 1 --}}
                 <div data-aos="fade-up" data-aos-delay="0">
-                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; color: {{ $kotaStatIconColor }};">
-                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                            <line x1="16" y1="2" x2="16" y2="6"/>
-                            <line x1="8" y1="2" x2="8" y2="6"/>
-                            <line x1="3" y1="10" x2="21" y2="10"/>
+                    <div
+                        style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; color: {{ $kotaStatIconColor }};">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
                         </svg>
                         <span style="font-weight: 600; font-size: 1.1rem; color: {{ $kotaStatTitleColor }};">
                             {{ $settings['kota_stat_1_title'] ?? 'Berdiri Sejak ' . $foundingYear }}
@@ -3624,7 +3779,8 @@
 
                 {{-- Stat 2 --}}
                 <div data-aos="fade-up" data-aos-delay="100">
-                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; color: {{ $kotaStatIconColor }};">
+                    <div
+                        style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; color: {{ $kotaStatIconColor }};">
                         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path
                                 d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
@@ -3640,7 +3796,8 @@
 
                 {{-- Stat 3 --}}
                 <div data-aos="fade-up" data-aos-delay="200">
-                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; color: {{ $kotaStatIconColor }};">
+                    <div
+                        style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; color: {{ $kotaStatIconColor }};">
                         <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <circle cx="12" cy="8" r="7" />
                             <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
@@ -4082,16 +4239,16 @@
             /* ── Desktop hero text elements ── */
             const badgeEl = document.getElementById('hero-badge');
             const titleEl = document.getElementById('hero-title');
-            const descEl  = document.getElementById('hero-desc');
-            const tagsEl  = document.getElementById('hero-tags');
+            const descEl = document.getElementById('hero-desc');
+            const tagsEl = document.getElementById('hero-tags');
 
             /* ── Mobile hero elements ── */
             const mobContent = document.getElementById('cv-hero-mob-content');
-            const mobBgEl    = document.getElementById('cv-hero-mob-bg-img');
-            const mobBadge   = document.getElementById('cv-hero-mob-badge');
-            const mobTitle   = document.getElementById('cv-hero-mob-title');
-            const mobDesc    = document.getElementById('cv-hero-mob-desc');
-            const mobDots    = document.getElementById('cv-hero-mob-dots');
+            const mobBgEl = document.getElementById('cv-hero-mob-bg-img');
+            const mobBadge = document.getElementById('cv-hero-mob-badge');
+            const mobTitle = document.getElementById('cv-hero-mob-title');
+            const mobDesc = document.getElementById('cv-hero-mob-desc');
+            const mobDots = document.getElementById('cv-hero-mob-dots');
 
             const isMobile = () => window.innerWidth <= 768;
 
@@ -4120,12 +4277,12 @@
                         mobBgEl.style.backgroundImage = 'url(' + url + ')';
                     }
                 }
-                const title    = slide.dataset.title    || '';
+                const title = slide.dataset.title || '';
                 const subtitle = slide.dataset.subtitle || '';
-                const desc     = slide.dataset.desc     || '';
+                const desc = slide.dataset.desc || '';
                 if (mobBadge && subtitle) mobBadge.textContent = subtitle;
-                if (mobTitle && title)   mobTitle.textContent  = title;
-                if (mobDesc  && desc)    mobDesc.textContent   = desc;
+                if (mobTitle && title) mobTitle.textContent = title;
+                if (mobDesc && desc) mobDesc.textContent = desc;
             }
 
             /* Update mobile pagination dots */
@@ -4140,15 +4297,15 @@
                 const slide = swiper.slides[swiper.activeIndex];
                 if (!slide) return;
 
-                const title    = slide.dataset.title    || '';
+                const title = slide.dataset.title || '';
                 const subtitle = slide.dataset.subtitle || '';
-                const desc     = slide.dataset.desc     || '';
-                const tags     = slide.dataset.tags     || '';
+                const desc = slide.dataset.desc || '';
+                const tags = slide.dataset.tags || '';
 
                 if (badgeEl && subtitle) badgeEl.textContent = subtitle;
-                if (titleEl && title)   titleEl.textContent  = title;
-                if (descEl  && desc)    descEl.textContent   = desc;
-                if (tagsEl  && tags) {
+                if (titleEl && title) titleEl.textContent = title;
+                if (descEl && desc) descEl.textContent = desc;
+                if (tagsEl && tags) {
                     tagsEl.innerHTML = tags.split(',').map(function (t) {
                         return '<span>' + t.trim() + '</span>';
                     }).join('');
@@ -4173,7 +4330,7 @@
                 },
                 on: {
                     slideChangeTransitionStart: updateHeroText,
-                    init: function(swiper) {
+                    init: function (swiper) {
                         updateHeroText(swiper);
                     }
                 },
