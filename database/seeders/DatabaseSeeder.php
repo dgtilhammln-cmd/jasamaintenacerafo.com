@@ -26,11 +26,19 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // ── Admin user ──────────────────────────────────────────────
+        User::updateOrCreate(['email' => 'superadmin@jasamaintenancetrafo.com'], [
+            'name'        => 'Super Admin',
+            'password'    => Hash::make('Jasamaintenancetrafo123!'),
+            'role'        => 'superadmin',
+            'permissions' => null,
+            'is_active'   => true,
+        ]);
         User::updateOrCreate(['email' => 'admin@jasamaintenancetrafo.com'], [
-            'name'      => 'Admin Jasa Maintenance Trafo',
-            'password'  => Hash::make('AdminTrafo@2026!'),
-            'role'      => 'admin',
-            'is_active' => true,
+            'name'        => 'Super Admin',
+            'password'    => Hash::make('Jasamaintenancetrafo123!'),
+            'role'        => 'superadmin',
+            'permissions' => null,
+            'is_active'   => true,
         ]);
 
         // ── WA Settings ─────────────────────────────────────────────
