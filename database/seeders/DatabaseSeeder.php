@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
     {
         // ── Call Other Seeders ──────────────────────────────────────
         $this->call([
+            AdminUserSeeder::class,
             ProductSlugSeeder::class,
             CategorySeeder::class,
             HeroSlideSeeder::class,
@@ -29,9 +30,9 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // ── Admin user ──────────────────────────────────────────────
-        User::updateOrCreate(['email' => 'admin@ptbiner.co.id'], [
-            'name'      => 'Admin CV. Bintang Energy Surabaya',
-            'password'  => Hash::make('BintangEnergy@2026!'),
+        User::updateOrCreate(['email' => 'admin@jasamaintenancetrafo.com'], [
+            'name'      => 'Admin Jasa Maintenance Trafo',
+            'password'  => Hash::make('AdminTrafo@2026!'),
             'role'      => 'admin',
             'is_active' => true,
         ]);
@@ -46,9 +47,9 @@ class DatabaseSeeder extends Seeder
         // ── Site Settings ────────────────────────────────────────────
         $settings = [
             // Company
-            ['key'=>'company_name',     'value'=>'Pusat Piring Keramik',                       'type'=>'text','group'=>'general','label'=>'Nama Perusahaan'],
-            ['key'=>'app_name',         'value'=>'Pusat Piring Keramik',                       'type'=>'text','group'=>'seo','label'=>'Nama Aplikasi'],
-            ['key'=>'app_url',          'value'=>'https://pusatpiringkeramik.com',              'type'=>'text','group'=>'seo','label'=>'URL Domain'],
+            ['key'=>'company_name',     'value'=>'Jasa Maintenance Trafo',                     'type'=>'text','group'=>'general','label'=>'Nama Perusahaan'],
+            ['key'=>'app_name',         'value'=>'Jasa Maintenance Trafo',                     'type'=>'text','group'=>'seo','label'=>'Nama Aplikasi'],
+            ['key'=>'app_url',          'value'=>'https://jasamaintenancetrafo.hvmdigital.id', 'type'=>'text','group'=>'seo','label'=>'URL Domain'],
             ['key'=>'company_phone',    'value'=>'0818-0589-0181',                              'type'=>'text','group'=>'contact','label'=>'Telepon / WA Utama'],
             // Hero
             ['key'=>'hero_headline',    'value'=>'Distributor Piring Keramik & Tableware Premium #1', 'type'=>'text','group'=>'hero','label'=>'Hero Headline'],

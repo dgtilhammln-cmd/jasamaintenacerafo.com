@@ -1,5 +1,5 @@
-# ============================================================
-# DEPLOY SCRIPT — pusatpiringkeramik.hvmdigital.id
+﻿# ============================================================
+# DEPLOY SCRIPT — jasamaintenancetrafo.hvmdigital.id
 # Cara pakai: ./deploy
 # ============================================================
 
@@ -9,7 +9,7 @@ $SSH_USER = "u664715641"
 
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Cyan
-Write-Host "  DEPLOY - pusatpiringkeramik.hvmdigital.id" -ForegroundColor Cyan
+Write-Host "  DEPLOY - jasamaintenancetrafo.hvmdigital.id" -ForegroundColor Cyan
 Write-Host "==============================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -37,9 +37,9 @@ Write-Host "[3/3] Deploy ke Hosting..." -ForegroundColor Yellow
 # Semua $ di sini adalah milik bash, bukan PowerShell
 $bashScript = @'
 #!/bin/bash
-DEPLOY_DIR="/home/u664715641/domains/pusatpiringkeramik.com"
-ALT_DEPLOY_DIR="/home/u664715641/domains/pusatpiringkeramik.hvmdigital.id"
-REPO_URL="https://github.com/dgtilhammln-cmd/pusatpiringkeramik.com.git"
+DEPLOY_DIR="/home/u664715641/domains/jasamaintenancetrafo.hvmdigital.id"
+ALT_DEPLOY_DIR="/home/u664715641/domains/jasamaintenancetrafo.com"
+REPO_URL="https://github.com/dgtilhammln-cmd/jasamaintenacerafo.com.git"
 
 deploy_target() {
     TARGET_DIR="$1"
@@ -60,13 +60,16 @@ deploy_target() {
 
     if [ -f "$TARGET_DIR/.env" ]; then
         sed -i 's/APP_DEBUG=false/APP_DEBUG=true/g' "$TARGET_DIR/.env"
-        sed -i 's|APP_URL=.*|APP_URL=https://pusatpiringkeramik.com|g' "$TARGET_DIR/.env"
+        sed -i 's|APP_URL=.*|APP_URL=https://jasamaintenancetrafo.hvmdigital.id|g' "$TARGET_DIR/.env"
+        sed -i 's|DB_DATABASE=.*|DB_DATABASE=u664715641_NEWMSE2|g' "$TARGET_DIR/.env"
+        sed -i 's|DB_USERNAME=.*|DB_USERNAME=u664715641_NEWMSE2|g' "$TARGET_DIR/.env"
+        sed -i 's|DB_PASSWORD=.*|DB_PASSWORD="#Ilhammaulana23"|g' "$TARGET_DIR/.env"
     fi
 
     if [ -d "$TARGET_DIR/.git" ]; then
         cd "$TARGET_DIR"
         php artisan migrate --force 2>/dev/null || true
-        php artisan db:seed --class=CapGunungProductSeeder --force 2>/dev/null || true
+        php artisan db:seed --class=DatabaseSeeder --force 2>/dev/null || true
         # Remove any static sitemap.xml so Laravel dynamically generates /sitemap.xml from DB
         rm -f "$TARGET_DIR/public/sitemap.xml" "$TARGET_DIR/public_html/sitemap.xml" "$TARGET_DIR/public_html/sitemap.xsl"
         mkdir -p "$TARGET_DIR/public_html"
@@ -99,11 +102,7 @@ echo ""
 echo "--- Menjalankan artisan commands..."
 cd "$DEPLOY_DIR"
 php artisan migrate --force
-
-# Note: Seeders disabled during normal deploys to preserve custom data:
-# php artisan db:seed --class=DatabaseSeeder --force
-# php artisan db:seed --class=HeroSlideSeeder --force
-php artisan db:seed --class=CapGunungProductSeeder --force 2>/dev/null || true
+php artisan db:seed --class=DatabaseSeeder --force
 
 echo "--- Fix storage symlink & sync public_html..."
 mkdir -p "$DEPLOY_DIR/public_html"
@@ -152,7 +151,7 @@ echo "--- DEPLOY SELESAI! ---"
 '@
 
 # Tulis script ke file temp lalu pipe ke SSH bash -s
-$tmpScript = "$env:TEMP\deploy_piringkeramik.sh"
+$tmpScript = "$env:TEMP\deploy_jasamaintenancetrafo.sh"
 [System.IO.File]::WriteAllText($tmpScript, $bashScript, [System.Text.Encoding]::UTF8)
 
 Get-Content $tmpScript -Raw | & ssh -p $SSH_PORT -o ConnectTimeout=30 -o ServerAliveInterval=20 -o ServerAliveCountMax=6 -o StrictHostKeyChecking=no "${SSH_USER}@${SSH_HOST}" "bash -s"
@@ -162,5 +161,5 @@ Remove-Item $tmpScript -ErrorAction SilentlyContinue
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Green
 Write-Host "  Deploy Berhasil!" -ForegroundColor Green
-Write-Host "  https://pusatpiringkeramik.hvmdigital.id" -ForegroundColor Green
+Write-Host "  https://jasamaintenancetrafo.hvmdigital.id" -ForegroundColor Green
 Write-Host "==============================================" -ForegroundColor Green

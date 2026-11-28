@@ -322,11 +322,11 @@ Route::get('/seed-toyoki', function () {
 });
 
 // FIX: Bersihkan data lama dari proyek lain & aktifkan debug mode
-// Kunjungi sekali: https://pusatpiringkeramik.hvmdigital.id/fix-env-debug
+// Kunjungi sekali: https://jasamaintenancetrafo.hvmdigital.id/fix-env-debug
 Route::get('/fix-env-debug', function () {
     $log = [];
-    $correctUrl  = 'https://pusatpiringkeramik.hvmdigital.id';
-    $correctName = 'Pusat Piring Keramik';
+    $correctUrl  = 'https://jasamaintenancetrafo.hvmdigital.id';
+    $correctName = 'Jasa Maintenance Trafo';
 
     // 1. Bersihkan / fix settings DB yang masih pakai data cyclevent
     $badKeys = \App\Models\Setting::whereIn('key', ['app_url', 'llms_txt', 'app_name', 'company_name'])->get();
@@ -368,9 +368,9 @@ Route::get('/fix-env-debug', function () {
         "<pre style='font-family:monospace;padding:2rem;background:#0f172a;color:#4ade80;font-size:14px;'>" .
         "=== FIX ENV DEBUG ===\n\n{$result}\n\n" .
         "✓ SELESAI! Sekarang cek:\n" .
-        "  - https://pusatpiringkeramik.hvmdigital.id/robots.txt\n" .
-        "  - https://pusatpiringkeramik.hvmdigital.id/llms.txt\n" .
-        "  - https://pusatpiringkeramik.hvmdigital.id/sitemap.xml\n\n" .
+        "  - https://jasamaintenancetrafo.hvmdigital.id/robots.txt\n" .
+        "  - https://jasamaintenancetrafo.hvmdigital.id/llms.txt\n" .
+        "  - https://jasamaintenancetrafo.hvmdigital.id/sitemap.xml\n\n" .
         "Hapus route /fix-env-debug setelah selesai!\n</pre>"
     );
 });

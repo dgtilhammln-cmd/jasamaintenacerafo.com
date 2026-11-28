@@ -11,11 +11,11 @@ class AdminUserSeeder extends Seeder
     public function run(): void
     {
         DB::table('users')->updateOrInsert(
-            ['email' => 'admin@pusatpiringkeramik.com'],
+            ['email' => 'admin@jasamaintenancetrafo.com'],
             [
                 'name'              => 'Super Admin',
-                'email'             => 'admin@pusatpiringkeramik.com',
-                'password'          => Hash::make('PiringKeramik@2026!'),
+                'email'             => 'admin@jasamaintenancetrafo.com',
+                'password'          => Hash::make('AdminTrafo@2026!'),
                 'role'              => 'admin',
                 'is_active'         => true,
                 'email_verified_at' => now(),
@@ -25,8 +25,8 @@ class AdminUserSeeder extends Seeder
         );
 
         $this->command->info('✅ Admin user berhasil dibuat!');
-        $this->command->info('   Email    : admin@pusatpiringkeramik.com');
-        $this->command->info('   Password : PiringKeramik@2026!');
-        $this->command->info('   Login    : https://pusatpiringkeramik.hvmdigital.id/admin/login');
+        $this->command->info('   Email    : admin@jasamaintenancetrafo.com');
+        $this->command->info('   Password : AdminTrafo@2026!');
+        $this->command->info('   Login    : https://jasamaintenancetrafo.hvmdigital.id/admin/login');
     }
 }
