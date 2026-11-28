@@ -703,7 +703,7 @@
             line-height: 1.4;
         }
         .sv-card-cat { font-size: 0.55rem; padding: 0.2rem 0.45rem; margin-bottom: 0.35rem; }
-        .sv-card-link { font-size: 0.72rem; padding-top: 0.5rem; }
+        .sv-card-link { font-size: 0.75rem; padding: 0.6rem 0.5rem; }
         .sv-card-badge-top { top: 6px; left: 6px; right: 6px; }
         .sv-card-rating-badge { font-size: 0.6rem; padding: 2px 6px; }
         .sv-card-price-badge { font-size: 0.65rem; padding: 2px 6px; }

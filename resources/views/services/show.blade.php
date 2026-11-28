@@ -176,33 +176,38 @@
             box-sizing: border-box;
         }
 
-        @media (max-width: 1024px) {
+        @media (max-width: 860px) {
             .sh-layout {
-                padding-bottom: 3rem;
+                padding: 2rem 1.25rem 3.5rem;
             }
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 480px) {
             .sh-layout {
-                padding: 1.5rem 1rem 3rem;
-                overflow-x: hidden;
-                width: 100%;
+                padding: 1.25rem 0.875rem 3rem;
             }
         }
 
         /* ── HERO TOP GRID (Gallery + Konsultasi Gratis Sejajar Sama Tinggi) ── */
         .sh-top-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.5rem;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 2rem;
             align-items: stretch;
-            margin-bottom: 3.5rem;
+            max-width: 960px;
+            margin: 0 auto 3.5rem;
+            width: 100%;
+            box-sizing: border-box;
         }
 
-        @media (max-width: 900px) {
+        @media (max-width: 860px) {
             .sh-top-grid {
                 grid-template-columns: 1fr;
-                gap: 2rem;
+                gap: 1.75rem;
+                max-width: 480px;
+                margin-left: auto;
+                margin-right: auto;
+                margin-bottom: 2.5rem;
             }
         }
 
@@ -211,20 +216,24 @@
             display: flex;
             flex-direction: column;
             width: 100%;
+            min-width: 0;
             height: 100%;
         }
 
         .sh-gallery {
             margin-bottom: 0;
             width: 100%;
+            min-width: 0;
             height: 100%;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
         }
 
         .sh-swiper-main {
             width: 100%;
             max-width: 100%;
+            min-width: 0;
             aspect-ratio: 1 / 1 !important;
             border-radius: 0 !important;
             overflow: hidden;
@@ -243,8 +252,8 @@
             }
 
             .sh-swiper-thumbs .swiper-slide {
-                width: 60px !important;
-                height: 60px !important;
+                width: 54px !important;
+                height: 54px !important;
                 border-radius: 0 !important;
             }
         }
@@ -382,8 +391,20 @@
 
         .sh-content img {
             max-width: 100%;
-            border-radius: 8px;
+            height: auto;
+            border-radius: 0;
             margin: 1.5rem 0;
+        }
+
+        .sh-content table {
+            max-width: 100%;
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .sh-content iframe {
+            max-width: 100% !important;
         }
 
         /* ── SIDEBAR INDUSTRIAL GEOMETRIC (Sama Tinggi dengan Card Galeri) ── */
@@ -391,6 +412,7 @@
             display: flex;
             flex-direction: column;
             width: 100%;
+            min-width: 0;
             height: 100%;
         }
 
@@ -399,13 +421,27 @@
             border: 1.5px solid #E2E8F0;
             border-top: 4px solid #DC2626;
             border-radius: 0 !important;
-            padding: 2.25rem 2rem;
+            padding: 2rem 1.75rem;
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             box-sizing: border-box;
             height: 100% !important;
+            width: 100%;
+        }
+
+        @media (max-width: 860px) {
+            .sh-sidebar-card {
+                height: auto !important;
+                padding: 1.5rem 1.25rem !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sh-sidebar-card {
+                padding: 1.25rem 1rem !important;
+            }
         }
 
         .sh-sidebar-badge {
@@ -435,6 +471,13 @@
             line-height: 1.3;
             margin-bottom: .75rem;
             letter-spacing: -.02em;
+            word-break: break-word;
+        }
+
+        @media (max-width: 480px) {
+            .sh-sidebar-title {
+                font-size: 1.15rem;
+            }
         }
 
         .sh-sidebar-desc {
@@ -448,13 +491,21 @@
 
         .sh-info-row {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: .85rem;
             padding: .65rem 0;
             font-size: .875rem;
             font-weight: 600;
             color: #1E293B;
             border-bottom: 1px dashed #E2E8F0;
+        }
+
+        @media (max-width: 480px) {
+            .sh-info-row {
+                font-size: .8125rem;
+                gap: .65rem;
+                padding: .5rem 0;
+            }
         }
 
         .sh-info-row:last-of-type {
@@ -1674,7 +1725,7 @@
         </div>
 
         {{-- BOTTOM CONTENT: Deskripsi & Spesifikasi Full Width --}}
-        <div style="min-width:0;overflow:hidden;width:100%;max-width:1100px;margin:0 auto;">
+        <div style="min-width:0;overflow:hidden;width:100%;max-width:960px;margin:0 auto;">
             <div class="sh-content">
                 {!! $service->description ?? '<p>Belum ada deskripsi untuk produk ini.</p>' !!}
             </div>
