@@ -194,23 +194,48 @@
             }
         }
 
-        /* ── GALLERY SLIDER 1:1 ── */
+        /* ── HERO TOP GRID (Gallery + Konsultasi Gratis) ── */
+        .sh-top-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: 2.5rem;
+            align-items: stretch;
+            margin-bottom: 3.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .sh-top-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* ── GALLERY SLIDER 1:1 GEOMETRIC INDUSTRIAL ── */
+        .sh-gallery-box {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
         .sh-gallery {
-            margin-bottom: 2.5rem;
+            margin-bottom: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
         }
 
         .sh-swiper-main {
             width: 100%;
             max-width: 100%;
+            aspect-ratio: 1 / 1 !important;
             border-radius: 0 !important;
             overflow: hidden;
-            background: var(--surface);
-            border: 1px solid var(--border);
+            background: #ffffff;
+            border: 2px solid #0F172A;
             margin-bottom: .75rem;
-            /* Force 1:1 square ratio */
             position: relative;
-            padding-bottom: 100%;
-            height: 0;
+            box-sizing: border-box;
+            flex-grow: 1;
         }
 
         @media (max-width:640px) {
@@ -220,16 +245,9 @@
                 overflow: hidden;
             }
 
-            .sh-swiper-main {
-                width: 100%;
-                max-width: 100%;
-                border-radius: 0 !important;
-                padding-bottom: 100%;
-            }
-
             .sh-swiper-thumbs .swiper-slide {
-                width: 64px !important;
-                height: 64px !important;
+                width: 60px !important;
+                height: 60px !important;
                 border-radius: 0 !important;
             }
         }
@@ -257,26 +275,34 @@
             image-rendering: crisp-edges;
         }
 
-        /* Nav arrows */
+        /* Nav arrows industrial */
         .sh-swiper-main .swiper-button-next,
         .sh-swiper-main .swiper-button-prev {
             width: 38px !important;
             height: 38px !important;
-            background: rgba(255, 255, 255, .95);
+            background: #0F172A !important;
             border-radius: 0 !important;
-            box-shadow: 0 2px 10px rgba(15, 23, 42, .12);
-            color: var(--accent) !important;
+            color: #ffffff !important;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.25);
+            border: 1px solid #334155;
+            transition: all 0.2s;
+        }
+        .sh-swiper-main .swiper-button-next:hover,
+        .sh-swiper-main .swiper-button-prev:hover {
+            background: #DC2626 !important;
+            border-color: #DC2626;
         }
 
         .sh-swiper-main .swiper-button-next::after,
         .sh-swiper-main .swiper-button-prev::after {
-            font-size: 14px !important;
+            font-size: 13px !important;
             font-weight: 900;
         }
 
         /* Thumb strip */
         .sh-swiper-thumbs {
             width: 100%;
+            flex-shrink: 0;
         }
 
         .sh-swiper-thumbs .swiper-wrapper {
@@ -284,15 +310,15 @@
         }
 
         .sh-swiper-thumbs .swiper-slide {
-            width: 80px !important;
-            height: 80px !important;
+            width: 72px !important;
+            height: 72px !important;
             border-radius: 0 !important;
             overflow: hidden;
             cursor: pointer;
-            border: 2px solid transparent;
-            opacity: .5;
+            border: 2px solid #E2E8F0;
+            opacity: .6;
             flex-shrink: 0;
-            transition: opacity .25s, border-color .25s;
+            transition: all .2s;
         }
 
         .sh-swiper-thumbs .swiper-slide img {
@@ -307,7 +333,7 @@
 
         .sh-swiper-thumbs .swiper-slide-thumb-active {
             opacity: 1;
-            border-color: var(--accent);
+            border-color: #DC2626 !important;
         }
 
         /* ── ARTICLE CONTENT ── */
@@ -361,63 +387,74 @@
             margin: 1.5rem 0;
         }
 
-        /* ── SIDEBAR ── */
+        /* ── SIDEBAR INDUSTRIAL GEOMETRIC ── */
+        .sh-sidebar-box {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
         .sh-sidebar-card {
-            background: var(--bg);
-            border: 1.5px solid var(--border);
-            border-radius: 20px;
-            padding: 1.75rem;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, .04);
-            position: sticky;
-            top: 90px;
+            background: #ffffff;
+            border: 2px solid #0F172A;
+            border-top: 5px solid #DC2626;
+            border-radius: 0 !important;
+            padding: 2.25rem 2rem;
+            box-shadow: 6px 6px 0px rgba(15, 23, 42, 0.08);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
         }
 
         .sh-sidebar-badge {
             display: inline-flex;
             align-items: center;
-            gap: .5rem;
-            font-size: .7rem;
-            font-weight: 600;
-            letter-spacing: .12em;
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .15em;
             text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: 1rem;
+            color: #ffffff;
+            background: #0F172A;
+            border-radius: 0 !important;
+            padding: 5px 12px;
+            margin-bottom: 1.25rem;
+            border-left: 3px solid #DC2626;
+            width: fit-content;
         }
 
         .sh-sidebar-badge::before {
-            content: '';
-            display: inline-block;
-            width: 5px;
-            height: 5px;
-            background: var(--accent);
-            border-radius: 50%;
+            display: none !important;
         }
 
         .sh-sidebar-title {
-            font-size: 1.125rem;
-            font-weight: 600;
-            color: var(--text);
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #0F172A;
             line-height: 1.3;
-            margin-bottom: .625rem;
+            margin-bottom: .75rem;
+            letter-spacing: -.02em;
         }
 
         .sh-sidebar-desc {
             font-size: .875rem;
-            color: var(--muted);
+            color: #64748B;
             line-height: 1.6;
-            margin-bottom: 1.25rem;
-            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #E2E8F0;
             padding-bottom: 1.25rem;
         }
 
         .sh-info-row {
             display: flex;
             align-items: center;
-            gap: .75rem;
-            padding: .55rem 0;
-            font-size: .8rem;
-            color: var(--muted);
-            border-bottom: 1px solid var(--border);
+            gap: .85rem;
+            padding: .65rem 0;
+            font-size: .875rem;
+            font-weight: 600;
+            color: #1E293B;
+            border-bottom: 1px dashed #E2E8F0;
         }
 
         .sh-info-row:last-of-type {
@@ -426,44 +463,17 @@
 
         .sh-info-icon {
             flex-shrink: 0;
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(14, 165, 233, .08);
-            border-radius: 8px;
-            color: var(--accent);
+            background: #FEF2F2;
+            border: 1px solid #FCA5A5;
+            border-radius: 0 !important;
+            color: #DC2626;
         }
 
-        .sh-btn-primary {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: .6rem;
-            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-            color: #fff !important;
-            font-size: .9375rem;
-            font-weight: 600;
-            padding: .875rem 1.5rem;
-            border-radius: 50px;
-            border: none;
-            cursor: pointer;
-            text-decoration: none !important;
-            transition: all .3s var(--ease);
-            box-shadow: 0 6px 18px rgba(37, 211, 102, .35);
-            width: 100%;
-            margin-top: 1.5rem;
-            margin-bottom: .625rem;
-        }
-
-        .sh-btn-primary:hover {
-            background: linear-gradient(135deg, #22C55E 0%, #0E7461 100%);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(37, 211, 102, .45);
-        }
-
-        /* Star badge overlay on product image */
         .sh-img-badge {
             position: absolute;
             top: 14px;
@@ -472,43 +482,75 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            background: rgba(15, 23, 42, 0.72);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
+            background: #0F172A;
             color: #fff;
             font-size: .8rem;
             font-weight: 700;
             padding: 5px 11px;
-            border-radius: 30px;
+            border-radius: 0 !important;
+            border-left: 3px solid #DC2626;
             letter-spacing: .01em;
             pointer-events: none;
         }
         .sh-img-badge .star { color: #F59E0B; font-size: .95rem; }
+
+        .sh-btn-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .65rem;
+            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%) !important;
+            color: #fff !important;
+            font-size: .95rem;
+            font-weight: 700;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            padding: 1rem 1.5rem;
+            border-radius: 0 !important;
+            border: 1px solid #991B1B;
+            cursor: pointer;
+            text-decoration: none !important;
+            transition: all .25s ease;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, .35);
+            width: 100%;
+            margin-top: 1.5rem;
+            margin-bottom: .625rem;
+            box-sizing: border-box;
+        }
+
+        .sh-btn-primary:hover {
+            background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(220, 38, 38, .45);
+        }
 
         .sh-btn-outline {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: .6rem;
-            background: transparent;
-            color: var(--text) !important;
-            font-size: .9375rem;
-            font-weight: 600;
-            padding: .875rem 1.5rem;
-            border-radius: 50px;
-            border: 1.5px solid var(--border);
+            background: #ffffff;
+            color: #0F172A !important;
+            font-size: .875rem;
+            font-weight: 700;
+            letter-spacing: .03em;
+            padding: .85rem 1.5rem;
+            border-radius: 0 !important;
+            border: 1.5px solid #0F172A;
             cursor: pointer;
             text-decoration: none !important;
-            transition: all .3s;
+            transition: all .25s ease;
             width: 100%;
+            margin-top: .625rem;
+            box-sizing: border-box;
         }
 
         .sh-btn-outline:hover {
-            border-color: var(--accent);
-            color: var(--accent) !important;
+            border-color: #DC2626;
+            color: #DC2626 !important;
+            background: #FEF2F2;
         }
 
-        /* ── MARKETPLACE BUTTONS ── */
         .sh-btn-shopee {
             display: flex;
             align-items: center;
@@ -516,22 +558,23 @@
             gap: .6rem;
             background: linear-gradient(135deg, #EE4D2D 0%, #FF6633 100%);
             color: #ffffff !important;
-            font-size: .9375rem;
-            font-weight: 600;
-            padding: .875rem 1.5rem;
-            border-radius: 50px;
+            font-size: .9rem;
+            font-weight: 700;
+            padding: .85rem 1.5rem;
+            border-radius: 0 !important;
             border: none;
             cursor: pointer;
             text-decoration: none !important;
-            transition: all .3s var(--ease);
-            box-shadow: 0 6px 18px rgba(238, 77, 45, .25);
+            transition: all .25s ease;
+            box-shadow: 0 4px 12px rgba(238, 77, 45, .25);
             width: 100%;
             margin-top: .625rem;
+            box-sizing: border-box;
         }
+
         .sh-btn-shopee:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(238, 77, 45, .35);
-            filter: brightness(1.05);
+            box-shadow: 0 8px 20px rgba(238, 77, 45, .35);
         }
 
         .sh-btn-tokopedia {
@@ -541,22 +584,23 @@
             gap: .6rem;
             background: linear-gradient(135deg, #03AC0E 0%, #00C853 100%);
             color: #ffffff !important;
-            font-size: .9375rem;
-            font-weight: 600;
-            padding: .875rem 1.5rem;
-            border-radius: 50px;
+            font-size: .9rem;
+            font-weight: 700;
+            padding: .85rem 1.5rem;
+            border-radius: 0 !important;
             border: none;
             cursor: pointer;
             text-decoration: none !important;
-            transition: all .3s var(--ease);
-            box-shadow: 0 6px 18px rgba(3, 172, 14, .25);
+            transition: all .25s ease;
+            box-shadow: 0 4px 12px rgba(3, 172, 14, .25);
             width: 100%;
             margin-top: .625rem;
+            box-sizing: border-box;
         }
+
         .sh-btn-tokopedia:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(3, 172, 14, .35);
-            filter: brightness(1.05);
+            box-shadow: 0 8px 20px rgba(3, 172, 14, .35);
         }
 
         .sh-btn-tiktok {
@@ -564,24 +608,26 @@
             align-items: center;
             justify-content: center;
             gap: .6rem;
-            background: linear-gradient(135deg, #03AC0E 0%, #00C853 100%);
+            background: #000000;
             color: #ffffff !important;
-            font-size: .9375rem;
-            font-weight: 600;
-            padding: .875rem 1.5rem;
-            border-radius: 50px;
-            border: none;
+            font-size: .9rem;
+            font-weight: 700;
+            padding: .85rem 1.5rem;
+            border-radius: 0 !important;
+            border: 1px solid #334155;
             cursor: pointer;
             text-decoration: none !important;
-            transition: all .3s var(--ease);
-            box-shadow: 0 6px 18px rgba(3, 172, 14, .25);
+            transition: all .25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
             width: 100%;
             margin-top: .625rem;
+            box-sizing: border-box;
         }
+
         .sh-btn-tiktok:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(3, 172, 14, .35);
-            filter: brightness(1.05);
+            border-color: #DC2626;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, .35);
         }
 
         /* ── SECTION SHARED LABELS ── */
@@ -1101,21 +1147,24 @@
         }
 
         .sh-related-card {
-            background: var(--bg);
-            border: 1.5px solid var(--border);
+            background: #ffffff;
+            border: 2px solid #0F172A;
             border-radius: 0 !important;
             overflow: hidden;
             text-decoration: none !important;
-            transition: all .35s var(--ease);
+            transition: all .25s ease;
             outline: none !important;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 4px 0px rgba(15, 23, 42, 0.06);
         }
 
         .sh-related-card:hover,
         .sh-related-card:focus {
-            border-color: #10B981 !important;
+            border-color: #DC2626 !important;
             outline: none !important;
-            transform: translateY(-6px);
-            box-shadow: 0 16px 32px rgba(16, 185, 129, .15);
+            transform: translateY(-4px);
+            box-shadow: 6px 6px 0px rgba(220, 38, 38, .18);
         }
 
         .sh-related-img {
@@ -1124,30 +1173,63 @@
             object-fit: cover;
             display: block;
             border-radius: 0 !important;
+            border-bottom: 2px solid #0F172A;
             image-rendering: -webkit-optimize-contrast;
             image-rendering: crisp-edges;
         }
 
         .sh-related-body {
-            padding: 1.1rem 1.25rem 1.25rem;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
         }
 
         .sh-related-name {
-            font-size: .9375rem;
-            font-weight: 600;
-            color: var(--text);
-            margin-bottom: .4rem;
-            line-height: 1.3;
+            font-size: .95rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin-bottom: .45rem;
+            line-height: 1.35;
         }
 
         .sh-related-desc {
-            font-size: .8rem;
-            color: var(--muted);
+            font-size: .8125rem;
+            color: #64748B;
             line-height: 1.5;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
+            margin-bottom: 1.25rem;
+        }
+
+        .sh-related-btn {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            padding: .75rem 1rem;
+            background: #0F172A;
+            color: #ffffff;
+            border: 1.5px solid #0F172A;
+            border-radius: 0 !important;
+            font-size: .8rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            transition: all .25s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .sh-related-card:hover .sh-related-btn {
+            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+            border-color: #DC2626;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
         }
 
         /* ── LIGHTBOX ── */
@@ -1454,60 +1536,150 @@
 
     {{-- ═══ DETAIL LAYOUT ═══ --}}
     <section class="sh-layout">
-        {{-- LEFT: Gallery + Content --}}
-        <div style="min-width:0;overflow:hidden;width:100%;">
-            @php
-                $imgs = [];
-                if ($service->image) {
-                    $imgs[] = asset('storage/' . $service->image);
-                } elseif ($service->category && $service->category->image) {
-                    $imgs[] = asset('storage/' . $service->category->image);
-                } else {
-                    $imgs[] = asset('images/service-default.jpg');
-                }
-                if (is_array($service->gallery)) {
-                    foreach ($service->gallery as $g)
-                        $imgs[] = asset('storage/' . $g);
-                }
-            @endphp
+        @php
+            $imgs = [];
+            if ($service->image) {
+                $imgs[] = asset('storage/' . $service->image);
+            } elseif ($service->category && $service->category->image) {
+                $imgs[] = asset('storage/' . $service->category->image);
+            } else {
+                $imgs[] = asset('images/service-default.jpg');
+            }
+            if (is_array($service->gallery)) {
+                foreach ($service->gallery as $g)
+                    $imgs[] = asset('storage/' . $g);
+            }
+        @endphp
 
-            <div class="sh-gallery">
-                <div class="sh-swiper-main swiper" id="sh-swiper-main">
-                    <div class="swiper-wrapper">
-                        @foreach($imgs as $img)
-                            <div class="swiper-slide">
-                                <img src="{{ $img }}" alt="{{ $service->alt_text }}">
+        {{-- TOP ROW: GALLERY + KONSULTASI GRATIS CARD (SEJAJAR PRESISI) --}}
+        <div class="sh-top-grid">
+            {{-- LEFT: Gallery 1:1 --}}
+            <div class="sh-gallery-box">
+                <div class="sh-gallery">
+                    <div class="sh-swiper-main swiper" id="sh-swiper-main">
+                        <div class="swiper-wrapper">
+                            @foreach($imgs as $img)
+                                <div class="swiper-slide">
+                                    <img src="{{ $img }}" alt="{{ $service->alt_text }}">
+                                </div>
+                            @endforeach
+                        </div>
+                        @if(count($imgs) > 1)
+                            <div class="swiper-button-next"></div>
+                            <div class="swiper-button-prev"></div>
+                        @endif
+                        {{-- Star rating badge overlay: top-left of photo --}}
+                        @if($service->rating && $service->rating > 0)
+                            <div class="sh-img-badge">
+                                <span class="star">★</span>
+                                <span>{{ number_format($service->rating, 1) }}</span>
+                                @if(!empty($service->sold_count))
+                                    <span style="opacity:.55; margin:0 1px;">·</span>
+                                    <span>{{ $service->sold_count }} terjual</span>
+                                @endif
                             </div>
-                        @endforeach
+                        @endif
                     </div>
+
                     @if(count($imgs) > 1)
-                        <div class="swiper-button-next"></div>
-                        <div class="swiper-button-prev"></div>
-                    @endif
-                    {{-- Star rating badge overlay: top-left of photo --}}
-                    @if($service->rating && $service->rating > 0)
-                        <div class="sh-img-badge">
-                            <span class="star">★</span>
-                            <span>{{ number_format($service->rating, 1) }}</span>
-                            @if(!empty($service->sold_count))
-                                <span style="opacity:.55; margin:0 1px;">·</span>
-                                <span>{{ $service->sold_count }} terjual</span>
-                            @endif
+                        <div class="sh-swiper-thumbs swiper" id="sh-swiper-thumbs">
+                            <div class="swiper-wrapper">
+                                @foreach($imgs as $img)
+                                    <div class="swiper-slide"><img src="{{ $img }}" alt="thumb"></div>
+                                @endforeach
+                            </div>
                         </div>
                     @endif
                 </div>
-
-                @if(count($imgs) > 1)
-                    <div class="sh-swiper-thumbs swiper" id="sh-swiper-thumbs">
-                        <div class="swiper-wrapper">
-                            @foreach($imgs as $img)
-                                <div class="swiper-slide"><img src="{{ $img }}" alt="thumb"></div>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
             </div>
 
+            {{-- RIGHT: Konsultasi Gratis (Geometric Industrial Card) --}}
+            <div class="sh-sidebar-box">
+                <div class="sh-sidebar-card">
+                    <div>
+                        <div class="sh-sidebar-badge">Konsultasi Gratis</div>
+                        <h3 class="sh-sidebar-title">Tertarik dengan {{ $service->name }}?</h3>
+                        <p class="sh-sidebar-desc">Tim kami siap membantu Anda mendapatkan informasi lengkap, spesifikasi, dan penawaran harga terbaik.</p>
+
+                        <div class="sh-info-row">
+                            <div class="sh-info-icon">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.9a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                                </svg>
+                            </div>
+                            <span>Konsultasi Teknis & Penawaran Siap Dilayani</span>
+                        </div>
+                        <div class="sh-info-row">
+                            <div class="sh-info-icon">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                            </div>
+                            <span>Respons Cepat & Profesional di Jam Kerja</span>
+                        </div>
+                        <div class="sh-info-row">
+                            <div class="sh-info-icon">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                </svg>
+                            </div>
+                            <span>Standar Kualitas Bersertifikasi & Bergaransi</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <a href="javascript:void(0)" onclick="openOrderModal('Produk: {{ addslashes($service->name) }}')"
+                            class="sh-btn-primary">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                            </svg>
+                            Chat via WhatsApp
+                        </a>
+
+                        @if($service->shopee_link)
+                            <a href="{{ $service->shopee_link }}" target="_blank" rel="noopener noreferrer" class="sh-btn-shopee">
+                                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/>
+                                </svg>
+                                Beli di Shopee
+                            </a>
+                        @endif
+
+                        @if($service->tokopedia_link)
+                            <a href="{{ $service->tokopedia_link }}" target="_blank" rel="noopener noreferrer" class="sh-btn-tokopedia">
+                                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/>
+                                </svg>
+                                Beli di Tokopedia
+                            </a>
+                        @endif
+
+                        @if($service->tiktok_link)
+                            <a href="{{ $service->tiktok_link }}" target="_blank" rel="noopener noreferrer" class="sh-btn-tiktok">
+                                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 11-2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 105.55 6.29V9a8.27 8.27 0 004.84 1.54V7.08a4.85 4.85 0 01-1.07-.39z"/>
+                                </svg>
+                                Beli di TikTok Shop
+                            </a>
+                        @endif
+
+                        @if($service->brochure)
+                            <a href="{{ asset('storage/' . $service->brochure) }}" target="_blank" class="sh-btn-outline">
+                                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                                </svg>
+                                Unduh Brosur/Datasheet
+                            </a>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- BOTTOM CONTENT: Deskripsi & Spesifikasi Full Width --}}
+        <div style="min-width:0;overflow:hidden;width:100%;max-width:1100px;margin:0 auto;">
             <div class="sh-content">
                 {!! $service->description ?? '<p>Belum ada deskripsi untuk produk ini.</p>' !!}
             </div>
@@ -1515,19 +1687,16 @@
             {{-- Spesifikasi Table --}}
             @if(is_array($service->specifications) && count($service->specifications) > 0)
                 <div style="margin-top:3rem;">
-                    <h2 style="font-size:1.5rem; font-weight:700; color:var(--text); margin-bottom:1.25rem;">Spesifikasi Teknis
-                        Lengkap</h2>
+                    <h2 style="font-size:1.5rem; font-weight:800; color:var(--text); margin-bottom:1.25rem; letter-spacing:-0.02em;">Spesifikasi Teknis Lengkap</h2>
                     <div style="overflow-x:auto; -webkit-overflow-scrolling: touch;">
-                        <table
-                            style="width:100%; border-collapse:collapse; text-align:left; font-size:.9rem; color:var(--muted);">
+                        <table style="width:100%; border-collapse:collapse; text-align:left; font-size:.9rem; color:var(--muted); border:2px solid #0F172A;">
                             <tbody>
                                 @foreach($service->specifications as $spec)
-                                    <tr style="border-bottom:1px solid var(--border);">
-                                        <td
-                                            style="padding:1rem; width:35%; font-weight:600; color:var(--text); background:var(--surface);">
+                                    <tr style="border-bottom:1px solid #E2E8F0;">
+                                        <td style="padding:1rem; width:35%; font-weight:700; color:#0F172A; background:#F8FAFC; border-right:1px solid #E2E8F0;">
                                             {{ $spec['key'] }}
                                         </td>
-                                        <td style="padding:1rem;">{{ $spec['value'] }}</td>
+                                        <td style="padding:1rem; color:#334155;">{{ $spec['value'] }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -1539,24 +1708,23 @@
             {{-- FAQ Accordion (matches FAQ Schema) --}}
             @php
                 $faqs = is_array($service->faqs) && !empty($service->faqs) ? $service->faqs : [
-                    ['q' => 'Apakah melayani pengiriman ke seluruh Indonesia?', 'a' => 'Ya, kami melayani pengiriman produk ke seluruh wilayah Indonesia menggunakan ekspedisi darat maupun laut yang terpercaya dan berasuransi.'],
-                    ['q' => 'Apakah produk yang dijual resmi dan original?', 'a' => 'Tentu saja. Semua produk yang kami sediakan adalah 100% original, resmi dari pabrik, dan dilengkapi dengan jaminan kualitas.'],
-                    ['q' => 'Apakah melayani pembelian untuk skala proyek besar?', 'a' => 'Sangat bisa. Kami siap mensuplai kebutuhan tableware dan peralatan makan dalam jumlah besar untuk keperluan industri, HORECA, maupun restoran.']
+                    ['q' => 'Apakah melayani pengiriman & pengerjaan ke seluruh Indonesia?', 'a' => 'Ya, kami melayani pengiriman produk dan jasa perawatan/maintenance trafo ke seluruh wilayah Indonesia.'],
+                    ['q' => 'Apakah produk dan layanan bersertifikasi resmi?', 'a' => 'Tentu saja. Semua pekerjaan dilakukan oleh tenaga ahli tersertifikasi dan berstandar SNI & IEC.'],
+                    ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Anda dapat langsung menghubungi tim kami melalui tombol WhatsApp atau kontak yang tersedia untuk konsultasi gratis dan penawaran resmi.']
                 ];
             @endphp
             @if(count($faqs) > 0)
                 <div style="margin-top:3rem;" id="faq-section">
                     <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;">
-                        <h2 style="font-size:1.5rem;font-weight:700;color:var(--text);margin:0;">FAQ - {{ $service->name }}</h2>
+                        <h2 style="font-size:1.5rem;font-weight:800;color:var(--text);margin:0;letter-spacing:-0.02em;">FAQ - {{ $service->name }}</h2>
                     </div>
                     <div class="sh-faq-list" itemscope itemtype="https://schema.org/FAQPage">
                         @foreach($faqs as $idx => $f)
-                            <div class="sh-faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">
-                                <div class="sh-faq-q" onclick="shToggleFaq(this.parentElement)" aria-expanded="false" role="button">
-                                    <span class="sh-faq-q-text" itemprop="name">{{ $f['q'] ?? '' }}</span>
+                            <div class="sh-faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="border-radius:0 !important; border:1.5px solid #0F172A; margin-bottom:.75rem;">
+                                <div class="sh-faq-q" onclick="shToggleFaq(this.parentElement)" aria-expanded="false" role="button" style="border-radius:0 !important;">
+                                    <span class="sh-faq-q-text" itemprop="name" style="font-weight:700; color:#0F172A;">{{ $f['q'] ?? '' }}</span>
                                     <div class="sh-faq-chevron" aria-hidden="true">
-                                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"
-                                            viewBox="0 0 24 24">
+                                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                             <polyline points="6 9 12 15 18 9" />
                                         </svg>
                                     </div>
@@ -1571,112 +1739,26 @@
 
                 {{-- JSON-LD FAQ Schema --}}
                 <script type="application/ld+json">
+                {
+                  "@@context": "https://schema.org",
+                  "@@type": "FAQPage",
+                  "mainEntity": [
+                    @foreach($faqs as $idx => $f)
                         {
-                          "@@context": "https://schema.org",
-                          "@@type": "FAQPage",
-                          "mainEntity": [
-                            @foreach($faqs as $idx => $f)
-                                {
-                                  "@@type": "Question",
-                                  "name": "{{ addslashes(strip_tags($f['q'] ?? '')) }}",
-                                  "acceptedAnswer": {
-                                    "@@type": "Answer",
-                                    "text": "{{ addslashes(strip_tags($f['a'] ?? '')) }}"
-                                  }
-                                }{{ $idx < count($faqs) - 1 ? ',' : '' }}
-                            @endforeach
-                          ]
-                        }
-                        </script>
+                          "@@type": "Question",
+                          "name": "{{ addslashes(strip_tags($f['q'] ?? '')) }}",
+                          "acceptedAnswer": {
+                            "@@type": "Answer",
+                            "text": "{{ addslashes(strip_tags($f['a'] ?? '')) }}"
+                          }
+                        }{{ $idx < count($faqs) - 1 ? ',' : '' }}
+                    @endforeach
+                  ]
+                }
+                </script>
             @endif
-
         </div>
-
-        {{-- RIGHT: Sidebar CTA --}}
-        <aside>
-            <div class="sh-sidebar-card">
-                <div class="sh-sidebar-badge">Konsultasi Gratis</div>
-                <h3 class="sh-sidebar-title">Tertarik dengan {{ $service->name }}?</h3>
-                <p class="sh-sidebar-desc">Tim kami siap membantu Anda mendapatkan informasi lengkap dan penawaran
-                    terbaik.</p>
-
-                <div class="sh-info-row">
-                    <div class="sh-info-icon">
-                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path
-                                d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.9a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-                        </svg>
-                    </div>
-                    <span>Konsultasi via telepon tersedia</span>
-                </div>
-                <div class="sh-info-row">
-                    <div class="sh-info-icon">
-                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <circle cx="12" cy="12" r="10" />
-                            <polyline points="12 6 12 12 16 14" />
-                        </svg>
-                    </div>
-                    <span>Respons cepat di jam kerja</span>
-                </div>
-                <div class="sh-info-row">
-                    <div class="sh-info-icon">
-                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                        </svg>
-                    </div>
-                    <span>Garansi kualitas Terbaik</span>
-                    </div>
-
-                    <a href="javascript:void(0)" onclick="openOrderModal('Produk: {{ addslashes($service->name) }}')"
-                        class="sh-btn-primary">
-                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                            <path
-                                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                        </svg>
-                        Chat via WhatsApp
-                    </a>
-
-                    @if($service->shopee_link)
-                        <a href="{{ $service->shopee_link }}" target="_blank" rel="noopener noreferrer" class="sh-btn-shopee">
-                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/>
-                            </svg>
-                            Beli di Shopee
-                        </a>
-                    @endif
-
-                    @if($service->tokopedia_link)
-                        <a href="{{ $service->tokopedia_link }}" target="_blank" rel="noopener noreferrer" class="sh-btn-tokopedia">
-                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/>
-                            </svg>
-                            Beli di Tokopedia
-                        </a>
-                    @endif
-
-                    @if($service->tiktok_link)
-                        <a href="{{ $service->tiktok_link }}" target="_blank" rel="noopener noreferrer" class="sh-btn-tiktok">
-                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 11-2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 105.55 6.29V9a8.27 8.27 0 004.84 1.54V7.08a4.85 4.85 0 01-1.07-.39z"/>
-                            </svg>
-                            Beli di TikTok Shop
-                        </a>
-                    @endif
-
-                    @if($service->brochure)
-                        <a href="{{ asset('storage/' . $service->brochure) }}" target="_blank" class="sh-btn-outline"
-                            style="margin-top:.625rem; margin-bottom:1.5rem;">
-                            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                            </svg>
-                            Unduh Brosur/Datasheet
-                        </a>
-                    @endif
-
-                </div>{{-- /.sh-sidebar-card --}}
-            </aside>
-        </section>
+    </section>
 
         {{-- JSON-LD Product Schema --}}
         <script type="application/ld+json">
@@ -1743,8 +1825,7 @@
         </div>
 
 
-        {{-- ═══ APLIKASI ═══ --}}
-        @include('components.aplikasi')
+        
 
         {{-- ═══ RELATED ═══ --}}
         @if($related->count() > 0)
@@ -1757,8 +1838,16 @@
                             <a href="{{ route('products.show', $r->slug) }}" class="sh-related-card">
                                 <img src="{{ $r->image_url }}" alt="{{ $r->alt_text }}" class="sh-related-img" loading="lazy">
                                 <div class="sh-related-body">
-                                    <div class="sh-related-name">{{ $r->name }}</div>
-                                    <p class="sh-related-desc">{{ $r->short_desc }}</p>
+                                    <div>
+                                        <div class="sh-related-name">{{ $r->name }}</div>
+                                        <p class="sh-related-desc">{{ $r->short_desc }}</p>
+                                    </div>
+                                    <div class="sh-related-btn">
+                                        Selengkapnya
+                                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                        </svg>
+                                    </div>
                                 </div>
                             </a>
                         @endforeach
