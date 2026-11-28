@@ -170,10 +170,7 @@
             max-width: 1200px;
             margin: 0 auto;
             padding: 3rem 1.5rem 6rem;
-            display: grid;
-            grid-template-columns: 1fr 360px;
-            gap: 3.5rem;
-            align-items: start;
+            display: block;
             overflow-x: hidden;
             width: 100%;
             box-sizing: border-box;
@@ -181,7 +178,6 @@
 
         @media (max-width: 1024px) {
             .sh-layout {
-                grid-template-columns: 1fr;
                 padding-bottom: 3rem;
             }
         }
@@ -194,12 +190,12 @@
             }
         }
 
-        /* ── HERO TOP GRID (Gallery + Konsultasi Gratis) ── */
+        /* ── HERO TOP GRID (Gallery + Konsultasi Gratis Sejajar Sama Tinggi) ── */
         .sh-top-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            grid-template-columns: 1fr 1fr;
             gap: 2.5rem;
-            align-items: start;
+            align-items: stretch;
             margin-bottom: 3.5rem;
         }
 
@@ -215,11 +211,13 @@
             display: flex;
             flex-direction: column;
             width: 100%;
+            height: 100%;
         }
 
         .sh-gallery {
             margin-bottom: 0;
             width: 100%;
+            height: 100%;
             display: flex;
             flex-direction: column;
         }
@@ -388,11 +386,12 @@
             margin: 1.5rem 0;
         }
 
-        /* ── SIDEBAR INDUSTRIAL GEOMETRIC ── */
+        /* ── SIDEBAR INDUSTRIAL GEOMETRIC (Sama Tinggi dengan Card Galeri) ── */
         .sh-sidebar-box {
             display: flex;
             flex-direction: column;
             width: 100%;
+            height: 100%;
         }
 
         .sh-sidebar-card {
@@ -406,6 +405,7 @@
             flex-direction: column;
             justify-content: space-between;
             box-sizing: border-box;
+            height: 100% !important;
         }
 
         .sh-sidebar-badge {
@@ -1410,11 +1410,6 @@
         }
 
         @media (max-width:1024px) {
-            .sh-layout {
-                grid-template-columns: 1fr;
-                gap: 2.5rem;
-            }
-
             .sh-sidebar-card {
                 position: static;
             }
