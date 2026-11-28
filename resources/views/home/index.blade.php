@@ -1959,134 +1959,173 @@
             position: relative;
         }
 
-        .cv-catalog-scroll {
+        @php
+            $cols = (int)($settings['product_grid_cols'] ?? 4);
+            if ($cols < 1) $cols = 4;
+            $rows = (int)($settings['product_grid_rows'] ?? 2);
+            if ($rows < 1) $rows = 2;
+        @endphp
+
+        .cv-catalog-grid {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 1.25rem;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            padding-top: 16px;
-            padding-bottom: 16px;
-            margin-top: -16px;
-            margin-bottom: -16px;
+            grid-template-columns: repeat({{ $cols }}, minmax(0, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
         }
 
-        .cv-catalog-scroll::-webkit-scrollbar {
-            display: none;
+        @media (max-width: 1024px) {
+            .cv-catalog-grid {
+                grid-template-columns: repeat({{ min(2, $cols) }}, minmax(0, 1fr));
+                gap: 1.25rem;
+            }
         }
 
-        /* Product Card */
+        @media (max-width: 640px) {
+            .cv-catalog-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+        }
+
+        /* Product Card: Geometric Industrial (Image 1:1, Title, Short Desc, Button Panah Atas) */
         .cv-cat-card {
-            scroll-snap-align: start;
-            position: relative;
+            background: {{ $settings['page_home_product_card_bg'] ?? '#1E293B' }};
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
             border-radius: 0 !important;
-            border: 2px solid #334155;
             overflow: hidden;
-            min-height: 300px;
-            text-decoration: none;
-            display: block;
-            flex-shrink: 0;
-            background:
-                {{ $settings['page_home_product_card_bg'] ?? '#1E293B' }}
-            ;
-            cursor: pointer;
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.25s;
-            transform: translateZ(0);
+            text-decoration: none !important;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s, border-color 0.25s;
+            position: relative;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .cv-cat-card * {
+            text-decoration: none !important;
         }
 
         .cv-cat-card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-6px);
             border-color: #DC2626 !important;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 16px 36px rgba(220, 38, 38, 0.2);
         }
 
-        .cv-cat-card img {
+        .cv-cat-card-img-wrap {
+            width: 100%;
+            aspect-ratio: 1 / 1 !important;
+            position: relative;
+            overflow: hidden;
+            background: #0F172A;
+            border-bottom: 1.5px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cv-cat-card-img-wrap img {
             width: 100%;
             height: 100%;
+            aspect-ratio: 1 / 1;
             object-fit: cover;
-            position: absolute;
-            inset: 0;
+            object-position: center;
+            display: block;
+            border-radius: 0 !important;
             transition: transform 0.5s ease;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
         }
 
-        .cv-cat-card:hover img {
-            transform: scale(1.06);
+        .cv-cat-card:hover .cv-cat-card-img-wrap img {
+            transform: scale(1.07);
         }
 
-        /* Dark gradient overlay at bottom */
-        .cv-cat-card-overlay {
+        .cv-cat-card-badge-top {
             position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.15) 55%, transparent 100%);
-            z-index: 1;
-        }
-
-        /* Skeleton shimmer — matches the card size exactly */
-        @keyframes cv-skeleton-shimmer {
-            0% {
-                background-position: -200% 0;
-            }
-
-            100% {
-                background-position: 200% 0;
-            }
-        }
-
-        .cv-cat-card-placeholder {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg,
-                    rgba(255, 255, 255, 0.07) 25%,
-                    rgba(255, 255, 255, 0.18) 50%,
-                    rgba(255, 255, 255, 0.07) 75%);
-            background-size: 200% 100%;
-            animation: cv-skeleton-shimmer 1.6s ease-in-out infinite;
+            top: 10px;
+            left: 10px;
+            right: 10px;
             display: flex;
-            align-items: flex-end;
-            justify-content: flex-start;
-            flex-direction: column;
-            gap: 0;
-            color: rgba(255, 255, 255, 0.35);
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            z-index: 3;
+            pointer-events: none;
         }
 
         .cv-cat-card-body {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
             padding: 1.25rem;
-            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
         }
 
         .cv-cat-card-name {
-            font-size: 0.9375rem;
-            font-weight: 600;
-            color: #fff;
-            margin-bottom: 0.25rem;
-            line-height: 1.3;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: {{ $settings['page_home_product_title_color'] ?? '#ffffff' }};
+            margin-bottom: 0.6rem;
+            line-height: 1.35;
+            transition: color 0.25s ease;
         }
 
-        .cv-cat-card-spec {
-            font-size: 0.75rem;
-            color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 0;
+        .cv-cat-card:hover .cv-cat-card-name {
+            color: #DC2626;
+        }
+
+        .cv-cat-card-desc {
+            font-size: 0.8125rem;
+            color: {{ $settings['page_home_product_desc_color'] ?? '#94A3B8' }};
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+
+        .cv-cat-card-footer {
             display: flex;
             align-items: center;
-            gap: 0.375rem;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: auto;
         }
 
-        .cv-cat-card-spec span {
-            background: #DC2626;
-            padding: 0.2rem 0.5rem;
-            border-radius: 0 !important;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: 0.05em;
+        .cv-cat-card-action-text {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            font-size: 0.7rem;
+            color: #ffffff;
+            opacity: 0.85;
+            transition: all 0.2s;
+        }
+
+        .cv-cat-card:hover .cv-cat-card-action-text {
+            color: #DC2626;
+            opacity: 1;
+        }
+
+        /* Button panah atas geometric industrial */
+        .cv-cat-card-arrow-btn {
+            width: 36px;
+            height: 36px;
+            background: #DC2626;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0 !important;
+            border: 1px solid #991B1B;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);
+            flex-shrink: 0;
+        }
+
+        .cv-cat-card:hover .cv-cat-card-arrow-btn {
+            background: #EF4444;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(220, 38, 38, 0.5);
         }
 
         /* Bottom Controls: Button left, Nav arrows right */
@@ -2197,19 +2236,23 @@
         </div>
 
         {{-- Cards Track --}}
-        <div class="cv-catalog-track-wrapper">
-            <div class="cv-catalog-scroll" id="cv-catalog-scroll">
-                @if($products->count())
-                    @foreach($products as $product)
-                        <a href="{{ route('products.show', $product->slug) }}" class="cv-cat-card">
-                            <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy"
-                                style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
-                            <div class="cv-cat-card-overlay"></div>
+        {{-- Cards Grid (Configurable Rows & Columns) --}}
+        <div class="cv-catalog-grid">
+            @if($products->count())
+                @foreach($products as $product)
+                    @php
+                        $shortDesc = !empty($product->short_desc)
+                            ? $product->short_desc
+                            : Str::limit(strip_tags($product->description ?? ''), 95);
+                    @endphp
+                    <a href="{{ route('products.show', $product->slug) }}" class="cv-cat-card">
+                        <div class="cv-cat-card-img-wrap">
+                            <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
 
                             @if(($product->rating && $product->rating > 0) || !empty($product->sold_count) || ($product->price && $product->price > 0))
-                                <div style="position:absolute; top:12px; left:12px; right:12px; display:flex; justify-content:space-between; align-items:center; z-index:3; pointer-events:none;">
+                                <div class="cv-cat-card-badge-top">
                                     @if(($product->rating && $product->rating > 0) || !empty($product->sold_count))
-                                        <div style="background:rgba(15,23,42,0.82); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); color:#ffffff; font-size:0.7rem; font-weight:600; padding:3px 9px; border-radius:20px; display:inline-flex; align-items:center; gap:4px; border:1px solid rgba(255,255,255,0.2);">
+                                        <div style="background:#0F172A; color:#ffffff; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:0 !important; display:inline-flex; align-items:center; gap:4px; border:1px solid #334155;">
                                             @if($product->rating && $product->rating > 0)
                                                 <span style="color:#F59E0B;">★</span>
                                                 <span>{{ number_format($product->rating, 1) }}</span>
@@ -2223,35 +2266,39 @@
                                         </div>
                                     @endif
                                     @if($product->price && $product->price > 0)
-                                        <div style="background:#0F172A; color:#ffffff; font-size:0.75rem; font-weight:700; padding:3px 9px; border-radius:20px; box-shadow:0 4px 12px rgba(0,0,0,0.2); margin-left:auto;">
+                                        <div style="background:#DC2626; color:#ffffff; font-size:0.75rem; font-weight:800; padding:3px 8px; border-radius:0 !important; margin-left:auto;">
                                             {{ $product->formatted_price }}
                                         </div>
                                     @endif
                                 </div>
                             @endif
+                        </div>
 
-                            <div class="cv-cat-card-body">
+                        <div class="cv-cat-card-body">
+                            <div>
                                 <div class="cv-cat-card-name">{{ $product->name }}</div>
+                                <div class="cv-cat-card-desc">{{ $shortDesc }}</div>
                             </div>
-                        </a>
-                    @endforeach
-                @else
-                    @for($i = 1; $i <= 4; $i++)
-                        <a href="{{ route('products') }}" class="cv-cat-card">
-                            {{-- White skeleton shimmer — fills the whole card, no text --}}
-                            <div class="cv-cat-card-placeholder"></div>
-                            <div class="cv-cat-card-overlay"></div>
-                            <div class="cv-cat-card-body">
-                                <div class="cv-cat-card-name" style="opacity:0;">—</div>
+                            <div class="cv-cat-card-footer">
+                                <span class="cv-cat-card-action-text">Lihat Detail</span>
+                                <span class="cv-cat-card-arrow-btn" aria-hidden="true" title="Lihat Detail Produk">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                                    </svg>
+                                </span>
                             </div>
-                        </a>
-                    @endfor
-                @endif
-            </div>
+                        </div>
+                    </a>
+                @endforeach
+            @else
+                <div style="grid-column: 1 / -1; text-align: center; color: #94A3B8; padding: 3rem 0; font-size: 0.95rem;">
+                    Belum ada produk yang dipilih atau tersedia.
+                </div>
+            @endif
         </div>
 
-        {{-- Footer: Single CTA Button left, Nav arrows right --}}
-        <div class="cv-catalog-footer">
+        {{-- Footer: Single CTA Button --}}
+        <div class="cv-catalog-footer" style="display:flex; justify-content:center; margin-top:2.5rem;">
             @php
                 $catalogBtnUrl = trim($settings['product_cta1_url'] ?? '');
                 if (empty($catalogBtnUrl) || $catalogBtnUrl === '/produk' || $catalogBtnUrl === '#') {
@@ -2264,18 +2311,6 @@
                     <polyline points="9 18 15 12 9 6" />
                 </svg>
             </a>
-            <div class="cv-catalog-nav">
-                <button class="cv-catalog-nav-btn" id="cv-scroll-prev" aria-label="Sebelumnya">
-                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <polyline points="15 18 9 12 15 6" />
-                    </svg>
-                </button>
-                <button class="cv-catalog-nav-btn" id="cv-scroll-next" aria-label="Berikutnya">
-                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <polyline points="9 18 15 12 9 6" />
-                    </svg>
-                </button>
-            </div>
         </div>
     </section>
 

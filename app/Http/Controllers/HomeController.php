@@ -16,7 +16,33 @@ class HomeController extends Controller
     public function index()
     {
         $settings     = Setting::getAllAsArray();
-        $products     = Service::active()->latest()->limit(4)->get();
+
+        // Product Catalog custom display settings (rows, columns, latest vs manual)
+        $displayType  = $settings['product_display_type'] ?? 'latest';
+        $gridRows     = max(1, (int)($settings['product_grid_rows'] ?? 2));
+        $gridCols     = max(1, (int)($settings['product_grid_cols'] ?? 4));
+        $limit        = $gridRows * $gridCols;
+
+        if ($displayType === 'manual' && !empty($settings['product_manual_ids'])) {
+            $manualIds = is_array($settings['product_manual_ids'])
+                ? $settings['product_manual_ids']
+                : json_decode($settings['product_manual_ids'], true);
+
+            if (!empty($manualIds) && is_array($manualIds)) {
+                $products = Service::active()
+                    ->whereIn('id', $manualIds)
+                    ->get()
+                    ->sortBy(function ($item) use ($manualIds) {
+                        return array_search($item->id, $manualIds);
+                    })
+                    ->values()
+                    ->take($limit);
+            } else {
+                $products = Service::active()->latest()->limit($limit)->get();
+            }
+        } else {
+            $products = Service::active()->latest()->limit($limit)->get();
+        }
         $gallery      = GalleryProject::active()->ordered()->limit(8)->get();
         $articles     = Article::published()->latest()->limit(3)->get();
         $clients      = Client::active()->ordered()->get();

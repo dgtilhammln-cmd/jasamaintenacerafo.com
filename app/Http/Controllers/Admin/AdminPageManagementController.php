@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Models\HeroSlide;
 use App\Models\Client;
+use App\Models\Service;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -18,14 +19,22 @@ class AdminPageManagementController extends Controller
         $settings = Setting::getAllAsArray();
         $heroSlides = HeroSlide::ordered()->get();
         $clients = Client::ordered()->get();
+        $allServices = Service::active()->orderBy('name')->get();
         $activeTab = $request->query('tab', session('active_tab', 'sect-hero'));
-        return view('admin.page_management.index', compact('settings', 'heroSlides', 'clients', 'activeTab'));
+        return view('admin.page_management.index', compact('settings', 'heroSlides', 'clients', 'allServices', 'activeTab'));
     }
 
     public function update(Request $request)
     {
         $data = $request->except(['_token', '_method', 'active_tab']);
         $activeTab = $request->input('active_tab', 'sect-hero');
+
+        // Handle product_manual_ids specifically (in case no checkboxes checked)
+        if ($request->has('product_display_type')) {
+            $manualIds = $request->input('product_manual_ids', []);
+            Setting::set('product_manual_ids', json_encode(array_values(array_filter((array)$manualIds))), 'text', 'page_management');
+            unset($data['product_manual_ids']);
+        }
 
         // Save normal input fields & JSON arrays
         foreach ($data as $key => $value) {
