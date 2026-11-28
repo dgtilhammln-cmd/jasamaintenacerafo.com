@@ -52,13 +52,66 @@ deploy_target() {
     elif [ -d "$TARGET_DIR" ]; then
         echo "--- Setup repo di $TARGET_DIR..."
         cd "$TARGET_DIR"
-        git init
-        git remote add origin "$REPO_URL" 2>/dev/null || true
+        git init -b main 2>/dev/null || git init
+        git remote add origin "$REPO_URL" 2>/dev/null || git remote set-url origin "$REPO_URL"
         git fetch origin main
+        git checkout -B main origin/main
         git reset --hard origin/main
     fi
 
-    if [ -f "$TARGET_DIR/.env" ]; then
+    if [ ! -f "$TARGET_DIR/.env" ]; then
+        echo "--- Membuat file .env baru di $TARGET_DIR..."
+        cat << 'EOF' > "$TARGET_DIR/.env"
+APP_NAME="Jasa Maintenance Trafo"
+APP_ENV=production
+APP_KEY=base64:8v7nZVLpqpXmf3DacvEgc4/ohLjd4ABdBqOc5hTG5rg=
+APP_DEBUG=true
+APP_URL=https://jasamaintenancetrafo.hvmdigital.id
+
+APP_LOCALE=id
+APP_FALLBACK_LOCALE=en
+APP_FAKER_LOCALE=id_ID
+
+APP_MAINTENANCE_DRIVER=file
+
+BCRYPT_ROUNDS=12
+
+LOG_CHANNEL=stack
+LOG_STACK=single
+LOG_DEPRECATIONS_CHANNEL=null
+LOG_LEVEL=debug
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=u664715641_NEWMSE2
+DB_USERNAME=u664715641_NEWMSE2
+DB_PASSWORD="#Ilhammaulana23"
+
+SESSION_DRIVER=file
+SESSION_LIFETIME=120
+SESSION_ENCRYPT=false
+SESSION_PATH=/
+SESSION_DOMAIN=null
+
+BROADCAST_CONNECTION=log
+FILESYSTEM_DISK=public
+QUEUE_CONNECTION=database
+
+CACHE_STORE=file
+
+MAIL_MAILER=log
+MAIL_SCHEME=null
+MAIL_HOST=127.0.0.1
+MAIL_PORT=2525
+MAIL_USERNAME=null
+MAIL_PASSWORD=null
+MAIL_FROM_ADDRESS="info@jasamaintenancetrafo.hvmdigital.id"
+MAIL_FROM_NAME="${APP_NAME}"
+
+VITE_APP_NAME="${APP_NAME}"
+EOF
+    else
         sed -i 's/APP_DEBUG=false/APP_DEBUG=true/g' "$TARGET_DIR/.env"
         sed -i 's|APP_URL=.*|APP_URL=https://jasamaintenancetrafo.hvmdigital.id|g' "$TARGET_DIR/.env"
         sed -i 's|DB_DATABASE=.*|DB_DATABASE=u664715641_NEWMSE2|g' "$TARGET_DIR/.env"
