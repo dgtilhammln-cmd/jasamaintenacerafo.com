@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # DEPLOY SCRIPT — jasamaintenancetrafo.hvmdigital.id
 # Cara pakai: ./deploy
 # ============================================================
@@ -203,11 +203,14 @@ echo ""
 echo "--- DEPLOY SELESAI! ---"
 '@
 
-# Tulis script ke file temp lalu pipe ke SSH bash -s
-$tmpScript = "$env:TEMP\deploy_jasamaintenancetrafo.sh"
-[System.IO.File]::WriteAllText($tmpScript, $bashScript, [System.Text.Encoding]::UTF8)
+# PENTING: Bersihkan Windows CRLF (\r\n) menjadi Linux LF (\n) agar bash tidak error
+$bashScript = $bashScript.Replace("`r`n", "`n").Replace("`r", "`n")
 
-Get-Content $tmpScript -Raw | & ssh -p $SSH_PORT -o ConnectTimeout=30 -o ServerAliveInterval=20 -o ServerAliveCountMax=6 -o StrictHostKeyChecking=no "${SSH_USER}@${SSH_HOST}" "bash -s"
+# Tulis script ke file temp berformat Unix LF lalu pipe ke SSH bash -s
+$tmpScript = "$env:TEMP\deploy_jasamaintenancetrafo.sh"
+[System.IO.File]::WriteAllText($tmpScript, $bashScript, (New-Object System.Text.UTF8Encoding($false)))
+
+Get-Content $tmpScript -Raw | & ssh -p $SSH_PORT -o ConnectTimeout=30 -o ServerAliveInterval=20 -o ServerAliveCountMax=6 -o StrictHostKeyChecking=no "${SSH_USER}@${SSH_HOST}" "tr -d '\r' | bash"
 
 Remove-Item $tmpScript -ErrorAction SilentlyContinue
 
