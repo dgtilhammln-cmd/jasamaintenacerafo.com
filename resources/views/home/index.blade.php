@@ -2140,6 +2140,238 @@
             transform: translateX(3px);
         }
 
+        /* ══════════════════════════════════════════════════
+           STYLE 2: LANDSCAPE POLYGON CARD (SESUAI GAMBAR)
+           ══════════════════════════════════════════════════ */
+        .cv-catalog-grid.is-style2 {
+            display: grid;
+            grid-template-columns: repeat({{ $cols }}, minmax(0, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem 2.5rem;
+            align-items: stretch;
+        }
+
+        .cv-card2 {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none !important;
+            width: 100%;
+            min-width: 0;
+            padding-top: 18px;
+            padding-bottom: 22px;
+            box-sizing: border-box;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cv-card2 * {
+            text-decoration: none !important;
+        }
+
+        .cv-card2:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Number Badge Top Center (e.g. 01, 02, 03) */
+        .cv-card2-badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            background: #DC2626;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            padding: 5px 18px;
+            border-radius: 999px;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.45);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #ffffff;
+        }
+
+        /* Chamfered Octagonal/Roof White Card Shape */
+        .cv-card2-inner {
+            background: #ffffff;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            /* Angled top corners 48px */
+            clip-path: polygon(48px 0%, calc(100% - 48px) 0%, 100% 48px, 100% 100%, 0% 100%, 0% 48px);
+            padding: 2.75rem 1.75rem 2.5rem;
+            box-sizing: border-box;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+        }
+
+        .cv-card2-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .cv-card2-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #701A1A;
+            line-height: 1.3;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.85rem;
+            text-align: center;
+            transition: color 0.25s ease;
+        }
+
+        .cv-card2:hover .cv-card2-title {
+            color: #DC2626;
+        }
+
+        .cv-card2-desc {
+            font-size: 0.85rem;
+            color: #64748B;
+            line-height: 1.65;
+            text-align: center;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            word-break: break-word;
+        }
+
+        /* Media Area: Landscape 16:9 Image + Floating Black Icon + Floating Red Arrow Button */
+        .cv-card2-media {
+            position: relative;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .cv-card2-img-box {
+            width: 100%;
+            aspect-ratio: 16 / 9 !important;
+            overflow: hidden;
+            background: #0F172A;
+            position: relative;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .cv-card2-img-box img {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+        }
+
+        .cv-card2:hover .cv-card2-img-box img {
+            transform: scale(1.08);
+        }
+
+        /* Black floating icon badge (top center of image with cut corner) */
+        .cv-card2-icon-badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            width: 56px;
+            height: 56px;
+            background: #0F172A;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            transition: background 0.25s, transform 0.25s;
+        }
+
+        .cv-card2:hover .cv-card2-icon-badge {
+            background: #1E293B;
+            transform: translate(-50%, -55%);
+        }
+
+        /* Red floating arrow button ↗ (bottom center of image) */
+        .cv-card2-arrow-btn {
+            position: absolute;
+            bottom: -23px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            width: 46px;
+            height: 46px;
+            background: #DC2626;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0 !important;
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        .cv-card2:hover .cv-card2-arrow-btn {
+            background: #B91C1C;
+            transform: translateX(-50%) scale(1.1);
+            box-shadow: 0 8px 22px rgba(220, 38, 38, 0.6);
+        }
+
+        /* Tablet Responsive for Style 2 */
+        @media (max-width: 1100px) and (min-width: 861px) {
+            .cv-catalog-grid.is-style2 {
+                grid-template-columns: repeat({{ min(3, $cols) }}, minmax(0, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        /* ── MOBILE HORIZONTAL SWIPE FOR STYLE 2 (SWIPE BUKAN VERTIKAL) ── */
+        @media (max-width: 860px) {
+            .cv-catalog-grid.is-style2 {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                scroll-snap-type: x mandatory !important;
+                gap: 1.25rem !important;
+                padding: 1.5rem 1.25rem 3.5rem !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: none !important;
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+
+            .cv-catalog-grid.is-style2::-webkit-scrollbar {
+                display: none !important;
+            }
+
+            .cv-catalog-grid.is-style2 .cv-card2 {
+                flex: 0 0 82vw !important;
+                max-width: 330px !important;
+                min-width: 270px !important;
+                scroll-snap-align: center !important;
+                margin: 0 !important;
+            }
+
+            .cv-card2-inner {
+                padding: 2.25rem 1.25rem 2.25rem !important;
+            }
+
+            .cv-card2-title {
+                font-size: 1.15rem !important;
+            }
+        }
+
         /* Bottom Controls: Button left, Nav arrows right */
         .cv-catalog-footer {
             max-width: 1200px;
@@ -2248,63 +2480,127 @@
         </div>
 
         {{-- Cards Track --}}
-        {{-- Cards Grid (Configurable Rows & Columns) --}}
-        <div class="cv-catalog-grid">
+        {{-- Cards Grid (Configurable Rows & Columns & Styles) --}}
+        @php
+            $cardStyle = $settings['product_card_style'] ?? 'style1';
+            $industrialIcons = [
+                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l8-4v18M13 7l6 4v10M9 9v.01M9 13v.01M9 17v.01M17 13v.01M17 17v.01"/></svg>',
+                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6a2 2 0 0 0-2 2z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/><polyline points="9 9 10 9 11 9"/></svg>',
+                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>',
+                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+                '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+            ];
+        @endphp
+
+        <div class="cv-catalog-grid {{ $cardStyle === 'style2' ? 'is-style2' : '' }}">
             @if($products->count())
                 @foreach($products as $product)
                     @php
                         $shortDesc = !empty($product->short_desc)
                             ? $product->short_desc
                             : Str::limit(strip_tags($product->description ?? ''), 141);
-                        // Pastikan maks 141 karakter dengan ellipsis
                         if (mb_strlen($shortDesc) > 141) {
                             $shortDesc = mb_substr($shortDesc, 0, 138) . '...';
                         }
+
+                        $nameLower = strtolower($product->name ?? '');
+                        if (str_contains($nameLower, 'sipil') || str_contains($nameLower, 'gedung') || str_contains($nameLower, 'bangunan')) {
+                            $curIcon = $industrialIcons[1];
+                        } elseif (str_contains($nameLower, 'listrik') || str_contains($nameLower, 'instalasi') || str_contains($nameLower, 'gardu') || str_contains($nameLower, 'panel')) {
+                            $curIcon = $industrialIcons[2];
+                        } elseif (str_contains($nameLower, 'oli') || str_contains($nameLower, 'minyak') || str_contains($nameLower, 'purifikasi') || str_contains($nameLower, 'filtrasi')) {
+                            $curIcon = $industrialIcons[0];
+                        } elseif (str_contains($nameLower, 'test') || str_contains($nameLower, 'dga') || str_contains($nameLower, 'uji')) {
+                            $curIcon = $industrialIcons[5];
+                        } elseif (str_contains($nameLower, 'tegangan') || str_contains($nameLower, 'trafo') || str_contains($nameLower, 'transformator')) {
+                            $curIcon = $industrialIcons[3];
+                        } else {
+                            $curIcon = $industrialIcons[$loop->index % count($industrialIcons)];
+                        }
                     @endphp
-                    <a href="{{ route('products.show', $product->slug) }}" class="cv-cat-card">
-                        <div class="cv-cat-card-img-wrap">
-                            <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
 
-                            @if(($product->rating && $product->rating > 0) || !empty($product->sold_count) || ($product->price && $product->price > 0))
-                                <div class="cv-cat-card-badge-top">
-                                    @if(($product->rating && $product->rating > 0) || !empty($product->sold_count))
-                                        <div style="background:#0F172A; color:#ffffff; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:0 !important; display:inline-flex; align-items:center; gap:4px; border:1px solid #334155;">
-                                            @if($product->rating && $product->rating > 0)
-                                                <span style="color:#F59E0B;">★</span>
-                                                <span>{{ number_format($product->rating, 1) }}</span>
-                                            @endif
-                                            @if(($product->rating && $product->rating > 0) && !empty($product->sold_count))
-                                                <span style="opacity:0.4; margin:0 1px;">•</span>
-                                            @endif
-                                            @if(!empty($product->sold_count))
-                                                <span style="color:#E2E8F0;">{{ $product->sold_count }} terjual</span>
-                                            @endif
-                                        </div>
-                                    @endif
-                                    @if($product->price && $product->price > 0)
-                                        <div style="background:#DC2626; color:#ffffff; font-size:0.75rem; font-weight:800; padding:3px 8px; border-radius:0 !important; margin-left:auto;">
-                                            {{ $product->formatted_price }}
-                                        </div>
-                                    @endif
+                    @if($cardStyle === 'style2')
+                        {{-- ═══ STYLE 2: LANDSCAPE POLYGON CARD (SESUAI GAMBAR REFERENSI) ═══ --}}
+                        <a href="{{ route('products.show', $product->slug) }}" class="cv-card2">
+                            {{-- Red Number Badge 01, 02, 03.. --}}
+                            <div class="cv-card2-badge">{{ sprintf('%02d', $loop->iteration) }}</div>
+
+                            {{-- Chamfered Shape Container --}}
+                            <div class="cv-card2-inner">
+                                {{-- Top: Title & Description --}}
+                                <div class="cv-card2-content">
+                                    <h3 class="cv-card2-title">{{ $product->name }}</h3>
+                                    <p class="cv-card2-desc">{{ $shortDesc }}</p>
                                 </div>
-                            @endif
-                        </div>
 
-                        <div class="cv-cat-card-body">
-                            <div>
-                                <div class="cv-cat-card-name">{{ $product->name }}</div>
-                                <div class="cv-cat-card-desc">{{ $shortDesc }}</div>
+                                {{-- Bottom: Landscape 16:9 Image (1280x720) + Floating Icon + Red Arrow Button --}}
+                                <div class="cv-card2-media">
+                                    <div class="cv-card2-icon-badge" aria-hidden="true">
+                                        {!! $curIcon !!}
+                                    </div>
+
+                                    <div class="cv-card2-img-box">
+                                        <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
+                                    </div>
+
+                                    <div class="cv-card2-arrow-btn" aria-hidden="true" title="Lihat Detail Produk">
+                                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
+                                        </svg>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="cv-cat-card-footer">
-                                <span class="cv-cat-card-arrow-btn" aria-hidden="true" title="Lihat Detail Produk">
-                                    {{-- Arrow kanan --}}
-                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
-                                    </svg>
-                                </span>
+                        </a>
+                    @else
+                        {{-- ═══ STYLE 1: KOTAK INDUSTRIAL 1:1 ═══ --}}
+                        <a href="{{ route('products.show', $product->slug) }}" class="cv-cat-card">
+                            <div class="cv-cat-card-img-wrap">
+                                <img src="{{ $product->image_url }}" alt="{{ $product->alt_text }}" loading="lazy">
+
+                                @if(($product->rating && $product->rating > 0) || !empty($product->sold_count) || ($product->price && $product->price > 0))
+                                    <div class="cv-cat-card-badge-top">
+                                        @if(($product->rating && $product->rating > 0) || !empty($product->sold_count))
+                                            <div style="background:#0F172A; color:#ffffff; font-size:0.7rem; font-weight:700; padding:3px 8px; border-radius:0 !important; display:inline-flex; align-items:center; gap:4px; border:1px solid #334155;">
+                                                @if($product->rating && $product->rating > 0)
+                                                    <span style="color:#F59E0B;">★</span>
+                                                    <span>{{ number_format($product->rating, 1) }}</span>
+                                                @endif
+                                                @if(($product->rating && $product->rating > 0) && !empty($product->sold_count))
+                                                    <span style="opacity:0.4; margin:0 1px;">•</span>
+                                                @endif
+                                                @if(!empty($product->sold_count))
+                                                    <span style="color:#E2E8F0;">{{ $product->sold_count }} terjual</span>
+                                                @endif
+                                            </div>
+                                        @endif
+                                        @if($product->price && $product->price > 0)
+                                            <div style="background:#DC2626; color:#ffffff; font-size:0.75rem; font-weight:800; padding:3px 8px; border-radius:0 !important; margin-left:auto;">
+                                                {{ $product->formatted_price }}
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endif
                             </div>
-                        </div>
-                    </a>
+
+                            <div class="cv-cat-card-body">
+                                <div>
+                                    <div class="cv-cat-card-name">{{ $product->name }}</div>
+                                    <div class="cv-cat-card-desc">{{ $shortDesc }}</div>
+                                </div>
+                                <div class="cv-cat-card-footer">
+                                    <span class="cv-cat-card-arrow-btn" aria-hidden="true" title="Lihat Detail Produk">
+                                        {{-- Arrow kanan --}}
+                                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
+                                        </svg>
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    @endif
                 @endforeach
             @else
                 <div style="grid-column: 1 / -1; text-align: center; color: #94A3B8; padding: 3rem 0; font-size: 0.95rem;">
