@@ -1341,13 +1341,37 @@
           <div
             style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem; margin-bottom:1.5rem;">
             <div>
-              <label class="pm-label">Background Section</label>
+              <label class="pm-label">Background Section (Warna)</label>
               <div class="pm-color-picker-wrap">
                 <input type="color" value="{{ $settings['page_home_product_bg'] ?? '#0F172A' }}"
                   onchange="document.getElementById('c_prod_bg').value=this.value">
                 <input type="text" name="page_home_product_bg" id="c_prod_bg" class="pm-input"
                   value="{{ $settings['page_home_product_bg'] ?? '#0F172A' }}">
               </div>
+              <div class="pm-help">Warna background section produk.</div>
+            </div>
+            <div style="grid-column: span 2;">
+              <label class="pm-label">Background Section — Upload Gambar (Auto WebP)</label>
+              @if(!empty($settings['page_home_product_bg_image']))
+                <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.75rem;">
+                  <div style="width:120px; height:70px; border-radius:8px; overflow:hidden; border:1px solid #E2E8F0; flex-shrink:0;">
+                    <img src="{{ asset('storage/' . $settings['page_home_product_bg_image']) }}" style="width:100%;height:100%;object-fit:cover;">
+                  </div>
+                  <div>
+                    <span style="font-size:.75rem; color:#10B981; font-weight:700;">&#10003; Gambar aktif</span>
+                    <div class="pm-help" style="margin-top:4px;">Upload baru untuk mengganti gambar saat ini.</div>
+                  </div>
+                </div>
+              @endif
+              <input type="file" name="page_home_product_bg_image" class="pm-input" accept="image/*">
+              <div class="pm-help">Gambar akan ditampilkan sebagai background section. Otomatis dikonversi ke WebP. Warna di atas tetap aktif sebagai overlay.</div>
+            </div>
+            <div>
+              <label class="pm-label">Opacity Gambar Background (0.0 – 1.0)</label>
+              <input type="number" name="page_home_product_bg_opacity" class="pm-input" min="0" max="1" step="0.05"
+                value="{{ $settings['page_home_product_bg_opacity'] ?? '0.25' }}"
+                placeholder="0.25">
+              <div class="pm-help">Misal: 0.15 = gambar samar, 0.5 = setengah transparan, 1.0 = penuh. Default 0.25.</div>
             </div>
             <div>
               <label class="pm-label">Background Card Produk</label>

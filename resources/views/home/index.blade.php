@@ -1905,6 +1905,30 @@
                 {{ $settings['page_home_product_bg'] ?? '#0F172A' }}
             ;
             padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @php
+            $bgImg    = !empty($settings['page_home_product_bg_image']) ? asset('storage/'.$settings['page_home_product_bg_image']) : null;
+            $bgOpacity = (float)($settings['page_home_product_bg_opacity'] ?? 0.25);
+        @endphp
+
+        @if($bgImg)
+        .cv-catalog-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('{{ $bgImg }}') center/cover no-repeat;
+            opacity: {{ $bgOpacity }};
+            z-index: 0;
+            pointer-events: none;
+        }
+        @endif
+
+        .cv-catalog-section > * {
+            position: relative;
+            z-index: 1;
         }
 
         .cv-catalog-header {
@@ -1989,10 +2013,10 @@
             }
         }
 
-        /* Product Card: Geometric Industrial (Image 1:1, Title, Short Desc, Button Panah Atas) */
+        /* Product Card: Geometric Industrial (Image 1:1, Title, Short Desc, Button Panah Kanan) */
         .cv-cat-card {
-            background: {{ $settings['page_home_product_card_bg'] ?? '#1E293B' }};
-            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            background: #ffffff;
+            border: 1.5px solid #E2E8F0;
             border-radius: 0 !important;
             overflow: hidden;
             text-decoration: none !important;
@@ -2000,7 +2024,7 @@
             flex-direction: column;
             transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s, border-color 0.25s;
             position: relative;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
         }
 
         .cv-cat-card * {
@@ -2018,8 +2042,8 @@
             aspect-ratio: 1 / 1 !important;
             position: relative;
             overflow: hidden;
-            background: #0F172A;
-            border-bottom: 1.5px solid rgba(255, 255, 255, 0.1);
+            background: #F8FAFC;
+            border-bottom: 1.5px solid #E2E8F0;
         }
 
         .cv-cat-card-img-wrap img {
@@ -2053,7 +2077,7 @@
         }
 
         .cv-cat-card-body {
-            padding: 1.25rem;
+            padding: 1rem 1.125rem;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
@@ -2061,10 +2085,10 @@
         }
 
         .cv-cat-card-name {
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 800;
-            color: {{ $settings['page_home_product_title_color'] ?? '#ffffff' }};
-            margin-bottom: 0.6rem;
+            color: #0F172A;
+            margin-bottom: 0.45rem;
             line-height: 1.35;
             transition: color 0.25s ease;
         }
@@ -2074,42 +2098,30 @@
         }
 
         .cv-cat-card-desc {
-            font-size: 0.8125rem;
-            color: {{ $settings['page_home_product_desc_color'] ?? '#94A3B8' }};
-            line-height: 1.6;
-            margin-bottom: 1.25rem;
+            font-size: 0.8rem;
+            color: #64748B;
+            line-height: 1.55;
+            margin-bottom: 0.9rem;
             flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .cv-cat-card-footer {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            justify-content: flex-end;
+            padding-top: 0.75rem;
+            border-top: 1px solid #E2E8F0;
             margin-top: auto;
         }
 
-        .cv-cat-card-action-text {
-            font-size: 0.75rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #ffffff;
-            opacity: 0.85;
-            transition: all 0.2s;
-        }
-
-        .cv-cat-card:hover .cv-cat-card-action-text {
-            color: #DC2626;
-            opacity: 1;
-        }
-
-        /* Button panah atas geometric industrial */
+        /* Button panah kanan geometric industrial */
         .cv-cat-card-arrow-btn {
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             background: #DC2626;
             color: #ffffff;
             display: flex;
@@ -2123,9 +2135,9 @@
         }
 
         .cv-cat-card:hover .cv-cat-card-arrow-btn {
-            background: #EF4444;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(220, 38, 38, 0.5);
+            background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%);
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.5);
+            transform: translateX(3px);
         }
 
         /* Bottom Controls: Button left, Nav arrows right */
@@ -2243,7 +2255,11 @@
                     @php
                         $shortDesc = !empty($product->short_desc)
                             ? $product->short_desc
-                            : Str::limit(strip_tags($product->description ?? ''), 95);
+                            : Str::limit(strip_tags($product->description ?? ''), 141);
+                        // Pastikan maks 141 karakter dengan ellipsis
+                        if (mb_strlen($shortDesc) > 141) {
+                            $shortDesc = mb_substr($shortDesc, 0, 138) . '...';
+                        }
                     @endphp
                     <a href="{{ route('products.show', $product->slug) }}" class="cv-cat-card">
                         <div class="cv-cat-card-img-wrap">
@@ -2280,10 +2296,10 @@
                                 <div class="cv-cat-card-desc">{{ $shortDesc }}</div>
                             </div>
                             <div class="cv-cat-card-footer">
-                                <span class="cv-cat-card-action-text">Lihat Detail</span>
                                 <span class="cv-cat-card-arrow-btn" aria-hidden="true" title="Lihat Detail Produk">
-                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                                    {{-- Arrow kanan --}}
+                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6" />
                                     </svg>
                                 </span>
                             </div>
