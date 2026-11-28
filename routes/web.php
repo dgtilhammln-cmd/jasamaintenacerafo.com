@@ -247,7 +247,8 @@ Route::prefix('admin')->group(function () {
         Route::get('/settings', [AdminSettingsController::class, 'index'])->name('admin.settings');
         Route::post('/settings', [AdminSettingsController::class, 'update'])->name('admin.settings.update');
         Route::get('/page-management', [AdminPageManagementController::class, 'index'])->name('admin.page_management');
-        Route::post('/page-management', [AdminPageManagementController::class, 'update'])->name('admin.page_management.update');
+        Route::match(['post', 'put'], '/page-management', [AdminPageManagementController::class, 'update'])->name('admin.page_management.update');
+        Route::match(['post', 'put'], '/page-management/update', [AdminPageManagementController::class, 'update'])->name('admin.page-management.update');
         Route::post('upload-image', [\App\Http\Controllers\Admin\AdminUploadController::class, 'uploadImage'])->name('admin.upload.image');
 
         // Leads / Inquiries
