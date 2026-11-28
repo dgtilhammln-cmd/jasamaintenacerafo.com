@@ -1626,276 +1626,371 @@
         </section>
     @endif
 
-    {{-- ════ ABOUT SECTION (PREMIUM 4 CARDS) ════ --}}
-    <section class="cv-about-premium section-pad" id="tentang" style="position:relative; z-index:2;">
+    {{-- ════ ABOUT SECTION (INDUSTRIAL GEOMETRIC) ════ --}}
+    @php
+        $aboutBadgeText    = $settings['about_badge_text']    ?? 'Who We Are';
+        $aboutHeadLine1    = $settings['about_heading_line1'] ?? 'Solusi Maintenance';
+        $aboutHeadLine2    = $settings['about_heading_line2'] ?? 'Transformator Profesional';
+        $aboutDesc         = $settings['about_desc']          ?? 'PT Mardika Sarana Engineering menyediakan layanan perawatan dan pemeliharaan transformator berkualitas tinggi, berpengalaman lebih dari 10 tahun melayani industri dan utilitas di seluruh Indonesia.';
+        $aboutClientTagline= $settings['about_client_tagline']?? 'Dipercaya ratusan klien industri dan utilitas di seluruh Indonesia';
+        $aboutFeatImage    = !empty($settings['about_featured_image']) ? asset('storage/'.$settings['about_featured_image']) : asset('images/about-featured-default.jpg');
+        $aboutFloatingBadge= $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 2013';
+        $aboutVisionTitle  = $settings['about_vision_title']  ?? 'Our Vision';
+        $aboutVisionDesc   = $settings['about_vision_desc']   ?? 'Menjadi penyedia jasa maintenance transformator terbaik dan terpercaya di Indonesia.';
+        $aboutMissionTitle = $settings['about_mission_title'] ?? 'Our Mission';
+        $aboutMissionDesc  = $settings['about_mission_desc']  ?? 'Memberikan layanan perawatan trafo yang handal, tepat waktu, dan berstandar keselamatan tinggi.';
+        $aboutStatPct      = $settings['about_stat_percent']  ?? '98%';
+        $aboutStatLabel    = $settings['about_stat_label']    ?? 'Client Satisfaction';
+        $aboutDirName      = $settings['about_director_name'] ?? 'Direktur Utama';
+        $aboutDirTitle     = $settings['about_director_title']?? 'Managing Director';
+        $aboutDirPhoto     = !empty($settings['about_director_photo']) ? asset('storage/'.$settings['about_director_photo']) : null;
+        $aboutDirSig       = !empty($settings['about_director_signature']) ? asset('storage/'.$settings['about_director_signature']) : null;
+        $aboutSectionBg    = $settings['page_home_about_bg'] ?? '#ffffff';
+    @endphp
+
+    <section id="tentang" class="mse-about-section" style="background:{{ $aboutSectionBg }}; padding:5rem 0; position:relative; z-index:2;">
         <div class="container">
-            @php
-                $aboutSubtitle = $settings['about_subtitle'] ?? 'ABOUT US';
-                $aboutHeadLine1 = $settings['about_heading_line1'] ?? 'Solusi Tableware Keramik';
-                $aboutHeadLine2 = $settings['about_heading_line2'] ?? 'Terpercaya untuk Bisnis F&B';
-                $aboutC1Label = $settings['about_c1_label'] ?? 'Pengalaman';
-                $aboutC1Value = $settings['about_c1_value'] ?? (date('Y') - (\App\Models\Setting::get('founding_year') ?? 2013)) . '+ Tahun';
-                $aboutC1Desc = $settings['about_c1_desc'] ?? '';
-                $aboutC1Keywords = array_filter(array_map('trim', explode(',', str_replace(['Keramik Dinding', 'Keramik Lantai'], ['Mangkok Keramik', 'Piring Keramik'], $settings['about_c1_keywords'] ?? 'Piring Keramik, Tableware, Porselen, Grosir Hotel, High Quality, Mangkok Keramik, Tahan Lama, Food Safe'))));
-                $aboutC2Label = $settings['about_c2_label'] ?? 'Komitmen Kualitas';
-                $aboutC2Value = $settings['about_c2_value'] ?? '100%';
-                $aboutC2Desc = $settings['about_c2_desc'] ?? 'Memberikan solusi piring dan tableware keramik terbaik untuk usaha Anda.';
-                // Card 2 background: gradient takes priority, then image, then solid color
-                $aboutC2ColorStart = $settings['about_c2_color_start'] ?? '';
-                $aboutC2ColorEnd = $settings['about_c2_color_end'] ?? '';
-                $aboutC2GradDir = $settings['about_c2_grad_dir'] ?? '135deg';
-                $aboutC2Image = $settings['about_c2_image'] ?? '';
-                if (!empty($aboutC2Image)) {
-                    $aboutC2BgStyle = "background:url('" . asset('storage/' . $aboutC2Image) . "') center/cover no-repeat;";
-                } elseif (!empty($aboutC2ColorStart) && !empty($aboutC2ColorEnd)) {
-                    $aboutC2BgStyle = "background:linear-gradient({$aboutC2GradDir},{$aboutC2ColorStart},{$aboutC2ColorEnd});";
-                } else {
-                    $aboutC2BgStyle = 'background:' . ($settings['about_c2_bg'] ?? '#00875A') . ';';
-                }
-                $aboutC3Value = $settings['about_c3_value'] ?? '500+';
-                $aboutC3Desc = $settings['about_c3_desc'] ?? 'Proyek suplai dan pengadaan diselesaikan di seluruh Indonesia.';
-                $aboutC4Label = $settings['about_c4_label'] ?? 'Distribusi Produk';
-                $aboutC4Value = $settings['about_c4_value'] ?? '1.000+';
-                $aboutC4Desc = $settings['about_c4_desc'] ?? 'Ribuan set tableware terdistribusi ke berbagai sektor Horeca.';
-                $chipPositions = ['top:10%;left:5%', 'top:15%;left:45%', 'top:12%;left:80%', 'top:35%;left:15%', 'top:38%;left:50%', 'top:60%;left:5%', 'top:65%;left:40%', 'top:62%;left:75%'];
-            @endphp
 
-            {{-- Section Header --}}
-            <div style="text-align:center; max-width:800px; margin:0 auto 4rem;">
-                <div
-                    style="font-size:0.75rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:#64748b; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:center; gap:0.5rem;">
-                    <span style="width:4px; height:4px; background:#0A1930; border-radius:50%;"></span>
-                    {{ $aboutSubtitle }}
-                </div>
-                <h2 style="font-size:clamp(1.75rem, 3.5vw, 3rem); font-weight:500; line-height:1.15; letter-spacing:-0.02em;"
-                    class="about-premium-heading">
-                    {{ $aboutHeadLine1 }}
-                    @if($aboutHeadLine2)
-                        <br><strong>{{ $aboutHeadLine2 }}</strong>
-                    @endif
-                </h2>
-            </div>
+            {{-- ROW ATAS: 2 Kolom --}}
+            <div class="mse-about-top">
 
-            {{-- 4 Cards Grid --}}
-            <div class="about-cards-grid">
-
-                {{-- Card 1: Light Gray (Keywords pattern) --}}
-                <div class="ab-card ab-card-gray" data-aos="fade-up" data-aos-delay="0">
-                    <div class="ab-card-bg-pattern">
-                        @foreach(array_slice($aboutC1Keywords, 0, 8) as $idx => $kw)
-                            <span class="ab-chip" style="{{ $chipPositions[$idx] ?? 'top:50%;left:50%' }};">{{ $kw }}</span>
-                        @endforeach
+                {{-- Kolom KIRI --}}
+                <div class="mse-about-left" data-aos="fade-right">
+                    {{-- Badge --}}
+                    <div class="mse-badge">
+                        <span class="mse-badge-dot"></span>
+                        {{ $aboutBadgeText }}
                     </div>
-                    <div class="ab-card-content">
-                        <div class="ab-card-label">{{ $aboutC1Label }}</div>
-                        <div class="ab-card-value">{{ $aboutC1Value }}</div>
-                        @if($aboutC1Desc)
-                            <div class="ab-card-desc" style="margin-top:0.5rem;">{{ $aboutC1Desc }}</div>
+
+                    {{-- Heading --}}
+                    <h2 class="mse-about-heading">
+                        {{ $aboutHeadLine1 }}<br>
+                        <strong>{{ $aboutHeadLine2 }}</strong>
+                    </h2>
+
+                    {{-- Deskripsi --}}
+                    <p class="mse-about-desc">{{ $aboutDesc }}</p>
+
+                    {{-- Logo Klien --}}
+                    @if($clients && $clients->count() > 0)
+                    <div class="mse-clients-row">
+                        @foreach($clients->take(5) as $cl)
+                            <div class="mse-client-circle" title="{{ $cl->name }}">
+                                @if($cl->logo)
+                                    <img src="{{ asset('storage/'.$cl->logo) }}" alt="{{ $cl->alt_text ?? $cl->name }}" loading="lazy">
+                                @else
+                                    <span>{{ strtoupper(substr($cl->name,0,1)) }}</span>
+                                @endif
+                            </div>
+                        @endforeach
+                        @if($clients->count() > 5)
+                            <div class="mse-client-circle mse-client-plus">+{{ $clients->count()-5 }}</div>
                         @endif
                     </div>
+                    <p class="mse-client-tagline">{{ $aboutClientTagline }}</p>
+                    @endif
                 </div>
 
-                {{-- Card 2: Gradient / Image / Solid Color --}}
-                <div class="ab-card ab-card-accent ab-card-c2" data-aos="fade-up" data-aos-delay="100"
-                    style="{{ $aboutC2BgStyle }} position:relative; overflow:hidden;">
-                    {{-- Dark overlay for image mode --}}
-                    @if(!empty($aboutC2Image))
-                        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.45);z-index:1;"></div>
-                    @endif
-                    <div class="ab-card-content"
-                        style="position:relative;z-index:2;height:100%;display:flex;flex-direction:column;">
-                        <div class="ab-card-label" style="color:rgba(255,255,255,0.9);">{{ $aboutC2Label }}</div>
-                        <div class="ab-card-value" style="color:#ffffff;">{{ $aboutC2Value }}</div>
-                        <div class="ab-card-desc" style="margin-top:auto;color:rgba(255,255,255,0.9);">{{ $aboutC2Desc }}
+                {{-- Kolom KANAN: Image besar sharp corners --}}
+                <div class="mse-about-right" data-aos="fade-left">
+                    <div class="mse-about-imgwrap">
+                        <img src="{{ $aboutFeatImage }}" alt="About MSE" class="mse-about-feat-img" loading="lazy">
+                        <div class="mse-floating-badge">
+                            {{ $aboutFloatingBadge }}
                         </div>
                     </div>
                 </div>
 
-                {{-- Card 3: Image Background --}}
-                <div class="ab-card ab-card-image" data-aos="fade-up" data-aos-delay="200">
-                    @if(!empty($settings['about_c3_image']))
-                        <img src="{{ asset('storage/' . $settings['about_c3_image']) }}" alt="About" class="ab-card-img"
-                            width="400" height="400" loading="lazy">
-                    @else
-                        <div style="position:absolute; inset:0; background:linear-gradient(135deg, #cbd5e1, #94a3b8);"></div>
+            </div>{{-- /mse-about-top --}}
+
+            {{-- ROW BAWAH: 3 Kolom --}}
+            <div class="mse-about-bottom">
+
+                {{-- Vision --}}
+                <div class="mse-about-col" data-aos="fade-up" data-aos-delay="0">
+                    <div class="mse-about-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+                    <h4 class="mse-about-col-title">{{ $aboutVisionTitle }}</h4>
+                    <p class="mse-about-col-desc">{{ $aboutVisionDesc }}</p>
+                </div>
+
+                {{-- Mission --}}
+                <div class="mse-about-col" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mse-about-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                    </div>
+                    <h4 class="mse-about-col-title">{{ $aboutMissionTitle }}</h4>
+                    <p class="mse-about-col-desc">{{ $aboutMissionDesc }}</p>
+                </div>
+
+                {{-- Satisfaction % --}}
+                <div class="mse-about-col mse-about-stat" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mse-stat-pct">{{ $aboutStatPct }}</div>
+                    <div class="mse-stat-label">{{ $aboutStatLabel }}</div>
+                    @if($aboutDirName)
+                    <div class="mse-director-row">
+                        @if($aboutDirSig)
+                            <img src="{{ $aboutDirSig }}" alt="Signature" class="mse-director-sig">
+                        @endif
+                        @if($aboutDirPhoto)
+                            <img src="{{ $aboutDirPhoto }}" alt="{{ $aboutDirName }}" class="mse-director-photo">
+                        @else
+                            <div class="mse-director-initials">{{ strtoupper(substr($aboutDirName,0,1)) }}</div>
+                        @endif
+                        <div>
+                            <div class="mse-director-name">{{ $aboutDirName }}</div>
+                            <div class="mse-director-role">{{ $aboutDirTitle }}</div>
+                        </div>
+                    </div>
                     @endif
-                    <div class="ab-card-overlay"></div>
-                    <div class="ab-card-content"
-                        style="position:relative; z-index:2; height:100%; display:flex; flex-direction:column; justify-content:flex-end;">
-                        <div class="ab-card-value" style="color:#ffffff; margin-bottom:0.5rem;">{{ $aboutC3Value }}</div>
-                        <div class="ab-card-desc" style="color:rgba(255,255,255,0.9);">{{ $aboutC3Desc }}</div>
-                    </div>
                 </div>
 
-                {{-- Card 4: Light Gray --}}
-                <div class="ab-card ab-card-gray" data-aos="fade-up" data-aos-delay="300">
-                    <div class="ab-card-content" style="height: 100%; display: flex; flex-direction: column;">
-                        <div class="ab-card-label">{{ $aboutC4Label }}</div>
-                        <div class="ab-card-value">{{ $aboutC4Value }}</div>
-                        <div class="ab-card-desc" style="margin-top:auto;">{{ $aboutC4Desc }}</div>
-                    </div>
-                </div>
+            </div>{{-- /mse-about-bottom --}}
 
-            </div>
         </div>
     </section>
 
     <style>
-        /* CSS FOR PREMIUM ABOUT SECTION */
-        .about-premium-heading {
-            /* Style specifically for the heading */
-        }
+    /* ══ ABOUT SECTION INDUSTRIAL GEOMETRIC ══ */
+    .mse-about-section * { box-sizing: border-box; }
 
-        .about-premium-heading strong {
-            font-weight: 600;
-        }
+    /* ── TOP GRID ── */
+    .mse-about-top {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+        margin-bottom: 4rem;
+    }
 
-        .about-premium-heading .ab-icon-dark-red,
-        .about-premium-heading .ab-icon-red {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 1em;
-            height: 1em;
-            border-radius: 50%;
-            vertical-align: middle;
-            margin: 0 0.1em;
-            transform: translateY(-0.1em);
-        }
+    /* ── BADGE ── */
+    .mse-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #374151;
+        margin-bottom: 1.25rem;
+    }
+    .mse-badge-dot {
+        width: 8px;
+        height: 8px;
+        background: #DC2626;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
 
-        .about-premium-heading .ab-icon-dark-red {
-            background: #ca0000;
-            /* dark red */
-            color: #fff;
-            padding: 0.2em;
-        }
+    /* ── HEADING ── */
+    .mse-about-heading {
+        font-size: clamp(1.75rem, 3.2vw, 2.8rem);
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: #0f172a;
+        margin: 0 0 1.25rem;
+    }
+    .mse-about-heading strong { font-weight: 700; }
 
-        .about-premium-heading .ab-icon-red {
-            background: #334155;
-            /* red */
-            color: #fff;
-            padding: 0.2em;
-        }
+    /* ── DESC ── */
+    .mse-about-desc {
+        font-size: 0.97rem;
+        line-height: 1.7;
+        color: #475569;
+        margin: 0 0 1.75rem;
+        max-width: 480px;
+    }
 
-        .about-cards-grid {
-            display: grid;
-            grid-template-columns: repeat(1, 1fr);
-            gap: 1.5rem;
-        }
+    /* ── CLIENT CIRCLES ── */
+    .mse-clients-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 0.6rem;
+        padding-left: 0;
+    }
+    .mse-client-circle {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        overflow: hidden;
+        background: #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #334155;
+        margin-right: -8px;
+        flex-shrink: 0;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+    .mse-client-circle img { width:100%; height:100%; object-fit:cover; }
+    .mse-client-plus { background: #DC2626; color: #fff; font-size: 0.65rem; }
+    .mse-client-tagline {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #374151;
+        margin: 0;
+        padding-left: 4px;
+    }
 
-        @media (min-width: 768px) {
-            .about-cards-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+    /* ── RIGHT IMAGE ── */
+    .mse-about-imgwrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4/3;
+    }
+    .mse-about-feat-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0;
+        display: block;
+    }
+    .mse-floating-badge {
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        background: #DC2626;
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.75rem 1.1rem;
+        border-radius: 0;
+        max-width: 180px;
+        line-height: 1.4;
+    }
 
-        @media (min-width: 1024px) {
-            .about-cards-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
+    /* ── BOTTOM GRID ── */
+    .mse-about-bottom {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 2rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid #e2e8f0;
+    }
+    .mse-about-col { display: flex; flex-direction: column; gap: 0.6rem; }
 
-        .ab-card {
-            border-radius: 24px;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-            min-height: 320px;
-            display: flex;
-            flex-direction: column;
-        }
+    /* ── ICON (square industrial) ── */
+    .mse-about-icon {
+        width: 44px;
+        height: 44px;
+        background: #DC2626;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0;
+        flex-shrink: 0;
+    }
+    .mse-about-col-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 0;
+        line-height: 1.3;
+    }
+    .mse-about-col-desc {
+        font-size: 0.88rem;
+        color: #64748b;
+        line-height: 1.6;
+        margin: 0;
+    }
 
-        .ab-card-gray {
-            background:
-                {{ $settings['page_home_about_card_gray_bg'] ?? '#f1f5f9' }}
-            ;
-        }
+    /* ── STAT COLUMN ── */
+    .mse-stat-pct {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 700;
+        color: #0f172a;
+        line-height: 1;
+        letter-spacing: -0.04em;
+    }
+    .mse-stat-label {
+        font-size: 0.9rem;
+        color: #64748b;
+        margin-bottom: 0.5rem;
+    }
+    .mse-director-row {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-top: 0.5rem;
+    }
+    .mse-director-sig {
+        height: 32px;
+        width: auto;
+        object-fit: contain;
+        opacity: 0.75;
+        filter: invert(1);
+    }
+    .mse-director-photo {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #e2e8f0;
+        flex-shrink: 0;
+    }
+    .mse-director-initials {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #0f172a;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+    .mse-director-name {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+    .mse-director-role {
+        font-size: 0.75rem;
+        color: #64748b;
+    }
 
-        .ab-card-accent {
-            background: var(--brand);
-            /* matching hero blue */
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 1024px) {
+        .mse-about-top { gap: 2rem; }
+        .mse-about-bottom { gap: 1.5rem; }
+    }
+    @media (max-width: 768px) {
+        .mse-about-top {
+            grid-template-columns: 1fr;
+            gap: 2rem;
         }
-
-        .ab-card-image {
-            padding: 2rem;
+        .mse-about-left { order: 1; }
+        .mse-about-right { order: 2; }
+        .mse-about-desc { max-width: 100%; }
+        .mse-about-imgwrap { aspect-ratio: 16/9; }
+        .mse-about-bottom {
+            grid-template-columns: 1fr;
+            gap: 2rem;
         }
-
-        .ab-card-img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 0;
-        }
-
-        .ab-card-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%);
-            z-index: 1;
-        }
-
-        .ab-card-label {
-            font-size: 0.875rem;
-            font-weight: 500;
-            color:
-                {{ $settings['page_home_about_text_color'] ?? '#64748b' }}
-            ;
-            margin-bottom: 1rem;
-        }
-
-        .ab-card-value {
-            font-size: 3rem;
-            font-weight: 400;
-            line-height: 1;
-            color:
-                {{ $settings['page_home_about_title_color'] ?? '#0f172a' }}
-            ;
-            letter-spacing: -0.05em;
-        }
-
-        .ab-card-desc {
-            font-size: 0.95rem;
-            line-height: 1.5;
-            color:
-                {{ $settings['page_home_about_text_color'] ?? '#475569' }}
-            ;
-            font-weight: 400;
-        }
-
-        /* Pattern for Card 1 */
-        .ab-card-bg-pattern {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            opacity: 0.6;
-        }
-
-        .ab-chip {
-            position: absolute;
-            background:
-                {{ $settings['page_home_about_chip_bg'] ?? '#ffffff' }}
-            ;
-            padding: 0.4rem 0.8rem;
-            border-radius: 999px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            color:
-                {{ $settings['page_home_about_chip_color'] ?? '#94a3b8' }}
-            ;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
-            white-space: nowrap;
-        }
-
-        .ab-card-gray .ab-card-content {
-            position: relative;
-            z-index: 1;
-            margin-top: auto;
-            /* push text to bottom for card 1 */
-        }
+        .mse-about-col { flex-direction: row; gap: 1rem; align-items: flex-start; }
+        .mse-about-col-desc { font-size: 0.85rem; }
+        .mse-about-stat { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+        .mse-about-section { padding: 3.5rem 0; }
+        .mse-about-top { margin-bottom: 2.5rem; }
+        .mse-about-col { flex-direction: column; }
+    }
     </style>
+
 
     {{-- ════ PRODUCTS (CATALOG STYLE) ════ --}}
     <style>

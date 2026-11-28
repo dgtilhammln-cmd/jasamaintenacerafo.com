@@ -1024,308 +1024,191 @@
       </div>
 
       {{-- SUB TAB 2: SECT ABOUT --}}
-      <div id="sub-sect-about" class="sub-tab-content"
-        style="{{ ($activeTab ?? '') === 'sect-about' ? '' : 'display:none;' }}">
+      <div id="sub-sect-about" class="sub-tab-content">
+        <form method="POST" action="{{ route('admin.page-management.update') }}" enctype="multipart/form-data">
+          @csrf
+          @method('PUT')
+          <input type="hidden" name="section" value="about">
 
-        {{-- Tampilan Warna --}}
-        <div class="pm-card">
-          <div class="pm-card-header">
-            <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <div class="pm-card-title">Tampilan & Warna Section About Us</div>
-          </div>
-
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem;">
-            <div>
-              <label class="pm-label">Background Section</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ $settings['page_home_about_bg'] ?? '#FFFFFF' }}"
-                  onchange="document.getElementById('c_about_bg').value=this.value">
-                <input type="text" name="page_home_about_bg" id="c_about_bg" class="pm-input"
-                  value="{{ $settings['page_home_about_bg'] ?? '#FFFFFF' }}">
-              </div>
-            </div>
-            <div>
-              <label class="pm-label">Warna Judul / Heading</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ $settings['page_home_about_title_color'] ?? '#0F172A' }}"
-                  onchange="document.getElementById('c_about_title').value=this.value">
-                <input type="text" name="page_home_about_title_color" id="c_about_title" class="pm-input"
-                  value="{{ $settings['page_home_about_title_color'] ?? '#0F172A' }}">
-              </div>
-            </div>
-            <div>
-              <label class="pm-label">Warna Teks / Label / Deskripsi</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ $settings['page_home_about_text_color'] ?? '#475569' }}"
-                  onchange="document.getElementById('c_about_text').value=this.value">
-                <input type="text" name="page_home_about_text_color" id="c_about_text" class="pm-input"
-                  value="{{ $settings['page_home_about_text_color'] ?? '#475569' }}">
-              </div>
-            </div>
-            <div>
-              <label class="pm-label">BG Card Abu-abu (Card 1 &amp; 4)</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ $settings['page_home_about_card_gray_bg'] ?? '#f1f5f9' }}"
-                  onchange="document.getElementById('c_about_card_gray').value=this.value">
-                <input type="text" name="page_home_about_card_gray_bg" id="c_about_card_gray" class="pm-input"
-                  value="{{ $settings['page_home_about_card_gray_bg'] ?? '#f1f5f9' }}">
-              </div>
-            </div>
-            <div>
-              <label class="pm-label">BG Chip Keyword (Card 1)</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ $settings['page_home_about_chip_bg'] ?? '#ffffff' }}"
-                  onchange="document.getElementById('c_about_chip_bg').value=this.value">
-                <input type="text" name="page_home_about_chip_bg" id="c_about_chip_bg" class="pm-input"
-                  value="{{ $settings['page_home_about_chip_bg'] ?? '#ffffff' }}">
-              </div>
-            </div>
-            <div>
-              <label class="pm-label">Warna Teks Chip Keyword</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ $settings['page_home_about_chip_color'] ?? '#94a3b8' }}"
-                  onchange="document.getElementById('c_about_chip_color').value=this.value">
-                <input type="text" name="page_home_about_chip_color" id="c_about_chip_color" class="pm-input"
-                  value="{{ $settings['page_home_about_chip_color'] ?? '#94a3b8' }}">
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        {{-- Header Section About --}}
-        <div class="pm-card">
-          <div class="pm-card-header">
-            <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
-              <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
-            </svg>
-            <div class="pm-card-title">Judul Utama & Header About Us</div>
-          </div>
-
-          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.25rem;">
-            <div>
-              <label class="pm-label">Badge Tag (Atas Section)</label>
-              <input type="text" name="about_subtitle" class="pm-input"
-                value="{{ $settings['about_subtitle'] ?? 'ABOUT US' }}">
-              <div class="pm-help">Teks badge kecil di atas judul (contoh: ABOUT US).</div>
-            </div>
-            <div>
-              <label class="pm-label">Headline Baris 1 (Normal)</label>
-              <input type="text" name="about_heading_line1" class="pm-input"
-                value="{{ $settings['about_heading_line1'] ?? 'Solusi Tableware Keramik' }}">
-              <div class="pm-help">Baris pertama judul, ditampilkan bobot normal.</div>
-            </div>
-            <div>
-              <label class="pm-label">Headline Baris 2 (Tebal / Bold)</label>
-              <input type="text" name="about_heading_line2" class="pm-input"
-                value="{{ $settings['about_heading_line2'] ?? 'Terpercaya untuk Bisnis F&B' }}">
-              <div class="pm-help">Baris kedua otomatis <strong>bold</strong>. Kosongkan jika 1 baris saja.</div>
-            </div>
-          </div>
-        </div>
-
-        {{-- 4 Cards Customization Grid --}}
-        <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:1.5rem;">
-
-          {{-- Card 1: Keywords Pattern Card --}}
-          <div class="pm-card" style="margin-bottom:0;">
+          {{-- CARD 1: Teks Utama --}}
+          <div class="pm-card mb-4">
             <div class="pm-card-header">
-              <span
-                style="background:#F1F5F9; color:#0F172A; font-weight:800; padding:2px 8px; border-radius:6px; font-size:.75rem;">Card
-                1</span>
-              <div class="pm-card-title">Pengalaman & Keyword Chips</div>
+              <h3 class="pm-card-title">📝 Teks Utama About Section</h3>
             </div>
-            <div style="display:flex; flex-direction:column; gap:1rem;">
-              <div>
-                <label class="pm-label">Label Card</label>
-                <input type="text" name="about_c1_label" class="pm-input"
-                  value="{{ $settings['about_c1_label'] ?? 'Pengalaman' }}">
+            <div class="pm-card-body">
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Badge Teks <small class="text-muted">(mis. "Who We Are")</small></label>
+                  <input type="text" name="about_badge_text" class="pm-input"
+                    value="{{ $settings['about_badge_text'] ?? 'Who We Are' }}">
+                </div>
               </div>
-              <div>
-                <label class="pm-label">Nilai Teks / Tahun</label>
-                <input type="text" name="about_c1_value" class="pm-input"
-                  value="{{ $settings['about_c1_value'] ?? '10+ Tahun' }}">
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Heading Baris 1</label>
+                  <input type="text" name="about_heading_line1" class="pm-input"
+                    value="{{ $settings['about_heading_line1'] ?? 'Solusi Maintenance' }}">
+                </div>
+                <div class="pm-col">
+                  <label class="pm-label">Heading Baris 2 <small class="text-muted">(bold)</small></label>
+                  <input type="text" name="about_heading_line2" class="pm-input"
+                    value="{{ $settings['about_heading_line2'] ?? 'Transformator Profesional' }}">
+                </div>
               </div>
-              <div>
-                <label class="pm-label">Deskripsi (opsional, tampil di bawah angka)</label>
-                <input type="text" name="about_c1_desc" class="pm-input" value="{{ $settings['about_c1_desc'] ?? '' }}"
-                  placeholder="Kosongkan jika tidak perlu">
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Deskripsi Perusahaan</label>
+                  <textarea name="about_desc" class="pm-input" rows="4">{{ $settings['about_desc'] ?? 'PT Mardika Sarana Engineering menyediakan layanan perawatan dan pemeliharaan transformator berkualitas tinggi.' }}</textarea>
+                </div>
               </div>
-              <div>
-                <label class="pm-label">Keywords Tag Chips (Pisahkan dengan koma)</label>
-                <textarea name="about_c1_keywords" class="pm-input"
-                  rows="3">{{ $settings['about_c1_keywords'] ?? 'Piring Keramik, Tableware, Porselen, Grosir Hotel, High Quality, Keramik Dinding, Tahan Lama, Food Safe' }}</textarea>
-                <div class="pm-help">Keyword mengapung yang tampil di background Card 1.</div>
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Tagline di Bawah Logo Klien</label>
+                  <input type="text" name="about_client_tagline" class="pm-input"
+                    value="{{ $settings['about_client_tagline'] ?? 'Dipercaya ratusan klien industri dan utilitas di seluruh Indonesia' }}">
+                </div>
               </div>
-            </div>
-          </div>
-
-          {{-- Card 2: Gradient / Image / Solid --}}
-          <div class="pm-card" style="margin-bottom:0;">
-            <div class="pm-card-header">
-              <span
-                style="background:#0F172A; color:#ffffff; font-weight:800; padding:2px 8px; border-radius:6px; font-size:.75rem;">Card
-                2</span>
-              <div class="pm-card-title">Komitmen Kualitas (Gradient / Gambar)</div>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:1rem;">
-              <div>
-                <label class="pm-label">Label Card</label>
-                <input type="text" name="about_c2_label" class="pm-input"
-                  value="{{ $settings['about_c2_label'] ?? 'Komitmen Kualitas' }}">
-              </div>
-              <div>
-                <label class="pm-label">Nilai / Stat Utama</label>
-                <input type="text" name="about_c2_value" class="pm-input"
-                  value="{{ $settings['about_c2_value'] ?? '100%' }}">
-              </div>
-              <div>
-                <label class="pm-label">Deskripsi Card 2</label>
-                <textarea name="about_c2_desc" class="pm-input"
-                  rows="2">{{ $settings['about_c2_desc'] ?? 'Memberikan solusi piring dan tableware keramik terbaik untuk usaha Anda.' }}</textarea>
-              </div>
-
-              {{-- Background Mode --}}
-              <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:12px; padding:1rem;">
-                <div style="font-size:.8rem; font-weight:700; color:#0F172A; margin-bottom:.85rem;">&#127912; Background
-                  Card 2 &mdash; pilih salah satu mode:</div>
-
-                {{-- A: Solid Color --}}
-                <div style="margin-bottom:.85rem;">
-                  <label class="pm-label" style="color:#64748B;">A) Warna Solid (default/fallback)</label>
-                  <div class="pm-color-picker-wrap">
-                    <input type="color" value="{{ $settings['about_c2_bg'] ?? '#00875A' }}"
-                      onchange="document.getElementById('c_c2_bg').value=this.value">
-                    <input type="text" name="about_c2_bg" id="c_c2_bg" class="pm-input"
-                      value="{{ $settings['about_c2_bg'] ?? '#00875A' }}">
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Background Section <small class="text-muted">(color hex)</small></label>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <input type="color" name="page_home_about_bg"
+                      value="{{ $settings['page_home_about_bg'] ?? '#ffffff' }}"
+                      style="width:48px;height:36px;padding:2px;border:1px solid #ddd;border-radius:4px;cursor:pointer;">
+                    <input type="text" name="page_home_about_bg_text" class="pm-input"
+                      value="{{ $settings['page_home_about_bg'] ?? '#ffffff' }}"
+                      placeholder="#ffffff" style="max-width:120px;"
+                      oninput="document.querySelector('[name=page_home_about_bg]').value=this.value">
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
 
-                {{-- B: Gradient --}}
-                <div style="margin-bottom:.85rem;">
-                  <label class="pm-label" style="color:#64748B;">B) Gradasi 2 Warna &mdash; <em>override warna solid jika
-                      diisi keduanya</em></label>
-                  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:.5rem; align-items:end;">
-                    <div>
-                      <label class="pm-label" style="font-size:.7rem;">Warna Awal</label>
-                      <div class="pm-color-picker-wrap">
-                        <input type="color" value="{{ $settings['about_c2_color_start'] ?? '#00A664' }}"
-                          onchange="document.getElementById('c_c2_cs').value=this.value">
-                        <input type="text" name="about_c2_color_start" id="c_c2_cs" class="pm-input"
-                          value="{{ $settings['about_c2_color_start'] ?? '' }}" placeholder="kosong=nonaktif">
-                      </div>
-                    </div>
-                    <div>
-                      <label class="pm-label" style="font-size:.7rem;">Warna Akhir</label>
-                      <div class="pm-color-picker-wrap">
-                        <input type="color" value="{{ $settings['about_c2_color_end'] ?? '#004D34' }}"
-                          onchange="document.getElementById('c_c2_ce').value=this.value">
-                        <input type="text" name="about_c2_color_end" id="c_c2_ce" class="pm-input"
-                          value="{{ $settings['about_c2_color_end'] ?? '' }}" placeholder="kosong=nonaktif">
-                      </div>
-                    </div>
-                    <div>
-                      <label class="pm-label" style="font-size:.7rem;">Arah Gradasi</label>
-                      <select name="about_c2_grad_dir" class="pm-input">
-                        @foreach(['135deg' => '&#8600; Diagonal', 'to right' => '&#8594; Kanan', 'to bottom' => '&#8595; Bawah', 'to top' => '&#8593; Atas', 'to left' => '&#8592; Kiri'] as $v => $l)
-                          <option value="{{ $v }}" {{ ($settings['about_c2_grad_dir'] ?? '135deg') == $v ? 'selected' : '' }}>
-                            {!! $l !!}
-                          </option>
-                        @endforeach
-                      </select>
-                    </div>
-                  </div>
-                  <div class="pm-help">Isi kedua warna untuk mengaktifkan gradasi. Kosongkan salah satu untuk mematikan.
-                  </div>
+          {{-- CARD 2: Gambar Featured --}}
+          <div class="pm-card mb-4">
+            <div class="pm-card-header">
+              <h3 class="pm-card-title">🖼️ Gambar Featured (Kolom Kanan)</h3>
+            </div>
+            <div class="pm-card-body">
+              @if(!empty($settings['about_featured_image']))
+                <div class="mb-3">
+                  <img src="{{ asset('storage/'.$settings['about_featured_image']) }}"
+                    alt="Featured" style="max-height:160px; border-radius:0; border:1px solid #ddd; display:block; object-fit:cover;">
+                  <small class="text-muted">Gambar saat ini</small>
                 </div>
+              @endif
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Upload Foto Featured <small class="text-muted">(otomatis WebP, disarankan rasio 4:3)</small></label>
+                  <input type="file" name="about_featured_image" class="pm-input" accept="image/*">
+                </div>
+                <div class="pm-col">
+                  <label class="pm-label">Teks Floating Badge <small class="text-muted">(pojok kanan bawah gambar, latar merah)</small></label>
+                  <input type="text" name="about_floating_badge_text" class="pm-input"
+                    value="{{ $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 2013' }}">
+                </div>
+              </div>
+            </div>
+          </div>
 
-                {{-- C: Image --}}
-                <div>
-                  <label class="pm-label" style="color:#64748B;">C) Gambar Background (auto WebP) &mdash; <em>override
-                      gradasi &amp; solid jika ada gambar</em></label>
-                  @if(!empty($settings['about_c2_image']))
-                    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;">
-                      <img src="{{ asset('storage/' . $settings['about_c2_image']) }}"
-                        style="width:80px;height:50px;object-fit:cover;border-radius:8px;border:1px solid #E2E8F0;">
-                      <span style="font-size:.75rem;color:#10B981;font-weight:700;">&#10003; Gambar aktif</span>
+          {{-- CARD 3: Vision & Mission --}}
+          <div class="pm-card mb-4">
+            <div class="pm-card-header">
+              <h3 class="pm-card-title">🎯 Vision & Mission</h3>
+            </div>
+            <div class="pm-card-body">
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Judul Vision</label>
+                  <input type="text" name="about_vision_title" class="pm-input"
+                    value="{{ $settings['about_vision_title'] ?? 'Our Vision' }}">
+                </div>
+                <div class="pm-col">
+                  <label class="pm-label">Deskripsi Vision</label>
+                  <textarea name="about_vision_desc" class="pm-input" rows="3">{{ $settings['about_vision_desc'] ?? 'Menjadi penyedia jasa maintenance transformator terbaik dan terpercaya di Indonesia.' }}</textarea>
+                </div>
+              </div>
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Judul Mission</label>
+                  <input type="text" name="about_mission_title" class="pm-input"
+                    value="{{ $settings['about_mission_title'] ?? 'Our Mission' }}">
+                </div>
+                <div class="pm-col">
+                  <label class="pm-label">Deskripsi Mission</label>
+                  <textarea name="about_mission_desc" class="pm-input" rows="3">{{ $settings['about_mission_desc'] ?? 'Memberikan layanan perawatan trafo yang handal, tepat waktu, dan berstandar keselamatan tinggi.' }}</textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {{-- CARD 4: Statistik & Direktur --}}
+          <div class="pm-card mb-4">
+            <div class="pm-card-header">
+              <h3 class="pm-card-title">📊 Statistik & Managing Director</h3>
+            </div>
+            <div class="pm-card-body">
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Persentase Kepuasan <small class="text-muted">(mis. "98%")</small></label>
+                  <input type="text" name="about_stat_percent" class="pm-input"
+                    value="{{ $settings['about_stat_percent'] ?? '98%' }}">
+                </div>
+                <div class="pm-col">
+                  <label class="pm-label">Label Statistik <small class="text-muted">(mis. "Client Satisfaction")</small></label>
+                  <input type="text" name="about_stat_label" class="pm-input"
+                    value="{{ $settings['about_stat_label'] ?? 'Client Satisfaction' }}">
+                </div>
+              </div>
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Nama Direktur</label>
+                  <input type="text" name="about_director_name" class="pm-input"
+                    value="{{ $settings['about_director_name'] ?? 'Direktur Utama' }}">
+                </div>
+                <div class="pm-col">
+                  <label class="pm-label">Jabatan Direktur</label>
+                  <input type="text" name="about_director_title" class="pm-input"
+                    value="{{ $settings['about_director_title'] ?? 'Managing Director' }}">
+                </div>
+              </div>
+              <div class="pm-row">
+                <div class="pm-col">
+                  @if(!empty($settings['about_director_photo']))
+                    <div class="mb-2">
+                      <img src="{{ asset('storage/'.$settings['about_director_photo']) }}"
+                        alt="Direktur" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #ddd;">
+                      <small class="d-block text-muted">Foto saat ini</small>
                     </div>
                   @endif
-                  <input type="file" name="about_c2_image" class="pm-input" accept="image/*">
-                  <div class="pm-help">Upload gambar &rarr; otomatis dikonversi ke WebP. Gambar akan override gradasi
-                    &amp; warna solid.</div>
+                  <label class="pm-label">Foto Direktur <small class="text-muted">(otomatis WebP, disarankan square)</small></label>
+                  <input type="file" name="about_director_photo" class="pm-input" accept="image/*">
+                </div>
+                <div class="pm-col">
+                  @if(!empty($settings['about_director_signature']))
+                    <div class="mb-2">
+                      <img src="{{ asset('storage/'.$settings['about_director_signature']) }}"
+                        alt="Tanda Tangan" style="height:40px;width:auto;object-fit:contain;background:#f8fafc;padding:4px;border:1px solid #ddd;">
+                      <small class="d-block text-muted">Tanda tangan saat ini</small>
+                    </div>
+                  @endif
+                  <label class="pm-label">Tanda Tangan Direktur <small class="text-muted">(PNG transparan, opsional)</small></label>
+                  <input type="file" name="about_director_signature" class="pm-input" accept="image/*">
                 </div>
               </div>
-
             </div>
           </div>
 
-          {{-- Card 3: Image Card --}}
-          <div class="pm-card" style="margin-bottom:0;">
-            <div class="pm-card-header">
-              <span
-                style="background:#EFF6FF; color:#2563EB; font-weight:800; padding:2px 8px; border-radius:6px; font-size:.75rem;">Card
-                3</span>
-              <div class="pm-card-title">Proyek & Gambar Background Card</div>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:1rem;">
-              <div>
-                <label class="pm-label">Upload Gambar Background Card 3</label>
-                @if(!empty($settings['about_c3_image']))
-                  <div
-                    style="width:100px; height:60px; border-radius:8px; overflow:hidden; margin-bottom:.5rem; border:1px solid #E2E8F0;">
-                    <img src="{{ asset('storage/' . $settings['about_c3_image']) }}"
-                      style="width:100%;height:100%;object-fit:cover;">
-                  </div>
-                @endif
-                <input type="file" name="about_c3_image" class="pm-input" accept="image/*">
-              </div>
-              <div>
-                <label class="pm-label">Nilai Proyek / Stat</label>
-                <input type="text" name="about_c3_value" class="pm-input"
-                  value="{{ $settings['about_c3_value'] ?? '500+' }}">
-              </div>
-              <div>
-                <label class="pm-label">Deskripsi Card 3</label>
-                <textarea name="about_c3_desc" class="pm-input"
-                  rows="2">{{ $settings['about_c3_desc'] ?? 'Proyek suplai dan pengadaan diselesaikan di seluruh Indonesia.' }}</textarea>
-              </div>
-            </div>
+          <div class="pm-form-footer">
+            <button type="submit" class="pm-btn pm-btn-primary">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Simpan About Section
+            </button>
           </div>
-
-          {{-- Card 4: Light Gray Card --}}
-          <div class="pm-card" style="margin-bottom:0;">
-            <div class="pm-card-header">
-              <span
-                style="background:#F1F5F9; color:#0F172A; font-weight:800; padding:2px 8px; border-radius:6px; font-size:.75rem;">Card
-                4</span>
-              <div class="pm-card-title">Distribusi Produk Card</div>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:1rem;">
-              <div>
-                <label class="pm-label">Label Card 4</label>
-                <input type="text" name="about_c4_label" class="pm-input"
-                  value="{{ $settings['about_c4_label'] ?? 'Distribusi Produk' }}">
-              </div>
-              <div>
-                <label class="pm-label">Nilai Stat / Volume</label>
-                <input type="text" name="about_c4_value" class="pm-input"
-                  value="{{ $settings['about_c4_value'] ?? '1.000+' }}">
-              </div>
-              <div>
-                <label class="pm-label">Deskripsi Card 4</label>
-                <textarea name="about_c4_desc" class="pm-input"
-                  rows="3">{{ $settings['about_c4_desc'] ?? 'Ribuan set tableware terdistribusi ke berbagai sektor Horeca.' }}</textarea>
-              </div>
-            </div>
-          </div>
-
-        </div>
+        </form>
       </div>
 
-      {{-- SUB TAB 3: SECT PRODUCT --}}
       <div id="sub-sect-product" class="sub-tab-content"
         style="{{ ($activeTab ?? '') === 'sect-product' ? '' : 'display:none;' }}">
         <div class="pm-card">
