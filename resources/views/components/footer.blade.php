@@ -119,68 +119,73 @@
         @endif
     }
 
-    /* ── 2. TRANSITION WINGS & FLOATING RED CTA ─────── */
-    .mse-footer-top-bridge {
+    /* ── 2. TRANSITION WINGS & FLOATING RED CTA (Identik 100% Image 2) ─────── */
+    .mse-footer-transition-wrap {
         position: relative;
-        z-index: 20;
-        margin-top: -90px;
         width: 100%;
-        background: transparent;
+        z-index: 20;
+        margin-top: -105px; /* Floats top ~65% of red banner directly over Google Maps */
     }
 
-    /* Industrial Angled Geometric Cutout rising behind red card */
-    .mse-footer-top-shape {
+    /* Industrial Angled Wings Cutout rising from the black footer behind the lower half of banner */
+    .mse-footer-angled-backdrop {
+        position: absolute;
+        top: 85px; /* Starts ~60% down the banner - NO BLACK ROOF ABOVE BANNER! */
+        bottom: 0;
+        left: 0;
+        right: 0;
         background: {{ $footerBgColor }};
-        width: 100%;
-        -webkit-clip-path: polygon(0 45px, 16% 0, 84% 0, 100% 45px, 100% 100%, 0 100%);
-        clip-path: polygon(0 45px, 16% 0, 84% 0, 100% 45px, 100% 100%, 0 100%);
-        padding-top: 52px;
-        padding-bottom: 28px;
+        -webkit-clip-path: polygon(0 38px, 6% 0, 94% 0, 100% 38px, 100% 100%, 0 100%);
+        clip-path: polygon(0 38px, 6% 0, 94% 0, 100% 38px, 100% 100%, 0 100%);
+        z-index: 1;
+        pointer-events: none;
     }
 
     .mse-footer-cta-container {
-        max-width: 1080px;
+        max-width: 1140px;
         margin: 0 auto;
         padding: 0 1.25rem;
         position: relative;
-        z-index: 10;
+        z-index: 5;
     }
 
-    /* Red Floating CTA Box */
+    /* Red Floating CTA Box (100% SUDUT LANCIP SESUAI REFERENSI) */
     .mse-footer-cta-banner {
         background: {{ $ctaBg }};
-        border-radius: 8px;
-        padding: 1.85rem 2.75rem;
+        border-radius: 0; /* 100% SUDUT LANCIP INDUSTRIAL */
+        padding: 2.25rem 3.25rem;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 2rem;
-        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
-        transition: transform 0.3s ease;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+        position: relative;
+        z-index: 10;
+        min-height: 145px;
     }
 
     .mse-footer-cta-left {
         display: flex;
         align-items: center;
-        gap: 1.5rem;
+        gap: 1.75rem;
         flex: 1;
     }
 
     /* Circle Phone Icon Badge */
     .mse-footer-cta-icon-circle {
-        width: 58px;
-        height: 58px;
-        border: 2px solid rgba(255, 255, 255, 0.95);
+        width: 62px;
+        height: 62px;
+        border: 2.5px solid #FFFFFF;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #ffffff;
+        color: #FFFFFF;
         flex-shrink: 0;
         transition: transform 0.3s ease;
     }
     .mse-footer-cta-banner:hover .mse-footer-cta-icon-circle {
-        transform: scale(1.05) rotate(-6deg);
+        transform: scale(1.06) rotate(-6deg);
     }
 
     .mse-footer-cta-info {
@@ -190,18 +195,18 @@
 
     .mse-footer-cta-title {
         font-family: 'Montserrat', sans-serif;
-        font-size: clamp(1.2rem, 2.2vw, 1.45rem);
-        font-weight: 600;
+        font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+        font-weight: 700;
         color: #ffffff;
-        line-height: 1.3;
-        margin: 0 0 0.55rem 0;
+        line-height: 1.28;
+        margin: 0 0 0.65rem 0;
         letter-spacing: -0.01em;
     }
 
     .mse-footer-cta-contacts {
         display: flex;
         align-items: center;
-        gap: 1.75rem;
+        gap: 2rem;
         flex-wrap: wrap;
     }
 
@@ -209,11 +214,11 @@
         font-family: 'Montserrat', sans-serif;
         display: inline-flex;
         align-items: center;
-        gap: 0.45rem;
+        gap: 0.5rem;
         color: #ffffff;
         text-decoration: none;
-        font-weight: 500;
-        font-size: 0.88rem;
+        font-weight: 600;
+        font-size: 0.92rem;
         transition: opacity 0.2s;
     }
     .mse-footer-cta-contact-link:hover {
@@ -224,7 +229,7 @@
     .mse-footer-cta-right {
         display: flex;
         align-items: center;
-        gap: 0.85rem;
+        gap: 1rem;
         flex-shrink: 0;
     }
 
@@ -232,11 +237,11 @@
         font-family: 'Montserrat', sans-serif;
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.72rem 1.6rem;
+        gap: 0.55rem;
+        padding: 0.82rem 1.85rem;
         border-radius: 9999px;
-        font-weight: 600;
-        font-size: 0.8rem;
+        font-weight: 700;
+        font-size: 0.82rem;
         letter-spacing: 0.05em;
         text-transform: uppercase;
         text-decoration: none;
@@ -264,7 +269,7 @@
     .mse-footer-btn-email {
         background: transparent;
         color: #ffffff;
-        border: 1.5px solid #ffffff;
+        border: 1.8px solid #ffffff;
     }
     .mse-footer-btn-email:hover {
         background: #ffffff;
@@ -533,23 +538,21 @@
             height: 280px;
         }
 
-        .mse-footer-top-bridge {
-            margin-top: -50px;
+        .mse-footer-transition-wrap {
+            margin-top: -65px;
         }
 
-        .mse-footer-top-shape {
-            -webkit-clip-path: polygon(0 25px, 20% 0, 80% 0, 100% 25px, 100% 100%, 0 100%);
-            clip-path: polygon(0 25px, 20% 0, 80% 0, 100% 25px, 100% 100%, 0 100%);
-            padding-top: 36px;
-            padding-bottom: 20px;
+        .mse-footer-angled-backdrop {
+            display: none;
         }
 
         .mse-footer-cta-banner {
             flex-direction: column;
             align-items: flex-start;
-            padding: 1.5rem 1.25rem;
+            padding: 1.65rem 1.35rem;
             margin-top: 0;
-            gap: 1.25rem;
+            gap: 1.35rem;
+            border-radius: 0;
         }
 
         .mse-footer-cta-left {
@@ -560,12 +563,14 @@
         }
 
         .mse-footer-cta-title {
-            font-size: 1.2rem;
-            font-weight: 600;
+            font-size: 1.25rem;
+            font-weight: 700;
         }
 
         .mse-footer-cta-contacts {
-            gap: 1.25rem;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.65rem;
         }
 
         .mse-footer-cta-right {
@@ -577,8 +582,8 @@
         .mse-footer-pill-btn {
             width: 100%;
             justify-content: center;
-            padding: 0.75rem 1.25rem;
-            font-weight: 600;
+            padding: 0.85rem 1.25rem;
+            font-weight: 700;
         }
 
         .mse-footer-body {
@@ -630,55 +635,61 @@
         ></iframe>
     </div>
 
-    {{-- 2. Transition Bridge & Red Industrial Floating CTA Banner --}}
-    <div class="mse-footer-top-bridge">
-        {{-- Geometric Cutout Shape rising behind red card --}}
-        <div class="mse-footer-top-shape">
-            <div class="mse-footer-cta-container">
-                <div class="mse-footer-cta-banner">
-                    {{-- Left: Circle Phone Badge + Title + Contacts --}}
-                    <div class="mse-footer-cta-left">
-                        <div class="mse-footer-cta-icon-circle">
-                            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.5 12.05a19.79 19.79 0 01-3.07-8.67A2 2 0 012.41 1.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.69 6.69l1.27-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-                            </svg>
-                        </div>
-                        <div class="mse-footer-cta-info">
-                            <h3 class="mse-footer-cta-title">{{ $ctaTitle }}</h3>
-                            <div class="mse-footer-cta-contacts">
-                                <a href="tel:{{ $cleanCtaPhone }}" class="mse-footer-cta-contact-link">
-                                    <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.57 3.99c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.61c0-.55-.45-1-.99-1z"/>
-                                    </svg>
-                                    <span>{{ $ctaPhone }}</span>
-                                </a>
-                                <a href="{{ $ctaEmailUrl }}" class="mse-footer-cta-contact-link">
-                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                        <polyline points="22,6 12,12 2,6" />
-                                    </svg>
-                                    <span>{{ $ctaEmail }}</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
+    {{-- 2. Transition Bridge & Red Industrial Floating CTA Banner (Identik 100% Image 2) --}}
+    <div class="mse-footer-transition-wrap">
+        {{-- The Black Angled Shape Wings behind/below the banner --}}
+        <div class="mse-footer-angled-backdrop"></div>
 
-                    {{-- Right: WhatsApp Pill & Email Pill --}}
-                    <div class="mse-footer-cta-right">
-                        <a href="{{ $ctaWaUrl }}" target="_blank" rel="noopener" class="mse-footer-pill-btn mse-footer-btn-wa">
-                            <svg width="17" height="17" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                            </svg>
-                            <span>{{ $ctaWaLabel }}</span>
-                        </a>
-                        <a href="{{ $ctaEmailUrl }}" class="mse-footer-pill-btn mse-footer-btn-email">
-                            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                <polyline points="22,6 12,12 2,6" />
-                            </svg>
-                            <span>{{ $ctaEmailLabel }}</span>
-                        </a>
+        <div class="mse-footer-cta-container">
+            <div class="mse-footer-cta-banner">
+                {{-- Left: Circle Phone Badge + Title + Contacts --}}
+                <div class="mse-footer-cta-left">
+                    <div class="mse-footer-cta-icon-circle">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.5 12.05a19.79 19.79 0 01-3.07-8.67A2 2 0 012.41 1.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.69 6.69l1.27-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                        </svg>
                     </div>
+                    <div class="mse-footer-cta-info">
+                        <h3 class="mse-footer-cta-title">
+                            @if(str_contains($ctaTitle, 'dan Informasi'))
+                                {!! str_replace('dan Informasi', '<br>dan Informasi', e($ctaTitle)) !!}
+                            @else
+                                {{ $ctaTitle }}
+                            @endif
+                        </h3>
+                        <div class="mse-footer-cta-contacts">
+                            <a href="tel:{{ $cleanCtaPhone }}" class="mse-footer-cta-contact-link">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.57 3.99c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.61c0-.55-.45-1-.99-1z"/>
+                                </svg>
+                                <span>{{ $ctaPhone }}</span>
+                            </a>
+                            <a href="{{ $ctaEmailUrl }}" class="mse-footer-cta-contact-link">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,12 2,6" />
+                                </svg>
+                                <span>{{ $ctaEmail }}</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Right: WhatsApp Pill & Email Pill --}}
+                <div class="mse-footer-cta-right">
+                    <a href="{{ $ctaWaUrl }}" target="_blank" rel="noopener" class="mse-footer-pill-btn mse-footer-btn-wa">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                        </svg>
+                        <span>{{ $ctaWaLabel }}</span>
+                    </a>
+                    <a href="{{ $ctaEmailUrl }}" class="mse-footer-pill-btn mse-footer-btn-email">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,12 2,6" />
+                        </svg>
+                        <span>{{ $ctaEmailLabel }}</span>
+                    </a>
                 </div>
             </div>
         </div>
