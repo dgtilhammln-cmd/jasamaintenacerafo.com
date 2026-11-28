@@ -2196,284 +2196,295 @@
 
       </div>
 
-      {{-- SUB TAB 7: SECT FOOTER --}}
+      {{-- SUB TAB 7: SECT FOOTER (ROMBAK TOTAL 100% INDUSTRIAL GEOMETRIC) --}}
       <div id="sub-sect-footer" class="sub-tab-content"
         style="{{ ($activeTab ?? '') === 'sect-footer' ? '' : 'display:none;' }}">
 
-        {{-- CARD 1: Tampilan & Warna Footer --}}
+        {{-- CARD 1: Google Maps Embed --}}
+        <div class="pm-card" style="margin-bottom:1.5rem;">
+          <div class="pm-card-header">
+            <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            <div>
+              <div class="pm-card-title">1. Google Maps Embed (Header Footer)</div>
+              <div class="pm-help">URL peta ditarik & tersinkronisasi otomatis dengan <strong>Admin Settings → URL Google Maps Embed</strong>.</div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:1.25rem;">
+            <div style="grid-column: 1 / -1;">
+              <label class="pm-label">URL Google Maps Embed (iframe src)</label>
+              <input type="text" name="maps_embed" class="pm-input"
+                value="{{ $settings['maps_embed'] ?? '' }}"
+                placeholder="https://www.google.com/maps/embed?pb=...">
+              <p style="font-size:.75rem; color:#64748B; margin-top:.35rem;">
+                Tersinkron dengan <em>/admin/settings</em>. Jika dikosongkan, otomatis menggunakan lokasi kantor Jl. Tenggilis Lama IV No. 54 Surabaya.
+              </p>
+            </div>
+
+            <div>
+              <label class="pm-label">Tinggi Peta (px)</label>
+              <input type="number" name="footer_maps_height" class="pm-input"
+                value="{{ $settings['footer_maps_height'] ?? '380' }}" placeholder="380">
+            </div>
+
+            <div>
+              <label class="pm-label">Filter Tampilan Peta</label>
+              <select name="footer_maps_filter" class="pm-input">
+                <option value="grayscale" {{ ($settings['footer_maps_filter'] ?? 'grayscale') === 'grayscale' ? 'selected' : '' }}>Grayscale Industrial (Monokrom)</option>
+                <option value="normal" {{ ($settings['footer_maps_filter'] ?? '') === 'normal' ? 'selected' : '' }}>Warna Asli Google Maps</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {{-- CARD 2: Red Floating CTA Banner --}}
+        <div class="pm-card" style="margin-bottom:1.5rem;">
+          <div class="pm-card-header">
+            <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+            <div>
+              <div class="pm-card-title">2. Red Floating CTA Banner (Box Merah Melayang)</div>
+              <div class="pm-help">Banner merah melayang di perbatasan antara Google Maps dan body footer hitam.</div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem;">
+            <div style="grid-column: 1 / -1;">
+              <label class="pm-label">Judul Banner CTA</label>
+              <input type="text" name="footer_cta_title" class="pm-input"
+                value="{{ $settings['footer_cta_title'] ?? 'Hubungi Kami untuk Konsultasi dan Informasi Lebih Lanjut' }}">
+            </div>
+
+            <div>
+              <label class="pm-label">Nomor Telepon CTA (Sub-baris)</label>
+              <input type="text" name="footer_cta_phone" class="pm-input"
+                value="{{ $settings['footer_cta_phone'] ?? ($settings['phone'] ?? '+62 82241162788') }}">
+            </div>
+
+            <div>
+              <label class="pm-label">Email Kontak CTA (Sub-baris)</label>
+              <input type="email" name="footer_cta_email" class="pm-input"
+                value="{{ $settings['footer_cta_email'] ?? ($settings['email'] ?? 'office@mse.co.id') }}">
+            </div>
+
+            <div>
+              <label class="pm-label">Teks Tombol WhatsApp</label>
+              <input type="text" name="footer_cta_wa_label" class="pm-input"
+                value="{{ $settings['footer_cta_wa_label'] ?? 'WHATSAPP' }}">
+            </div>
+
+            <div>
+              <label class="pm-label">Link Khusus WhatsApp (Opsional)</label>
+              <input type="text" name="footer_cta_wa_url" class="pm-input"
+                value="{{ $settings['footer_cta_wa_url'] ?? '' }}" placeholder="Kosongkan untuk otomatis pakai nomor WA">
+            </div>
+
+            <div>
+              <label class="pm-label">Teks Tombol Email</label>
+              <input type="text" name="footer_cta_email_label" class="pm-input"
+                value="{{ $settings['footer_cta_email_label'] ?? 'EMAIL' }}">
+            </div>
+
+            <div>
+              <label class="pm-label">Link Khusus Email</label>
+              <input type="text" name="footer_cta_email_url" class="pm-input"
+                value="{{ $settings['footer_cta_email_url'] ?? 'mailto:office@mse.co.id' }}" placeholder="mailto:office@mse.co.id">
+            </div>
+
+            <div>
+              <label class="pm-label">Warna Background Banner CTA</label>
+              <div class="pm-color-picker-wrap">
+                <input type="color" value="{{ strtok($settings['footer_cta_bg'] ?? '#DC2626', ' ') }}"
+                  onchange="document.getElementById('c_ftr_cta_bg').value=this.value">
+                <input type="text" name="footer_cta_bg" id="c_ftr_cta_bg" class="pm-input"
+                  value="{{ $settings['footer_cta_bg'] ?? '#DC2626' }}">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{-- CARD 3: Kolom 1 (Brand Logo, Bio & Socials & Cutout Engineer) --}}
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-              <path
-                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
             </svg>
             <div>
-              <div class="pm-card-title">1. Tampilan & Skema Warna Footer (Gradasi / Solid)</div>
-              <div class="pm-help">Atur tipe background, gradasi warna, warna font, warna icon, dan warna bintang ulasan.
-              </div>
+              <div class="pm-card-title">3. Kolom 1: Brand, Bio Perusahaan & Media Sosial</div>
+              <div class="pm-help">Logo, deskripsi singkat visi perusahaan, link sosial media, dan foto cutout teknisi.</div>
             </div>
           </div>
 
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem;">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem;">
+            <div style="grid-column: 1 / -1;">
+              <label class="pm-label">Deskripsi / Bio Perusahaan di Kolom 1</label>
+              <textarea name="footer_brand_bio" class="pm-input" rows="3">{{ $settings['footer_brand_bio'] ?? ($settings['footer_desc'] ?? "we're committed to elevating the construction experience for our clients. With a passion for innovation and quality craftsmanship,") }}</textarea>
+            </div>
+
             <div>
-              <label class="pm-label">Tipe Background Footer</label>
-              <select name="footer_bg_type" id="footer_bg_type" class="pm-input" onchange="toggleGradBuilder('footer')">
-                <option value="gradient" {{ ($settings['footer_bg_type'] ?? 'gradient') === 'gradient' ? 'selected' : '' }}>
-                  Gradasi CSS (Gradient Interaktif)</option>
-                <option value="solid" {{ ($settings['footer_bg_type'] ?? 'gradient') === 'solid' ? 'selected' : '' }}>Warna
-                  Solid Single</option>
+              <label class="pm-label">Upload Logo Khusus Footer (Opsional)</label>
+              <input type="file" name="footer_logo" class="pm-input" accept="image/*">
+              @if(!empty($settings['footer_logo']))
+                <div style="margin-top:0.5rem; display:flex; align-items:center; gap:0.5rem;">
+                  <img src="{{ asset('storage/' . $settings['footer_logo']) }}" style="height:36px; border-radius:4px; border:1px solid #ddd; padding:2px;">
+                  <span style="font-size:0.75rem; color:#64748B;">Logo aktif tersimpan</span>
+                </div>
+              @endif
+            </div>
+
+            <div>
+              <label class="pm-label">Tampilkan Foto Engineer di Bawah Kolom 1</label>
+              <select name="footer_engineer_show" class="pm-input">
+                <option value="1" {{ ($settings['footer_engineer_show'] ?? '1') === '1' ? 'selected' : '' }}>Ya, Tampilkan Cutout Engineer</option>
+                <option value="0" {{ ($settings['footer_engineer_show'] ?? '') === '0' ? 'selected' : '' }}>Sembunyikan</option>
               </select>
             </div>
 
-            <div id="footer_solid_wrap"
-              style="{{ ($settings['footer_bg_type'] ?? 'gradient') === 'solid' ? '' : 'display:none;' }}">
-              <label class="pm-label">Warna Background Solid</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ strtok($settings['footer_bg_color'] ?? '#0F172A', ' ') }}"
-                  onchange="document.getElementById('c_ftr_bg_sol').value=this.value">
-                <input type="text" name="footer_bg_color" id="c_ftr_bg_sol" class="pm-input"
-                  value="{{ $settings['footer_bg_color'] ?? '#0F172A' }}">
-              </div>
-            </div>
-
-            <div id="footer_grad_wrap"
-              style="grid-column: 1 / -1; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 1.25rem; {{ ($settings['footer_bg_type'] ?? 'gradient') === 'solid' ? 'display:none;' : '' }}">
-              <div
-                style="font-weight: 700; font-size: 0.9rem; color: #0F172A; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
-                <svg width="18" height="18" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-                  <path
-                    d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-                </svg>
-                Builder Gradasi Interaktif (Footer)
-              </div>
-
-              <div
-                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
-                <div>
-                  <label class="pm-label" style="font-size: 0.8rem;">Warna Gradasi 1 (Awal)</label>
-                  <div class="pm-color-picker-wrap">
-                    <input type="color" id="footer_c1_picker" value="#0F172A"
-                      onchange="syncGradColor('footer', 1, this.value)">
-                    <input type="text" id="footer_c1_txt" class="pm-input" value="#0F172A"
-                      onchange="syncGradColor('footer', 1, this.value)">
-                  </div>
-                </div>
-                <div>
-                  <label class="pm-label" style="font-size: 0.8rem;">Warna Gradasi 2 (Akhir)</label>
-                  <div class="pm-color-picker-wrap">
-                    <input type="color" id="footer_c2_picker" value="#1E293B"
-                      onchange="syncGradColor('footer', 2, this.value)">
-                    <input type="text" id="footer_c2_txt" class="pm-input" value="#1E293B"
-                      onchange="syncGradColor('footer', 2, this.value)">
-                  </div>
-                </div>
-                <div>
-                  <label class="pm-label" style="font-size: 0.8rem;">Arah / Angle Gradasi</label>
-                  <select id="footer_grad_dir" class="pm-input" onchange="updateGradResult('footer')">
-                    <option value="135deg">Diagonal (135°)</option>
-                    <option value="180deg">Atas ke Bawah (180°)</option>
-                    <option value="90deg">Kiri ke Kanan (90°)</option>
-                    <option value="45deg">Diagonal Naik (45°)</option>
-                    <option value="radial">Melingkar (Radial Glow)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div style="margin-bottom: 1rem;">
-                <label class="pm-label" style="font-size: 0.75rem; color: #64748B; margin-bottom: 0.375rem;">Preset
-                  Gradasi Cepat:</label>
-                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                  <button type="button" class="pm-btn-sm"
-                    onclick="applyGradPreset('footer', '#0F172A', '#1E293B', '135deg')"
-                    style="background: linear-gradient(135deg, #0F172A, #1E293B); color: #fff; border: none; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem;">🌌
-                    Dark Navy</button>
-                  <button type="button" class="pm-btn-sm"
-                    onclick="applyGradPreset('footer', '#0284C7', '#0F172A', '135deg')"
-                    style="background: linear-gradient(135deg, #0284C7, #0F172A); color: #fff; border: none; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem;">🌊
-                    Deep Blue</button>
-                  <button type="button" class="pm-btn-sm"
-                    onclick="applyGradPreset('footer', '#18181B', '#27272A', '135deg')"
-                    style="background: linear-gradient(135deg, #18181B, #27272A); color: #fff; border: none; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem;">🌑
-                    Midnight Charcoal</button>
-                  <button type="button" class="pm-btn-sm"
-                    onclick="applyGradPreset('footer', '#064E3B', '#0F172A', '135deg')"
-                    style="background: linear-gradient(135deg, #064E3B, #0F172A); color: #fff; border: none; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem;">🌿
-                    Emerald Dark</button>
-                  <button type="button" class="pm-btn-sm"
-                    onclick="applyGradPreset('footer', '#4C1D95', '#0F172A', '135deg')"
-                    style="background: linear-gradient(135deg, #4C1D95, #0F172A); color: #fff; border: none; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.75rem;">🔮
-                    Royal Purple</button>
-                </div>
-              </div>
-
-              <div>
-                <label class="pm-label" style="font-size: 0.8rem;">Pratinjau Hasil Gradasi (Live Preview):</label>
-                <div id="footer_bg_preview"
-                  style="height: 50px; border-radius: 8px; border: 1px solid #CBD5E1; background: {{ $settings['footer_bg_gradient'] ?? 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)' }}; margin-bottom: 0.5rem; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,0.5); font-size: 0.85rem;">
-                  Hasil Gradasi Background Footer
-                </div>
-                <input type="text" name="footer_bg_gradient" id="footer_bg_gradient" class="pm-input"
-                  value="{{ $settings['footer_bg_gradient'] ?? 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)' }}"
-                  placeholder="linear-gradient(135deg, #0F172A 0%, #1E293B 100%)"
-                  onchange="document.getElementById('footer_bg_preview').style.background=this.value">
-              </div>
+            <div>
+              <label class="pm-label">Upload Foto Cutout Engineer Baru (PNG Transparan)</label>
+              <input type="file" name="footer_engineer_image" class="pm-input" accept="image/png,image/webp">
+              <p style="font-size:0.75rem; color:#64748B; margin-top:0.25rem;">Format PNG transparan atau WebP.</p>
             </div>
 
             <div>
-              <label class="pm-label">Warna Judul & Brand (Headings)</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ strtok($settings['footer_heading_color'] ?? '#FFFFFF', ' ') }}"
-                  onchange="document.getElementById('c_ftr_head').value=this.value">
-                <input type="text" name="footer_heading_color" id="c_ftr_head" class="pm-input"
-                  value="{{ $settings['footer_heading_color'] ?? '#FFFFFF' }}">
-              </div>
+              <label class="pm-label">Link Media Sosial - WhatsApp</label>
+              <input type="text" name="footer_social_wa" class="pm-input"
+                value="{{ $settings['footer_social_wa'] ?? '' }}" placeholder="https://wa.me/...">
             </div>
 
             <div>
-              <label class="pm-label">Warna Teks Paragraf & Subtitle</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ strtok($settings['footer_text_color'] ?? '#94A3B8', ' ') }}"
-                  onchange="document.getElementById('c_ftr_txt').value=this.value">
-                <input type="text" name="footer_text_color" id="c_ftr_txt" class="pm-input"
-                  value="{{ $settings['footer_text_color'] ?? '#94A3B8' }}">
-              </div>
+              <label class="pm-label">Link Media Sosial - Instagram</label>
+              <input type="text" name="footer_social_ig" class="pm-input"
+                value="{{ $settings['footer_social_ig'] ?? ($settings['instagram'] ?? 'https://instagram.com') }}">
             </div>
 
             <div>
-              <label class="pm-label">Warna Tautan / Links (Normal)</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ strtok($settings['footer_link_color'] ?? '#CBD5E1', ' ') }}"
-                  onchange="document.getElementById('c_ftr_link').value=this.value">
-                <input type="text" name="footer_link_color" id="c_ftr_link" class="pm-input"
-                  value="{{ $settings['footer_link_color'] ?? '#CBD5E1' }}">
-              </div>
+              <label class="pm-label">Link Media Sosial - TikTok</label>
+              <input type="text" name="footer_social_tiktok" class="pm-input"
+                value="{{ $settings['footer_social_tiktok'] ?? ($settings['tiktok'] ?? 'https://tiktok.com') }}">
             </div>
 
             <div>
-              <label class="pm-label">Warna Link saat Hover (Hover Accent)</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ strtok($settings['footer_link_hover_color'] ?? '#38BDF8', ' ') }}"
-                  onchange="document.getElementById('c_ftr_hover').value=this.value">
-                <input type="text" name="footer_link_hover_color" id="c_ftr_hover" class="pm-input"
-                  value="{{ $settings['footer_link_hover_color'] ?? '#38BDF8' }}">
-              </div>
-            </div>
-
-            <div>
-              <label class="pm-label">Warna Icon SVG Kontak & Sosmed</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ strtok($settings['footer_icon_color'] ?? '#38BDF8', ' ') }}"
-                  onchange="document.getElementById('c_ftr_icon').value=this.value">
-                <input type="text" name="footer_icon_color" id="c_ftr_icon" class="pm-input"
-                  value="{{ $settings['footer_icon_color'] ?? '#38BDF8' }}">
-              </div>
-            </div>
-
-            <div>
-              <label class="pm-label">Warna Bintang Ulasan (Rating Stars)</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ strtok($settings['footer_star_color'] ?? '#F59E0B', ' ') }}"
-                  onchange="document.getElementById('c_ftr_star').value=this.value">
-                <input type="text" name="footer_star_color" id="c_ftr_star" class="pm-input"
-                  value="{{ $settings['footer_star_color'] ?? '#F59E0B' }}">
-              </div>
+              <label class="pm-label">Link Media Sosial - Facebook</label>
+              <input type="text" name="footer_social_fb" class="pm-input"
+                value="{{ $settings['footer_social_fb'] ?? ($settings['facebook'] ?? 'https://facebook.com') }}">
             </div>
           </div>
         </div>
 
-        {{-- CARD 2: Teks Umum, Rating Box & Copywriting Footer --}}
+        {{-- CARD 4: Kolom 2 (Useful Links) & Kolom 3 (Quick Services) --}}
+        <div class="pm-card" style="margin-bottom:1.5rem;">
+          <div class="pm-card-header">
+            <svg width="22" height="22" fill="none" stroke="#10B981" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+            </svg>
+            <div>
+              <div class="pm-card-title">4. Kolom 2 (Useful Links) & Kolom 3 (Quick Services)</div>
+              <div class="pm-help">Format satu tautan per baris: <code>Nama Label | /url-tujuan</code>.</div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem;">
+            <div>
+              <label class="pm-label">Judul Kolom 2</label>
+              <input type="text" name="footer_col_1_title" class="pm-input"
+                value="{{ $settings['footer_col_1_title'] ?? 'Useful Links' }}" style="margin-bottom:0.75rem;">
+              
+              <label class="pm-label">Daftar Link Kolom 2 (Useful Links)</label>
+              <textarea name="footer_col_1_links" class="pm-input" rows="6">{{ $settings['footer_col_1_links'] ?? "About Us | /tentang-kami\nOur Projects | /galeri\nOur Services | /produk\nOur Blogs | /artikel\nContact Us | /kontak" }}</textarea>
+              <p style="font-size:0.75rem; color:#64748B; margin-top:0.35rem;">Satu baris per link. Contoh: <code>About Us | /tentang-kami</code></p>
+            </div>
+
+            <div>
+              <label class="pm-label">Judul Kolom 3</label>
+              <input type="text" name="footer_col_2_title" class="pm-input"
+                value="{{ $settings['footer_col_2_title'] ?? 'Quick Services' }}" style="margin-bottom:0.75rem;">
+              
+              <label class="pm-label">Daftar Link Kolom 3 (Quick Services)</label>
+              <textarea name="footer_col_2_links" class="pm-input" rows="6">{{ $settings['footer_col_2_links'] ?? "About Company | /tentang-kami\nOur Projects | /galeri\nLatest news | /artikel\nContact Us | /kontak" }}</textarea>
+              <p style="font-size:0.75rem; color:#64748B; margin-top:0.35rem;">Satu baris per link. Contoh: <code>Latest news | /artikel</code></p>
+            </div>
+          </div>
+        </div>
+
+        {{-- CARD 5: Kolom 4 (Contact Info) --}}
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#F59E0B" stroke-width="2" viewBox="0 0 24 24">
-              <path
-                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+              <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+              <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
             <div>
-              <div class="pm-card-title">2. Teks Umum & Copywriting Footer</div>
-              <div class="pm-help">Kustomisasi deskripsi perusahaan, copyright text, tahun berdiri, rating ulasan, dan
-                judul kolom.</div>
+              <div class="pm-card-title">5. Kolom 4: Contact Info (Alamat & Jam Operasional)</div>
+              <div class="pm-help">Informasi detail lokasi kantor dan jam kerja pelayanan.</div>
             </div>
           </div>
 
-          {{-- Section Header: Teks Umum --}}
-          <div
-            style="background:#F1F5F9; border:1px solid #E2E8F0; border-radius:8px; padding:0.6rem 1rem; margin-bottom:1.25rem; font-weight:700; font-size:0.85rem; color:#0F172A; display:flex; align-items:center; gap:0.5rem;">
-            <svg width="16" height="16" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-              <line x1="16" y1="13" x2="8" y2="13" />
-              <line x1="16" y1="17" x2="8" y2="17" />
-            </svg>
-            📄 Teks Umum (Deskripsi, Copyright & Tahun Berdiri)
-          </div>
-
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem;">
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem;">
             <div style="grid-column: 1 / -1;">
-              <label class="pm-label">Deskripsi Footer (Deskripsi Singkat Perusahaan)</label>
-              <textarea name="footer_desc" class="pm-input"
-                rows="3">{{ $settings['footer_desc'] ?? ($settings['site_description'] ?? 'Distributor & Supplier Piring Keramik terpercaya di Indonesia. Melayani kebutuhan grosir restoran, hotel, dan catering.') }}</textarea>
-              <p style="font-size:.75rem; color:#64748B; margin-top:.25rem;">Tampil di footer website sebagai deskripsi
-                singkat perusahaan.</p>
-            </div>
-
-            <div>
-              <label class="pm-label">Copyright Text</label>
-              <input type="text" name="footer_copyright" class="pm-input"
-                value="{{ $settings['footer_copyright'] ?? ($settings['copyright'] ?? ('© 2016–' . date('Y') . ' Pusat Piring Keramik. All rights reserved.')) }}">
-              <p style="font-size:.75rem; color:#64748B; margin-top:.25rem;">Tampil di bagian bawah footer.</p>
-            </div>
-
-            <div>
-              <label class="pm-label">📅 Tahun Berdiri</label>
-              <input type="number" name="founding_year" class="pm-input"
-                value="{{ $settings['founding_year'] ?? '2013' }}" placeholder="2013" min="1900" max="{{ date('Y') }}">
-              <p style="font-size:.75rem; color:#64748B; margin-top:.25rem;">Otomatis tersinkron ke semua halaman: hero,
-                statistik, footer, dan badge "Sejak xxxx".</p>
-            </div>
-
-            <div>
-              <label class="pm-label">Nilai Rating Ulasan Footer</label>
-              <input type="text" name="footer_rating_value" class="pm-input"
-                value="{{ $settings['footer_rating_value'] ?? '4.9 / 5.0' }}" placeholder="4.9 / 5.0">
-            </div>
-
-            <div>
-              <label class="pm-label">Teks Jumlah Ulasan Terverifikasi</label>
-              <input type="text" name="footer_rating_count_text" class="pm-input"
-                value="{{ $settings['footer_rating_count_text'] ?? '134+ Ulasan Terverifikasi' }}"
-                placeholder="134+ Ulasan Terverifikasi">
-            </div>
-
-            <div>
-              <label class="pm-label">Judul Kolom 1 (Kategori)</label>
-              <input type="text" name="footer_col_1_title" class="pm-input"
-                value="{{ $settings['footer_col_1_title'] ?? 'Kategori Produk' }}" placeholder="Kategori Produk">
-            </div>
-            <div>
-              <label class="pm-label">Judul Kolom 2 (Navigasi)</label>
-              <input type="text" name="footer_col_2_title" class="pm-input"
-                value="{{ $settings['footer_col_2_title'] ?? 'Navigasi' }}" placeholder="Navigasi">
-            </div>
-            <div>
-              <label class="pm-label">Judul Kolom 3 (Kontak)</label>
+              <label class="pm-label">Judul Kolom 4</label>
               <input type="text" name="footer_col_3_title" class="pm-input"
-                value="{{ $settings['footer_col_3_title'] ?? 'Kontak' }}" placeholder="Kontak">
+                value="{{ $settings['footer_col_3_title'] ?? 'Contact info' }}">
+            </div>
+
+            <div>
+              <label class="pm-label">Alamat Lengkap</label>
+              <textarea name="footer_contact_address" class="pm-input" rows="3">{{ $settings['footer_contact_address'] ?? ($settings['address_full'] ?? 'Jl. Tenggilis Lama IV No 54, Surabaya.') }}</textarea>
+            </div>
+
+            <div>
+              <label class="pm-label">Jam Operasional / Kerja</label>
+              <textarea name="footer_contact_hours" class="pm-input" rows="3">{{ $settings['footer_contact_hours'] ?? "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 13:00 WIB" }}</textarea>
             </div>
           </div>
         </div>
 
-        {{-- CARD 3: Info Fallback Kontak --}}
-        <div class="pm-card" style="background:#F8FAFC; border-color:#CBD5E1;">
-          <div style="display:flex; align-items:center; gap:.75rem;">
-            <svg width="20" height="20" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="16" x2="12" y2="12" />
-              <line x1="12" y1="8" x2="12.01" y2="8" />
+        {{-- CARD 6: Bottom Bar (Copyright, Legal Links & Background Colors) --}}
+        <div class="pm-card" style="margin-bottom:1.5rem;">
+          <div class="pm-card-header">
+            <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
             </svg>
-            <div style="font-size:.8125rem; color:#334155; line-height:1.5;">
-              <strong>Informasi Kontak Footer:</strong> Data Alamat, Nomor Telepon, Nomor WhatsApp, Email, dan Jam
-              Operasional di kolom Kontak Footer otomatis diambil secara dinamis dari <strong>Pengaturan Situs (Admin
-                Settings → Kontak & Sosmed)</strong>.
+            <div>
+              <div class="pm-card-title">6. Bottom Bar (Copyright, Tautan Legal & Warna Footer)</div>
+              <div class="pm-help">Teks copyright bawah, tautan legal terms & privacy, dan warna tema background.</div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem;">
+            <div style="grid-column: 1 / -1;">
+              <label class="pm-label">Teks Copyright Bawah</label>
+              <input type="text" name="footer_copyright" class="pm-input"
+                value="{{ $settings['footer_copyright'] ?? ('©' . date('Y') . ' HVM Digital ID. All rights reserved.') }}">
+            </div>
+
+            <div style="grid-column: 1 / -1;">
+              <label class="pm-label">Tautan Legal Bar Bawah (Format: <code>Label | /url</code>)</label>
+              <textarea name="footer_bottom_links" class="pm-input" rows="3">{{ $settings['footer_bottom_links'] ?? "Terms & Condition | #\nPrivacy Policy | #\nContact Us | /kontak" }}</textarea>
+            </div>
+
+            <div>
+              <label class="pm-label">Warna Background Footer Utama (Body)</label>
+              <div class="pm-color-picker-wrap">
+                <input type="color" value="{{ strtok($settings['footer_bg_color'] ?? '#0A0A0C', ' ') }}"
+                  onchange="document.getElementById('c_ftr_bg_sol').value=this.value">
+                <input type="text" name="footer_bg_color" id="c_ftr_bg_sol" class="pm-input"
+                  value="{{ $settings['footer_bg_color'] ?? '#0A0A0C' }}">
+              </div>
+            </div>
+
+            <div>
+              <label class="pm-label">Warna Background Bar Bawah (Copyright)</label>
+              <div class="pm-color-picker-wrap">
+                <input type="color" value="{{ strtok($settings['footer_bottom_bg'] ?? '#DC2626', ' ') }}"
+                  onchange="document.getElementById('c_ftr_bot_bg').value=this.value">
+                <input type="text" name="footer_bottom_bg" id="c_ftr_bot_bg" class="pm-input"
+                  value="{{ $settings['footer_bottom_bg'] ?? '#DC2626' }}">
+              </div>
             </div>
           </div>
         </div>

@@ -1,549 +1,780 @@
-{{-- ═══════════════════════════════════
-FOOTER COMPONENT — {{ $companyName }}
-══════════════════════════════════ --}}
+{{-- ═════════════════════════════════════════════════════════════════════
+     GEOMETRIC INDUSTRIAL FOOTER COMPONENT
+     100% Matches Reference Design (Map Embed + Red CTA + Industrial Body + Red Bottom Bar)
+     ═════════════════════════════════════════════════════════════════════ --}}
 @php
     $s = \App\Models\Setting::getAllAsArray();
-    $companyName    = $s['company_name'] ?? config('app.name');
-    $companyTagline = $s['company_tagline'] ?? '';
+    $companyName    = $s['company_name'] ?? 'PT. MARDIKA SARANA ENGINEERING';
 
-    // Contact Info Fallbacks from Admin Settings
-    $addressFull   = !empty($s['address_full']) ? $s['address_full'] : (!empty($s['address_street']) ? $s['address_street'] : 'Semarang, Jawa Tengah, Indonesia');
-    $phoneDisplay  = !empty($s['phone']) ? $s['phone'] : '0818-0589-0181';
-    $emailDisplay  = !empty($s['email']) ? $s['email'] : (!empty($s['contact_email']) ? $s['contact_email'] : 'admin@pusatpiringkeramik.com');
-    $hoursDisplay  = !empty($s['business_hours']) ? $s['business_hours'] : 'Senin – Sabtu, 08.00 – 17.00 WIB';
+    // 1. Google Maps Embed URL
+    $mapsEmbed = !empty($s['maps_embed']) ? $s['maps_embed'] : 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.3941443666324!2d112.7540263750005!3d-7.318428892689698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fb10486c99c7%3A0xc39ba7ee06574a47!2sJl.%20Tenggilis%20Lama%20IV%20No.54%2C%20Tenggilis%20Mejoyo%2C%20Kec.%20Tenggilis%20Mejoyo%2C%20Surabaya%2C%20Jawa%20Timur%2060292!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid';
+    $mapsHeight = $s['footer_maps_height'] ?? '380';
+    $mapsFilter = $s['footer_maps_filter'] ?? 'grayscale';
 
+    // 2. Red Floating CTA Banner
+    $ctaTitle      = !empty($s['footer_cta_title']) ? $s['footer_cta_title'] : 'Hubungi Kami untuk Konsultasi dan Informasi Lebih Lanjut';
+    $ctaPhone      = !empty($s['footer_cta_phone']) ? $s['footer_cta_phone'] : (!empty($s['phone']) ? $s['phone'] : '+62 82241162788');
+    $ctaEmail      = !empty($s['footer_cta_email']) ? $s['footer_cta_email'] : (!empty($s['email']) ? $s['email'] : 'office@mse.co.id');
+    
     // WA Setting
     $wa = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
-    $waPhoneDisplay = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? '081805890181');
+    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '082241162788'));
+    $cleanWa = preg_replace('/[^0-9]/', '', $waNumber);
+    if (str_starts_with($cleanWa, '0')) {
+        $cleanWa = '62' . substr($cleanWa, 1);
+    }
+    $defaultWaUrl = 'https://wa.me/' . $cleanWa . '?text=' . urlencode('Halo PT. Mardika Sarana Engineering, saya ingin konsultasi layanan perawatan transformator.');
+    $ctaWaUrl     = !empty($s['footer_cta_wa_url']) ? $s['footer_cta_wa_url'] : $defaultWaUrl;
+    $ctaWaLabel   = !empty($s['footer_cta_wa_label']) ? $s['footer_cta_wa_label'] : 'WHATSAPP';
+    
+    $ctaEmailUrl   = !empty($s['footer_cta_email_url']) ? $s['footer_cta_email_url'] : ('mailto:' . $ctaEmail);
+    $ctaEmailLabel = !empty($s['footer_cta_email_label']) ? $s['footer_cta_email_label'] : 'EMAIL';
+    $ctaBg         = !empty($s['footer_cta_bg']) ? $s['footer_cta_bg'] : '#DC2626';
 
-    // Dynamic Styling Tokens
-    $ftrBgType       = $s['footer_bg_type'] ?? 'gradient';
-    $ftrBgColor      = $s['footer_bg_color'] ?? ($s['page_home_footer_bg'] ?? '#0F172A');
-    $ftrBgGradient   = $s['footer_bg_gradient'] ?? 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)';
-    $effectiveBg     = ($ftrBgType === 'gradient' && !empty($ftrBgGradient)) ? $ftrBgGradient : $ftrBgColor;
+    // 3. Col 1: Brand, Bio, Socials, Engineer
+    $footerLogo     = !empty($s['footer_logo']) ? $s['footer_logo'] : (!empty($s['logo']) ? $s['logo'] : 'images/footer-logo-mse.png');
+    $footerBio      = !empty($s['footer_brand_bio']) ? $s['footer_brand_bio'] : (!empty($s['footer_desc']) ? $s['footer_desc'] : "we're committed to elevating the construction experience for our clients. With a passion for innovation and quality craftsmanship,");
+    
+    $socialWa       = !empty($s['footer_social_wa']) ? $s['footer_social_wa'] : $defaultWaUrl;
+    $socialIg       = !empty($s['footer_social_ig']) ? $s['footer_social_ig'] : ($s['instagram'] ?? 'https://instagram.com');
+    $socialTiktok   = !empty($s['footer_social_tiktok']) ? $s['footer_social_tiktok'] : ($s['tiktok'] ?? 'https://tiktok.com');
+    $socialFb       = !empty($s['footer_social_fb']) ? $s['footer_social_fb'] : ($s['facebook'] ?? 'https://facebook.com');
+    
+    $engineerImg    = !empty($s['footer_engineer_image']) ? $s['footer_engineer_image'] : 'images/footer-engineer-transparent.png';
+    $showEngineer   = ($s['footer_engineer_show'] ?? '1') === '1';
 
-    $ftrHeadingColor = $s['footer_heading_color'] ?? '#FFFFFF';
-    $ftrTextColor    = $s['footer_text_color'] ?? ($s['page_home_footer_text_color'] ?? '#94A3B8');
-    $ftrLinkColor    = $s['footer_link_color'] ?? '#CBD5E1';
-    $ftrLinkHover    = $s['footer_link_hover_color'] ?? '#38BDF8';
-    $ftrIconBg       = $s['footer_icon_bg_color'] ?? 'rgba(255, 255, 255, 0.08)';
-    $ftrIconColor    = $s['footer_icon_color'] ?? '#38BDF8';
-    $ftrStarColor    = $s['footer_star_color'] ?? '#F59E0B';
+    // 4. Columns: Useful Links & Quick Services
+    $col1Title      = !empty($s['footer_col_1_title']) ? $s['footer_col_1_title'] : 'Useful Links';
+    $defaultCol1Raw = "About Us | /tentang-kami\nOur Projects | /galeri\nOur Services | /produk\nOur Blogs | /artikel\nContact Us | /kontak";
+    $col1Raw        = !empty($s['footer_col_1_links']) ? $s['footer_col_1_links'] : $defaultCol1Raw;
 
-    // Footer Rating & Text
-    $ftrRatingVal   = $s['footer_rating_value'] ?? '4.9 / 5.0';
-    $ftrRatingCount = $s['footer_rating_count_text'] ?? '134+ Ulasan Terverifikasi';
-    $ftrDesc        = $s['footer_desc'] ?? 'Distributor & Supplier Piring Keramik terpercaya di Indonesia. Melayani kebutuhan grosir restoran, hotel, dan catering.';
-    $ftrCopyright   = $s['footer_copyright'] ?? ('© ' . date('Y') . ' ' . $companyName . '. All rights reserved.');
+    $col2Title      = !empty($s['footer_col_2_title']) ? $s['footer_col_2_title'] : 'Quick Services';
+    $defaultCol2Raw = "About Company | /tentang-kami\nOur Projects | /galeri\nLatest news | /artikel\nContact Us | /kontak";
+    $col2Raw        = !empty($s['footer_col_2_links']) ? $s['footer_col_2_links'] : $defaultCol2Raw;
 
-    $col1Title = $s['footer_col_1_title'] ?? 'Kategori Produk';
-    $col2Title = $s['footer_col_2_title'] ?? 'Navigasi';
-    $col3Title = $s['footer_col_3_title'] ?? 'Kontak';
+    // Helper parser for link lists
+    $parseLinks = function($text) {
+        $lines = explode("\n", str_replace("\r", "", (string)$text));
+        $res = [];
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if (!$line) continue;
+            $parts = explode('|', $line, 2);
+            $lbl = trim(ltrim(trim($parts[0]), '-'));
+            $url = isset($parts[1]) ? trim($parts[1]) : '#';
+            $res[] = ['label' => $lbl, 'url' => $url];
+        }
+        return $res;
+    };
+    $col1Links = $parseLinks($col1Raw);
+    $col2Links = $parseLinks($col2Raw);
+
+    // 5. Column 4: Contact Info
+    $col3Title      = !empty($s['footer_col_3_title']) ? $s['footer_col_3_title'] : 'Contact info';
+    $contactAddress = !empty($s['footer_contact_address']) ? $s['footer_contact_address'] : (!empty($s['address_full']) ? $s['address_full'] : 'Jl. Tenggilis Lama IV No 54, Surabaya.');
+    $contactHours   = !empty($s['footer_contact_hours']) ? $s['footer_contact_hours'] : "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 13:00 WIB";
+
+    // 6. Footer Colors & Bottom Bar
+    $footerBgColor  = !empty($s['footer_bg_color']) ? $s['footer_bg_color'] : '#0A0A0C';
+    $bottomBgColor  = !empty($s['footer_bottom_bg']) ? $s['footer_bottom_bg'] : '#DC2626';
+    $footerCopyright= !empty($s['footer_copyright']) ? $s['footer_copyright'] : ('©' . date('Y') . ' HVM Digital ID. All rights reserved.');
+    
+    $defaultBottomLinks = "Terms & Condition | #\nPrivacy Policy | #\nContact Us | /kontak";
+    $bottomLinksRaw     = !empty($s['footer_bottom_links']) ? $s['footer_bottom_links'] : $defaultBottomLinks;
+    $bottomLinks        = $parseLinks($bottomLinksRaw);
+
+    // Clean phone for tel link
+    $cleanCtaPhone = preg_replace('/[^0-9+]/', '', $ctaPhone);
 @endphp
 
 <style>
-    /* ═══════════════════════════════════
-       FOOTER DYNAMIC STYLING
-    ═══════════════════════════════════ */
-    .cv-footer-v2 {
-        background: {{ $effectiveBg }};
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
-        color: {{ $ftrTextColor }};
-        font-family: 'Montserrat', sans-serif;
+    /* ══════════════════════════════════════════════════
+       MSE GEOMETRIC INDUSTRIAL FOOTER STYLES
+       ══════════════════════════════════════════════════ */
+    .mse-footer-wrapper {
         position: relative;
+        width: 100%;
+        background: {{ $footerBgColor }};
+        overflow: hidden;
+        font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* ── MAIN GRID ─────────────────── */
-    .cv-footer-v2-main {
-        max-width: 1200px;
+    /* ── 1. GOOGLE MAPS EMBED ───────────────────────── */
+    .mse-footer-map-wrap {
+        width: 100%;
+        height: {{ (int)$mapsHeight }}px;
+        position: relative;
+        background: #1E293B;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .mse-footer-map-iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        @if($mapsFilter === 'grayscale')
+        filter: grayscale(100%) contrast(92%) brightness(96%);
+        @endif
+    }
+
+    /* ── 2. TRANSITION WINGS & FLOATING RED CTA ─────── */
+    .mse-footer-top-bridge {
+        position: relative;
+        z-index: 20;
+        background: {{ $footerBgColor }};
+        width: 100%;
+    }
+
+    /* Industrial Angled Wings Cutout rising behind red card */
+    .mse-footer-wings {
+        position: absolute;
+        top: -70px;
+        left: 0;
+        width: 100%;
+        height: 75px;
+        background: {{ $footerBgColor }};
+        clip-path: polygon(0% 100%, 0% 70%, 15% 0%, 85% 0%, 100% 70%, 100% 100%);
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .mse-footer-cta-container {
+        max-width: 1140px;
         margin: 0 auto;
-        padding: 5rem clamp(1.25rem, 5vw, 2.5rem) 4rem;
-        display: grid;
-        grid-template-columns: 2fr 1fr 1fr 1.5fr;
-        gap: 3.5rem;
+        padding: 0 1.25rem;
+        position: relative;
+        z-index: 10;
     }
 
-    /* ── BRAND COL ─────────────────── */
-    .cv-footer-v2-logo-wrap {
+    /* Red Floating CTA Box */
+    .mse-footer-cta-banner {
+        margin-top: -95px;
+        background: {{ $ctaBg }};
+        border-radius: 4px;
+        padding: 2.25rem 3rem;
         display: flex;
         align-items: center;
-        gap: 0.875rem;
-        text-decoration: none;
-        margin-bottom: 1.5rem;
+        justify-content: space-between;
+        gap: 2rem;
+        box-shadow: 0 18px 40px rgba(220, 38, 38, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+        transition: transform 0.3s ease;
     }
 
-    .cv-footer-v2-logo-icon {
-        width: 46px;
-        height: 46px;
-        background: #ffffff;
+    .mse-footer-cta-left {
+        display: flex;
+        align-items: center;
+        gap: 1.75rem;
+        flex: 1;
+    }
+
+    /* Circle Phone Icon Badge */
+    .mse-footer-cta-icon-circle {
+        width: 66px;
+        height: 66px;
+        border: 2.5px solid #ffffff;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
+        color: #ffffff;
         flex-shrink: 0;
-        overflow: hidden;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease;
+    }
+    .mse-footer-cta-banner:hover .mse-footer-cta-icon-circle {
+        transform: scale(1.06) rotate(-8deg);
     }
 
-    .cv-footer-v2-logo-icon img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        padding: 4px;
+    .mse-footer-cta-info {
+        display: flex;
+        flex-direction: column;
     }
 
-    .cv-footer-v2-brand-name {
-        font-size: 1.25rem;
+    .mse-footer-cta-title {
+        font-size: 1.45rem;
         font-weight: 800;
-        color: {{ $ftrHeadingColor }};
-        letter-spacing: -0.02em;
-        line-height: 1.2;
+        color: #ffffff;
+        line-height: 1.25;
+        margin: 0 0 0.65rem 0;
+        letter-spacing: -0.01em;
     }
 
-    .cv-footer-v2-brand-sub {
-        font-size: 0.65rem;
-        font-weight: 600;
-        color: {{ $ftrTextColor }};
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        margin-top: 2px;
+    .mse-footer-cta-contacts {
+        display: flex;
+        align-items: center;
+        gap: 1.75rem;
+        flex-wrap: wrap;
+    }
+
+    .mse-footer-cta-contact-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: opacity 0.2s;
+    }
+    .mse-footer-cta-contact-link:hover {
         opacity: 0.85;
     }
 
-    .cv-footer-v2-tagline {
-        font-size: 0.9rem;
-        font-weight: 400;
-        color: {{ $ftrTextColor }};
-        line-height: 1.75;
-        margin-bottom: 1.75rem;
-        max-width: 340px;
-    }
-
-    /* ── RATING BOX ─────────────────── */
-    .cv-footer-rating-box {
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-        margin-bottom: 1.75rem;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 0.875rem 1.125rem;
-        border-radius: 12px;
-        max-width: 320px;
-    }
-
-    .cv-footer-stars {
+    /* CTA Buttons Right */
+    .mse-footer-cta-right {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: 1rem;
+        flex-shrink: 0;
     }
 
-    .cv-footer-star-icon {
-        color: {{ $ftrStarColor }};
-        display: flex;
+    .mse-footer-pill-btn {
+        display: inline-flex;
         align-items: center;
-    }
-
-    .cv-footer-rating-text {
-        font-size: 0.875rem;
-        font-weight: 700;
-        color: {{ $ftrHeadingColor }};
-        display: flex;
-        align-items: center;
-        gap: 0.4rem;
-        flex-wrap: wrap;
-    }
-
-    .cv-footer-rating-subtext {
-        color: {{ $ftrTextColor }};
-        font-weight: 500;
-        font-size: 0.8125rem;
-        opacity: 0.9;
-    }
-
-    /* ── SOCIAL BUTTONS ─────────────── */
-    .cv-footer-v2-socials {
-        display: flex;
-        gap: 0.6rem;
-    }
-
-    .cv-footer-v2-social-btn {
-        width: 38px;
-        height: 38px;
-        background: {{ $ftrIconBg }};
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: {{ $ftrIconColor }};
-        text-decoration: none;
-        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .cv-footer-v2-social-btn:hover {
-        background: {{ $ftrLinkHover }};
-        border-color: {{ $ftrLinkHover }};
-        color: #0F172A;
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
-    }
-
-    /* ── COLUMN HEADINGS ─────────── */
-    .cv-footer-v2-col-title {
-        font-size: 0.7rem;
+        gap: 0.55rem;
+        padding: 0.8rem 1.75rem;
+        border-radius: 9999px;
         font-weight: 800;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: {{ $ftrHeadingColor }};
-        margin-bottom: 1.5rem;
+        font-size: 0.825rem;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        white-space: nowrap;
+    }
+
+    /* WhatsApp Button - Black Pill */
+    .mse-footer-btn-wa {
+        background: #0A0A0C;
+        color: #ffffff;
+        border: 2px solid #0A0A0C;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .mse-footer-btn-wa:hover {
+        background: #18181B;
+        border-color: #18181B;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+        color: #ffffff;
+    }
+
+    /* Email Button - White Outline Pill */
+    .mse-footer-btn-email {
+        background: transparent;
+        color: #ffffff;
+        border: 2px solid #ffffff;
+    }
+    .mse-footer-btn-email:hover {
+        background: #ffffff;
+        color: {{ $ctaBg }};
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(255, 255, 255, 0.25);
+    }
+
+    /* ── 3. FOOTER MAIN BODY (4 COLUMNS) ────────────── */
+    .mse-footer-body {
+        background: {{ $footerBgColor }};
+        color: #94A3B8;
+        padding: 4.5rem 1.25rem 5rem;
         position: relative;
     }
 
-    /* ── LINKS ─────────────────────── */
-    .cv-footer-v2-links {
-        list-style: none;
-        padding: 0;
-        margin: 0;
+    .mse-footer-container {
+        max-width: 1140px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.45fr 1fr 1fr 1.35fr;
+        gap: 3.5rem;
+        position: relative;
+        align-items: start;
     }
 
-    .cv-footer-v2-links li {
-        margin-bottom: 0.75rem;
+    /* Col 1: Brand & Bio */
+    .mse-footer-col-brand {
+        position: relative;
     }
 
-    .cv-footer-v2-links a {
-        font-size: 0.875rem;
-        font-weight: 400;
-        color: {{ $ftrLinkColor }};
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        transition: all 0.25s;
+    .mse-footer-logo-wrap {
+        display: block;
+        margin-bottom: 1.35rem;
     }
 
-    .cv-footer-v2-links a:hover {
-        color: {{ $ftrLinkHover }};
-        font-weight: 600;
-        transform: translateX(3px);
+    .mse-footer-logo-img {
+        max-width: 52px;
+        max-height: 52px;
+        object-fit: contain;
+        display: block;
+        border-radius: 4px;
     }
 
-    /* ── CONTACT ITEMS ─────────────── */
-    .cv-footer-v2-contact-item {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.875rem;
-        margin-bottom: 1.25rem;
-    }
-
-    .cv-footer-v2-contact-icon {
-        width: 36px;
-        height: 36px;
-        background: {{ $ftrIconBg }};
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 10px;
+    .mse-footer-logo-box {
+        width: 48px;
+        height: 48px;
+        border: 2px solid #DC2626;
+        background: #FFFFFF;
+        color: #DC2626;
         display: flex;
         align-items: center;
         justify-content: center;
-        flex-shrink: 0;
-        color: {{ $ftrIconColor }};
-        transition: all 0.25s;
+        font-weight: 900;
+        font-size: 1rem;
+        letter-spacing: -0.05em;
+        border-radius: 4px;
     }
 
-    .cv-footer-v2-contact-item:hover .cv-footer-v2-contact-icon {
-        background: {{ $ftrLinkHover }};
-        border-color: {{ $ftrLinkHover }};
-        color: #0F172A;
-        box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
-        transform: scale(1.05);
+    .mse-footer-bio {
+        font-size: 0.875rem;
+        line-height: 1.7;
+        color: #94A3B8;
+        margin: 0 0 1.5rem 0;
+        max-width: 320px;
     }
 
-    .cv-footer-v2-contact-label {
-        font-size: 0.625rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: {{ $ftrHeadingColor }};
-        display: block;
-        margin-bottom: 3px;
-        opacity: 0.9;
+    .mse-footer-socials {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-bottom: 1rem;
     }
 
-    .cv-footer-v2-contact-text {
-        font-size: 0.8125rem;
-        font-weight: 400;
-        color: {{ $ftrLinkColor }};
-        line-height: 1.6;
-    }
-
-    .cv-footer-v2-contact-text a {
-        color: {{ $ftrLinkColor }};
+    .mse-footer-soc-circle {
+        width: 38px;
+        height: 38px;
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
         text-decoration: none;
-        font-weight: 500;
-        transition: color 0.2s;
+        transition: all 0.25s ease;
+    }
+    .mse-footer-soc-circle:hover {
+        border-color: #DC2626;
+        background: #DC2626;
+        color: #ffffff;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35);
     }
 
-    .cv-footer-v2-contact-text a:hover {
-        color: {{ $ftrLinkHover }};
+    /* Cutout Lady Engineer Photo */
+    .mse-footer-engineer-wrap {
+        position: absolute;
+        bottom: -72px; /* overlaps into the bottom red bar, exactly as Image 2 */
+        left: -32px;
+        width: 145px;
+        pointer-events: none;
+        z-index: 15;
     }
 
-    /* ── DIVIDER & BOTTOM BAR ─────────────── */
-    .cv-footer-v2-divider {
-        border: none;
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    .mse-footer-engineer-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
+    }
+
+    /* Col Headings */
+    .mse-footer-col-title {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #ffffff;
+        margin: 0 0 1.5rem 0;
+        letter-spacing: -0.01em;
+    }
+
+    /* Links Lists */
+    .mse-footer-link-list {
+        list-style: none;
+        padding: 0;
         margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
     }
 
-    .cv-footer-v2-bottom-wrap {
-        background: rgba(0, 0, 0, 0.25);
+    .mse-footer-link-list a {
+        color: #94A3B8;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        display: inline-block;
+    }
+    .mse-footer-link-list a:hover {
+        color: #ffffff;
+        transform: translateX(4px);
     }
 
-    .cv-footer-v2-bottom {
-        max-width: 1200px;
+    /* Col 4: Contact Info Details */
+    .mse-footer-contact-row {
+        display: flex;
+        gap: 1.25rem;
+        margin-bottom: 1.35rem;
+        font-size: 0.875rem;
+        align-items: flex-start;
+    }
+
+    .mse-footer-contact-lbl {
+        color: #94A3B8;
+        font-weight: 500;
+        min-width: 65px;
+        flex-shrink: 0;
+        padding-top: 1px;
+    }
+
+    .mse-footer-contact-val {
+        color: #F1F5F9;
+        font-weight: 400;
+        line-height: 1.6;
+        word-break: break-word;
+    }
+
+    /* ── 4. FOOTER BOTTOM RED BAR ───────────────────── */
+    .mse-footer-bottom-bar {
+        background: {{ $bottomBgColor }};
+        color: #ffffff;
+        padding: 1.15rem 1.25rem;
+        position: relative;
+        z-index: 10;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mse-footer-bottom-container {
+        max-width: 1140px;
         margin: 0 auto;
-        padding: 1.5rem clamp(1.25rem, 5vw, 2.5rem);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1rem;
-        flex-wrap: wrap;
+        gap: 1.5rem;
+        position: relative;
     }
 
-    .cv-footer-v2-copy {
-        font-size: 0.8rem;
-        color: {{ $ftrTextColor }};
-        font-weight: 400;
-    }
-
-    .cv-footer-v2-copy strong {
-        color: {{ $ftrHeadingColor }};
+    .mse-footer-copyright {
+        font-size: 0.875rem;
         font-weight: 600;
+        color: #ffffff;
+        letter-spacing: 0.01em;
     }
 
-    .cv-footer-v2-dev {
-        font-size: 0.75rem;
-        color: {{ $ftrTextColor }};
+    .mse-footer-bottom-right-wrap {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
     }
 
-    .cv-footer-v2-dev a {
-        color: {{ $ftrLinkHover }};
+    .mse-footer-legal-links {
+        display: flex;
+        align-items: center;
+        gap: 1.75rem;
+    }
+
+    .mse-footer-legal-links a {
+        color: #ffffff;
+        font-size: 0.875rem;
+        font-weight: 600;
         text-decoration: none;
-        font-weight: 600;
         transition: opacity 0.2s;
+        white-space: nowrap;
+    }
+    .mse-footer-legal-links a:hover {
+        opacity: 0.85;
+        text-decoration: underline;
     }
 
-    .cv-footer-v2-dev a:hover {
-        opacity: 0.8;
+    /* Floating Scroll To Top Circle Button */
+    .mse-footer-backtop {
+        width: 44px;
+        height: 44px;
+        background: #DC2626;
+        border: 2px solid rgba(255, 255, 255, 0.45);
+        border-radius: 50%;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        flex-shrink: 0;
+    }
+    .mse-footer-backtop:hover {
+        background: #B91C1C;
+        border-color: #ffffff;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
     }
 
-    /* ── RESPONSIVE ────────────────── */
+    /* ══════════════════════════════════════════════════
+       RESPONSIVE MOBILE FRIENDLY
+       ══════════════════════════════════════════════════ */
     @media (max-width: 1024px) {
-        .cv-footer-v2-main {
+        .mse-footer-container {
             grid-template-columns: 1fr 1fr;
             gap: 2.5rem;
+        }
+        .mse-footer-engineer-wrap {
+            display: none; /* Hide cutout on mid & small screens to preserve pristine mobile UX */
+        }
+    }
+
+    @media (max-width: 860px) {
+        .mse-footer-map-wrap {
+            height: 300px;
+        }
+
+        .mse-footer-wings {
+            display: none;
+        }
+
+        .mse-footer-cta-banner {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1.75rem 1.5rem;
+            margin-top: -55px;
+            gap: 1.5rem;
+        }
+
+        .mse-footer-cta-left {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .mse-footer-cta-title {
+            font-size: 1.25rem;
+        }
+
+        .mse-footer-cta-contacts {
+            gap: 1.25rem;
+        }
+
+        .mse-footer-cta-right {
+            width: 100%;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .mse-footer-pill-btn {
+            width: 100%;
+            justify-content: center;
+            padding: 0.85rem 1.25rem;
+        }
+
+        .mse-footer-body {
+            padding: 3rem 1.25rem 3.5rem;
         }
     }
 
     @media (max-width: 640px) {
-        .cv-footer-v2-main {
+        .mse-footer-container {
             grid-template-columns: 1fr;
-            gap: 2rem;
-            padding: 3rem 1.25rem 2.5rem;
+            gap: 2.25rem;
         }
 
-        .cv-footer-v2-bottom {
+        .mse-footer-bottom-container {
             flex-direction: column;
-            align-items: flex-start;
-            gap: 0.75rem;
+            align-items: center;
+            text-align: center;
+            gap: 1.25rem;
         }
 
-        .cv-footer-v2-tagline, .cv-footer-rating-box {
-            max-width: 100%;
+        .mse-footer-bottom-right-wrap {
+            flex-direction: column;
+            gap: 1.25rem;
+            width: 100%;
+        }
+
+        .mse-footer-legal-links {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem 1.25rem;
         }
     }
 </style>
 
-{{-- ════ MAIN FOOTER ════ --}}
-<footer class="cv-footer-v2" role="contentinfo">
+{{-- ══════════════════════════════════════════════════
+     HTML MARKUP — INDUSTRIAL FOOTER
+     ══════════════════════════════════════════════════ --}}
+<footer class="mse-footer-wrapper" role="contentinfo">
 
-    <div class="cv-footer-v2-main">
+    {{-- 1. Full-Width Google Maps Embed --}}
+    <div class="mse-footer-map-wrap">
+        <iframe 
+            src="{{ $mapsEmbed }}"
+            class="mse-footer-map-iframe"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Lokasi Kantor {{ $companyName }}"
+        ></iframe>
+    </div>
 
-        {{-- Brand Column --}}
-        <div>
-            <a href="{{ route('home') }}" class="cv-footer-v2-logo-wrap">
-                <div class="cv-footer-v2-logo-icon">
-                    @php $logo = \App\Models\Setting::get('logo'); @endphp
-                    @if($logo)
-                        <img src="{{ asset('storage/' . $logo) }}" alt="Logo">
+    {{-- 2. Transition Bridge & Red Industrial Floating CTA Banner --}}
+    <div class="mse-footer-top-bridge">
+        {{-- Geometric Cutout Wings background --}}
+        <div class="mse-footer-wings"></div>
+
+        <div class="mse-footer-cta-container">
+            <div class="mse-footer-cta-banner">
+                {{-- Left: Circle Phone Badge + Title + Contacts --}}
+                <div class="mse-footer-cta-left">
+                    <div class="mse-footer-cta-icon-circle">
+                        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.5 12.05a19.79 19.79 0 01-3.07-8.67A2 2 0 012.41 1.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.69 6.69l1.27-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                        </svg>
+                    </div>
+                    <div class="mse-footer-cta-info">
+                        <h3 class="mse-footer-cta-title">{{ $ctaTitle }}</h3>
+                        <div class="mse-footer-cta-contacts">
+                            <a href="tel:{{ $cleanCtaPhone }}" class="mse-footer-cta-contact-link">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.57 3.99c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.61c0-.55-.45-1-.99-1z"/>
+                                </svg>
+                                <span>{{ $ctaPhone }}</span>
+                            </a>
+                            <a href="{{ $ctaEmailUrl }}" class="mse-footer-cta-contact-link">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,12 2,6" />
+                                </svg>
+                                <span>{{ $ctaEmail }}</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Right: WhatsApp Pill & Email Pill --}}
+                <div class="mse-footer-cta-right">
+                    <a href="{{ $ctaWaUrl }}" target="_blank" rel="noopener" class="mse-footer-pill-btn mse-footer-btn-wa">
+                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                        </svg>
+                        <span>{{ $ctaWaLabel }}</span>
+                    </a>
+                    <a href="{{ $ctaEmailUrl }}" class="mse-footer-pill-btn mse-footer-btn-email">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,12 2,6" />
+                        </svg>
+                        <span>{{ $ctaEmailLabel }}</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- 3. Main Footer Body (4 Columns) --}}
+    <div class="mse-footer-body">
+        <div class="mse-footer-container">
+
+            {{-- Column 1: Brand & Bio & Socials --}}
+            <div class="mse-footer-col mse-footer-col-brand">
+                <a href="{{ route('home') }}" class="mse-footer-logo-wrap" title="{{ $companyName }}">
+                    @if(!empty($footerLogo))
+                        <img src="{{ Str::startsWith($footerLogo, ['http', 'images/', 'storage/']) ? asset($footerLogo) : asset('storage/' . $footerLogo) }}" alt="{{ $companyName }}" class="mse-footer-logo-img">
                     @else
-                        <span style="font-weight:900;color:#0F172A;font-size:1rem;">{{ $companyName }}</span>
+                        <div class="mse-footer-logo-box">
+                            <span>MSE</span>
+                        </div>
+                    @endif
+                </a>
+
+                <p class="mse-footer-bio">
+                    {{ $footerBio }}
+                </p>
+
+                <div class="mse-footer-socials">
+                    @if(!empty($socialWa))
+                        <a href="{{ $socialWa }}" class="mse-footer-soc-circle" title="WhatsApp" target="_blank" rel="noopener">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                    @endif
+                    @if(!empty($socialIg))
+                        <a href="{{ $socialIg }}" class="mse-footer-soc-circle" title="Instagram" target="_blank" rel="noopener">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    @endif
+                    @if(!empty($socialTiktok))
+                        <a href="{{ $socialTiktok }}" class="mse-footer-soc-circle" title="TikTok" target="_blank" rel="noopener">
+                            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.29 0 .58.04.85.12V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 003 15.66a6.34 6.34 0 0010.82 4.48 6.34 6.34 0 001.88-4.48V8.78a8.18 8.18 0 004.89 1.62v-3.71z"/></svg>
+                        </a>
+                    @endif
+                    @if(!empty($socialFb))
+                        <a href="{{ $socialFb }}" class="mse-footer-soc-circle" title="Facebook" target="_blank" rel="noopener">
+                            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
                     @endif
                 </div>
-                <div>
-                    <div class="cv-footer-v2-brand-name">{{ $companyName }}</div>
-                    @if($companyTagline)
-                        <div class="cv-footer-v2-brand-sub">{{ $companyTagline }}</div>
-                    @endif
-                </div>
-            </a>
 
-            <p class="cv-footer-v2-tagline">
-                {{ $ftrDesc }}
-            </p>
-
-            {{-- Dynamic Rating & Review Box --}}
-            <div class="cv-footer-rating-box">
-                <div class="cv-footer-stars">
-                    @for($i=0; $i<5; $i++)
-                        <span class="cv-footer-star-icon">
-                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/>
-                            </svg>
-                        </span>
-                    @endfor
-                </div>
-                <div class="cv-footer-rating-text">
-                    {{ $ftrRatingVal }} <span class="cv-footer-rating-subtext">&bull; {{ $ftrRatingCount }}</span>
-                </div>
-            </div>
-
-            {{-- Social Icons --}}
-            <div class="cv-footer-v2-socials">
-                <a href="javascript:void(0)" onclick="openOrderModal('Footer WA Icon')" class="cv-footer-v2-social-btn"
-                    title="WhatsApp" data-track="Footer WA Icon">
-                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                    </svg>
-                </a>
-                <a href="mailto:{{ $emailDisplay }}" class="cv-footer-v2-social-btn" title="Email">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                        <polyline points="22,6 12,12 2,6" />
-                    </svg>
-                </a>
-                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $phoneDisplay) }}" class="cv-footer-v2-social-btn" title="Telepon">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.5 12.05a19.79 19.79 0 01-3.07-8.67A2 2 0 012.41 1.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.69 6.69l1.27-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-                    </svg>
-                </a>
-            </div>
-        </div>
-
-        {{-- Produk Column --}}
-        <div>
-            <div class="cv-footer-v2-col-title">{{ $col1Title }}</div>
-            <ul class="cv-footer-v2-links">
-                @php
-                    $categories = \App\Models\ServiceCategory::take(5)->get();
-                @endphp
-                @if($categories->count())
-                    @foreach($categories as $cat)
-                        <li><a href="{{ route('products.category', $cat->slug) }}">{{ $cat->name }}</a></li>
-                    @endforeach
-                @else
-                    <li><a href="{{ route('products') }}">Semua Produk</a></li>
+                {{-- Cutout Lady Engineer Photo --}}
+                @if($showEngineer && !empty($engineerImg))
+                    <div class="mse-footer-engineer-wrap">
+                        <img src="{{ Str::startsWith($engineerImg, ['http', 'images/', 'storage/']) ? asset($engineerImg) : asset('storage/' . $engineerImg) }}" alt="Engineer" class="mse-footer-engineer-img">
+                    </div>
                 @endif
-            </ul>
+            </div>
+
+            {{-- Column 2: Useful Links --}}
+            <div class="mse-footer-col">
+                <h4 class="mse-footer-col-title">{{ $col1Title }}</h4>
+                <ul class="mse-footer-link-list">
+                    @foreach($col1Links as $lnk)
+                        <li><a href="{{ $lnk['url'] }}">- {{ $lnk['label'] }}</a></li>
+                    @endforeach
+                </ul>
+            </div>
+
+            {{-- Column 3: Quick Services --}}
+            <div class="mse-footer-col">
+                <h4 class="mse-footer-col-title">{{ $col2Title }}</h4>
+                <ul class="mse-footer-link-list">
+                    @foreach($col2Links as $lnk)
+                        <li><a href="{{ $lnk['url'] }}">- {{ $lnk['label'] }}</a></li>
+                    @endforeach
+                </ul>
+            </div>
+
+            {{-- Column 4: Contact Info --}}
+            <div class="mse-footer-col mse-footer-col-contact">
+                <h4 class="mse-footer-col-title">{{ $col3Title }}</h4>
+                
+                <div class="mse-footer-contact-row">
+                    <div class="mse-footer-contact-lbl">Address</div>
+                    <div class="mse-footer-contact-val">{{ $contactAddress }}</div>
+                </div>
+
+                <div class="mse-footer-contact-row">
+                    <div class="mse-footer-contact-lbl">Hours</div>
+                    <div class="mse-footer-contact-val">{!! nl2br(e($contactHours)) !!}</div>
+                </div>
+            </div>
+
         </div>
+    </div>
 
-        {{-- Navigasi Column --}}
-        <div>
-            <div class="cv-footer-v2-col-title">{{ $col2Title }}</div>
-            <ul class="cv-footer-v2-links">
-                <li><a href="{{ route('home') }}">Beranda</a></li>
-                <li><a href="{{ route('about') }}">Tentang Kami</a></li>
-                <li><a href="{{ route('gallery') }}">Galeri Pengerjaan</a></li>
-                <li><a href="{{ route('articles') }}">Artikel & Tips</a></li>
-                <li><a href="{{ route('contact') }}">Hubungi Kami</a></li>
-            </ul>
-        </div>
+    {{-- 4. Footer Bottom Red Bar --}}
+    <div class="mse-footer-bottom-bar">
+        <div class="mse-footer-bottom-container">
+            <div class="mse-footer-copyright">
+                {{ $footerCopyright }}
+            </div>
 
-        {{-- Kontak Column (Uses Admin Settings Fallback) --}}
-        <div>
-            <div class="cv-footer-v2-col-title">{{ $col3Title }}</div>
+            <div class="mse-footer-bottom-right-wrap">
+                <div class="mse-footer-legal-links">
+                    @foreach($bottomLinks as $bl)
+                        <a href="{{ $bl['url'] }}">{{ $bl['label'] }}</a>
+                    @endforeach
+                </div>
 
-            <div class="cv-footer-v2-contact-item">
-                <div class="cv-footer-v2-contact-icon">
-                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                        <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                {{-- Scroll to Top Button --}}
+                <button type="button" class="mse-footer-backtop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Kembali ke Atas" aria-label="Kembali ke Atas">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path d="M18 15l-6-6-6 6" />
                     </svg>
-                </div>
-                <div class="cv-footer-v2-contact-text">
-                    <span class="cv-footer-v2-contact-label">Alamat</span>
-                    <span class="cv-footer-v2-contact-value" style="font-size:0.85rem;line-height:1.4;">{{ $addressFull }}</span>
-                </div>
-            </div>
-
-            <div class="cv-footer-v2-contact-item">
-                <div class="cv-footer-v2-contact-icon">
-                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.5 12.05a19.79 19.79 0 01-3.07-8.67A2 2 0 012.41 1.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.69 6.69l1.27-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-                    </svg>
-                </div>
-                @php
-                    $cleanTel = preg_replace('/[^0-9]/', '', $phoneDisplay);
-                    if (str_starts_with($cleanTel, '0')) {
-                        $cleanTel = '62' . substr($cleanTel, 1);
-                    }
-                    $telHref = '+' . ltrim($cleanTel, '+');
-                @endphp
-                <div class="cv-footer-v2-contact-text">
-                    <span class="cv-footer-v2-contact-label">Telepon</span>
-                    <a href="tel:{{ $telHref }}">{{ $phoneDisplay }}</a>
-                </div>
-            </div>
-
-            <div class="cv-footer-v2-contact-item">
-                <div class="cv-footer-v2-contact-icon">
-                    <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                    </svg>
-                </div>
-                <div class="cv-footer-v2-contact-text">
-                    <span class="cv-footer-v2-contact-label">WhatsApp</span>
-                    <a href="javascript:void(0)" onclick="openOrderModal('Footer WA')" data-track="Footer WA">{{ $waPhoneDisplay }}</a>
-                </div>
-            </div>
-
-            <div class="cv-footer-v2-contact-item">
-                <div class="cv-footer-v2-contact-icon">
-                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                        <polyline points="22,6 12,12 2,6" />
-                    </svg>
-                </div>
-                <div class="cv-footer-v2-contact-text">
-                    <span class="cv-footer-v2-contact-label">Email</span>
-                    <a href="mailto:{{ $emailDisplay }}">{{ $emailDisplay }}</a>
-                </div>
-            </div>
-
-            <div class="cv-footer-v2-contact-item">
-                <div class="cv-footer-v2-contact-icon">
-                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="10" />
-                        <polyline points="12 6 12 12 16 14" />
-                    </svg>
-                </div>
-                <div class="cv-footer-v2-contact-text">
-                    <span class="cv-footer-v2-contact-label">Jam Operasional</span>
-                    {{ $hoursDisplay }}
-                </div>
-            </div>
-        </div>
-
-    </div>{{-- /cv-footer-v2-main --}}
-
-    <hr class="cv-footer-v2-divider">
-
-    <div class="cv-footer-v2-bottom-wrap">
-        <div class="cv-footer-v2-bottom">
-            <div class="cv-footer-v2-copy">
-                <strong>{{ $ftrCopyright }}</strong>
-            </div>
-            <div class="cv-footer-v2-dev">
-                Built by <a href="https://hvmdigital.id/jasa-pembuatan-website-jakarta-murah" target="_blank"
-                    rel="noopener">hvmdigital.id</a>
+                </button>
             </div>
         </div>
     </div>
