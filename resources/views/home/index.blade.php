@@ -2264,7 +2264,7 @@
             background:
                 {{ $settings['page_home_product_bg'] ?? '#0F172A' }}
             ;
-            padding: 5rem 0;
+            padding: 4.5rem 0 3.5rem;
             position: relative;
             overflow: hidden;
         }
@@ -2296,11 +2296,15 @@
             margin: 0 auto;
             padding: 0 1.5rem;
             display: flex;
-            align-items: flex-start;
+            align-items: flex-end;
             justify-content: space-between;
             gap: 2rem;
             margin-bottom: 2.5rem;
             flex-wrap: wrap;
+        }
+
+        .cv-catalog-header-left {
+            flex: 1 1 320px;
         }
 
         .cv-catalog-title {
@@ -2311,11 +2315,19 @@
             ;
             line-height: 1.15;
             letter-spacing: -0.02em;
-            max-width: 420px;
+            margin: 0;
+        }
+
+        .cv-catalog-header-right {
+            display: flex;
+            align-items: flex-end;
+            gap: 1.75rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
         }
 
         .cv-catalog-right-info {
-            max-width: 260px;
+            max-width: 320px;
             text-align: right;
         }
 
@@ -2325,7 +2337,7 @@
                 {{ $settings['page_home_product_desc_color'] ?? '#94A3B8' }}
             ;
             line-height: 1.6;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
         }
 
         .cv-catalog-right-info small {
@@ -2333,6 +2345,11 @@
             color:
                 {{ $settings['page_home_product_note_color'] ?? '#64748B' }}
             ;
+            display: block;
+        }
+
+        .cv-catalog-header-action {
+            flex-shrink: 0;
         }
 
         /* Horizontal scroll track */
@@ -2803,18 +2820,33 @@
             }
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 860px) {
             .cv-catalog-section {
-                padding: 3.5rem 0;
+                padding: 3.5rem 0 2.5rem;
             }
 
             .cv-catalog-header {
                 flex-direction: column;
+                align-items: flex-start;
+                gap: 1.25rem;
+                margin-bottom: 2rem;
+            }
+
+            .cv-catalog-header-right {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+                width: 100%;
+                gap: 1.25rem;
             }
 
             .cv-catalog-right-info {
                 text-align: left;
                 max-width: 100%;
+            }
+
+            .cv-catalog-header-action {
+                width: 100%;
             }
 
             .cv-catalog-scroll {
@@ -2829,13 +2861,31 @@
 
     <section class="cv-catalog-section" id="produk">
 
-        {{-- Header: Title left, description right --}}
+        {{-- Header: Title left, description and CTA button right --}}
         <div class="cv-catalog-header">
-            <h2 class="cv-catalog-title">{!! nl2br(e($settings['product_section_title'] ?? "Katalog Produk\nKami")) !!}</h2>
-            <div class="cv-catalog-right-info">
-                <p>{{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'solusi cat') ? $settings['product_section_desc'] : 'Solusi piring keramik dan tableware premium terpercaya untuk hotel, restoran, dan katering di Indonesia.' }}
-                </p>
-                <small>{{ $settings['product_section_note'] ?? 'Tersedia berbagai varian dan spesifikasi' }}</small>
+            <div class="cv-catalog-header-left">
+                <h2 class="cv-catalog-title">{!! nl2br(e($settings['product_section_title'] ?? "Katalog Produk\nKami")) !!}</h2>
+            </div>
+            <div class="cv-catalog-header-right">
+                <div class="cv-catalog-right-info">
+                    <p>{{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'solusi cat') ? $settings['product_section_desc'] : 'Solusi piring keramik dan tableware premium terpercaya untuk hotel, restoran, dan katering di Indonesia.' }}
+                    </p>
+                    <small>{{ $settings['product_section_note'] ?? 'Tersedia berbagai varian dan spesifikasi' }}</small>
+                </div>
+                @php
+                    $catalogBtnUrl = trim($settings['product_cta1_url'] ?? '');
+                    if (empty($catalogBtnUrl) || $catalogBtnUrl === '/produk' || $catalogBtnUrl === '#') {
+                        $catalogBtnUrl = route('products');
+                    }
+                @endphp
+                <div class="cv-catalog-header-action">
+                    <a href="{{ $catalogBtnUrl }}" class="cv-catalog-btn-single">
+                        {{ $settings['product_cta1_text'] ?? 'Ke Katalog Produk' }}
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </a>
+                </div>
             </div>
         </div>
 
@@ -2967,22 +3017,6 @@
                     Belum ada produk yang dipilih atau tersedia.
                 </div>
             @endif
-        </div>
-
-        {{-- Footer: Single CTA Button --}}
-        <div class="cv-catalog-footer" style="display:flex; justify-content:center; margin-top:2.5rem;">
-            @php
-                $catalogBtnUrl = trim($settings['product_cta1_url'] ?? '');
-                if (empty($catalogBtnUrl) || $catalogBtnUrl === '/produk' || $catalogBtnUrl === '#') {
-                    $catalogBtnUrl = route('products');
-                }
-            @endphp
-            <a href="{{ $catalogBtnUrl }}" class="cv-catalog-btn-single">
-                {{ $settings['product_cta1_text'] ?? 'Ke Katalog Produk' }}
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <polyline points="9 18 15 12 9 6" />
-                </svg>
-            </a>
         </div>
     </section>
 
