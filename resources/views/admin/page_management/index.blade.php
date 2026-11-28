@@ -1112,94 +1112,92 @@
             </div>
           </div>
 
-          {{-- CARD 3: Vision & Mission --}}
+          {{-- CARD 3: 5 Kartu Counter Statistik & Efek Hover (Image 1 & 3) --}}
           <div class="pm-card mb-4">
             <div class="pm-card-header">
-              <h3 class="pm-card-title">🎯 Vision & Mission</h3>
+              <h3 class="pm-card-title">📊 5 Kartu Counter Statistik (Sudut Lancip & Hover Image)</h3>
             </div>
             <div class="pm-card-body">
               <div class="pm-row">
                 <div class="pm-col">
-                  <label class="pm-label">Judul Vision</label>
-                  <input type="text" name="about_vision_title" class="pm-input"
-                    value="{{ $settings['about_vision_title'] ?? 'Our Vision' }}">
+                  <label class="pm-label">Counter 1 — Nilai</label>
+                  <input type="text" name="about_stat1_val" class="pm-input"
+                    value="{{ $settings['about_stat1_val'] ?? '44+' }}">
                 </div>
                 <div class="pm-col">
-                  <label class="pm-label">Deskripsi Vision</label>
-                  <textarea name="about_vision_desc" class="pm-input" rows="3">{{ $settings['about_vision_desc'] ?? 'Menjadi penyedia jasa maintenance transformator terbaik dan terpercaya di Indonesia.' }}</textarea>
+                  <label class="pm-label">Counter 1 — Label</label>
+                  <input type="text" name="about_stat1_label" class="pm-input"
+                    value="{{ $settings['about_stat1_label'] ?? 'Years Experience' }}">
                 </div>
               </div>
+
               <div class="pm-row">
                 <div class="pm-col">
-                  <label class="pm-label">Judul Mission</label>
-                  <input type="text" name="about_mission_title" class="pm-input"
-                    value="{{ $settings['about_mission_title'] ?? 'Our Mission' }}">
+                  <label class="pm-label">Counter 2 — Nilai</label>
+                  <input type="text" name="about_stat2_val" class="pm-input"
+                    value="{{ $settings['about_stat2_val'] ?? '459+' }}">
                 </div>
                 <div class="pm-col">
-                  <label class="pm-label">Deskripsi Mission</label>
-                  <textarea name="about_mission_desc" class="pm-input" rows="3">{{ $settings['about_mission_desc'] ?? 'Memberikan layanan perawatan trafo yang handal, tepat waktu, dan berstandar keselamatan tinggi.' }}</textarea>
+                  <label class="pm-label">Counter 2 — Label</label>
+                  <input type="text" name="about_stat2_label" class="pm-input"
+                    value="{{ $settings['about_stat2_label'] ?? 'Projects Completed' }}">
+                </div>
+              </div>
+
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Counter 3 — Nilai</label>
+                  <input type="text" name="about_stat3_val" class="pm-input"
+                    value="{{ $settings['about_stat3_val'] ?? '173+' }}">
+                </div>
+                <div class="pm-col">
+                  <label class="pm-label">Counter 3 — Label</label>
+                  <input type="text" name="about_stat3_label" class="pm-input"
+                    value="{{ $settings['about_stat3_label'] ?? 'Total Clients' }}">
+                </div>
+              </div>
+
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Counter 4 — Nilai</label>
+                  <input type="text" name="about_stat4_val" class="pm-input"
+                    value="{{ $settings['about_stat4_val'] ?? '0' }}">
+                </div>
+                <div class="pm-col">
+                  <label class="pm-label">Counter 4 — Label</label>
+                  <input type="text" name="about_stat4_label" class="pm-input"
+                    value="{{ $settings['about_stat4_label'] ?? 'Projects On Going' }}">
+                </div>
+              </div>
+
+              <div class="pm-row">
+                <div class="pm-col">
+                  <label class="pm-label">Counter 5 — Nilai</label>
+                  <input type="text" name="about_stat5_val" class="pm-input"
+                    value="{{ $settings['about_stat5_val'] ?? '258+' }}">
+                </div>
+                <div class="pm-col">
+                  <label class="pm-label">Counter 5 — Label</label>
+                  <input type="text" name="about_stat5_label" class="pm-input"
+                    value="{{ $settings['about_stat5_label'] ?? 'Total Locations' }}">
+                </div>
+              </div>
+
+              <div class="pm-row">
+                <div class="pm-col">
+                  @if(!empty($settings['about_stats_hover_bg']))
+                    <div class="mb-2">
+                      <img src="{{ asset('storage/'.$settings['about_stats_hover_bg']) }}"
+                        alt="Hover Background" style="max-height:120px;object-fit:cover;border:1px solid #ddd;border-radius:0;">
+                      <small class="d-block text-muted">Gambar latar saat hover saat ini</small>
+                    </div>
+                  @endif
+                  <label class="pm-label">Upload Gambar Background Hover Card <small class="text-muted">(tema konstruksi / industri, otomatis WebP)</small></label>
+                  <input type="file" name="about_stats_hover_bg" class="pm-input" accept="image/*">
                 </div>
               </div>
             </div>
           </div>
-
-          {{-- CARD 4: Statistik & Direktur --}}
-          <div class="pm-card mb-4">
-            <div class="pm-card-header">
-              <h3 class="pm-card-title">📊 Statistik & Managing Director</h3>
-            </div>
-            <div class="pm-card-body">
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Persentase Kepuasan <small class="text-muted">(mis. "98%")</small></label>
-                  <input type="text" name="about_stat_percent" class="pm-input"
-                    value="{{ $settings['about_stat_percent'] ?? '98%' }}">
-                </div>
-                <div class="pm-col">
-                  <label class="pm-label">Label Statistik <small class="text-muted">(mis. "Client Satisfaction")</small></label>
-                  <input type="text" name="about_stat_label" class="pm-input"
-                    value="{{ $settings['about_stat_label'] ?? 'Client Satisfaction' }}">
-                </div>
-              </div>
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Nama Direktur</label>
-                  <input type="text" name="about_director_name" class="pm-input"
-                    value="{{ $settings['about_director_name'] ?? 'Direktur Utama' }}">
-                </div>
-                <div class="pm-col">
-                  <label class="pm-label">Jabatan Direktur</label>
-                  <input type="text" name="about_director_title" class="pm-input"
-                    value="{{ $settings['about_director_title'] ?? 'Managing Director' }}">
-                </div>
-              </div>
-              <div class="pm-row">
-                <div class="pm-col">
-                  @if(!empty($settings['about_director_photo']))
-                    <div class="mb-2">
-                      <img src="{{ asset('storage/'.$settings['about_director_photo']) }}"
-                        alt="Direktur" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #ddd;">
-                      <small class="d-block text-muted">Foto saat ini</small>
-                    </div>
-                  @endif
-                  <label class="pm-label">Foto Direktur <small class="text-muted">(otomatis WebP, disarankan square)</small></label>
-                  <input type="file" name="about_director_photo" class="pm-input" accept="image/*">
-                </div>
-                <div class="pm-col">
-                  @if(!empty($settings['about_director_signature']))
-                    <div class="mb-2">
-                      <img src="{{ asset('storage/'.$settings['about_director_signature']) }}"
-                        alt="Tanda Tangan" style="height:40px;width:auto;object-fit:contain;background:#f8fafc;padding:4px;border:1px solid #ddd;">
-                      <small class="d-block text-muted">Tanda tangan saat ini</small>
-                    </div>
-                  @endif
-                  <label class="pm-label">Tanda Tangan Direktur <small class="text-muted">(PNG transparan, opsional)</small></label>
-                  <input type="file" name="about_director_signature" class="pm-input" accept="image/*">
-                </div>
-              </div>
-            </div>
-          </div>
-
           <div class="pm-form-footer">
             <button type="submit" class="pm-btn pm-btn-primary">
               <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>

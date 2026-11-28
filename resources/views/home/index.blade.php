@@ -1635,16 +1635,17 @@
         $aboutClientTagline= $settings['about_client_tagline']?? 'Dipercaya ratusan klien industri dan utilitas di seluruh Indonesia';
         $aboutFeatImage    = !empty($settings['about_featured_image']) ? asset('storage/'.$settings['about_featured_image']) : asset('images/about-featured-default.jpg');
         $aboutFloatingBadge= $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 2013';
-        $aboutVisionTitle  = $settings['about_vision_title']  ?? 'Our Vision';
-        $aboutVisionDesc   = $settings['about_vision_desc']   ?? 'Menjadi penyedia jasa maintenance transformator terbaik dan terpercaya di Indonesia.';
-        $aboutMissionTitle = $settings['about_mission_title'] ?? 'Our Mission';
-        $aboutMissionDesc  = $settings['about_mission_desc']  ?? 'Memberikan layanan perawatan trafo yang handal, tepat waktu, dan berstandar keselamatan tinggi.';
-        $aboutStatPct      = $settings['about_stat_percent']  ?? '98%';
-        $aboutStatLabel    = $settings['about_stat_label']    ?? 'Client Satisfaction';
-        $aboutDirName      = $settings['about_director_name'] ?? 'Direktur Utama';
-        $aboutDirTitle     = $settings['about_director_title']?? 'Managing Director';
-        $aboutDirPhoto     = !empty($settings['about_director_photo']) ? asset('storage/'.$settings['about_director_photo']) : null;
-        $aboutDirSig       = !empty($settings['about_director_signature']) ? asset('storage/'.$settings['about_director_signature']) : null;
+        $stat1Val   = $settings['about_stat1_val'] ?? '44+';
+        $stat1Label = $settings['about_stat1_label'] ?? 'Years Experience';
+        $stat2Val   = $settings['about_stat2_val'] ?? '459+';
+        $stat2Label = $settings['about_stat2_label'] ?? 'Projects Completed';
+        $stat3Val   = $settings['about_stat3_val'] ?? '173+';
+        $stat3Label = $settings['about_stat3_label'] ?? 'Total Clients';
+        $stat4Val   = $settings['about_stat4_val'] ?? '0';
+        $stat4Label = $settings['about_stat4_label'] ?? 'Projects On Going';
+        $stat5Val   = $settings['about_stat5_val'] ?? '258+';
+        $stat5Label = $settings['about_stat5_label'] ?? 'Total Locations';
+        $statsHoverBg = !empty($settings['about_stats_hover_bg']) ? asset('storage/'.$settings['about_stats_hover_bg']) : asset('images/stats-hover-bg-default.jpg');
         $aboutSectionBg    = $settings['page_home_about_bg'] ?? '#ffffff';
     @endphp
 
@@ -1703,54 +1704,139 @@
 
             </div>{{-- /mse-about-top --}}
 
-            {{-- ROW BAWAH: 3 Kolom --}}
-            <div class="mse-about-bottom">
+            {{-- ROW BAWAH: 5 Stats Counter Cards (Image 1 & Hover Image 3) --}}
+            <div class="mse-stats-wrapper">
+                <div class="mse-stats-grid">
 
-                {{-- Vision --}}
-                <div class="mse-about-col" data-aos="fade-up" data-aos-delay="0">
-                    <div class="mse-about-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-                        </svg>
-                    </div>
-                    <h4 class="mse-about-col-title">{{ $aboutVisionTitle }}</h4>
-                    <p class="mse-about-col-desc">{{ $aboutVisionDesc }}</p>
-                </div>
-
-                {{-- Mission --}}
-                <div class="mse-about-col" data-aos="fade-up" data-aos-delay="100">
-                    <div class="mse-about-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                        </svg>
-                    </div>
-                    <h4 class="mse-about-col-title">{{ $aboutMissionTitle }}</h4>
-                    <p class="mse-about-col-desc">{{ $aboutMissionDesc }}</p>
-                </div>
-
-                {{-- Satisfaction % --}}
-                <div class="mse-about-col mse-about-stat" data-aos="fade-up" data-aos-delay="200">
-                    <div class="mse-stat-pct">{{ $aboutStatPct }}</div>
-                    <div class="mse-stat-label">{{ $aboutStatLabel }}</div>
-                    @if($aboutDirName)
-                    <div class="mse-director-row">
-                        @if($aboutDirSig)
-                            <img src="{{ $aboutDirSig }}" alt="Signature" class="mse-director-sig">
-                        @endif
-                        @if($aboutDirPhoto)
-                            <img src="{{ $aboutDirPhoto }}" alt="{{ $aboutDirName }}" class="mse-director-photo">
-                        @else
-                            <div class="mse-director-initials">{{ strtoupper(substr($aboutDirName,0,1)) }}</div>
-                        @endif
-                        <div>
-                            <div class="mse-director-name">{{ $aboutDirName }}</div>
-                            <div class="mse-director-role">{{ $aboutDirTitle }}</div>
+                    {{-- Card 1: Years Experience --}}
+                    <div class="mse-stat-card" data-aos="fade-up" data-aos-delay="0">
+                        <div class="mse-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
+                        <div class="mse-stat-content">
+                            <div class="mse-badge-wrap">
+                                <svg class="mse-badge-svg" viewBox="0 0 80 68" width="70" height="60">
+                                    <path class="mse-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
+                                    <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
+                                </svg>
+                                <div class="mse-badge-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2"/>
+                                        <path d="M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/>
+                                        <path d="M4 22h16"/>
+                                        <path d="M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34"/>
+                                        <path d="M6 3h12v7a6 6 0 0 1-12 0V3z"/>
+                                        <polygon points="12 6.5 13.09 8.7 15.5 9.06 13.75 10.77 14.16 13.17 12 12.03 9.84 13.17 10.25 10.77 8.5 9.06 10.91 8.7 12 6.5" fill="#FFFFFF"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="mse-stat-val">{{ $stat1Val }}</div>
+                            <div class="mse-stat-title">{{ $stat1Label }}</div>
                         </div>
                     </div>
-                    @endif
-                </div>
 
-            </div>{{-- /mse-about-bottom --}}
+                    {{-- Card 2: Projects Completed --}}
+                    <div class="mse-stat-card" data-aos="fade-up" data-aos-delay="80">
+                        <div class="mse-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
+                        <div class="mse-stat-content">
+                            <div class="mse-badge-wrap">
+                                <svg class="mse-badge-svg" viewBox="0 0 80 68" width="70" height="60">
+                                    <path class="mse-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
+                                    <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
+                                </svg>
+                                <div class="mse-badge-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v4"/>
+                                        <rect x="10" y="2" width="10" height="7" rx="1"/>
+                                        <line x1="12" y1="4.5" x2="16" y2="4.5"/>
+                                        <path d="m11 14 2 2 4-4"/>
+                                        <path d="m4 17 4-4 2.5 2.5a2 2 0 0 0 2.8 0L17 12"/>
+                                        <path d="m20 17-3-3"/>
+                                        <path d="M4 21l3.5-3.5"/>
+                                        <path d="M20 21l-3.5-3.5"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="mse-stat-val">{{ $stat2Val }}</div>
+                            <div class="mse-stat-title">{{ $stat2Label }}</div>
+                        </div>
+                    </div>
+
+                    {{-- Card 3: Total Clients --}}
+                    <div class="mse-stat-card" data-aos="fade-up" data-aos-delay="160">
+                        <div class="mse-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
+                        <div class="mse-stat-content">
+                            <div class="mse-badge-wrap">
+                                <svg class="mse-badge-svg" viewBox="0 0 80 68" width="70" height="60">
+                                    <path class="mse-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
+                                    <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
+                                </svg>
+                                <div class="mse-badge-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="12 2 12.8 3.8 14.8 4.1 13.4 5.5 13.7 7.5 12 6.5 10.3 7.5 10.6 5.5 9.2 4.1 11.2 3.8 12 2" fill="#FFFFFF"/>
+                                        <polygon points="6 4 6.6 5.3 8.1 5.5 7 6.6 7.3 8 6 7.3 4.7 8 5 6.6 3.9 5.5 5.4 5.3 6 4" fill="#FFFFFF"/>
+                                        <polygon points="18 4 18.6 5.3 20.1 5.5 19 6.6 19.3 8 18 7.3 16.7 8 17 6.6 15.9 5.5 17.4 5.3 18 4" fill="#FFFFFF"/>
+                                        <circle cx="12" cy="11.5" r="2.5"/>
+                                        <path d="M7 21v-2a4 4 0 0 1 8 0v2"/>
+                                        <circle cx="4.5" cy="13.5" r="1.8"/>
+                                        <path d="M1 21v-1.5a3 3 0 0 1 4.5-2.2"/>
+                                        <circle cx="19.5" cy="13.5" r="1.8"/>
+                                        <path d="M23 21v-1.5a3 3 0 0 0-4.5-2.2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="mse-stat-val">{{ $stat3Val }}</div>
+                            <div class="mse-stat-title">{{ $stat3Label }}</div>
+                        </div>
+                    </div>
+
+                    {{-- Card 4: Projects On Going --}}
+                    <div class="mse-stat-card" data-aos="fade-up" data-aos-delay="240">
+                        <div class="mse-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
+                        <div class="mse-stat-content">
+                            <div class="mse-badge-wrap">
+                                <svg class="mse-badge-svg" viewBox="0 0 80 68" width="70" height="60">
+                                    <path class="mse-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
+                                    <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
+                                </svg>
+                                <div class="mse-badge-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 9a6 6 0 0 1 12 0"/>
+                                        <path d="M4 10h16"/>
+                                        <path d="M12 3v7"/>
+                                        <circle cx="12" cy="13" r="2.8"/>
+                                        <path d="M6 21v-2a4 4 0 0 1 8 0v2"/>
+                                        <path d="M9 19v2"/>
+                                        <path d="M15 19v2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="mse-stat-val">{{ $stat4Val }}</div>
+                            <div class="mse-stat-title">{{ $stat4Label }}</div>
+                        </div>
+                    </div>
+
+                    {{-- Card 5: Total Locations --}}
+                    <div class="mse-stat-card" data-aos="fade-up" data-aos-delay="320">
+                        <div class="mse-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
+                        <div class="mse-stat-content">
+                            <div class="mse-badge-wrap">
+                                <svg class="mse-badge-svg" viewBox="0 0 80 68" width="70" height="60">
+                                    <path class="mse-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
+                                    <path class="mse-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
+                                </svg>
+                                <div class="mse-badge-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                                        <circle cx="12" cy="9" r="3"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="mse-stat-val">{{ $stat5Val }}</div>
+                            <div class="mse-stat-title">{{ $stat5Label }}</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
 
         </div>
     </section>
@@ -1869,103 +1955,163 @@
         line-height: 1.4;
     }
 
-    /* ── BOTTOM GRID ── */
-    .mse-about-bottom {
+        /* ── STATS COUNTER 5 CARDS (Image 1 & Hover Image 3) ── */
+    .mse-stats-wrapper {
+        padding-top: 3.5rem;
+        border-top: 1px solid #E5E7EB;
+    }
+    .mse-stats-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 2rem;
-        padding-top: 2.5rem;
-        border-top: 1px solid #e2e8f0;
+        grid-template-columns: repeat(5, 1fr);
+        border: 1px solid #E5E7EB;
+        background: #FFFFFF;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
     }
-    .mse-about-col { display: flex; flex-direction: column; gap: 0.6rem; }
+    .mse-stat-card {
+        background: #FFFFFF;
+        padding: 2.25rem 1.25rem 2rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        border-right: 1px solid #E5E7EB;
+        overflow: hidden;
+        text-decoration: none;
+        cursor: default;
+        transition: all 0.35s ease;
+    }
+    .mse-stat-card:last-child {
+        border-right: none;
+    }
 
-    /* ── ICON (square industrial) ── */
-    .mse-about-icon {
-        width: 44px;
-        height: 44px;
-        background: #DC2626;
-        color: #fff;
+    /* Dark image background on hover */
+    .mse-stat-card-bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        z-index: 0;
+    }
+    .mse-stat-card-bg::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(17, 24, 39, 0.88);
+    }
+    .mse-stat-card:hover .mse-stat-card-bg {
+        opacity: 1;
+    }
+
+    /* Bottom Industrial Safety Hazard Tape */
+    .mse-stat-card::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background: repeating-linear-gradient(
+            -45deg,
+            #F97316,
+            #F97316 8px,
+            #111827 8px,
+            #111827 16px
+        );
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        z-index: 5;
+    }
+    .mse-stat-card:hover::after {
+        opacity: 1;
+    }
+
+    .mse-stat-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    /* Shield Badge with Wings */
+    .mse-badge-wrap {
+        position: relative;
+        width: 70px;
+        height: 60px;
+        margin: 0 auto 1.35rem;
         display: flex;
         align-items: center;
         justify-content: center;
-        border-radius: 0;
-        flex-shrink: 0;
     }
-    .mse-about-col-title {
-        font-size: 1rem;
-        font-weight: 700;
-        color: #0f172a;
-        margin: 0;
-        line-height: 1.3;
+    .mse-badge-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
     }
-    .mse-about-col-desc {
-        font-size: 0.88rem;
-        color: #64748b;
-        line-height: 1.6;
-        margin: 0;
+    .mse-badge-wings {
+        fill: #DC2626;
+        transition: fill 0.35s ease;
+    }
+    .mse-badge-shield {
+        fill: #111827;
+        transition: fill 0.35s ease;
+    }
+    .mse-badge-icon {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: -3px;
     }
 
-    /* ── STAT COLUMN ── */
-    .mse-stat-pct {
-        font-size: clamp(2.5rem, 5vw, 4rem);
+    /* Hover Badge Transformation (Image 3) */
+    .mse-stat-card:hover .mse-badge-wings {
+        fill: #FFFFFF;
+    }
+    .mse-stat-card:hover .mse-badge-shield {
+        fill: #DC2626;
+    }
+
+    /* Values & Labels */
+    .mse-stat-val {
+        font-family: 'Montserrat', sans-serif;
+        font-size: clamp(1.85rem, 2.4vw, 2.3rem);
         font-weight: 700;
-        color: #0f172a;
+        color: #DC2626;
         line-height: 1;
-        letter-spacing: -0.04em;
+        margin: 0 0 0.5rem;
+        letter-spacing: -0.02em;
+        transition: color 0.35s ease;
     }
-    .mse-stat-label {
-        font-size: 0.9rem;
-        color: #64748b;
-        margin-bottom: 0.5rem;
+    .mse-stat-card:hover .mse-stat-val {
+        color: #FFFFFF;
     }
-    .mse-director-row {
-        display: flex;
-        align-items: center;
-        gap: 0.65rem;
-        margin-top: 0.5rem;
+
+    .mse-stat-title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #374151;
+        margin: 0;
+        line-height: 1.35;
+        transition: color 0.35s ease;
+        white-space: nowrap;
     }
-    .mse-director-sig {
-        height: 32px;
-        width: auto;
-        object-fit: contain;
-        opacity: 0.75;
-        filter: invert(1);
-    }
-    .mse-director-photo {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 2px solid #e2e8f0;
-        flex-shrink: 0;
-    }
-    .mse-director-initials {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        background: #0f172a;
-        color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.85rem;
-        font-weight: 700;
-        flex-shrink: 0;
-    }
-    .mse-director-name {
-        font-size: 0.85rem;
-        font-weight: 700;
-        color: #0f172a;
-    }
-    .mse-director-role {
-        font-size: 0.75rem;
-        color: #64748b;
+    .mse-stat-card:hover .mse-stat-title {
+        color: #FFFFFF;
     }
 
     /* ══ RESPONSIVE ══ */
     @media (max-width: 1024px) {
         .mse-about-top { gap: 2rem; }
-        .mse-about-bottom { gap: 1.5rem; }
     }
     @media (max-width: 768px) {
         .mse-about-top {
@@ -1976,16 +2122,42 @@
         .mse-about-right { order: 2; }
         .mse-about-desc { max-width: 100%; }
         .mse-about-imgwrap { aspect-ratio: 16/9; }
-        .mse-about-bottom {
-            grid-template-columns: 1fr;
-            gap: 2rem;
+        
+        .mse-stats-wrapper {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
         }
-        .mse-about-col { flex-direction: row; gap: 1rem; align-items: flex-start; }
-        .mse-about-col-desc { font-size: 0.85rem; }
-        .mse-about-stat { flex-direction: column; align-items: flex-start; }
+        .mse-stats-grid {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #E5E7EB;
+            scrollbar-width: thin;
+            scrollbar-color: #DC2626 #F1F5F9;
+        }
+        .mse-stats-grid::-webkit-scrollbar {
+            height: 5px;
+        }
+        .mse-stats-grid::-webkit-scrollbar-thumb {
+            background: #DC2626;
+            border-radius: 4px;
+        }
+        .mse-stat-card {
+            flex: 0 0 205px;
+            min-width: 205px;
+            scroll-snap-align: start;
+            border-right: 1px solid #E5E7EB !important;
+            padding: 2rem 1rem 1.75rem;
+        }
+        .mse-stat-card:last-child {
+            border-right: none !important;
+        }
     }
     @media (max-width: 480px) {
         .mse-about-section { padding: 3.5rem 0; }
+        .mse-about-top { margin-bottom: 2rem; }
+    }
         .mse-about-top { margin-bottom: 2.5rem; }
         .mse-about-col { flex-direction: column; }
     }
