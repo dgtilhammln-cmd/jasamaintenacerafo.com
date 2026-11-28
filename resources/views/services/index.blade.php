@@ -354,28 +354,28 @@
     .sv-card {
         display: flex; flex-direction: column;
         background: var(--c-card);
-        border: 2px solid #0F172A !important;
+        border: 1.5px solid #E2E8F0 !important;
         border-radius: 0 !important;
         overflow: hidden;
         text-decoration: none !important;
         transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.25s ease;
         position: relative;
         outline: none !important;
-        box-shadow: 4px 4px 0px rgba(15, 23, 42, 0.08);
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
     .sv-card * { text-decoration: none !important; }
     .sv-card:hover, .sv-card:focus {
         border-color: #DC2626 !important;
         outline: none !important;
         transform: translateY(-6px) !important;
-        box-shadow: 6px 6px 0px rgba(220, 38, 38, 0.2) !important;
+        box-shadow: 0 12px 24px rgba(220, 38, 38, 0.15) !important;
     }
     .sv-card-img {
         width: 100%; aspect-ratio: 1 / 1 !important;
         overflow: hidden; position: relative;
         background: var(--c-surface);
         border-radius: 0 !important;
-        border-bottom: 2px solid #0F172A;
+        border-bottom: 1.5px solid #E2E8F0;
     }
     .sv-card-img img {
         width: 100%; height: 100%;

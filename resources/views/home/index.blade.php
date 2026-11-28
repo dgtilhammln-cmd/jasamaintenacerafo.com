@@ -2103,9 +2103,9 @@
 
         /* Single CTA Button - GEOMETRIC INDUSTRIAL */
         .cv-catalog-btn-single {
-            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%) !important;
-            color: #ffffff !important;
-            border: 2px solid #DC2626 !important;
+            background: {{ !empty($settings['page_home_product_btn_bg']) ? $settings['page_home_product_btn_bg'] : 'linear-gradient(135deg, #DC2626 0%, #991B1B 100%)' }} !important;
+            color: {{ !empty($settings['page_home_product_btn_text']) ? $settings['page_home_product_btn_text'] : '#ffffff' }} !important;
+            border: 2px solid {{ !empty($settings['page_home_product_btn_border']) ? $settings['page_home_product_btn_border'] : '#DC2626' }} !important;
             padding: 0.85rem 2.2rem;
             border-radius: 0 !important;
             font-size: 0.875rem;
@@ -2121,9 +2121,9 @@
         }
 
         .cv-catalog-btn-single:hover {
-            background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%) !important;
-            color: #ffffff !important;
-            border-color: #EF4444 !important;
+            background: {{ !empty($settings['page_home_product_btn_text']) ? $settings['page_home_product_btn_text'] : 'linear-gradient(135deg, #EF4444 0%, #B91C1C 100%)' }} !important;
+            color: {{ !empty($settings['page_home_product_btn_bg']) ? $settings['page_home_product_btn_bg'] : '#ffffff' }} !important;
+            border-color: {{ !empty($settings['page_home_product_btn_text']) ? $settings['page_home_product_btn_text'] : '#EF4444' }} !important;
             transform: translateY(-2px);
             box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
         }
@@ -3080,14 +3080,14 @@
 
         .cv-article-card-v2 {
             background: #ffffff;
-            border: 2px solid #0F172A;
+            border: 1.5px solid #E2E8F0;
             border-radius: 0 !important;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
             text-decoration: none !important;
-            box-shadow: 4px 4px 0px rgba(15, 23, 42, 0.08);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
         }
 
         .cv-article-card-v2 * {
@@ -3097,7 +3097,7 @@
         .cv-article-card-v2:hover {
             border-color: #DC2626 !important;
             transform: translateY(-6px);
-            box-shadow: 6px 6px 0px rgba(220, 38, 38, 0.18);
+            box-shadow: 0 12px 24px rgba(220, 38, 38, 0.15);
         }
 
         .cv-article-img-wrap {
@@ -3105,7 +3105,7 @@
             aspect-ratio: 16/10;
             overflow: hidden;
             position: relative;
-            border-bottom: 2px solid #0F172A;
+            border-bottom: 1.5px solid #E2E8F0;
         }
 
         .cv-article-img-v2 {

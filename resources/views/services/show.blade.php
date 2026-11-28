@@ -199,7 +199,7 @@
             display: grid;
             grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
             gap: 2.5rem;
-            align-items: stretch;
+            align-items: start;
             margin-bottom: 3.5rem;
         }
 
@@ -214,12 +214,12 @@
         .sh-gallery-box {
             display: flex;
             flex-direction: column;
-            height: 100%;
+            width: 100%;
         }
 
         .sh-gallery {
             margin-bottom: 0;
-            height: 100%;
+            width: 100%;
             display: flex;
             flex-direction: column;
         }
@@ -230,12 +230,11 @@
             aspect-ratio: 1 / 1 !important;
             border-radius: 0 !important;
             overflow: hidden;
-            background: #ffffff;
-            border: 2px solid #0F172A;
+            background: #F8FAFC;
+            border: 1.5px solid #E2E8F0;
             margin-bottom: .75rem;
             position: relative;
             box-sizing: border-box;
-            flex-grow: 1;
         }
 
         @media (max-width:640px) {
@@ -252,21 +251,21 @@
             }
         }
 
-        .sh-swiper-main .swiper-wrapper {
-            position: absolute;
-            inset: 0;
-            height: 100%;
-        }
-
         .sh-swiper-main .swiper-slide {
             width: 100%;
             height: 100%;
+            aspect-ratio: 1 / 1;
             overflow: hidden;
+            background: #F8FAFC;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .sh-swiper-main .swiper-slide img {
             width: 100%;
             height: 100%;
+            aspect-ratio: 1 / 1;
             object-fit: cover;
             object-position: center;
             display: block;
@@ -280,11 +279,11 @@
         .sh-swiper-main .swiper-button-prev {
             width: 38px !important;
             height: 38px !important;
-            background: #0F172A !important;
+            background: rgba(15, 23, 42, 0.75) !important;
             border-radius: 0 !important;
             color: #ffffff !important;
-            box-shadow: 2px 2px 0px rgba(0,0,0,0.25);
-            border: 1px solid #334155;
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+            border: 1px solid #E2E8F0;
             transition: all 0.2s;
         }
         .sh-swiper-main .swiper-button-next:hover,
@@ -312,10 +311,11 @@
         .sh-swiper-thumbs .swiper-slide {
             width: 72px !important;
             height: 72px !important;
+            aspect-ratio: 1 / 1;
             border-radius: 0 !important;
             overflow: hidden;
             cursor: pointer;
-            border: 2px solid #E2E8F0;
+            border: 1.5px solid #E2E8F0;
             opacity: .6;
             flex-shrink: 0;
             transition: all .2s;
@@ -324,6 +324,7 @@
         .sh-swiper-thumbs .swiper-slide img {
             width: 100%;
             height: 100%;
+            aspect-ratio: 1 / 1;
             object-fit: cover;
             display: block;
             border-radius: 0 !important;
@@ -391,17 +392,16 @@
         .sh-sidebar-box {
             display: flex;
             flex-direction: column;
-            height: 100%;
+            width: 100%;
         }
 
         .sh-sidebar-card {
             background: #ffffff;
-            border: 2px solid #0F172A;
-            border-top: 5px solid #DC2626;
+            border: 1.5px solid #E2E8F0;
+            border-top: 4px solid #DC2626;
             border-radius: 0 !important;
             padding: 2.25rem 2rem;
-            box-shadow: 6px 6px 0px rgba(15, 23, 42, 0.08);
-            height: 100%;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -1148,7 +1148,7 @@
 
         .sh-related-card {
             background: #ffffff;
-            border: 2px solid #0F172A;
+            border: 1.5px solid #E2E8F0;
             border-radius: 0 !important;
             overflow: hidden;
             text-decoration: none !important;
@@ -1156,7 +1156,7 @@
             outline: none !important;
             display: flex;
             flex-direction: column;
-            box-shadow: 4px 4px 0px rgba(15, 23, 42, 0.06);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
         }
 
         .sh-related-card:hover,
@@ -1164,7 +1164,7 @@
             border-color: #DC2626 !important;
             outline: none !important;
             transform: translateY(-4px);
-            box-shadow: 6px 6px 0px rgba(220, 38, 38, .18);
+            box-shadow: 0 8px 24px rgba(220, 38, 38, .15);
         }
 
         .sh-related-img {
@@ -1173,7 +1173,7 @@
             object-fit: cover;
             display: block;
             border-radius: 0 !important;
-            border-bottom: 2px solid #0F172A;
+            border-bottom: 1.5px solid #E2E8F0;
             image-rendering: -webkit-optimize-contrast;
             image-rendering: crisp-edges;
         }
@@ -1689,7 +1689,7 @@
                 <div style="margin-top:3rem;">
                     <h2 style="font-size:1.5rem; font-weight:800; color:var(--text); margin-bottom:1.25rem; letter-spacing:-0.02em;">Spesifikasi Teknis Lengkap</h2>
                     <div style="overflow-x:auto; -webkit-overflow-scrolling: touch;">
-                        <table style="width:100%; border-collapse:collapse; text-align:left; font-size:.9rem; color:var(--muted); border:2px solid #0F172A;">
+                        <table style="width:100%; border-collapse:collapse; text-align:left; font-size:.9rem; color:var(--muted); border:1.5px solid #E2E8F0;">
                             <tbody>
                                 @foreach($service->specifications as $spec)
                                     <tr style="border-bottom:1px solid #E2E8F0;">
@@ -1720,7 +1720,7 @@
                     </div>
                     <div class="sh-faq-list" itemscope itemtype="https://schema.org/FAQPage">
                         @foreach($faqs as $idx => $f)
-                            <div class="sh-faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="border-radius:0 !important; border:1.5px solid #0F172A; margin-bottom:.75rem;">
+                            <div class="sh-faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="border-radius:0 !important; border:1.5px solid #E2E8F0; margin-bottom:.75rem;">
                                 <div class="sh-faq-q" onclick="shToggleFaq(this.parentElement)" aria-expanded="false" role="button" style="border-radius:0 !important;">
                                     <span class="sh-faq-q-text" itemprop="name" style="font-weight:700; color:#0F172A;">{{ $f['q'] ?? '' }}</span>
                                     <div class="sh-faq-chevron" aria-hidden="true">
