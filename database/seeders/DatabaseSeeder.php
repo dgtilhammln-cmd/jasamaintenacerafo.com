@@ -20,13 +20,9 @@ class DatabaseSeeder extends Seeder
         // ── Call Other Seeders ──────────────────────────────────────
         $this->call([
             AdminUserSeeder::class,
-            ProductSlugSeeder::class,
-            CategorySeeder::class,
             HeroSlideSeeder::class,
             SeoSeeder::class,
-            CapGunungProductSeeder::class,
-            KaibonProductSeeder::class,
-            ToyokiProductSeeder::class,
+            TrafoProductSeeder::class,
         ]);
 
         // ── Admin user ──────────────────────────────────────────────
