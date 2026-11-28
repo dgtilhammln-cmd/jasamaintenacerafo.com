@@ -355,7 +355,7 @@
         display: flex; flex-direction: column;
         background: var(--c-card);
         border: 1px solid var(--c-border);
-        border-radius: var(--radius-lg);
+        border-radius: 0 !important;
         overflow: hidden;
         text-decoration: none !important;
         transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
@@ -370,13 +370,17 @@
         box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12), 0 8px 20px rgba(15, 23, 42, 0.06) !important;
     }
     .sv-card-img {
-        width: 100%; aspect-ratio: 16/10;
+        width: 100%; aspect-ratio: 1 / 1 !important;
         overflow: hidden; position: relative;
         background: var(--c-surface);
+        border-radius: 0 !important;
     }
     .sv-card-img img {
         width: 100%; height: 100%;
         object-fit: cover;
+        border-radius: 0 !important;
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
         transition: transform 0.55s var(--ease);
     }
     .sv-card:hover .sv-card-img img { transform: scale(1.07); }
@@ -676,7 +680,7 @@
         }
         .sv-section { padding: 1.5rem 0.75rem 4rem; }
         .sv-hero-premium { padding: 7rem 1rem 3.5rem; }
-        .sv-card { border-radius: 14px; }
+        .sv-card { border-radius: 0 !important; }
         .sv-card-body { padding: 0.875rem; }
         .sv-card-name { font-size: 0.875rem; margin-bottom: 0.25rem; line-height: 1.3; }
         .sv-card-desc {

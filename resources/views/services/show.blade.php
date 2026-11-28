@@ -202,14 +202,14 @@
         .sh-swiper-main {
             width: 100%;
             max-width: 100%;
-            border-radius: 16px;
+            border-radius: 0 !important;
             overflow: hidden;
             background: var(--surface);
             border: 1px solid var(--border);
             margin-bottom: .75rem;
-            /* Force 4:3 to align with sidebar height */
+            /* Force 1:1 square ratio */
             position: relative;
-            padding-bottom: 75%;
+            padding-bottom: 100%;
             height: 0;
         }
 
@@ -223,12 +223,14 @@
             .sh-swiper-main {
                 width: 100%;
                 max-width: 100%;
-                border-radius: 12px;
+                border-radius: 0 !important;
+                padding-bottom: 100%;
             }
 
             .sh-swiper-thumbs .swiper-slide {
                 width: 64px !important;
-                height: 52px;
+                height: 64px !important;
+                border-radius: 0 !important;
             }
         }
 
@@ -250,6 +252,9 @@
             object-fit: cover;
             object-position: center;
             display: block;
+            border-radius: 0 !important;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
         }
 
         /* Nav arrows */
@@ -258,7 +263,7 @@
             width: 38px !important;
             height: 38px !important;
             background: rgba(255, 255, 255, .95);
-            border-radius: 50%;
+            border-radius: 0 !important;
             box-shadow: 0 2px 10px rgba(15, 23, 42, .12);
             color: var(--accent) !important;
         }
@@ -280,8 +285,8 @@
 
         .sh-swiper-thumbs .swiper-slide {
             width: 80px !important;
-            height: 64px;
-            border-radius: 8px;
+            height: 80px !important;
+            border-radius: 0 !important;
             overflow: hidden;
             cursor: pointer;
             border: 2px solid transparent;
@@ -295,6 +300,9 @@
             height: 100%;
             object-fit: cover;
             display: block;
+            border-radius: 0 !important;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
         }
 
         .sh-swiper-thumbs .swiper-slide-thumb-active {
@@ -1095,7 +1103,7 @@
         .sh-related-card {
             background: var(--bg);
             border: 1.5px solid var(--border);
-            border-radius: 16px;
+            border-radius: 0 !important;
             overflow: hidden;
             text-decoration: none !important;
             transition: all .35s var(--ease);
@@ -1112,9 +1120,12 @@
 
         .sh-related-img {
             width: 100%;
-            aspect-ratio: 4/3;
+            aspect-ratio: 1 / 1 !important;
             object-fit: cover;
             display: block;
+            border-radius: 0 !important;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
         }
 
         .sh-related-body {

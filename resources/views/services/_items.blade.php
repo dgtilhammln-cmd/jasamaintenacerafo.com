@@ -8,7 +8,7 @@
             <img src="{{ $service->image_url }}"
                  alt="{{ $service->alt_text }}"
                  loading="lazy"
-                 style="width:100%;height:100%;object-fit:cover;">
+                 style="width:100%;height:100%;object-fit:cover;border-radius:0;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;">
 
             @if(($service->rating && $service->rating > 0) || !empty($service->sold_count) || ($service->price && $service->price > 0))
                 <div class="sv-card-badge-top">
