@@ -130,6 +130,85 @@
       font-family: 'Montserrat', sans-serif;
     }
 
+    /* ── Section Visibility Toggle ── */
+    .pm-section-toggle-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: linear-gradient(90deg,#EFF6FF 0%,#F0FDF4 100%);
+      border: 1.5px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .pm-section-toggle-bar.is-hidden {
+      background: linear-gradient(90deg,#FEF2F2 0%,#FFF7ED 100%);
+      border-color: #FECACA;
+    }
+    .pm-toggle-label {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: #0F172A;
+      flex: 1;
+    }
+    .pm-toggle-label span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #64748B;
+      margin-top: 2px;
+    }
+    .pm-toggle-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .pm-toggle-switch input[type=checkbox] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .pm-toggle-track {
+      width: 48px;
+      height: 26px;
+      background: #CBD5E1;
+      border-radius: 999px;
+      transition: background 0.25s;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .pm-toggle-switch input:checked ~ .pm-toggle-track {
+      background: #22C55E;
+    }
+    .pm-toggle-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      transition: transform 0.25s cubic-bezier(.4,0,.2,1);
+    }
+    .pm-toggle-switch input:checked ~ .pm-toggle-track .pm-toggle-thumb {
+      transform: translateX(22px);
+    }
+    .pm-toggle-status {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      min-width: 72px;
+      text-align: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    .pm-toggle-status.on  { background:#DCFCE7; color:#15803D; }
+    .pm-toggle-status.off { background:#FEE2E2; color:#DC2626; }
+
     .pm-sub-tab-btn.active {
       background: #3B82F6;
       color: #ffffff;
@@ -574,6 +653,22 @@
       <div id="sub-sect-hero" class="sub-tab-content"
         style="{{ ($activeTab ?? 'sect-hero') === 'sect-hero' ? '' : 'display:none;' }}">
 
+        {{-- ═ SECTION VISIBILITY TOGGLE ═ --}}
+        @php $heroShow = ($settings['section_show_hero'] ?? '1') === '1'; @endphp
+        <div class="pm-section-toggle-bar {{ $heroShow ? '' : 'is-hidden' }}" id="toggle-bar-hero">
+          <div class="pm-toggle-label">
+            Tampilkan Section Hero di Halaman Utama
+            <span>Jika dimatikan, section Hero tidak akan muncul di website.</span>
+          </div>
+          <label class="pm-toggle-switch">
+            <input type="hidden" name="section_show_hero" value="0">
+            <input type="checkbox" name="section_show_hero" value="1" {{ $heroShow ? 'checked' : '' }}
+              onchange="updateToggleBar('toggle-bar-hero','status-hero',this.checked)">
+            <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
+          </label>
+          <span class="pm-toggle-status {{ $heroShow ? 'on' : 'off' }}" id="status-hero">{{ $heroShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+        </div>
+
         {{-- Color & Styling Settings --}}
         <div class="pm-card">
           <div class="pm-card-header">
@@ -900,6 +995,22 @@
       <div id="sub-sect-client" class="sub-tab-content"
         style="{{ ($activeTab ?? '') === 'sect-client' ? '' : 'display:none;' }}">
 
+        {{-- ═ SECTION VISIBILITY TOGGLE ═ --}}
+        @php $clientShow = ($settings['section_show_client'] ?? '1') === '1'; @endphp
+        <div class="pm-section-toggle-bar {{ $clientShow ? '' : 'is-hidden' }}" id="toggle-bar-client">
+          <div class="pm-toggle-label">
+            Tampilkan Section Client Marquee di Halaman Utama
+            <span>Jika dimatikan, logo dan marquee klien tidak muncul di website.</span>
+          </div>
+          <label class="pm-toggle-switch">
+            <input type="hidden" name="section_show_client" value="0">
+            <input type="checkbox" name="section_show_client" value="1" {{ $clientShow ? 'checked' : '' }}
+              onchange="updateToggleBar('toggle-bar-client','status-client',this.checked)">
+            <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
+          </label>
+          <span class="pm-toggle-status {{ $clientShow ? 'on' : 'off' }}" id="status-client">{{ $clientShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+        </div>
+
         {{-- Section General Options --}}
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
@@ -1027,6 +1138,22 @@
       <div id="sub-sect-about" class="sub-tab-content">
         <input type="hidden" name="section" value="about">
 
+        {{-- ═ SECTION VISIBILITY TOGGLE ═ --}}
+        @php $aboutShow = ($settings['section_show_about'] ?? '1') === '1'; @endphp
+        <div class="pm-section-toggle-bar {{ $aboutShow ? '' : 'is-hidden' }}" id="toggle-bar-about">
+          <div class="pm-toggle-label">
+            Tampilkan Section About Us di Halaman Utama
+            <span>Jika dimatikan, section Who We Are/About tidak akan muncul di website.</span>
+          </div>
+          <label class="pm-toggle-switch">
+            <input type="hidden" name="section_show_about" value="0">
+            <input type="checkbox" name="section_show_about" value="1" {{ $aboutShow ? 'checked' : '' }}
+              onchange="updateToggleBar('toggle-bar-about','status-about',this.checked)">
+            <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
+          </label>
+          <span class="pm-toggle-status {{ $aboutShow ? 'on' : 'off' }}" id="status-about">{{ $aboutShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+        </div>
+
           {{-- CARD 1: Teks Utama --}}
           <div class="pm-card mb-4">
             <div class="pm-card-header">
@@ -1082,28 +1209,68 @@
             </div>
           </div>
 
-          {{-- CARD 2: Gambar Featured --}}
+          {{-- CARD 2: 4 Avatar / Logo Klien (Lingkaran Di Bawah Deskripsi) --}}
           <div class="pm-card mb-4">
-            <div class="pm-card-header">
-              <h3 class="pm-card-title">🖼️ Gambar Featured (Kolom Kanan)</h3>
+            <div class="pm-card-header" style="justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:0.75rem;">
+                <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <div>
+                  <h3 class="pm-card-title">👥 Upload Foto Avatar Klien (4 Lingkaran di Bawah Deskripsi)</h3>
+                  <div class="pm-help">Upload foto klien / profesional / logo untuk 4 lingkaran kecil di bawah teks deskripsi About.</div>
+                </div>
+              </div>
             </div>
             <div class="pm-card-body">
-              @if(!empty($settings['about_featured_image']))
-                <div class="mb-3">
-                  <img src="{{ asset('storage/'.$settings['about_featured_image']) }}"
-                    alt="Featured" style="max-height:160px; border-radius:0; border:1px solid #ddd; display:block; object-fit:cover;">
-                  <small class="text-muted">Gambar saat ini</small>
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem;">
+                @for($i = 1; $i <= 4; $i++)
+                  @php $avKey = 'about_client_avatar_' . $i; @endphp
+                  <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
+                    <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Avatar Klien #{{ $i }}</div>
+                    <div style="width:72px; height:72px; border-radius:50%; border:2px solid #3B82F6; margin:0 auto 0.75rem; overflow:hidden; background:#E2E8F0; display:flex; align-items:center; justify-content:center;">
+                      @if(!empty($settings[$avKey]))
+                        <img src="{{ Str::startsWith($settings[$avKey], ['http', 'images/', 'storage/']) ? asset($settings[$avKey]) : asset('storage/' . $settings[$avKey]) }}" alt="Avatar {{ $i }}" style="width:100%; height:100%; object-fit:cover;">
+                      @else
+                        <span style="font-weight:800; font-size:1.25rem; color:#64748B;">{{ $i }}</span>
+                      @endif
+                    </div>
+                    <label class="pm-label" style="font-size:0.75rem;">Ganti Foto (1:1 Bulat)</label>
+                    <input type="file" name="{{ $avKey }}" class="pm-input" accept="image/*" style="font-size:0.75rem; padding:0.4rem;">
+                  </div>
+                @endfor
+              </div>
+            </div>
+          </div>
+
+          {{-- CARD 3: Gambar Featured --}}
+          <div class="pm-card mb-4">
+            <div class="pm-card-header">
+              <h3 class="pm-card-title">🖼️ Gambar Featured Utama (Kolom Kanan)</h3>
+            </div>
+            <div class="pm-card-body">
+              <div style="display:grid; grid-template-columns: 240px 1fr; gap:1.5rem; align-items:flex-start;">
+                <div>
+                  <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-bottom:0.5rem;">Preview Gambar Saat Ini:</div>
+                  @php
+                    $featImg = !empty($settings['about_featured_image']) ? asset('storage/'.$settings['about_featured_image']) : asset('images/about-featured-default.jpg');
+                  @endphp
+                  <img src="{{ $featImg }}" alt="Featured" style="width:100%; max-height:180px; object-fit:cover; border:2px solid #E2E8F0; border-radius:8px;">
                 </div>
-              @endif
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Upload Foto Featured <small class="text-muted">(otomatis WebP, disarankan rasio 4:3)</small></label>
-                  <input type="file" name="about_featured_image" class="pm-input" accept="image/*">
-                </div>
-                <div class="pm-col">
-                  <label class="pm-label">Teks Floating Badge <small class="text-muted">(pojok kanan bawah gambar, latar merah)</small></label>
-                  <input type="text" name="about_floating_badge_text" class="pm-input"
-                    value="{{ $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 2013' }}">
+                <div>
+                  <div class="pm-row">
+                    <div class="pm-col">
+                      <label class="pm-label">Upload & Ganti Foto Featured <small class="text-muted">(disarankan 4:3 landscape, otomatis dikonversi WebP)</small></label>
+                      <input type="file" name="about_featured_image" class="pm-input" accept="image/*">
+                    </div>
+                  </div>
+                  <div class="pm-row" style="margin-top:0.75rem;">
+                    <div class="pm-col">
+                      <label class="pm-label">Teks Floating Badge <small class="text-muted">(badge merah di pojok kanan bawah gambar)</small></label>
+                      <input type="text" name="about_floating_badge_text" class="pm-input"
+                        value="{{ $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 2013' }}">
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1205,6 +1372,23 @@
 
       <div id="sub-sect-product" class="sub-tab-content"
         style="{{ ($activeTab ?? '') === 'sect-product' ? '' : 'display:none;' }}">
+
+        {{-- ═ SECTION VISIBILITY TOGGLE ═ --}}
+        @php $productShow = ($settings['section_show_product'] ?? '1') === '1'; @endphp
+        <div class="pm-section-toggle-bar {{ $productShow ? '' : 'is-hidden' }}" id="toggle-bar-product">
+          <div class="pm-toggle-label">
+            Tampilkan Section Katalog Produk di Halaman Utama
+            <span>Jika dimatikan, section produk tidak akan muncul di website.</span>
+          </div>
+          <label class="pm-toggle-switch">
+            <input type="hidden" name="section_show_product" value="0">
+            <input type="checkbox" name="section_show_product" value="1" {{ $productShow ? 'checked' : '' }}
+              onchange="updateToggleBar('toggle-bar-product','status-product',this.checked)">
+            <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
+          </label>
+          <span class="pm-toggle-status {{ $productShow ? 'on' : 'off' }}" id="status-product">{{ $productShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+        </div>
+
         <div class="pm-card">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
@@ -1359,6 +1543,23 @@
       {{-- SUB TAB: SECT GALLERY --}}
       <div id="sub-sect-gallery" class="sub-tab-content"
         style="{{ ($activeTab ?? '') === 'sect-gallery' ? '' : 'display:none;' }}">
+
+        {{-- ═ SECTION VISIBILITY TOGGLE ═ --}}
+        @php $galleryShow = ($settings['section_show_gallery'] ?? '1') === '1'; @endphp
+        <div class="pm-section-toggle-bar {{ $galleryShow ? '' : 'is-hidden' }}" id="toggle-bar-gallery">
+          <div class="pm-toggle-label">
+            Tampilkan Section Galeri di Halaman Utama
+            <span>Jika dimatikan, section galeri foto tidak akan muncul di halaman utama.</span>
+          </div>
+          <label class="pm-toggle-switch">
+            <input type="hidden" name="section_show_gallery" value="0">
+            <input type="checkbox" name="section_show_gallery" value="1" {{ $galleryShow ? 'checked' : '' }}
+              onchange="updateToggleBar('toggle-bar-gallery','status-gallery',this.checked)">
+            <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
+          </label>
+          <span class="pm-toggle-status {{ $galleryShow ? 'on' : 'off' }}" id="status-gallery">{{ $galleryShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+        </div>
+
         <div class="pm-card">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
@@ -1458,6 +1659,22 @@
       {{-- SUB TAB 4: SECT VALUE --}}
       <div id="sub-sect-value" class="sub-tab-content"
         style="{{ ($activeTab ?? '') === 'sect-value' ? '' : 'display:none;' }}">
+
+        {{-- ═ SECTION VISIBILITY TOGGLE ═ --}}
+        @php $valueShow = ($settings['section_show_value'] ?? '1') === '1'; @endphp
+        <div class="pm-section-toggle-bar {{ $valueShow ? '' : 'is-hidden' }}" id="toggle-bar-value">
+          <div class="pm-toggle-label">
+            Tampilkan Section Value & Keunggulan di Halaman Utama
+            <span>Jika dimatikan, section nilai unggulan tidak akan muncul di website.</span>
+          </div>
+          <label class="pm-toggle-switch">
+            <input type="hidden" name="section_show_value" value="0">
+            <input type="checkbox" name="section_show_value" value="1" {{ $valueShow ? 'checked' : '' }}
+              onchange="updateToggleBar('toggle-bar-value','status-value',this.checked)">
+            <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
+          </label>
+          <span class="pm-toggle-status {{ $valueShow ? 'on' : 'off' }}" id="status-value">{{ $valueShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+        </div>
         <div class="pm-card">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
@@ -1673,6 +1890,22 @@
       {{-- SUB TAB 5: SECT APLIKASI --}}
       <div id="sub-sect-aplikasi" class="sub-tab-content"
         style="{{ ($activeTab ?? '') === 'sect-aplikasi' ? '' : 'display:none;' }}">
+
+        {{-- ═ SECTION VISIBILITY TOGGLE ═ --}}
+        @php $aplikasiShow = ($settings['section_show_aplikasi'] ?? '1') === '1'; @endphp
+        <div class="pm-section-toggle-bar {{ $aplikasiShow ? '' : 'is-hidden' }}" id="toggle-bar-aplikasi">
+          <div class="pm-toggle-label">
+            Tampilkan Section Aplikasi & Use Case di Halaman Utama
+            <span>Jika dimatikan, section aplikasi tidak akan muncul di website.</span>
+          </div>
+          <label class="pm-toggle-switch">
+            <input type="hidden" name="section_show_aplikasi" value="0">
+            <input type="checkbox" name="section_show_aplikasi" value="1" {{ $aplikasiShow ? 'checked' : '' }}
+              onchange="updateToggleBar('toggle-bar-aplikasi','status-aplikasi',this.checked)">
+            <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
+          </label>
+          <span class="pm-toggle-status {{ $aplikasiShow ? 'on' : 'off' }}" id="status-aplikasi">{{ $aplikasiShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+        </div>
         <div class="pm-card">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
@@ -1799,6 +2032,22 @@
       {{-- SUB TAB 6: SECT KOTA (COVERAGE & JANGKAUAN) --}}
       <div id="sub-sect-kota" class="sub-tab-content"
         style="{{ ($activeTab ?? '') === 'sect-kota' ? '' : 'display:none;' }}">
+
+        {{-- ═ SECTION VISIBILITY TOGGLE ═ --}}
+        @php $kotaShow = ($settings['section_show_kota'] ?? '1') === '1'; @endphp
+        <div class="pm-section-toggle-bar {{ $kotaShow ? '' : 'is-hidden' }}" id="toggle-bar-kota">
+          <div class="pm-toggle-label">
+            Tampilkan Section Coverage Kota di Halaman Utama
+            <span>Jika dimatikan, section jangkauan/peta kota tidak akan muncul di website.</span>
+          </div>
+          <label class="pm-toggle-switch">
+            <input type="hidden" name="section_show_kota" value="0">
+            <input type="checkbox" name="section_show_kota" value="1" {{ $kotaShow ? 'checked' : '' }}
+              onchange="updateToggleBar('toggle-bar-kota','status-kota',this.checked)">
+            <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
+          </label>
+          <span class="pm-toggle-status {{ $kotaShow ? 'on' : 'off' }}" id="status-kota">{{ $kotaShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+        </div>
 
         {{-- CARD 1: Tampilan & Skema Warna Section --}}
         <div class="pm-card" style="margin-bottom:1.5rem;">
@@ -2076,6 +2325,22 @@
       {{-- SUB TAB 7: SECT FOOTER (ROMBAK TOTAL 100% INDUSTRIAL GEOMETRIC) --}}
       <div id="sub-sect-footer" class="sub-tab-content"
         style="{{ ($activeTab ?? '') === 'sect-footer' ? '' : 'display:none;' }}">
+
+        {{-- ═ SECTION VISIBILITY TOGGLE (CTA FOOTER BANNER) ═ --}}
+        @php $footerCtaShow = ($settings['section_show_footer_cta'] ?? '1') === '1'; @endphp
+        <div class="pm-section-toggle-bar {{ $footerCtaShow ? '' : 'is-hidden' }}" id="toggle-bar-footer-cta">
+          <div class="pm-toggle-label">
+            Tampilkan Banner CTA Merah di Footer (Hubungi Kami)
+            <span>Jika dimatikan, banner merah "Hubungi Kami" tidak muncul di atas footer.</span>
+          </div>
+          <label class="pm-toggle-switch">
+            <input type="hidden" name="section_show_footer_cta" value="0">
+            <input type="checkbox" name="section_show_footer_cta" value="1" {{ $footerCtaShow ? 'checked' : '' }}
+              onchange="updateToggleBar('toggle-bar-footer-cta','status-footer-cta',this.checked)">
+            <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
+          </label>
+          <span class="pm-toggle-status {{ $footerCtaShow ? 'on' : 'off' }}" id="status-footer-cta">{{ $footerCtaShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+        </div>
 
         {{-- CARD 1: Google Maps Embed --}}
         <div class="pm-card" style="margin-bottom:1.5rem;">
@@ -2711,13 +2976,29 @@
 
     {{-- ABOUT PAGE CONTAINER --}}
     <div id="page-about" style="{{ $isAboutTab ? 'display:block;' : 'display:none;' }}">
-      <div class="pm-card">
+      {{-- Banner Quick Switch --}}
+      <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:14px; padding:1rem 1.25rem; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
+          <svg width="24" height="24" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div style="font-size:0.875rem; color:#1E3A8A; font-weight:600;">
+            Pengaturan Section About di Halaman Depan & Halaman /about sudah terintegrasi di sini.
+          </div>
+        </div>
+        <button type="button" onclick="switchMainTab('homepage'); switchSubTab('sect-about');" style="background:#2563EB; color:#fff; border:none; padding:0.5rem 1rem; border-radius:8px; font-weight:700; font-size:0.8rem; cursor:pointer;">
+          Buka Tab Homepage About &rarr;
+        </button>
+      </div>
+
+      {{-- CARD: Hero Header Halaman About --}}
+      <div class="pm-card" style="margin-bottom:1.5rem;">
         <div class="pm-card-header">
           <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
             <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <div>
-            <div class="pm-card-title">Halaman About Us (Tentang Kami)</div>
+            <div class="pm-card-title">Halaman About Us (Tentang Kami) - Hero Header</div>
             <div class="pm-help">Kustomisasi judul, badge label, dan deskripsi hero section pada halaman /about.</div>
           </div>
         </div>
@@ -2731,12 +3012,77 @@
           <div>
             <label class="pm-label">Judul Utama Hero (Gunakan Enter untuk Baris Baru)</label>
             <textarea name="page_about_hero_title" class="pm-input" rows="2"
-              placeholder="Judul halaman about">{{ $settings['page_about_hero_title'] ?? "Mitra Solusi Tableware & Piring Keramik Terpercaya" }}</textarea>
+              placeholder="Judul halaman about">{{ $settings['page_about_hero_title'] ?? "Mitra Solusi Maintenance Trafo & Kelistrikan Terpercaya" }}</textarea>
           </div>
           <div>
             <label class="pm-label">Deskripsi / Subtitle Hero</label>
             <textarea name="page_about_hero_desc" class="pm-input" rows="3"
-              placeholder="Deskripsi halaman about">{{ $settings['page_about_hero_desc'] ?? 'UD. Sukses Makmur (Pusat Piring Keramik) hadir untuk menjawab kebutuhan produk berkualitas di seluruh wilayah Indonesia dengan standar terbaik.' }}</textarea>
+              placeholder="Deskripsi halaman about">{{ $settings['page_about_hero_desc'] ?? 'PT Mardika Sarana Engineering hadir untuk menjawab kebutuhan perawatan transformator berkualitas di seluruh wilayah Indonesia dengan standar keselamatan tinggi.' }}</textarea>
+          </div>
+        </div>
+      </div>
+
+      {{-- CARD: Upload 4 Foto Avatar Klien --}}
+      <div class="pm-card" style="margin-bottom:1.5rem;">
+        <div class="pm-card-header">
+          <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <div>
+            <h3 class="pm-card-title">👥 Upload Foto Avatar Klien (4 Lingkaran di Bawah Deskripsi)</h3>
+            <div class="pm-help">Upload foto profil klien / profesional / logo instansi untuk 4 lingkaran kecil di section About.</div>
+          </div>
+        </div>
+        <div class="pm-card-body">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem;">
+            @for($i = 1; $i <= 4; $i++)
+              @php $avKey = 'about_client_avatar_' . $i; @endphp
+              <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
+                <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Avatar Klien #{{ $i }}</div>
+                <div style="width:72px; height:72px; border-radius:50%; border:2px solid #3B82F6; margin:0 auto 0.75rem; overflow:hidden; background:#E2E8F0; display:flex; align-items:center; justify-content:center;">
+                  @if(!empty($settings[$avKey]))
+                    <img src="{{ Str::startsWith($settings[$avKey], ['http', 'images/', 'storage/']) ? asset($settings[$avKey]) : asset('storage/' . $settings[$avKey]) }}" alt="Avatar {{ $i }}" style="width:100%; height:100%; object-fit:cover;">
+                  @else
+                    <span style="font-weight:800; font-size:1.25rem; color:#64748B;">{{ $i }}</span>
+                  @endif
+                </div>
+                <label class="pm-label" style="font-size:0.75rem;">Ganti Foto (1:1 Bulat)</label>
+                <input type="file" name="{{ $avKey }}" class="pm-input" accept="image/*" style="font-size:0.75rem; padding:0.4rem;">
+              </div>
+            @endfor
+          </div>
+        </div>
+      </div>
+
+      {{-- CARD: Gambar Featured Utama Kolom Kanan --}}
+      <div class="pm-card" style="margin-bottom:1.5rem;">
+        <div class="pm-card-header">
+          <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <div>
+            <h3 class="pm-card-title">🖼️ Gambar Featured Utama (Kolom Kanan)</h3>
+            <div class="pm-help">Foto besar di sisi kanan section About Us.</div>
+          </div>
+        </div>
+        <div class="pm-card-body">
+          <div style="display:grid; grid-template-columns: 240px 1fr; gap:1.5rem; align-items:flex-start;">
+            <div>
+              <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-bottom:0.5rem;">Preview Gambar Saat Ini:</div>
+              @php
+                $featImg2 = !empty($settings['about_featured_image']) ? asset('storage/'.$settings['about_featured_image']) : asset('images/about-featured-default.jpg');
+              @endphp
+              <img src="{{ $featImg2 }}" alt="Featured" style="width:100%; max-height:180px; object-fit:cover; border:2px solid #E2E8F0; border-radius:8px;">
+            </div>
+            <div>
+              <label class="pm-label">Upload & Ganti Foto Featured <small class="text-muted">(disarankan 4:3 landscape, otomatis dikonversi WebP)</small></label>
+              <input type="file" name="about_featured_image" class="pm-input" accept="image/*">
+              <div style="margin-top:0.75rem;">
+                <label class="pm-label">Teks Floating Badge <small class="text-muted">(badge merah pojok kanan bawah)</small></label>
+                <input type="text" name="about_floating_badge_text" class="pm-input"
+                  value="{{ $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 2013' }}">
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -3190,6 +3536,23 @@
       });
 
       document.getElementById('active_tab_input').value = 'sect-' + tabKey;
+    }
+
+    function updateToggleBar(barId, statusId, isChecked) {
+      const bar = document.getElementById(barId);
+      const status = document.getElementById(statusId);
+      if (!bar || !status) return;
+      if (isChecked) {
+        bar.classList.remove('is-hidden');
+        status.classList.remove('off');
+        status.classList.add('on');
+        status.textContent = 'TAMPIL';
+      } else {
+        bar.classList.add('is-hidden');
+        status.classList.remove('on');
+        status.classList.add('off');
+        status.textContent = 'HIDDEN';
+      }
     }
 
     let headerMenuIndex = {{ isset($headerMenus) ? count($headerMenus) : 10 }};

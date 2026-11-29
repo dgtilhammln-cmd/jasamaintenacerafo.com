@@ -636,6 +636,7 @@
     </div>
 
     {{-- 2. Transition Bridge & Red Industrial Floating CTA Banner (Identik 100% Image 2) --}}
+    @if(($s['section_show_footer_cta'] ?? '1') === '1')
     <div class="mse-footer-transition-wrap">
         {{-- The Black Angled Shape Wings behind/below the banner --}}
         <div class="mse-footer-angled-backdrop"></div>
@@ -657,21 +658,7 @@
                                 {{ $ctaTitle }}
                             @endif
                         </h3>
-                        <div class="mse-footer-cta-contacts">
-                            <a href="tel:{{ $cleanCtaPhone }}" class="mse-footer-cta-contact-link">
-                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.57 3.99c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.61c0-.55-.45-1-.99-1z"/>
-                                </svg>
-                                <span>{{ $ctaPhone }}</span>
-                            </a>
-                            <a href="{{ $ctaEmailUrl }}" class="mse-footer-cta-contact-link">
-                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                    <polyline points="22,6 12,12 2,6" />
-                                </svg>
-                                <span>{{ $ctaEmail }}</span>
-                            </a>
-                        </div>
+
                     </div>
                 </div>
 
@@ -694,6 +681,7 @@
             </div>
         </div>
     </div>
+    @endif
 
     {{-- 3. Main Footer Body (4 Columns) --}}
     <div class="mse-footer-body">
@@ -738,12 +726,7 @@
                     @endif
                 </div>
 
-                {{-- Cutout Lady Engineer Photo --}}
-                @if($showEngineer && !empty($engineerImg))
-                    <div class="mse-footer-engineer-wrap">
-                        <img src="{{ Str::startsWith($engineerImg, ['http', 'images/', 'storage/']) ? asset($engineerImg) : asset('storage/' . $engineerImg) }}" alt="Engineer" class="mse-footer-engineer-img">
-                    </div>
-                @endif
+
             </div>
 
             {{-- Column 2: Useful Links --}}
@@ -798,12 +781,7 @@
                     @endforeach
                 </div>
 
-                {{-- Scroll to Top Button --}}
-                <button type="button" class="mse-footer-backtop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Kembali ke Atas" aria-label="Kembali ke Atas">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path d="M18 15l-6-6-6 6" />
-                    </svg>
-                </button>
+
             </div>
         </div>
     </div>

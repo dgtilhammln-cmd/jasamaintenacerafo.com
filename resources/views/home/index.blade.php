@@ -1396,6 +1396,7 @@
     </style>
 
     {{-- ════ NEW MODERN HERO (REDESIGN - IMAGE 2 STYLE) ════ --}}
+    @if(($settings['section_show_hero'] ?? '1') === '1')
     <section class="cv-hero-modern" id="home">
 
         {{-- MOBILE: Full-bleed background image + gradient overlay --}}
@@ -1646,12 +1647,13 @@
             </div>
         </div>
     </section>
+    @endif
 
     {{-- ════ PREMIUM CLIENTS BAR (MINIMALIST & ELEGANT SLOW MARQUEE) ════ --}}
     @php
         $logoClients = isset($clients) ? $clients->filter(fn($c) => !empty($c->logo)) : collect();
     @endphp
-    @if($logoClients->count() > 0)
+    @if(($settings['section_show_client'] ?? '1') === '1' && $logoClients->count() > 0)
         @php
             $clientSectionBg = \App\Models\Setting::get('page_home_client_bg') ?? '#FFFFFF';
         @endphp
@@ -1695,6 +1697,7 @@
         $aboutSectionBg = $settings['page_home_about_bg'] ?? '#ffffff';
     @endphp
 
+    @if(($settings['section_show_about'] ?? '1') === '1')
     <section id="tentang" class="mse-about-section"
         style="background:{{ $aboutSectionBg }}; padding:5rem 0; position:relative; z-index:2;">
         <div class="container">
@@ -1719,8 +1722,28 @@
                     {{-- Deskripsi --}}
                     <p class="mse-about-desc">{{ $aboutDesc }}</p>
 
-                    {{-- Logo Klien --}}
-                    @if($clients && $clients->count() > 0)
+                    {{-- Logo / Avatar Klien --}}
+                    @php
+                        $customAvatars = array_filter([
+                            $settings['about_client_avatar_1'] ?? null,
+                            $settings['about_client_avatar_2'] ?? null,
+                            $settings['about_client_avatar_3'] ?? null,
+                            $settings['about_client_avatar_4'] ?? null,
+                        ]);
+                    @endphp
+
+                    @if(count($customAvatars) > 0)
+                        <div class="mse-clients-row">
+                            @foreach($customAvatars as $idx => $av)
+                                <div class="mse-client-circle">
+                                    <img src="{{ Str::startsWith($av, ['http', 'images/', 'storage/']) ? asset($av) : asset('storage/' . $av) }}" alt="Client {{ $idx + 1 }}" loading="lazy">
+                                </div>
+                            @endforeach
+                        </div>
+                        @if(!empty($aboutClientTagline))
+                            <p class="mse-client-tagline">{{ $aboutClientTagline }}</p>
+                        @endif
+                    @elseif($clients && $clients->count() > 0)
                         <div class="mse-clients-row">
                             @foreach($clients->take(5) as $cl)
                                 <div class="mse-client-circle" title="{{ $cl->name }}">
@@ -1736,7 +1759,9 @@
                                 <div class="mse-client-circle mse-client-plus">+{{ $clients->count() - 5 }}</div>
                             @endif
                         </div>
-                        <p class="mse-client-tagline">{{ $aboutClientTagline }}</p>
+                        @if(!empty($aboutClientTagline))
+                            <p class="mse-client-tagline">{{ $aboutClientTagline }}</p>
+                        @endif
                     @endif
                 </div>
 
@@ -1901,6 +1926,7 @@
 
         </div>
     </section>
+    @endif
 
     <style>
         /* ══ ABOUT SECTION INDUSTRIAL GEOMETRIC ══ */
@@ -3000,6 +3026,7 @@
             }
     </style>
 
+    @if(($settings['section_show_product'] ?? '1') === '1')
     <section class="cv-catalog-section" id="produk">
 
         {{-- Header: Title left, description and CTA button right --}}
@@ -3166,6 +3193,7 @@
                 @endif
             </div>
     </section>
+    @endif
 
     <script>
         (function () {
@@ -3182,9 +3210,13 @@
         })();
     </script>
 
+    @if(($settings['section_show_value'] ?? '1') === '1')
     @include('components.keunggulan')
+    @endif
 
+    @if(($settings['section_show_aplikasi'] ?? '1') === '1')
     @include('components.aplikasi')
+    @endif
 
 
     {{-- ════ PREMIUM GALLERY & TESTIMONIALS CSS ════ --}}
@@ -3432,7 +3464,7 @@
     </style>
 
     {{-- ════ GALLERY PREVIEW (PREMIUM) ════ --}}
-    @if(isset($gallery) && $gallery->filter(fn($item) => !empty($item->image))->count() > 0)
+    @if(($settings['section_show_gallery'] ?? '1') === '1' && isset($gallery) && $gallery->filter(fn($item) => !empty($item->image))->count() > 0)
         <section class="cv-gallery-premium" id="galeri"
             style="background: {{ \App\Models\Setting::get('page_home_gallery_bg') ?? '#FFFFFF' }};">
             <div class="cv-gallery-inner">
@@ -3731,6 +3763,7 @@
 
         $foundingYear = \App\Models\Setting::get('founding_year') ?? '2013';
     @endphp
+    @if(($settings['section_show_kota'] ?? '1') === '1')
     <section class="cv-coverage-premium" id="jangkauan"
         style="{{ $effectiveKotaBgStyle }} padding: 6rem 0 2rem 0; color: #fff; overflow: hidden; position: relative;">
         <div class="cv-coverage-inner"
@@ -3830,6 +3863,7 @@
 
         </div>
     </section>
+    @endif
 
     {{-- ════ PREMIUM CTA & ARTICLES CSS ════ --}}
     <style>
