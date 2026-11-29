@@ -746,33 +746,44 @@
         }
 
         .sv-card-link {
-            font-size: 0.825rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
             text-transform: uppercase;
-            color: #ffffff !important;
-            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%) !important;
+            color: #DC2626 !important;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            border-top: 1px solid #F1F5F9 !important;
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
+            justify-content: space-between;
             font-family: var(--font);
             transition: all 0.25s ease;
-            padding: 0.75rem 1rem;
+            padding: 0.7rem 0 0 0 !important;
             margin-top: auto;
             border-radius: 0 !important;
-            border: 1px solid #991B1B;
-            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
             width: 100%;
             box-sizing: border-box;
             text-decoration: none !important;
         }
 
+        .sv-card-link svg {
+            transition: transform 0.25s ease;
+            color: #DC2626;
+            flex-shrink: 0;
+        }
+
         .sv-card:hover .sv-card-link {
-            background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%) !important;
-            box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
-            color: #ffffff !important;
-            transform: translateY(-2px);
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #B91C1C !important;
+            transform: none !important;
+        }
+
+        .sv-card:hover .sv-card-link svg {
+            transform: translateX(4px);
+            color: #B91C1C;
         }
 
         /* EMPTY STATE */
@@ -970,34 +981,42 @@
             }
 
             .sv-card-body {
-                padding: 0.875rem;
+                padding: 0.75rem 0.65rem;
             }
 
             .sv-card-name {
-                font-size: 0.875rem;
+                font-size: 0.85rem;
                 margin-bottom: 0.25rem;
                 line-height: 1.3;
             }
 
             .sv-card-desc {
-                font-size: 0.75rem;
-                margin-bottom: 0.6rem;
+                font-size: 0.72rem;
+                margin-bottom: 0.5rem;
                 display: -webkit-box;
                 -webkit-line-clamp: 2;
                 -webkit-box-orient: vertical;
                 overflow: hidden;
-                line-height: 1.4;
+                line-height: 1.35;
             }
 
             .sv-card-cat {
                 font-size: 0.55rem;
-                padding: 0.2rem 0.45rem;
+                padding: 0.18rem 0.4rem;
                 margin-bottom: 0.35rem;
             }
 
             .sv-card-link {
-                font-size: 0.75rem;
-                padding: 0.6rem 0.5rem;
+                font-size: 0.68rem !important;
+                padding: 0.5rem 0 0 0 !important;
+                border-top: 1px solid #F1F5F9 !important;
+                background: transparent !important;
+                box-shadow: none !important;
+            }
+
+            .sv-card-link svg {
+                width: 12px;
+                height: 12px;
             }
 
             .sv-card-badge-top {
