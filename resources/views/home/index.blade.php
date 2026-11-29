@@ -1446,10 +1446,6 @@
         $heroBgImgOpacity = number_format(($settings['hero_bg_image_opacity'] ?? 35) / 100, 2);
         $heroOverlayOpacity = number_format(($settings['hero_overlay_opacity'] ?? 85) / 100, 2);
         $heroFadeoutHeight = (int)($settings['hero_fadeout_height'] ?? 240);
-
-        // 6. Banner aspect ratio & object-fit
-        $heroBannerAspectRatio = $settings['hero_banner_aspect_ratio'] ?? '1/1';
-        $heroBannerObjectFit = $settings['hero_banner_object_fit'] ?? 'cover';
     @endphp
 
     <style>
@@ -1566,33 +1562,34 @@
         .mse-hero-cards-row {
             display: grid;
             grid-template-columns: 1.15fr 0.85fr;
-            gap: 2.25rem;
-            align-items: stretch;
+            gap: 2rem;
+            align-items: start;
             position: relative;
             z-index: 5;
         }
 
-        /* ── KOLOM KIRI: FOTO UTAMA / vBANNER ── */
+        /* ── KOLOM KIRI: FOTO UTAMA / vBANNER (4:3 LANDSCAPE, SUDUT TAJAM, TANPA OUTLINE) ── */
         .mse-hero-banner-card {
             background: #0B254E;
-            border-radius: 20px;
+            border-radius: 0 !important;
             overflow: hidden;
             position: relative;
-            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.24);
-            border: 2px solid rgba(255, 255, 255, 0.18);
+            box-shadow: none !important;
+            border: none !important;
+            outline: none !important;
             display: flex;
             flex-direction: column;
-            /* min-height diatur via aspect-ratio inline di HTML, biar tidak konflik */
+            width: 100%;
         }
 
         .mse-hero-banner-img {
             width: 100%;
-            height: 100%;
-            min-height: 320px;
-            object-fit: cover;
+            height: auto;
+            aspect-ratio: 4 / 3 !important;
+            object-fit: cover !important;
             object-position: center;
             display: block;
-            flex: 1;
+            border-radius: 0 !important;
             transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
@@ -1600,70 +1597,44 @@
             transform: scale(1.03);
         }
 
-        .mse-hero-banner-tag {
-            position: absolute;
-            bottom: 1.25rem;
-            left: 1.25rem;
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            color: #ffffff;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .mse-hero-banner-tag::before {
-            content: '';
-            width: 7px;
-            height: 7px;
-            background: #22C55E;
-            border-radius: 50%;
-            display: inline-block;
-        }
-
-        /* ── KOLOM KANAN: FORM REQUEST PENAWARAN (WHITE CARD) ── */
+        /* ── KOLOM KANAN: FORM REQUEST PENAWARAN (SUDUT TAJAM, TANPA OUTLINE, TANPA JARAK KOSONG) ── */
         .mse-hero-form-card {
             background: #ffffff;
-            border-radius: 20px;
-            padding: 2.25rem 2.25rem;
-            box-shadow: 0 25px 60px rgba(7, 43, 97, 0.2);
-            border: 1px solid #E2E8F0;
+            border-radius: 0 !important;
+            padding: 2rem 2.25rem;
+            box-shadow: none !important;
+            border: none !important;
+            outline: none !important;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-start !important;
+            gap: 0 !important;
         }
 
         .mse-hero-form-tag {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 800;
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: #DC2626;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.25rem;
         }
 
         .mse-hero-form-title {
             font-family: 'Montserrat', sans-serif;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 800;
             color: #0F172A;
             line-height: 1.25;
-            margin: 0 0 0.4rem;
+            margin: 0 0 0.35rem;
             letter-spacing: -0.01em;
         }
 
         .mse-hero-form-desc {
-            font-size: 0.825rem;
+            font-size: 0.8rem;
             color: #64748B;
             line-height: 1.5;
-            margin: 0 0 1.35rem;
+            margin: 0 0 0.85rem;
         }
 
         .mse-hero-form-body {
@@ -1712,8 +1683,8 @@
         .mse-hero-input {
             width: 100%;
             background: #F8FAFC;
-            border: 1.5px solid #E2E8F0;
-            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            border-radius: 0 !important;
             padding: 0.65rem 0.85rem 0.65rem 2.45rem;
             font-size: 0.85rem;
             font-family: 'Montserrat', sans-serif;
@@ -1726,7 +1697,7 @@
         .mse-hero-input:focus {
             background: #ffffff;
             border-color: #0B4592;
-            box-shadow: 0 0 0 3px rgba(11, 69, 146, 0.12);
+            box-shadow: 0 0 0 2px rgba(11, 69, 146, 0.15);
         }
 
         .mse-hero-input:focus + svg,
@@ -1740,12 +1711,12 @@
             gap: 0.75rem;
         }
 
-        /* Red CTA Submit Button */
+        /* Red CTA Submit Button - SUDUT TAJAM */
         .mse-hero-submit-btn {
             background: #DC2626;
             color: #ffffff;
             border: none;
-            border-radius: 10px;
+            border-radius: 0 !important;
             padding: 0.85rem 1.5rem;
             font-size: 0.875rem;
             font-weight: 800;
@@ -1756,9 +1727,9 @@
             align-items: center;
             justify-content: center;
             gap: 0.6rem;
-            margin-top: 0.5rem;
+            margin-top: 0.35rem;
             transition: all 0.25s ease;
-            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
             font-family: 'Montserrat', sans-serif;
             width: 100%;
         }
@@ -1766,7 +1737,7 @@
         .mse-hero-submit-btn:hover {
             background: #B91C1C;
             transform: translateY(-2px);
-            box-shadow: 0 12px 26px rgba(220, 38, 38, 0.5);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.5);
         }
 
         .mse-hero-submit-btn:active {
@@ -1801,22 +1772,21 @@
 
             .mse-hero-cards-row {
                 grid-template-columns: 1fr;
-                gap: 2rem;
+                gap: 0;
             }
 
             .mse-hero-banner-card {
-                min-height: 280px;
-                max-height: 380px;
+                aspect-ratio: 4 / 3;
             }
         }
 
         @media (max-width: 640px) {
             .mse-hero-section {
-                padding: 3.5rem 0 4rem;
+                padding: 3rem 0 3.5rem;
             }
 
             .mse-hero-title {
-                font-size: 1.85rem;
+                font-size: 1.75rem;
             }
 
             .mse-hero-desc {
@@ -1824,7 +1794,7 @@
             }
 
             .mse-hero-form-card {
-                padding: 1.5rem 1.25rem;
+                padding: 1.25rem 1rem;
             }
 
             .mse-form-row-2 {
@@ -1832,7 +1802,7 @@
             }
 
             .mse-hero-banner-card {
-                min-height: 220px;
+                aspect-ratio: 4 / 3;
             }
         }
     </style>
@@ -1868,7 +1838,7 @@
             <div class="mse-hero-cards-row">
                 {{-- Kolom Kiri: Foto Utama / vBanner --}}
                 <div class="mse-hero-banner-card">
-                    <img src="{{ $heroFeatImg }}" alt="{{ strip_tags($heroTitle) }}" class="mse-hero-banner-img" loading="eager" fetchpriority="high" style="object-fit: {{ $heroBannerObjectFit }};">
+                    <img src="{{ $heroFeatImg }}" alt="{{ strip_tags($heroTitle) }}" class="mse-hero-banner-img" loading="eager" fetchpriority="high">
                 </div>
 
                 {{-- Kolom Kanan: Form Request Penawaran --}}
@@ -2909,8 +2879,26 @@
 
         @media (max-width: 640px) {
             .cv-catalog-grid {
-                grid-template-columns: 1fr;
-                gap: 1.25rem;
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                overflow-x: auto !important;
+                scroll-snap-type: x mandatory !important;
+                gap: 1rem !important;
+                padding: 0.5rem 1.25rem 2rem !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: none !important;
+                box-sizing: border-box !important;
+            }
+
+            .cv-catalog-grid::-webkit-scrollbar {
+                display: none !important;
+            }
+
+            .cv-catalog-grid .cv-cat-card {
+                flex: 0 0 80vw !important;
+                max-width: 300px !important;
+                min-width: 240px !important;
+                scroll-snap-align: start !important;
             }
         }
 
@@ -3244,8 +3232,11 @@
                 flex-wrap: nowrap !important;
                 overflow-x: auto !important;
                 scroll-snap-type: x mandatory !important;
+                scroll-padding: 0 1.25rem !important;
+                scroll-behavior: smooth !important;
+                touch-action: pan-x pan-y !important;
                 gap: 1.25rem !important;
-                padding: 1.5rem 1.25rem 3.5rem !important;
+                padding: 1.25rem 1.25rem 3rem !important;
                 -webkit-overflow-scrolling: touch !important;
                 scrollbar-width: none !important;
                 width: 100% !important;
@@ -3257,19 +3248,122 @@
             }
 
             .cv-catalog-grid.is-style2 .cv-card2 {
-                flex: 0 0 82vw !important;
-                max-width: 330px !important;
-                min-width: 270px !important;
-                scroll-snap-align: center !important;
+                flex: 0 0 85vw !important;
+                max-width: 310px !important;
+                min-width: 260px !important;
+                scroll-snap-align: start !important;
                 margin: 0 !important;
+                padding-top: 14px !important;
+                padding-bottom: 20px !important;
+                touch-action: pan-x pan-y !important;
+                user-select: none;
+                -webkit-user-drag: none;
             }
 
             .cv-card2-inner {
-                padding: 2.25rem 1.25rem 2.25rem !important;
+                clip-path: polygon(24px 0%, calc(100% - 24px) 0%, 100% 24px, 100% 100%, 0% 100%, 0% 24px) !important;
+                padding: 1.85rem 1.15rem 1.65rem !important;
+            }
+
+            .cv-card2-badge {
+                font-size: 0.85rem !important;
+                padding: 4px 14px !important;
+            }
+
+            .cv-card2-content {
+                margin-bottom: 1.25rem !important;
             }
 
             .cv-card2-title {
-                font-size: 1.15rem !important;
+                font-size: 1.1rem !important;
+                margin-bottom: 0.4rem !important;
+            }
+
+            .cv-card2-desc {
+                font-size: 0.8rem !important;
+                line-height: 1.5 !important;
+                -webkit-line-clamp: 2 !important;
+            }
+
+            .cv-card2-icon-badge {
+                width: 44px !important;
+                height: 44px !important;
+            }
+
+            .cv-card2-icon-badge svg {
+                width: 20px !important;
+                height: 20px !important;
+            }
+
+            .cv-card2-arrow-btn {
+                width: 38px !important;
+                height: 38px !important;
+                bottom: -19px !important;
+            }
+
+            .cv-card2-arrow-btn svg {
+                width: 16px !important;
+                height: 16px !important;
+            }
+        }
+
+        /* Mobile Swipe Navigation Controls */
+        .cv-catalog-mobile-nav {
+            display: none;
+        }
+
+        @media (max-width: 860px) {
+            .cv-catalog-mobile-nav {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 1rem;
+                margin-top: -1.25rem;
+                margin-bottom: 1.5rem;
+                position: relative;
+                z-index: 10;
+            }
+
+            .cv-cat-mob-arrow {
+                width: 36px;
+                height: 36px;
+                border-radius: 50%;
+                background: #1E293B;
+                border: 1px solid #334155;
+                color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s;
+                padding: 0;
+            }
+
+            .cv-cat-mob-arrow:active {
+                background: #DC2626;
+                border-color: #DC2626;
+                transform: scale(0.95);
+            }
+
+            .cv-cat-mob-dots {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .cv-cat-mob-dot {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transition: all 0.25s;
+                cursor: pointer;
+            }
+
+            .cv-cat-mob-dot.active {
+                width: 22px;
+                border-radius: 4px;
+                background: #DC2626;
             }
         }
 
@@ -3358,14 +3452,20 @@
 
             @media (max-width: 860px) {
                 .cv-catalog-section {
-                    padding: 3.5rem 0 2.5rem;
+                    padding: 2.75rem 0 2rem !important;
                 }
 
                 .cv-catalog-header {
                     flex-direction: column;
                     align-items: flex-start;
-                    gap: 1.25rem;
-                    margin-bottom: 2rem;
+                    gap: 0.75rem !important;
+                    margin-bottom: 1.25rem !important;
+                    padding: 0 1.25rem !important;
+                }
+
+                .cv-catalog-title {
+                    font-size: 1.65rem !important;
+                    line-height: 1.2 !important;
                 }
 
                 .cv-catalog-header-right {
@@ -3373,7 +3473,7 @@
                     align-items: flex-start;
                     text-align: left;
                     width: 100%;
-                    gap: 1.25rem;
+                    gap: 0.85rem !important;
                 }
 
                 .cv-catalog-right-info {
@@ -3381,8 +3481,19 @@
                     max-width: 100%;
                 }
 
+                .cv-catalog-right-info p {
+                    font-size: 0.825rem !important;
+                    line-height: 1.5 !important;
+                    margin-bottom: 0.25rem !important;
+                }
+
                 .cv-catalog-header-action {
-                    width: 100%;
+                    width: auto;
+                }
+
+                .cv-catalog-btn-single {
+                    padding: 0.6rem 1.25rem !important;
+                    font-size: 0.75rem !important;
                 }
 
                 .cv-catalog-scroll {
@@ -3561,21 +3672,108 @@
                     </div>
                 @endif
             </div>
+
+            @if($products->count() > 1)
+            <div class="cv-catalog-mobile-nav">
+                <button type="button" class="cv-cat-mob-arrow cv-cat-mob-prev" aria-label="Sebelumnya">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <div class="cv-cat-mob-dots">
+                    @foreach($products as $p)
+                        <span class="cv-cat-mob-dot {{ $loop->first ? 'active' : '' }}" data-idx="{{ $loop->index }}"></span>
+                    @endforeach
+                </div>
+                <button type="button" class="cv-cat-mob-arrow cv-cat-mob-next" aria-label="Selanjutnya">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+            @endif
     </section>
     @endif
 
     <script>
         (function () {
-            var track = document.getElementById('cv-catalog-scroll');
-            var prev = document.getElementById('cv-scroll-prev');
-            var next = document.getElementById('cv-scroll-next');
-            if (!track || !prev || !next) return;
-            var scrollAmt = function () {
-                var card = track.querySelector('.cv-cat-card');
-                return card ? card.offsetWidth + 16 : 260;
+            const grid = document.querySelector('.cv-catalog-grid');
+            if (!grid) return;
+
+            const prevBtn = document.querySelector('.cv-cat-mob-prev');
+            const nextBtn = document.querySelector('.cv-cat-mob-next');
+            const dots = document.querySelectorAll('.cv-cat-mob-dot');
+
+            const getCardWidth = () => {
+                const card = grid.querySelector('.cv-card2, .cv-cat-card');
+                return card ? (card.offsetWidth + 20) : (window.innerWidth * 0.85);
             };
-            next.addEventListener('click', function () { track.scrollBy({ left: scrollAmt(), behavior: 'smooth' }); });
-            prev.addEventListener('click', function () { track.scrollBy({ left: -scrollAmt(), behavior: 'smooth' }); });
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    grid.scrollBy({ left: getCardWidth(), behavior: 'smooth' });
+                });
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    grid.scrollBy({ left: -getCardWidth(), behavior: 'smooth' });
+                });
+            }
+
+            dots.forEach((dot, idx) => {
+                dot.addEventListener('click', () => {
+                    grid.scrollTo({ left: idx * getCardWidth(), behavior: 'smooth' });
+                });
+            });
+
+            // Update active dot on scroll
+            let scrollTimer = null;
+            grid.addEventListener('scroll', () => {
+                clearTimeout(scrollTimer);
+                scrollTimer = setTimeout(() => {
+                    const scrollPos = grid.scrollLeft;
+                    const cWidth = getCardWidth();
+                    const activeIdx = Math.round(scrollPos / cWidth);
+                    dots.forEach((d, i) => {
+                        d.classList.toggle('active', i === activeIdx);
+                    });
+                }, 40);
+            }, { passive: true });
+
+            // Drag to scroll on desktop/touch (prevents clicking links when dragging)
+            let isDown = false;
+            let startX = 0;
+            let startScroll = 0;
+            let isDragged = false;
+
+            grid.addEventListener('mousedown', (e) => {
+                isDown = true;
+                isDragged = false;
+                startX = e.pageX - grid.offsetLeft;
+                startScroll = grid.scrollLeft;
+            });
+
+            window.addEventListener('mouseup', () => {
+                if (isDown) {
+                    isDown = false;
+                    setTimeout(() => { isDragged = false; }, 60);
+                }
+            });
+
+            grid.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                const x = e.pageX - grid.offsetLeft;
+                const walk = (x - startX);
+                if (Math.abs(walk) > 6) {
+                    isDragged = true;
+                    grid.scrollLeft = startScroll - walk;
+                }
+            });
+
+            grid.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (isDragged) {
+                        e.preventDefault();
+                    }
+                });
+            });
         })();
     </script>
 

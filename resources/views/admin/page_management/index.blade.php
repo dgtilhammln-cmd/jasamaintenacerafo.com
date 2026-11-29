@@ -835,40 +835,16 @@
             <div style="display:grid; grid-template-columns: 260px 1fr; gap:1.5rem; align-items:flex-start;">
               <div>
                 <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-bottom:0.5rem;">Preview Banner Utama:</div>
-                <img src="{{ $featHero }}" alt="Hero Featured" style="width:100%; aspect-ratio: {{ ($settings['hero_banner_aspect_ratio'] ?? '1/1') === '1/1' ? '1/1' : 'auto' }}; max-height:220px; object-fit:cover; border:2px solid #E2E8F0; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+                <img src="{{ $featHero }}" alt="Hero Featured" style="width:100%; aspect-ratio: 4/3; max-height:220px; object-fit:cover; border:2px solid #E2E8F0; border-radius:0; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
               </div>
               <div>
-                <div class="pm-row" style="margin-bottom:1rem;">
+                <div class="pm-row">
                   <div class="pm-col">
-                    <label class="pm-label">Upload & Ganti Foto Utama / vBanner <small class="text-muted">(Bisa foto 1:1, 4:3, dll - otomatis dikonversi WebP)</small></label>
+                    <label class="pm-label">Upload & Ganti Foto Utama / vBanner <small class="text-muted">(Foto 4:3 Landscape, otomatis dikonversi WebP)</small></label>
                     <input type="file" name="hero_featured_image" class="pm-input" accept="image/*">
                     <div class="pm-help" style="margin-top:0.4rem; line-height:1.5;">
-                      Foto ini tampil di sebelah kiri formulir request penawaran harga dengan sudut rounded modern dan watermark nama perusahaan.
+                      Foto ini tampil di sebelah kiri formulir request penawaran harga dengan rasio 4:3 landscape, sudut tajam presisi tanpa outline hitam.
                     </div>
-                  </div>
-                </div>
-
-                {{-- Pengaturan Rasio Tampilan Foto Banner --}}
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:1rem;">
-                  <div>
-                    <label class="pm-label">Rasio Tampilan Bingkai Foto</label>
-                    <select name="hero_banner_aspect_ratio" class="pm-input">
-                      <option value="1/1" {{ ($settings['hero_banner_aspect_ratio'] ?? '1/1') == '1/1' ? 'selected' : '' }}>1:1 Persegi (Square - Pas untuk Foto 1:1)</option>
-                      <option value="auto" {{ ($settings['hero_banner_aspect_ratio'] ?? '') == 'auto' ? 'selected' : '' }}>Rasio Asli Foto (Natural / Auto)</option>
-                      <option value="4/3" {{ ($settings['hero_banner_aspect_ratio'] ?? '') == '4/3' ? 'selected' : '' }}>4:3 Landscape</option>
-                      <option value="16/10" {{ ($settings['hero_banner_aspect_ratio'] ?? '') == '16/10' ? 'selected' : '' }}>16:10 Lebar</option>
-                      <option value="fill" {{ ($settings['hero_banner_aspect_ratio'] ?? '') == 'fill' ? 'selected' : '' }}>Penuh Mengikuti Tinggi Form</option>
-                    </select>
-                    <div class="pm-help">Pilih 1:1 agar foto 1:1 tampil presisi tanpa terpotong atau gepeng.</div>
-                  </div>
-
-                  <div>
-                    <label class="pm-label">Metode Pas Gambar (Object Fit)</label>
-                    <select name="hero_banner_object_fit" class="pm-input">
-                      <option value="cover" {{ ($settings['hero_banner_object_fit'] ?? 'cover') == 'cover' ? 'selected' : '' }}>Cover (Isi Penuh Bingkai - Rapi)</option>
-                      <option value="contain" {{ ($settings['hero_banner_object_fit'] ?? '') == 'contain' ? 'selected' : '' }}>Contain (Tampilkan Utuh 100% Tanpa Terpotong)</option>
-                    </select>
-                    <div class="pm-help">Pilih Cover untuk bingkai penuh rapi, atau Contain untuk menjaga seluruh sudut foto.</div>
                   </div>
                 </div>
               </div>
