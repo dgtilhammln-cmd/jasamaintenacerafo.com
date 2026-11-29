@@ -5612,7 +5612,7 @@
                                             {{ $companyName }}</span>
                                     </div>
                                 @endif
-                                <div class="cv-article-cat-badge">{{ $article->category ?? 'Tableware & Keramik' }}</div>
+                                <div class="cv-article-cat-badge">{{ $article->category ?? 'Maintenance Trafo' }}</div>
                             </div>
 
                             <div class="cv-article-content-v2">

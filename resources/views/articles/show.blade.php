@@ -489,16 +489,16 @@ a { text-decoration: none; color: inherit; }
         <div style="position:absolute; bottom:-30px; right:10%; width:100px; height:100px; background:radial-gradient(circle, rgba(14,165,233,0.05) 0%, transparent 70%); border-radius:50%; pointer-events:none;"></div>
         
         <div style="display:flex; align-items:center; gap:1rem;">
-            <div style="width:42px; height:42px; border-radius:12px; background:rgba(14,165,233,0.08); color:#0F172A; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <div style="width:42px; height:42px; border-radius:12px; background:rgba(220,38,38,0.1); color:#DC2626; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                 <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
-            <h4 style="margin:0; font-size:1.15rem; color:#0F172A; font-weight:700; letter-spacing:-0.01em;">Cari Tableware &amp; Piring Keramik Berkualitas?</h4>
+            <h4 style="margin:0; font-size:1.15rem; color:#0F172A; font-weight:700; letter-spacing:-0.01em;">Butuh Layanan Maintenance &amp; Uji Trafo?</h4>
         </div>
         
-        <p style="margin:0; color:#475569; font-size:0.95rem; line-height:1.65; max-width:95%;">Tingkatkan kualitas perlengkapan Anda dengan produk {{ $companyName }}. Bergaransi resmi dan kualitas terbaik.</p>
+        <p style="margin:0; color:#475569; font-size:0.95rem; line-height:1.65; max-width:95%;">Pastikan transformator dan instalasi listrik industri Anda selalu prima bersama tim engineer bersertifikasi PT. Mardika Sarana Engineering. Dilengkapi armada peralatan modern milik sendiri.</p>
         
-        <a href="{{ url('/products') }}" style="align-self:flex-start; margin-top:0.25rem; display:inline-flex; align-items:center; gap:0.5rem; background:#0F172A; color:#fff; padding:0.75rem 1.75rem; border-radius:50px; font-weight:600; text-decoration:none; font-size:0.925rem; transition:all 0.3s; box-shadow:0 4px 12px rgba(14,165,233,0.2);" onmouseover="this.style.background='#1E293B'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(14,165,233,0.3)';" onmouseout="this.style.background='#0F172A'; this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(14,165,233,0.2)';">
-            Lihat Katalog Produk
+        <a href="{{ url('/contact') }}" style="align-self:flex-start; margin-top:0.25rem; display:inline-flex; align-items:center; gap:0.5rem; background:#DC2626; color:#fff; padding:0.75rem 1.75rem; border-radius:4px; font-weight:600; text-decoration:none; font-size:0.925rem; transition:all 0.3s; box-shadow:0 4px 12px rgba(220,38,38,0.25);" onmouseover="this.style.background='#B91C1C'; this.style.transform='translateY(-2px)';" onmouseout="this.style.background='#DC2626'; this.style.transform='translateY(0)';">
+            Konsultasi Sekarang
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
     </div>
@@ -535,8 +535,8 @@ a { text-decoration: none; color: inherit; }
     @php
         $cta = $article->cta_button;
         $ctaWa = \App\Models\WaSetting::primary();
-        $sideTitle     = !empty(trim($settings['page_articles_side_card_title'] ?? '')) ? trim($settings['page_articles_side_card_title']) : 'Butuh Piring & Keramik Berkualitas?';
-        $sideDesc      = !empty(trim($settings['page_articles_side_card_desc'] ?? '')) ? trim($settings['page_articles_side_card_desc']) : ('Tim ' . ($companyName ?? 'kami') . ' siap membantu Anda menemukan produk yang tepat sesuai kebutuhan. Konsultasi gratis!');
+        $sideTitle     = !empty(trim($settings['page_articles_side_card_title'] ?? '')) ? trim($settings['page_articles_side_card_title']) : 'Butuh Layanan Maintenance Trafo?';
+        $sideDesc      = !empty(trim($settings['page_articles_side_card_desc'] ?? '')) ? trim($settings['page_articles_side_card_desc']) : ('Tim engineer PT. Mardika Sarana Engineering siap melayani pengujian minyak, purifikasi online tanpa downtime, dan pemeliharaan trafo di lokasi Anda.');
         $sideBgStart   = !empty(trim($settings['page_articles_side_card_bg_start'] ?? '')) ? trim($settings['page_articles_side_card_bg_start']) : '#0F172A';
         $sideBgEnd     = !empty(trim($settings['page_articles_side_card_bg_end'] ?? '')) ? trim($settings['page_articles_side_card_bg_end']) : '#1E293B';
         $sideBgDir     = !empty(trim($settings['page_articles_side_card_bg_dir'] ?? '')) ? trim($settings['page_articles_side_card_bg_dir']) : '135deg';
