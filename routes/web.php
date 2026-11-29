@@ -7,6 +7,7 @@ use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\EquipmentController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\LeadController;
@@ -48,6 +49,8 @@ Route::middleware(['track.pageview'])->group(function () {
 
     Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');
     Route::get('/gallery/{slug}', [GalleryController::class, 'show'])->name('gallery.show');
+    Route::get('/equipment', [EquipmentController::class, 'index'])->name('equipment');
+    Route::get('/equipments', function () { return redirect()->route('equipment', [], 301); });
     Route::get('/articles', [ArticleController::class, 'index'])->name('articles');
     Route::get('/articles/{slug}', [ArticleController::class, 'show'])->name('articles.show');
     Route::get('/contact', [ContactController::class, 'index'])->name('contact');

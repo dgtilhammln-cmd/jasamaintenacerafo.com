@@ -1918,14 +1918,7 @@
 
         /* ── FADEOUT TO BOTTOM (Seamless Fade into Next Section) ── */
         .mse-hero-fadeout {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: {{ $heroFadeoutHeight }}px;
-            background: linear-gradient(to bottom, rgba(7, 43, 97, 0) 0%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0.88) 85%, #ffffff 100%);
-            z-index: 3;
-            pointer-events: none;
+            display: none !important;
         }
 
         .mse-hero-container {
@@ -1939,14 +1932,44 @@
         /* ── TOP HEADER ROW: TITLE LEFT ONLY ── */
         .mse-hero-top-row {
             display: flex;
-            align-items: flex-start;
-            justify-content: flex-start;
-            gap: 2.5rem;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
             margin-bottom: 3.25rem;
         }
 
         .mse-hero-header-left {
-            max-width: 820px;
+            flex: 1;
+            max-width: 880px;
+        }
+
+        .mse-hero-header-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-shrink: 0;
+        }
+
+        .mse-hero-arrow-btn {
+            width: 56px;
+            height: 56px;
+            background: #ffffff;
+            color: #DC2626;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+            transition: all 0.25s ease;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .mse-hero-arrow-btn:hover {
+            background: #DC2626;
+            color: #ffffff;
+            transform: translateY(-2px) scale(1.06);
+            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35);
         }
 
         .mse-hero-title {
@@ -1978,12 +2001,12 @@
             display: grid;
             grid-template-columns: 1.15fr 0.85fr;
             gap: 2rem;
-            align-items: start;
+            align-items: stretch;
             position: relative;
             z-index: 5;
         }
 
-        /* ── KOLOM KIRI: FOTO UTAMA / vBANNER (4:3 LANDSCAPE, SUDUT TAJAM, TANPA OUTLINE) ── */
+        /* ── KOLOM KIRI: FOTO UTAMA / vBANNER (SUDUT TAJAM, TANPA OUTLINE, TINGGI SEJAJAR DENGAN FORM) ── */
         .mse-hero-banner-card {
             background: #0B254E;
             border-radius: 0 !important;
@@ -1995,12 +2018,14 @@
             display: flex;
             flex-direction: column;
             width: 100%;
+            height: 100%;
+            min-height: 100%;
         }
 
         .mse-hero-banner-img {
             width: 100%;
-            height: auto;
-            aspect-ratio: 4 / 3 !important;
+            height: 100% !important;
+            min-height: 100%;
             object-fit: cover !important;
             object-position: center;
             display: block;
@@ -2173,16 +2198,72 @@
         }
 
         /* ── RESPONSIVE MOBILE FRIENDLY ── */
-        @media (max-width: 960px) {
+        /* ── POPUP MODAL PENAWARAN (KHUSUS MOBILE) ── */
+        .mse-hero-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 999999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .mse-hero-modal-backdrop.is-open {
+            display: flex !important;
+            opacity: 1 !important;
+        }
+
+        .mse-hero-modal-dialog {
+            background: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem 1.75rem;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+        }
+
+        .mse-hero-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.25rem;
+            background: #F1F5F9;
+            border: none;
+            color: #475569;
+            font-size: 1.5rem;
+            line-height: 1;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .mse-hero-modal-close:hover {
+            background: #DC2626;
+            color: #ffffff;
+        }
+
+        @media (max-width: 991px) {
             .mse-hero-section {
                 padding: 4.5rem 0 5rem;
             }
 
             .mse-hero-top-row {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1.5rem;
-                margin-bottom: 2.25rem;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1.25rem;
+                margin-bottom: 2rem;
             }
 
             .mse-hero-cards-row {
@@ -2191,7 +2272,19 @@
             }
 
             .mse-hero-banner-card {
+                height: auto;
+                min-height: unset;
                 aspect-ratio: 4 / 3;
+            }
+
+            .mse-hero-banner-img {
+                height: 100% !important;
+                aspect-ratio: 4 / 3 !important;
+            }
+
+            /* Khusus Mobile: Sembunyikan Form Card Inline */
+            .mse-hero-form-card {
+                display: none !important;
             }
         }
 
@@ -2208,16 +2301,17 @@
                 font-size: 0.875rem;
             }
 
-            .mse-hero-form-card {
-                padding: 1.25rem 1rem;
+            .mse-hero-arrow-btn {
+                width: 48px;
+                height: 48px;
+            }
+
+            .mse-hero-modal-dialog {
+                padding: 1.5rem 1.25rem;
             }
 
             .mse-form-row-2 {
                 grid-template-columns: 1fr;
-            }
-
-            .mse-hero-banner-card {
-                aspect-ratio: 4 / 3;
             }
         }
     </style>
@@ -2235,7 +2329,7 @@
         </div>
 
         <div class="mse-hero-container">
-            {{-- Top Header Row: Headline left, Circle Badge right --}}
+            {{-- Top Header Row: Headline left, Arrow Button right --}}
             <div class="mse-hero-top-row">
                 <div class="mse-hero-header-left">
                     <h1 class="mse-hero-title">
@@ -2245,8 +2339,13 @@
                         {{ $heroDesc }}
                     </p>
                 </div>
-
-
+                <div class="mse-hero-header-right">
+                    <a href="#request-penawaran" class="mse-hero-arrow-btn" id="mseHeroArrowTrigger" title="Request Penawaran Cepat" aria-label="Request Penawaran Cepat">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7V17" />
+                        </svg>
+                    </a>
+                </div>
             </div>
 
             {{-- 2 Columns Floating Cards: Kiri Foto Utama, Kanan Form Penawaran --}}
@@ -2333,71 +2432,239 @@
                 </div>
             </div>
         </div>
+
+        {{-- Pop-up Modal Khusus Mobile: Form Request Penawaran --}}
+        <div id="mseHeroOfferModal" class="mse-hero-modal-backdrop">
+            <div class="mse-hero-modal-dialog">
+                <button type="button" class="mse-hero-modal-close" id="mseHeroModalClose" aria-label="Tutup">&times;</button>
+                <div style="margin-bottom: 1.25rem;">
+                    <div class="mse-hero-form-tag">LAYANAN & ESTIMASI RESMI</div>
+                    <h3 class="mse-hero-form-title" style="font-size:1.25rem;">{{ $settings['hero_form_title'] ?? 'Request Penawaran Harga' }}</h3>
+                    <p class="mse-hero-form-desc" style="font-size:0.8rem;">{{ $settings['hero_form_desc'] ?? 'Isi data proyek Anda untuk mendapatkan estimasi biaya dan proposal resmi dari teknisi kami.' }}</p>
+                </div>
+
+                <form id="hero-modal-penawaran-form" class="mse-hero-form-body">
+                    {{-- 1. Nama Lengkap (Wajib) --}}
+                    <div class="mse-form-group">
+                        <label class="mse-form-label">Nama Lengkap <span class="mse-req">*</span></label>
+                        <div class="mse-input-wrap">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <input type="text" name="nama" id="hero_m_nama" required placeholder="Nama Lengkap Anda" class="mse-hero-input">
+                        </div>
+                    </div>
+
+                    {{-- 2. Perusahaan / Instansi (Wajib) --}}
+                    <div class="mse-form-group">
+                        <label class="mse-form-label">Perusahaan / Pabrik <span class="mse-req">*</span></label>
+                        <div class="mse-input-wrap">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                            <input type="text" name="perusahaan" id="hero_m_perusahaan" required placeholder="PT / CV / Pabrik Anda" class="mse-hero-input">
+                        </div>
+                    </div>
+
+                    {{-- 3 & 4. Lokasi & No WhatsApp (Wajib) --}}
+                    <div class="mse-form-row-2">
+                        <div class="mse-form-group">
+                            <label class="mse-form-label">Lokasi Proyek / Kota <span class="mse-req">*</span></label>
+                            <div class="mse-input-wrap">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                <input type="text" name="lokasi" id="hero_m_lokasi" required placeholder="Kota Trafo (mis. Surabaya)" class="mse-hero-input">
+                            </div>
+                        </div>
+                        <div class="mse-form-group">
+                            <label class="mse-form-label">No. WhatsApp <span class="mse-req">*</span></label>
+                            <div class="mse-input-wrap">
+                                <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                <input type="tel" name="no_wa" id="hero_m_no_wa" required placeholder="08xxxxxxxxxx" class="mse-hero-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- 5. Kebutuhan Layanan (Wajib) --}}
+                    <div class="mse-form-group">
+                        <label class="mse-form-label">Kebutuhan Layanan Trafo <span class="mse-req">*</span></label>
+                        <div class="mse-input-wrap is-textarea">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <textarea name="kebutuhan" id="hero_m_kebutuhan" required rows="2" placeholder="Uraikan kebutuhan Anda (misal: Uji DGA & Purifikasi Trafo)..." class="mse-hero-input"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="hero-modal-submit-btn" class="mse-hero-submit-btn">
+                        <span>{{ $settings['hero_form_btn_text'] ?? 'KIRIM REQUEST PENAWARAN' }}</span>
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+
+                    <div id="hero-modal-form-alert" class="mse-form-alert"></div>
+                </form>
+            </div>
+        </div>
     </section>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // Trigger Arrow Button (Desktop: Scroll, Mobile: Open Popup Modal)
+            var arrowTrigger = document.getElementById('mseHeroArrowTrigger');
+            var modal = document.getElementById('mseHeroOfferModal');
+            var modalClose = document.getElementById('mseHeroModalClose');
+
+            if (arrowTrigger) {
+                arrowTrigger.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 991 && modal) {
+                        e.preventDefault();
+                        modal.classList.add('is-open');
+                        document.body.style.overflow = 'hidden';
+                    } else {
+                        var targetCard = document.getElementById('request-penawaran');
+                        if (targetCard) {
+                            e.preventDefault();
+                            targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }
+                });
+            }
+
+            if (modalClose && modal) {
+                modalClose.addEventListener('click', function() {
+                    modal.classList.remove('is-open');
+                    document.body.style.overflow = '';
+                });
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        modal.classList.remove('is-open');
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+
+            // Handler Form Inline Desktop
             var form = document.getElementById('hero-penawaran-form');
-            if (!form) return;
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    var btn = document.getElementById('hero-submit-btn');
+                    var nama = document.getElementById('hero_f_nama').value.trim();
+                    var perusahaan = document.getElementById('hero_f_perusahaan').value.trim();
+                    var lokasi = document.getElementById('hero_f_lokasi').value.trim();
+                    var noWa = document.getElementById('hero_f_no_wa').value.trim();
+                    var kebutuhan = document.getElementById('hero_f_kebutuhan').value.trim();
+                    var alertBox = document.getElementById('hero-form-alert');
 
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                var btn = document.getElementById('hero-submit-btn');
-                var nama = document.getElementById('hero_f_nama').value.trim();
-                var perusahaan = document.getElementById('hero_f_perusahaan').value.trim();
-                var lokasi = document.getElementById('hero_f_lokasi').value.trim();
-                var noWa = document.getElementById('hero_f_no_wa').value.trim();
-                var kebutuhan = document.getElementById('hero_f_kebutuhan').value.trim();
-                var alertBox = document.getElementById('hero-form-alert');
+                    if (!nama || !perusahaan || !lokasi || !noWa || !kebutuhan) {
+                        alert('Mohon lengkapi semua field yang tersedia (semua field wajib diisi).');
+                        return;
+                    }
 
-                if (!nama || !perusahaan || !lokasi || !noWa || !kebutuhan) {
-                    alert('Mohon lengkapi semua field yang tersedia (semua field wajib diisi).');
-                    return;
-                }
+                    btn.disabled = true;
+                    btn.innerHTML = '<span>Mengirim Permintaan...</span>';
 
-                btn.disabled = true;
-                btn.innerHTML = '<span>Mengirim Permintaan...</span>';
+                    var waText = "Halo PT. Mardika Sarana Engineering, saya ingin mengajukan Request Penawaran:\n\n" +
+                                 "• *Nama:* " + nama + "\n" +
+                                 "• *Perusahaan:* " + perusahaan + "\n" +
+                                 "• *Lokasi Proyek:* " + lokasi + "\n" +
+                                 "• *No. WhatsApp:* " + noWa + "\n" +
+                                 "• *Kebutuhan Trafo:* " + kebutuhan + "\n\n" +
+                                 "Mohon informasi estimasi biaya dan penawaran resminya. Terima kasih.";
 
-                var waText = "Halo PT. Mardika Sarana Engineering, saya ingin mengajukan Request Penawaran:\n\n" +
-                             "• *Nama:* " + nama + "\n" +
-                             "• *Perusahaan:* " + perusahaan + "\n" +
-                             "• *Lokasi Proyek:* " + lokasi + "\n" +
-                             "• *No. WhatsApp:* " + noWa + "\n" +
-                             "• *Kebutuhan Trafo:* " + kebutuhan + "\n\n" +
-                             "Mohon informasi estimasi biaya dan penawaran resminya. Terima kasih.";
+                    var waTargetUrl = "https://wa.me/{{ $cleanWa }}?text=" + encodeURIComponent(waText);
 
-                var waTargetUrl = "https://wa.me/{{ $cleanWa }}?text=" + encodeURIComponent(waText);
-
-                // Kirim data lead ke server (menyimpan leads ke database)
-                fetch("{{ route('lead.store') }}", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "X-CSRF-TOKEN": "{{ csrf_token() }}",
-                        "Accept": "application/json"
-                    },
-                    body: JSON.stringify({
-                        name: nama,
-                        company: perusahaan,
-                        phone: noWa,
-                        product: "Request Penawaran Trafo (" + lokasi + ")",
-                        message: kebutuhan + " | Lokasi: " + lokasi,
-                        source: "Hero Section Form Penawaran"
-                    })
-                }).then(function() {
-                    alertBox.style.display = 'block';
-                    alertBox.textContent = '✓ Permintaan berhasil dikirim! Menghubungkan ke WhatsApp...';
-                    setTimeout(function() {
+                    fetch("{{ route('lead.store') }}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                            "Accept": "application/json"
+                        },
+                        body: JSON.stringify({
+                            name: nama,
+                            company: perusahaan,
+                            phone: noWa,
+                            product: "Request Penawaran Trafo (" + lokasi + ")",
+                            message: kebutuhan + " | Lokasi: " + lokasi,
+                            source: "Hero Section Form Penawaran"
+                        })
+                    }).then(function() {
+                        alertBox.style.display = 'block';
+                        alertBox.textContent = '✓ Permintaan berhasil dikirim! Menghubungkan ke WhatsApp...';
+                        setTimeout(function() {
+                            window.open(waTargetUrl, '_blank');
+                            btn.disabled = false;
+                            btn.innerHTML = '<span>KIRIM REQUEST PENAWARAN</span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
+                        }, 500);
+                    }).catch(function() {
                         window.open(waTargetUrl, '_blank');
                         btn.disabled = false;
                         btn.innerHTML = '<span>KIRIM REQUEST PENAWARAN</span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
-                    }, 500);
-                }).catch(function() {
-                    window.open(waTargetUrl, '_blank');
-                    btn.disabled = false;
-                    btn.innerHTML = '<span>KIRIM REQUEST PENAWARAN</span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
+                    });
                 });
-            });
+            }
+
+            // Handler Form Modal Mobile
+            var modalForm = document.getElementById('hero-modal-penawaran-form');
+            if (modalForm) {
+                modalForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    var mBtn = document.getElementById('hero-modal-submit-btn');
+                    var mNama = document.getElementById('hero_m_nama').value.trim();
+                    var mPerusahaan = document.getElementById('hero_m_perusahaan').value.trim();
+                    var mLokasi = document.getElementById('hero_m_lokasi').value.trim();
+                    var mNoWa = document.getElementById('hero_m_no_wa').value.trim();
+                    var mKebutuhan = document.getElementById('hero_m_kebutuhan').value.trim();
+                    var mAlertBox = document.getElementById('hero-modal-form-alert');
+
+                    if (!mNama || !mPerusahaan || !mLokasi || !mNoWa || !mKebutuhan) {
+                        alert('Mohon lengkapi semua field yang tersedia.');
+                        return;
+                    }
+
+                    mBtn.disabled = true;
+                    mBtn.innerHTML = '<span>Mengirim Permintaan...</span>';
+
+                    var waText = "Halo PT. Mardika Sarana Engineering, saya ingin mengajukan Request Penawaran:\n\n" +
+                                 "• *Nama:* " + mNama + "\n" +
+                                 "• *Perusahaan:* " + mPerusahaan + "\n" +
+                                 "• *Lokasi Proyek:* " + mLokasi + "\n" +
+                                 "• *No. WhatsApp:* " + mNoWa + "\n" +
+                                 "• *Kebutuhan Trafo:* " + mKebutuhan + "\n\n" +
+                                 "Mohon informasi estimasi biaya dan penawaran resminya. Terima kasih.";
+
+                    var waTargetUrl = "https://wa.me/{{ $cleanWa }}?text=" + encodeURIComponent(waText);
+
+                    fetch("{{ route('lead.store') }}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                            "Accept": "application/json"
+                        },
+                        body: JSON.stringify({
+                            name: mNama,
+                            company: mPerusahaan,
+                            phone: mNoWa,
+                            product: "Request Penawaran Trafo (" + mLokasi + ")",
+                            message: mKebutuhan + " | Lokasi: " + mLokasi,
+                            source: "Hero Section Modal Mobile"
+                        })
+                    }).then(function() {
+                        mAlertBox.style.display = 'block';
+                        mAlertBox.textContent = '✓ Permintaan berhasil dikirim! Menghubungkan ke WhatsApp...';
+                        setTimeout(function() {
+                            window.open(waTargetUrl, '_blank');
+                            mBtn.disabled = false;
+                            mBtn.innerHTML = '<span>KIRIM REQUEST PENAWARAN</span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
+                            if (modal) {
+                                modal.classList.remove('is-open');
+                                document.body.style.overflow = '';
+                            }
+                        }, 500);
+                    }).catch(function() {
+                        window.open(waTargetUrl, '_blank');
+                        mBtn.disabled = false;
+                        mBtn.innerHTML = '<span>KIRIM REQUEST PENAWARAN</span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
+                    });
+                });
+            }
         });
     </script>
     @endif {{-- END MODEL 1 vs MODEL 2 --}}
@@ -2752,7 +3019,7 @@
         .mse-client-circle {
             width: 48px;
             height: 48px;
-            border-radius: 10px;
+            border-radius: 50% !important;
             border: 2px solid #fff;
             overflow: hidden;
             background: #fff;

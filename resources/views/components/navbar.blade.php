@@ -16,20 +16,87 @@
     $topbarSocial   = \App\Models\Setting::get('header_topbar_social_text', 'Follow us:');
     $model2SearchShow = \App\Models\Setting::get('header_model2_search_show', '1');
 
-    $socialWa       = $waNav?->nomor_wa ?? \App\Models\Setting::get('company_whatsapp', '6282241162788');
-    $socialIg       = \App\Models\Setting::get('social_instagram');
-    $socialTiktok   = \App\Models\Setting::get('social_tiktok');
-    $socialFb       = \App\Models\Setting::get('social_facebook');
-    $socialLi       = \App\Models\Setting::get('social_linkedin');
+    // Centralized Active Social Media (Max 4 items from admin/settings)
+    $candidateSocials = [
+        [
+            'key' => 'wa',
+            'show' => (\App\Models\Setting::get('social_show_wa', '1')) === '1',
+            'url' => \App\Models\Setting::get('social_wa') ?: ($waNav?->nomor_wa ?? \App\Models\Setting::get('company_whatsapp', '6282241162788')),
+            'type' => 'wa',
+            'title' => 'WhatsApp',
+        ],
+        [
+            'key' => 'instagram',
+            'show' => (\App\Models\Setting::get('social_show_instagram', '1')) === '1',
+            'url' => \App\Models\Setting::get('social_instagram') ?: (\App\Models\Setting::get('instagram') ?: \App\Models\Setting::get('footer_social_ig', 'https://instagram.com')),
+            'type' => 'instagram',
+            'title' => 'Instagram',
+        ],
+        [
+            'key' => 'tiktok',
+            'show' => (\App\Models\Setting::get('social_show_tiktok', '1')) === '1',
+            'url' => \App\Models\Setting::get('social_tiktok') ?: (\App\Models\Setting::get('tiktok') ?: \App\Models\Setting::get('footer_social_tiktok', 'https://tiktok.com')),
+            'type' => 'tiktok',
+            'title' => 'TikTok',
+        ],
+        [
+            'key' => 'facebook',
+            'show' => (\App\Models\Setting::get('social_show_facebook', '1')) === '1',
+            'url' => \App\Models\Setting::get('social_facebook') ?: (\App\Models\Setting::get('facebook') ?: \App\Models\Setting::get('footer_social_fb', 'https://facebook.com')),
+            'type' => 'facebook',
+            'title' => 'Facebook',
+        ],
+        [
+            'key' => 'linkedin',
+            'show' => (\App\Models\Setting::get('social_show_linkedin', '0')) === '1',
+            'url' => \App\Models\Setting::get('social_linkedin') ?: \App\Models\Setting::get('linkedin', ''),
+            'type' => 'linkedin',
+            'title' => 'LinkedIn',
+        ],
+        [
+            'key' => 'youtube',
+            'show' => (\App\Models\Setting::get('social_show_youtube', '0')) === '1',
+            'url' => \App\Models\Setting::get('social_youtube') ?: \App\Models\Setting::get('youtube', ''),
+            'type' => 'youtube',
+            'title' => 'YouTube',
+        ],
+        [
+            'key' => 'twitter',
+            'show' => (\App\Models\Setting::get('social_show_twitter', '0')) === '1',
+            'url' => \App\Models\Setting::get('social_twitter') ?: \App\Models\Setting::get('twitter', ''),
+            'type' => 'twitter',
+            'title' => 'X (Twitter)',
+        ],
+    ];
+
+    $activeSosmedList = [];
+    foreach ($candidateSocials as $soc) {
+        if ($soc['show'] && !empty(trim($soc['url'] ?? ''))) {
+            $formattedUrl = $soc['url'];
+            if ($soc['type'] === 'wa') {
+                if (!str_starts_with($formattedUrl, 'http')) {
+                    $cWa = preg_replace('/[^0-9]/', '', $formattedUrl);
+                    if (str_starts_with($cWa, '0')) { $cWa = '62' . substr($cWa, 1); }
+                    $formattedUrl = 'https://wa.me/' . $cWa;
+                }
+            }
+            $soc['href'] = $formattedUrl;
+            $activeSosmedList[] = $soc;
+            if (count($activeSosmedList) >= 4) {
+                break;
+            }
+        }
+    }
 
     $rawHeaderMenus = \App\Models\Setting::get('header_menus');
     $defaultNavs = [
-        ['label' => 'Beranda',  'url' => route('home'),    'show' => '1'],
-        ['label' => 'Tentang',  'url' => route('about'),   'show' => '1'],
-        ['label' => 'Produk',   'url' => route('products'),'show' => '1'],
-        ['label' => 'Galeri',   'url' => route('gallery'), 'show' => '1'],
-        ['label' => 'Artikel',  'url' => route('articles'),'show' => '1'],
-        ['label' => 'Kontak',   'url' => route('contact'), 'show' => '1'],
+        ['label' => 'Beranda',    'url' => route('home'),      'show' => '1'],
+        ['label' => 'Tentang',    'url' => route('about'),     'show' => '1'],
+        ['label' => 'Produk',     'url' => route('products'),  'show' => '1'],
+        ['label' => 'Galeri',     'url' => route('gallery'),   'show' => '1'],
+        ['label' => 'Equipment',  'url' => route('equipment'), 'show' => '1'],
+        ['label' => 'Artikel',    'url' => route('articles'),  'show' => '1'],
+        ['label' => 'Kontak',     'url' => route('contact'),   'show' => '1'],
     ];
 
     if (!empty($rawHeaderMenus)) {
@@ -39,6 +106,30 @@
         }
     } else {
         $headerMenus = $defaultNavs;
+    }
+
+    // Ensure Equipment is present in header menus
+    $hasEquipmentMenu = false;
+    foreach ($headerMenus as $m) {
+        if (str_contains(strtolower($m['url'] ?? ''), 'equipment') || strtolower($m['label'] ?? '') === 'equipment') {
+            $hasEquipmentMenu = true;
+            break;
+        }
+    }
+    if (!$hasEquipmentMenu) {
+        $insertedEq = false;
+        $updatedNavList = [];
+        foreach ($headerMenus as $m) {
+            $updatedNavList[] = $m;
+            if (str_contains(strtolower($m['url'] ?? ''), 'gallery') || strtolower($m['label'] ?? '') === 'galeri') {
+                $updatedNavList[] = ['label' => 'Equipment', 'url' => route('equipment'), 'show' => '1'];
+                $insertedEq = true;
+            }
+        }
+        if (!$insertedEq) {
+            $updatedNavList[] = ['label' => 'Equipment', 'url' => route('equipment'), 'show' => '1'];
+        }
+        $headerMenus = $updatedNavList;
     }
 
     $currentUrl = url()->current();
@@ -143,11 +234,26 @@
         .corp-main-nav {
             background: #ffffff;
             border-bottom: 1px solid #E2E8F0;
-            position: sticky;
-            top: 0;
+            position: relative;
             z-index: 990;
             box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
+        }
+
+        .corp-main-nav.is-sticky {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            width: 100% !important;
+            z-index: 9999 !important;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+            animation: corpNavSlideDown 0.25s ease-out;
+        }
+
+        @keyframes corpNavSlideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
         }
 
         .corp-main-inner {
@@ -395,30 +501,25 @@
                         <span class="corp-topbar-social-label">{{ $topbarSocial }}</span>
                     @endif
                     <div class="corp-social-list">
-                        @if($socialWa)
-                            @php
-                                $cWa = preg_replace('/[^0-9]/', '', $socialWa);
-                                if(str_starts_with($cWa, '0')) { $cWa = '62' . substr($cWa, 1); }
-                            @endphp
-                            <a href="https://wa.me/{{ $cWa }}" target="_blank" rel="noopener" class="corp-social-circle" title="WhatsApp">
-                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        @foreach($activeSosmedList as $soc)
+                            <a href="{{ $soc['href'] }}" target="_blank" rel="noopener" class="corp-social-circle" title="{{ $soc['title'] }}">
+                                @if($soc['type'] === 'wa')
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                @elseif($soc['type'] === 'instagram')
+                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                                @elseif($soc['type'] === 'tiktok')
+                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.29 0 .58.04.85.12V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 003 15.66a6.34 6.34 0 0010.82 4.48 6.34 6.34 0 001.88-4.48V8.78a8.18 8.18 0 004.89 1.62v-3.71z"/></svg>
+                                @elseif($soc['type'] === 'facebook')
+                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                                @elseif($soc['type'] === 'linkedin')
+                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                                @elseif($soc['type'] === 'youtube')
+                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                @elseif($soc['type'] === 'twitter')
+                                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                                @endif
                             </a>
-                        @endif
-                        @if($socialIg)
-                            <a href="{{ $socialIg }}" target="_blank" rel="noopener" class="corp-social-circle" title="Instagram">
-                                <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                            </a>
-                        @endif
-                        @if($socialTiktok)
-                            <a href="{{ $socialTiktok }}" target="_blank" rel="noopener" class="corp-social-circle" title="TikTok">
-                                <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.29 0 .58.04.85.12V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 003 15.66a6.34 6.34 0 0010.82 4.48 6.34 6.34 0 001.88-4.48V8.78a8.18 8.18 0 004.89 1.62v-3.71z"/></svg>
-                            </a>
-                        @endif
-                        @if($socialFb)
-                            <a href="{{ $socialFb }}" target="_blank" rel="noopener" class="corp-social-circle" title="Facebook">
-                                <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                            </a>
-                        @endif
+                        @endforeach
                     </div>
                 </div>
             </div>
@@ -577,6 +678,39 @@
                 }
             }
         }
+
+        // Sticky Navbar when scrolling past topbar
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainNav = document.querySelector('.corp-main-nav');
+            const topBar = document.querySelector('.corp-topbar');
+            if (!mainNav) return;
+
+            let isPinned = false;
+            let spacer = document.createElement('div');
+            spacer.style.display = 'none';
+            mainNav.parentNode.insertBefore(spacer, mainNav.nextSibling);
+
+            function updateStickyNav() {
+                const topBarHeight = topBar ? topBar.offsetHeight : 38;
+                if (window.scrollY > topBarHeight) {
+                    if (!isPinned) {
+                        isPinned = true;
+                        spacer.style.height = mainNav.offsetHeight + 'px';
+                        spacer.style.display = 'block';
+                        mainNav.classList.add('is-sticky');
+                    }
+                } else {
+                    if (isPinned) {
+                        isPinned = false;
+                        mainNav.classList.remove('is-sticky');
+                        spacer.style.display = 'none';
+                    }
+                }
+            }
+
+            window.addEventListener('scroll', updateStickyNav, { passive: true });
+            updateStickyNav();
+        });
     </script>
 @else
     {{-- ══════════════════════════════════════════════════

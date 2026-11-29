@@ -668,6 +668,121 @@ button[style*="background:rgba(37,211,102,.15)"]:hover {
         </div>
       </div>
     </div>
+
+    {{-- ═ CARD SOSIAL MEDIA TERPUSAT (HEADER & FOOTER) ═ --}}
+    @php
+      $showWa = ($settings['social_show_wa'] ?? '1') === '1';
+      $showIg = ($settings['social_show_instagram'] ?? '1') === '1';
+      $showTiktok = ($settings['social_show_tiktok'] ?? '1') === '1';
+      $showFb = ($settings['social_show_facebook'] ?? '1') === '1';
+      $showLi = ($settings['social_show_linkedin'] ?? '0') === '1';
+      $showYt = ($settings['social_show_youtube'] ?? '0') === '1';
+      $showTw = ($settings['social_show_twitter'] ?? '0') === '1';
+
+      $valWa = $settings['social_wa'] ?? ($settings['company_whatsapp'] ?? ($settings['phone_number'] ?? '082241162788'));
+      $valIg = $settings['social_instagram'] ?? ($settings['instagram'] ?? 'https://instagram.com');
+      $valTiktok = $settings['social_tiktok'] ?? ($settings['tiktok'] ?? 'https://tiktok.com');
+      $valFb = $settings['social_facebook'] ?? ($settings['facebook'] ?? 'https://facebook.com');
+      $valLi = $settings['social_linkedin'] ?? ($settings['linkedin'] ?? '');
+      $valYt = $settings['social_youtube'] ?? ($settings['youtube'] ?? '');
+      $valTw = $settings['social_twitter'] ?? ($settings['twitter'] ?? '');
+    @endphp
+    <div style="background:#FFFFFF;border:1px solid #E2E8F0;box-shadow:0 4px 15px rgba(0,0,0,0.03);border-radius:10px;padding:1.5rem;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:0.75rem;">
+        <div style="display:flex;align-items:center;gap:.5rem;">
+          <svg width="18" height="18" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+          </svg>
+          <div style="font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0F172A;">Media Sosial Terpusat (Header & Footer)</div>
+        </div>
+        <span style="font-size:0.75rem; font-weight:700; color:#DC2626; background:#FEE2E2; padding:3px 10px; border-radius:6px; border:1px solid #FECACA;">Pilih Maksimal 4 Sosmed Aktif</span>
+      </div>
+      <p style="font-size:.75rem;color:#64748B;margin-bottom:1.25rem;line-height:1.6;">
+        Tautan media sosial di bawah ini digunakan secara seragam di <strong>Header Opsi 2</strong> dan <strong>Footer Website</strong>. Centang kotak di samping untuk mengaktifkan (maksimal 4 aktif bersamaan).
+      </p>
+
+      <div style="display:grid;grid-template-columns:1fr;gap:1rem;">
+        {{-- 1. WhatsApp --}}
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
+            <input type="hidden" name="social_show_wa" value="0">
+            <input type="checkbox" name="social_show_wa" value="1" class="sosmed-checkbox" {{ $showWa ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#25D366;cursor:pointer;">
+            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">WhatsApp</span>
+          </label>
+          <input type="text" name="social_wa" class="form-input" value="{{ $valWa }}" placeholder="Contoh: 082241162788 atau https://wa.me/6282241162788">
+        </div>
+
+        {{-- 2. Instagram --}}
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
+            <input type="hidden" name="social_show_instagram" value="0">
+            <input type="checkbox" name="social_show_instagram" value="1" class="sosmed-checkbox" {{ $showIg ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#E1306C;cursor:pointer;">
+            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">Instagram</span>
+          </label>
+          <input type="text" name="social_instagram" class="form-input" value="{{ $valIg }}" placeholder="https://instagram.com/username">
+        </div>
+
+        {{-- 3. TikTok --}}
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
+            <input type="hidden" name="social_show_tiktok" value="0">
+            <input type="checkbox" name="social_show_tiktok" value="1" class="sosmed-checkbox" {{ $showTiktok ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#000000;cursor:pointer;">
+            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">TikTok</span>
+          </label>
+          <input type="text" name="social_tiktok" class="form-input" value="{{ $valTiktok }}" placeholder="https://tiktok.com/@username">
+        </div>
+
+        {{-- 4. Facebook --}}
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
+            <input type="hidden" name="social_show_facebook" value="0">
+            <input type="checkbox" name="social_show_facebook" value="1" class="sosmed-checkbox" {{ $showFb ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#1877F2;cursor:pointer;">
+            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">Facebook</span>
+          </label>
+          <input type="text" name="social_facebook" class="form-input" value="{{ $valFb }}" placeholder="https://facebook.com/pagename">
+        </div>
+
+        {{-- 5. LinkedIn --}}
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
+            <input type="hidden" name="social_show_linkedin" value="0">
+            <input type="checkbox" name="social_show_linkedin" value="1" class="sosmed-checkbox" {{ $showLi ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#0A66C2;cursor:pointer;">
+            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">LinkedIn</span>
+          </label>
+          <input type="text" name="social_linkedin" class="form-input" value="{{ $valLi }}" placeholder="https://linkedin.com/company/name">
+        </div>
+
+        {{-- 6. YouTube --}}
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
+            <input type="hidden" name="social_show_youtube" value="0">
+            <input type="checkbox" name="social_show_youtube" value="1" class="sosmed-checkbox" {{ $showYt ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#FF0000;cursor:pointer;">
+            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">YouTube</span>
+          </label>
+          <input type="text" name="social_youtube" class="form-input" value="{{ $valYt }}" placeholder="https://youtube.com/@channel">
+        </div>
+
+        {{-- 7. X / Twitter --}}
+        <div style="display:grid;grid-template-columns:auto 1fr;gap:0.75rem;align-items:center;background:#F8FAFC;padding:0.75rem 1rem;border-radius:8px;border:1px solid #E2E8F0;">
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;min-width:130px;">
+            <input type="hidden" name="social_show_twitter" value="0">
+            <input type="checkbox" name="social_show_twitter" value="1" class="sosmed-checkbox" {{ $showTw ? 'checked' : '' }} onchange="checkMaxSosmed(this)" style="width:17px;height:17px;accent-color:#0F172A;cursor:pointer;">
+            <span style="font-weight:700;font-size:0.85rem;color:#0F172A;">X / Twitter</span>
+          </label>
+          <input type="text" name="social_twitter" class="form-input" value="{{ $valTw }}" placeholder="https://x.com/username">
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function checkMaxSosmed(cb) {
+        const checkedList = document.querySelectorAll('.sosmed-checkbox:checked');
+        if (checkedList.length > 4) {
+          cb.checked = false;
+          alert('Perhatian: Maksimal 4 media sosial yang dapat aktif bersamaan untuk menjaga kerapian tampilan Header & Footer.');
+        }
+      }
+    </script>
   </div>
 </div>
 

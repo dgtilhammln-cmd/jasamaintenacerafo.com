@@ -1563,7 +1563,7 @@
                   @php $avKey = 'about_client_avatar_' . $i; @endphp
                   <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
                     <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Avatar Klien #{{ $i }}</div>
-                    <div style="width:72px; height:72px; border-radius:10px; border:2px solid #3B82F6; margin:0 auto 0.75rem; overflow:hidden; background:#ffffff; display:flex; align-items:center; justify-content:center;">
+                    <div style="width:72px; height:72px; border-radius:50%; border:2px solid #3B82F6; margin:0 auto 0.75rem; overflow:hidden; background:#ffffff; display:flex; align-items:center; justify-content:center;">
                       @if(!empty($settings[$avKey]))
                         <img src="{{ Str::startsWith($settings[$avKey], ['http', 'images/', 'storage/']) ? asset($settings[$avKey]) : asset('storage/' . $settings[$avKey]) }}" alt="Avatar {{ $i }}" style="width:100%; height:100%; object-fit:contain; padding:4px;">
                       @else

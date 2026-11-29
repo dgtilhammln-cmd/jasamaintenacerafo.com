@@ -34,6 +34,28 @@ class AdminSettingsController extends Controller
             }
         }
 
+        // Sync social media aliases
+        if ($request->has('social_instagram')) {
+            $ig = $request->input('social_instagram');
+            Setting::set('instagram', $ig);
+            Setting::set('footer_social_ig', $ig);
+        }
+        if ($request->has('social_facebook')) {
+            $fb = $request->input('social_facebook');
+            Setting::set('facebook', $fb);
+            Setting::set('footer_social_fb', $fb);
+        }
+        if ($request->has('social_tiktok')) {
+            $tt = $request->input('social_tiktok');
+            Setting::set('tiktok', $tt);
+            Setting::set('footer_social_tiktok', $tt);
+        }
+        if ($request->has('social_wa')) {
+            $wa = $request->input('social_wa');
+            Setting::set('company_whatsapp', $wa);
+            Setting::set('footer_social_wa', $wa);
+        }
+
         // Handle URL Domain (APP_URL) and APP_NAME synchronization to .env
         $envUpdates = [];
         if ($request->has('app_url')) {
