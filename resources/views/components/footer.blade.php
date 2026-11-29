@@ -629,23 +629,44 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
         .mse-footer-cta-banner {
             flex-direction: column;
-            align-items: flex-start;
-            padding: 1.65rem 1.35rem;
+            align-items: stretch;
+            padding: 1.45rem 1.25rem;
             margin-top: 0;
-            gap: 1.35rem;
+            gap: 1.25rem;
             border-radius: 0;
         }
 
         .mse-footer-cta-left {
-            flex-direction: column;
-            align-items: flex-start;
+            flex-direction: row;
+            align-items: center;
             gap: 1rem;
             width: 100%;
         }
 
+        .mse-footer-cta-icon-circle {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            border-width: 2px;
+            flex-shrink: 0;
+        }
+
+        .mse-footer-cta-icon-circle svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .mse-footer-cta-info {
+            flex: 1;
+            min-width: 0;
+        }
+
         .mse-footer-cta-title {
-            font-size: 1.25rem;
+            font-size: clamp(0.95rem, 3.8vw, 1.12rem);
             font-weight: 700;
+            line-height: 1.25;
+            margin: 0;
+            letter-spacing: -0.01em;
         }
 
         .mse-footer-cta-contacts {
