@@ -1870,7 +1870,7 @@
         .mse-hero-section {
             position: relative;
             background: {{ $heroBgColor }};
-            padding: 5.5rem 0 7rem;
+            padding: 4.5rem 0 2rem;
             overflow: hidden;
             font-family: 'Montserrat', sans-serif;
             color: #ffffff;
@@ -1935,7 +1935,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 2rem;
-            margin-bottom: 3.25rem;
+            margin-bottom: 2rem;
         }
 
         .mse-hero-header-left {
@@ -2255,7 +2255,7 @@
 
         @media (max-width: 991px) {
             .mse-hero-section {
-                padding: 4.5rem 0 5rem;
+                padding: 3.5rem 0 2rem;
             }
 
             .mse-hero-top-row {
@@ -2263,7 +2263,7 @@
                 align-items: center;
                 justify-content: space-between;
                 gap: 1.25rem;
-                margin-bottom: 2rem;
+                margin-bottom: 1.5rem;
             }
 
             .mse-hero-cards-row {
@@ -2290,7 +2290,7 @@
 
         @media (max-width: 640px) {
             .mse-hero-section {
-                padding: 3rem 0 3.5rem;
+                padding: 2.5rem 0 1.5rem;
             }
 
             .mse-hero-title {

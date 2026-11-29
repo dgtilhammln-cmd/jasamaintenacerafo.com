@@ -57,11 +57,15 @@ jobs:
         script: |
           cd /home/u664715641
 
-          for DIR in domains/pusatpiringkeramik.hvmdigital.id domains/pusatpiringkeramik.com; do
+          for DIR in domains/jasamaintenancetrafo.hvmdigital.id domains/jasamaintenancetrafo.com domains/pusatpiringkeramik.hvmdigital.id domains/pusatpiringkeramik.com; do
             if [ -d "$DIR" ]; then
               echo "=== Deploying to $DIR ==="
               tar -xzf deploy_patch.tar.gz -C "$DIR/" 2>&1 || true
               
+              # Sync public images to public_html so direct assets always work
+              mkdir -p "$DIR/public_html/images" 2>/dev/null || true
+              cp -rf "$DIR/public/images/"* "$DIR/public_html/images/" 2>/dev/null || true
+
               # Fix storage symlink
               rm -rf "$DIR/public_html/storage"
               ln -s "$DIR/storage/app/public" "$DIR/public_html/storage" 2>/dev/null || true
@@ -69,9 +73,9 @@ jobs:
               
               cd "/home/u664715641/$DIR"
               php artisan migrate --force 2>&1 || true
-              php artisan db:seed --class=CapGunungProductSeeder --force 2>&1 || true
-              php artisan db:seed --class=KaibonProductSeeder --force 2>&1 || true
-              php artisan db:seed --class=ToyokiProductSeeder --force 2>&1 || true
+              php artisan storage:link 2>&1 || true
+              php artisan db:seed --class=EquipmentSeeder --force 2>&1 || true
+              php artisan db:seed --class=TrafoProductSeeder --force 2>&1 || true
               php artisan optimize:clear 2>&1 || true
               php artisan view:cache 2>&1 || true
               cd /home/u664715641

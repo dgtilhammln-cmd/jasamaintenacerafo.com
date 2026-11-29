@@ -374,57 +374,21 @@
     .sv-card-body {
         padding: 1.25rem; display: flex; flex-direction: column; flex-grow: 1;
     }
-    .sv-card-cat {
-        display: inline-flex; align-items: center; gap: 0.35rem;
-        background: #0F172A; color: #ffffff;
-        font-size: 0.65rem; font-weight: 800;
-        letter-spacing: 0.1em; text-transform: uppercase;
-        padding: 0.35rem 0.75rem; border-radius: 0 !important;
-        border-left: 3px solid #DC2626;
-        margin-bottom: 0.875rem; align-self: flex-start;
-        font-family: var(--font);
-    }
     .sv-card-name {
         font-size: 1.05rem; font-weight: 800;
-        color: var(--c-text); margin-bottom: 0.4rem;
+        color: var(--c-text); margin-bottom: 0.35rem;
         line-height: 1.4; font-family: var(--font); transition: color 0.3s;
     }
     .sv-card:hover .sv-card-name { color: #DC2626; }
     .sv-card-model {
-        font-size: 0.8rem; font-weight: 600;
-        color: #DC2626; margin-bottom: 0.5rem;
-        font-family: var(--font); font-style: italic;
+        font-size: 0.8rem; font-weight: 700;
+        color: #DC2626; margin-bottom: 0.6rem;
+        font-family: var(--font);
     }
     .sv-card-desc {
         font-size: 0.85rem; font-weight: 400;
         color: var(--c-muted); line-height: 1.6;
-        margin-bottom: 1.25rem; font-family: var(--font); flex-grow: 1;
-    }
-    .sv-card-link {
-        font-size: 0.825rem; font-weight: 800;
-        letter-spacing: 0.08em; text-transform: uppercase;
-        color: #ffffff !important;
-        background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%) !important;
-        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-        font-family: var(--font); transition: all 0.25s ease;
-        padding: 0.75rem 1rem; margin-top: auto;
-        border-radius: 0 !important; border: 1px solid #991B1B;
-        box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
-        width: 100%; box-sizing: border-box; text-decoration: none !important;
-    }
-    .sv-card:hover .sv-card-link {
-        background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%) !important;
-        box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
-        color: #ffffff !important; transform: translateY(-2px);
-    }
-
-    /* Calibration badge */
-    .sv-calibration-badge {
-        display: inline-flex; align-items: center; gap: 4px;
-        font-size: 0.65rem; font-weight: 700; padding: 3px 8px;
-        border-radius: 0 !important; margin-bottom: 0.75rem; align-self: flex-start;
-        background: rgba(16,185,129,0.1); color: #059669;
-        border: 1px solid rgba(16,185,129,0.3);
+        margin-bottom: 0; font-family: var(--font); flex-grow: 1;
     }
 
     /* EMPTY STATE */
@@ -595,20 +559,23 @@
     <div class="sv-grid" id="equipmentGrid">
         @forelse($equipments as $item)
             @php
-                $imgSrc = null;
-                if (!empty($item->image)) {
-                    if (str_starts_with($item->image, 'http')) {
-                        $imgSrc = $item->image;
-                    } elseif (str_starts_with($item->image, 'storage/') || str_starts_with($item->image, '/storage/')) {
-                        $imgSrc = asset($item->image);
-                    } elseif (str_starts_with($item->image, 'images/')) {
-                        $imgSrc = asset($item->image);
-                    } else {
-                        $imgSrc = asset('storage/' . $item->image);
-                    }
+                $rawImg = $item->image ?? '';
+                $cleanFilename = basename($rawImg);
+
+                if (empty($rawImg)) {
+                    $displayImg = asset('images/equipment/default-equipment.webp');
+                    $fallbackStorage = asset('storage/equipment/default-equipment.webp');
+                } elseif (str_starts_with($rawImg, 'http')) {
+                    $displayImg = $rawImg;
+                    $fallbackStorage = $rawImg;
+                } elseif (str_starts_with($rawImg, 'storage/')) {
+                    $displayImg = asset($rawImg);
+                    $fallbackStorage = asset('images/equipment/' . $cleanFilename);
+                } else {
+                    $displayImg = asset($rawImg);
+                    $fallbackStorage = asset('storage/equipment/' . $cleanFilename);
                 }
-                $fallbackImg = asset('images/equipment/default-equipment.webp');
-                $displayImg = $imgSrc ?? $fallbackImg;
+                $defaultFallback = asset('images/equipment/default-equipment.webp');
             @endphp
 
             <div class="sv-card">
@@ -617,7 +584,7 @@
                          src="{{ $displayImg }}"
                          alt="{{ $item->name ?? 'Peralatan' }} - {{ $item->brand ?? '' }}"
                          loading="lazy"
-                         onerror="this.src='{{ $fallbackImg }}'">
+                         onerror="if(this.src!=='{{ $fallbackStorage }}'){this.src='{{ $fallbackStorage }}';}else{this.src='{{ $defaultFallback }}';}">
 
                     <div class="sv-card-badge-top">
                         @if(!empty($item->brand))
@@ -633,38 +600,19 @@
                 </div>
 
                 <div class="sv-card-body">
-                    @if(!empty($item->category))
-                        <span class="sv-card-cat">
-                            <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
-                            {{ $item->category }}
-                        </span>
-                    @endif
-
                     <h3 class="sv-card-name">{{ $item->name }}</h3>
 
                     @if(!empty($item->model_type))
                         <div class="sv-card-model">Tipe: {{ $item->model_type }}</div>
                     @endif
 
-                    @if(!empty($item->calibration_status))
-                        <span class="sv-calibration-badge">
-                            <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                            {{ $item->calibration_status }}
-                        </span>
-                    @endif
-
                     @if(!empty($item->description))
-                        <p class="sv-card-desc">{{ Str::limit($item->description, 100) }}</p>
+                        <p class="sv-card-desc">{{ Str::limit($item->description, 120) }}</p>
                     @elseif(!empty($item->specs))
-                        <p class="sv-card-desc">{{ Str::limit($item->specs, 100) }}</p>
+                        <p class="sv-card-desc">{{ Str::limit($item->specs, 120) }}</p>
                     @else
                         <p class="sv-card-desc">Perangkat pengujian milik sendiri, terkalibrasi berkala untuk hasil akurat.</p>
                     @endif
-
-                    <a href="{{ route('home') }}#contact" class="sv-card-link">
-                        Konsultasi Gratis
-                        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </a>
                 </div>
             </div>
         @empty
