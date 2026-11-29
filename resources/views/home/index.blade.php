@@ -1500,7 +1500,7 @@
         .mse-hero-blue-overlay {
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 75% 20%, rgba(30, 95, 190, 0.4) 0%, rgba(7, 43, 97, {{ $heroOverlayOpacity }}) 75%);
+            background: rgba(0, 0, 0, {{ $heroOverlayOpacity }});
             z-index: 2;
             pointer-events: none;
         }
@@ -1525,11 +1525,11 @@
             padding: 0 1.5rem;
         }
 
-        /* ── TOP HEADER ROW: TITLE LEFT, CTA BUTTON RIGHT ── */
+        /* ── TOP HEADER ROW: TITLE LEFT ONLY ── */
         .mse-hero-top-row {
             display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
+            align-items: flex-start;
+            justify-content: flex-start;
             gap: 2.5rem;
             margin-bottom: 3.25rem;
         }
@@ -1562,51 +1562,6 @@
             margin: 0;
         }
 
-        /* ── KONSULTASI CEPAT BUTTON (Simple, Clean) ── */
-        .mse-hero-cta-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.15);
-            border: 1.5px solid rgba(255, 255, 255, 0.5);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            color: #ffffff;
-            text-decoration: none !important;
-            padding: 0.65rem 1.4rem;
-            border-radius: 50px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            flex-shrink: 0;
-            align-self: flex-start;
-            margin-top: 0.5rem;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-            white-space: nowrap;
-        }
-
-        .mse-hero-cta-btn:hover {
-            background: rgba(255, 255, 255, 0.28);
-            border-color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-            color: #ffffff;
-        }
-
-        .mse-hero-cta-btn svg {
-            width: 15px;
-            height: 15px;
-            flex-shrink: 0;
-            transition: transform 0.25s ease;
-        }
-
-        .mse-hero-cta-btn:hover svg {
-            transform: translate(2px, -2px);
-        }
-
         /* ── 2 COLUMN CARDS ROW (FLOATING OVER BACKGROUND) ── */
         .mse-hero-cards-row {
             display: grid;
@@ -1627,15 +1582,17 @@
             border: 2px solid rgba(255, 255, 255, 0.18);
             display: flex;
             flex-direction: column;
-            min-height: 480px;
+            /* min-height diatur via aspect-ratio inline di HTML, biar tidak konflik */
         }
 
         .mse-hero-banner-img {
             width: 100%;
             height: 100%;
+            min-height: 320px;
             object-fit: cover;
             object-position: center;
             display: block;
+            flex: 1;
             transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
@@ -1842,10 +1799,6 @@
                 margin-bottom: 2.25rem;
             }
 
-            .mse-hero-cta-btn {
-                display: none; /* Hide on tablet/mobile to keep header punchy */
-            }
-
             .mse-hero-cards-row {
                 grid-template-columns: 1fr;
                 gap: 2rem;
@@ -1908,19 +1861,13 @@
                     </p>
                 </div>
 
-                {{-- CTA Button: Konsultasi Cepat (clean pill button) --}}
-                <a href="#request-penawaran" class="mse-hero-cta-btn" title="{{ $heroBadgeText }}">
-                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path d="M7 17L17 7M17 7H7M17 7V17" />
-                    </svg>
-                    {{ $heroBadgeText }}
-                </a>
+
             </div>
 
             {{-- 2 Columns Floating Cards: Kiri Foto Utama, Kanan Form Penawaran --}}
             <div class="mse-hero-cards-row">
                 {{-- Kolom Kiri: Foto Utama / vBanner --}}
-                <div class="mse-hero-banner-card" style="aspect-ratio: {{ $heroBannerAspectRatio }};">
+                <div class="mse-hero-banner-card">
                     <img src="{{ $heroFeatImg }}" alt="{{ strip_tags($heroTitle) }}" class="mse-hero-banner-img" loading="eager" fetchpriority="high" style="object-fit: {{ $heroBannerObjectFit }};">
                 </div>
 
