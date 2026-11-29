@@ -107,7 +107,7 @@ class DatabaseSeeder extends Seeder
             ['key'=>'page_articles_side_card_title', 'value'=>'Butuh Tableware Keramik?', 'type'=>'text','group'=>'page_hero','label'=>'Article Side Card Title'],
             ['key'=>'page_articles_side_card_desc',  'value'=>'Tim kami siap membantu memilih produk piring & tableware keramik terbaik untuk kebutuhan usaha F&B atau rumah tangga Anda.', 'type'=>'text','group'=>'page_hero','label'=>'Article Side Card Description'],
             ['key'=>'page_articles_side_card_btn_text', 'value'=>'Hubungi Kami', 'type'=>'text','group'=>'page_hero','label'=>'Article Side Card Button Text'],
-            ['key'=>'page_articles_side_card_btn_url',  'value'=>'/kontak', 'type'=>'text','group'=>'page_hero','label'=>'Article Side Card Button URL'],
+            ['key'=>'page_articles_side_card_btn_url',  'value'=>'/contact', 'type'=>'text','group'=>'page_hero','label'=>'Article Side Card Button URL'],
             ['key'=>'page_articles_side_card_bg_start','value'=>'#0F172A', 'type'=>'text','group'=>'page_hero','label'=>'Article Side Card Start Color'],
             ['key'=>'page_articles_side_card_bg_end',  'value'=>'#1E293B', 'type'=>'text','group'=>'page_hero','label'=>'Article Side Card End Color'],
             ['key'=>'page_articles_side_card_bg_dir',  'value'=>'135deg', 'type'=>'text','group'=>'page_hero','label'=>'Article Side Card Angle'],

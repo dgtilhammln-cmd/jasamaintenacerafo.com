@@ -1,10 +1,10 @@
 {{-- ═════════════════════════════════════════════════════════════════════
-     GEOMETRIC INDUSTRIAL FOOTER COMPONENT
-     100% Matches Reference Design (Map Embed + Red CTA + Industrial Body + Red Bottom Bar)
-     ═════════════════════════════════════════════════════════════════════ --}}
+GEOMETRIC INDUSTRIAL FOOTER COMPONENT
+100% Matches Reference Design (Map Embed + Red CTA + Industrial Body + Red Bottom Bar)
+═════════════════════════════════════════════════════════════════════ --}}
 @php
     $s = \App\Models\Setting::getAllAsArray();
-    $companyName    = $s['company_name'] ?? 'PT. MARDIKA SARANA ENGINEERING';
+    $companyName = $s['company_name'] ?? 'PT. MARDIKA SARANA ENGINEERING';
 
     // 1. Google Maps Embed URL
     $mapsEmbed = !empty($s['maps_embed']) ? $s['maps_embed'] : 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.3941443666324!2d112.7540263750005!3d-7.318428892689698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fb10486c99c7%3A0xc39ba7ee06574a47!2sJl.%20Tenggilis%20Lama%20IV%20No.54%2C%20Tenggilis%20Mejoyo%2C%20Kec.%20Tenggilis%20Mejoyo%2C%20Surabaya%2C%20Jawa%20Timur%2060292!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid';
@@ -12,10 +12,10 @@
     $mapsFilter = $s['footer_maps_filter'] ?? 'grayscale';
 
     // 2. Red Floating CTA Banner
-    $ctaTitle      = !empty($s['footer_cta_title']) ? $s['footer_cta_title'] : 'Hubungi Kami untuk Konsultasi dan Informasi Lebih Lanjut';
-    $ctaPhone      = !empty($s['footer_cta_phone']) ? $s['footer_cta_phone'] : (!empty($s['phone']) ? $s['phone'] : '+62 82241162788');
-    $ctaEmail      = !empty($s['footer_cta_email']) ? $s['footer_cta_email'] : (!empty($s['email']) ? $s['email'] : 'office@mse.co.id');
-    
+    $ctaTitle = !empty($s['footer_cta_title']) ? $s['footer_cta_title'] : 'Hubungi Kami untuk Konsultasi dan Informasi Lebih Lanjut';
+    $ctaPhone = !empty($s['footer_cta_phone']) ? $s['footer_cta_phone'] : (!empty($s['phone']) ? $s['phone'] : '+62 82241162788');
+    $ctaEmail = !empty($s['footer_cta_email']) ? $s['footer_cta_email'] : (!empty($s['email']) ? $s['email'] : 'office@mse.co.id');
+
     // WA Setting
     $wa = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
     $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '082241162788'));
@@ -24,41 +24,42 @@
         $cleanWa = '62' . substr($cleanWa, 1);
     }
     $defaultWaUrl = 'https://wa.me/' . $cleanWa . '?text=' . urlencode('Halo PT. Mardika Sarana Engineering, saya ingin konsultasi layanan perawatan transformator.');
-    $ctaWaUrl     = !empty($s['footer_cta_wa_url']) ? $s['footer_cta_wa_url'] : $defaultWaUrl;
-    $ctaWaLabel   = !empty($s['footer_cta_wa_label']) ? $s['footer_cta_wa_label'] : 'WHATSAPP';
-    
-    $ctaEmailUrl   = !empty($s['footer_cta_email_url']) ? $s['footer_cta_email_url'] : ('mailto:' . $ctaEmail);
+    $ctaWaUrl = !empty($s['footer_cta_wa_url']) ? $s['footer_cta_wa_url'] : $defaultWaUrl;
+    $ctaWaLabel = !empty($s['footer_cta_wa_label']) ? $s['footer_cta_wa_label'] : 'WHATSAPP';
+
+    $ctaEmailUrl = !empty($s['footer_cta_email_url']) ? $s['footer_cta_email_url'] : ('mailto:' . $ctaEmail);
     $ctaEmailLabel = !empty($s['footer_cta_email_label']) ? $s['footer_cta_email_label'] : 'EMAIL';
-    $ctaBg         = !empty($s['footer_cta_bg']) ? $s['footer_cta_bg'] : '#DC2626';
+    $ctaBg = !empty($s['footer_cta_bg']) ? $s['footer_cta_bg'] : '#DC2626';
 
     // 3. Col 1: Brand, Bio, Socials, Engineer
-    $footerLogo     = !empty($s['footer_logo']) ? $s['footer_logo'] : (!empty($s['logo']) ? $s['logo'] : 'images/footer-logo-mse.png');
-    $footerBio      = !empty($s['footer_brand_bio']) ? $s['footer_brand_bio'] : (!empty($s['footer_desc']) ? $s['footer_desc'] : "we're committed to elevating the construction experience for our clients. With a passion for innovation and quality craftsmanship,");
-    
-    $socialWa       = !empty($s['footer_social_wa']) ? $s['footer_social_wa'] : $defaultWaUrl;
-    $socialIg       = !empty($s['footer_social_ig']) ? $s['footer_social_ig'] : ($s['instagram'] ?? 'https://instagram.com');
-    $socialTiktok   = !empty($s['footer_social_tiktok']) ? $s['footer_social_tiktok'] : ($s['tiktok'] ?? 'https://tiktok.com');
-    $socialFb       = !empty($s['footer_social_fb']) ? $s['footer_social_fb'] : ($s['facebook'] ?? 'https://facebook.com');
-    
-    $engineerImg    = !empty($s['footer_engineer_image']) ? $s['footer_engineer_image'] : 'images/footer-engineer-transparent.png';
-    $showEngineer   = ($s['footer_engineer_show'] ?? '1') === '1';
+    $footerLogo = !empty($s['footer_logo']) ? $s['footer_logo'] : (!empty($s['logo']) ? $s['logo'] : 'images/footer-logo-mse.png');
+    $footerBio = !empty($s['footer_brand_bio']) ? $s['footer_brand_bio'] : (!empty($s['footer_desc']) ? $s['footer_desc'] : "we're committed to elevating the construction experience for our clients. With a passion for innovation and quality craftsmanship,");
+
+    $socialWa = !empty($s['footer_social_wa']) ? $s['footer_social_wa'] : $defaultWaUrl;
+    $socialIg = !empty($s['footer_social_ig']) ? $s['footer_social_ig'] : ($s['instagram'] ?? 'https://instagram.com');
+    $socialTiktok = !empty($s['footer_social_tiktok']) ? $s['footer_social_tiktok'] : ($s['tiktok'] ?? 'https://tiktok.com');
+    $socialFb = !empty($s['footer_social_fb']) ? $s['footer_social_fb'] : ($s['facebook'] ?? 'https://facebook.com');
+
+    $engineerImg = !empty($s['footer_engineer_image']) ? $s['footer_engineer_image'] : 'images/footer-engineer-transparent.png';
+    $showEngineer = ($s['footer_engineer_show'] ?? '1') === '1';
 
     // 4. Columns: Useful Links & Quick Services
-    $col1Title      = !empty($s['footer_col_1_title']) ? $s['footer_col_1_title'] : 'Useful Links';
-    $defaultCol1Raw = "About Us | /tentang-kami\nOur Projects | /galeri\nOur Services | /produk\nOur Blogs | /artikel\nContact Us | /kontak";
-    $col1Raw        = !empty($s['footer_col_1_links']) ? $s['footer_col_1_links'] : $defaultCol1Raw;
+    $col1Title = !empty($s['footer_col_1_title']) ? $s['footer_col_1_title'] : 'Useful Links';
+    $defaultCol1Raw = "About Us | /tentang-kami\nOur Projects | /galeri\nOur Services | /produk\nOur Blogs | /artikel\nContact Us | /contact";
+    $col1Raw = !empty($s['footer_col_1_links']) ? $s['footer_col_1_links'] : $defaultCol1Raw;
 
-    $col2Title      = !empty($s['footer_col_2_title']) ? $s['footer_col_2_title'] : 'Quick Services';
-    $defaultCol2Raw = "About Company | /tentang-kami\nOur Projects | /galeri\nLatest news | /artikel\nContact Us | /kontak";
-    $col2Raw        = !empty($s['footer_col_2_links']) ? $s['footer_col_2_links'] : $defaultCol2Raw;
+    $col2Title = !empty($s['footer_col_2_title']) ? $s['footer_col_2_title'] : 'Quick Services';
+    $defaultCol2Raw = "About Company | /tentang-kami\nOur Projects | /galeri\nLatest news | /artikel\nContact Us | /contact";
+    $col2Raw = !empty($s['footer_col_2_links']) ? $s['footer_col_2_links'] : $defaultCol2Raw;
 
     // Helper parser for link lists
-    $parseLinks = function($text) {
-        $lines = explode("\n", str_replace("\r", "", (string)$text));
+    $parseLinks = function ($text) {
+        $lines = explode("\n", str_replace("\r", "", (string) $text));
         $res = [];
         foreach ($lines as $line) {
             $line = trim($line);
-            if (!$line) continue;
+            if (!$line)
+                continue;
             $parts = explode('|', $line, 2);
             $lbl = trim(ltrim(trim($parts[0]), '-'));
             $url = isset($parts[1]) ? trim($parts[1]) : '#';
@@ -70,18 +71,18 @@
     $col2Links = $parseLinks($col2Raw);
 
     // 5. Column 4: Contact Info
-    $col3Title      = !empty($s['footer_col_3_title']) ? $s['footer_col_3_title'] : 'Contact info';
+    $col3Title = !empty($s['footer_col_3_title']) ? $s['footer_col_3_title'] : 'Contact info';
     $contactAddress = !empty($s['footer_contact_address']) ? $s['footer_contact_address'] : (!empty($s['address_full']) ? $s['address_full'] : 'Jl. Tenggilis Lama IV No 54, Surabaya.');
-    $contactHours   = !empty($s['footer_contact_hours']) ? $s['footer_contact_hours'] : "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 13:00 WIB";
+    $contactHours = !empty($s['footer_contact_hours']) ? $s['footer_contact_hours'] : "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 13:00 WIB";
 
     // 6. Footer Colors & Bottom Bar
-    $footerBgColor  = !empty($s['footer_bg_color']) ? $s['footer_bg_color'] : '#0A0A0C';
-    $bottomBgColor  = !empty($s['footer_bottom_bg']) ? $s['footer_bottom_bg'] : '#DC2626';
-    $footerCopyright= !empty($s['footer_copyright']) ? $s['footer_copyright'] : ('©' . date('Y') . ' HVM Digital ID. All rights reserved.');
-    
-    $defaultBottomLinks = "Terms & Condition | #\nPrivacy Policy | #\nContact Us | /kontak";
-    $bottomLinksRaw     = !empty($s['footer_bottom_links']) ? $s['footer_bottom_links'] : $defaultBottomLinks;
-    $bottomLinks        = $parseLinks($bottomLinksRaw);
+    $footerBgColor = !empty($s['footer_bg_color']) ? $s['footer_bg_color'] : '#0A0A0C';
+    $bottomBgColor = !empty($s['footer_bottom_bg']) ? $s['footer_bottom_bg'] : '#DC2626';
+    $footerCopyright = !empty($s['footer_copyright']) ? $s['footer_copyright'] : ('©' . date('Y') . ' HVM Digital ID. All rights reserved.');
+
+    $defaultBottomLinks = "Terms & Condition | #\nPrivacy Policy | #\nContact Us | /contact";
+    $bottomLinksRaw = !empty($s['footer_bottom_links']) ? $s['footer_bottom_links'] : $defaultBottomLinks;
+    $bottomLinks = $parseLinks($bottomLinksRaw);
 
     // Clean phone for tel link
     $cleanCtaPhone = preg_replace('/[^0-9+]/', '', $ctaPhone);
@@ -94,7 +95,9 @@
     .mse-footer-wrapper {
         position: relative;
         width: 100%;
-        background: {{ $footerBgColor }};
+        background:
+            {{ $footerBgColor }}
+        ;
         overflow: hidden;
         font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
@@ -102,7 +105,9 @@
     /* ── 1. GOOGLE MAPS EMBED ───────────────────────── */
     .mse-footer-map-wrap {
         width: 100%;
-        height: {{ (int)$mapsHeight }}px;
+        height:
+            {{ (int) $mapsHeight }}
+            px;
         position: relative;
         background: #1E293B;
         overflow: hidden;
@@ -115,7 +120,7 @@
         border: 0;
         display: block;
         @if($mapsFilter === 'grayscale')
-        filter: grayscale(100%) contrast(92%) brightness(96%);
+            filter: grayscale(100%) contrast(92%) brightness(96%);
         @endif
     }
 
@@ -124,17 +129,21 @@
         position: relative;
         width: 100%;
         z-index: 20;
-        margin-top: -105px; /* Floats top ~65% of red banner directly over Google Maps */
+        margin-top: -105px;
+        /* Floats top ~65% of red banner directly over Google Maps */
     }
 
     /* Industrial Angled Wings Cutout rising from the black footer behind the lower half of banner */
     .mse-footer-angled-backdrop {
         position: absolute;
-        top: 85px; /* Starts ~60% down the banner - NO BLACK ROOF ABOVE BANNER! */
+        top: 85px;
+        /* Starts ~60% down the banner - NO BLACK ROOF ABOVE BANNER! */
         bottom: 0;
         left: 0;
         right: 0;
-        background: {{ $footerBgColor }};
+        background:
+            {{ $footerBgColor }}
+        ;
         -webkit-clip-path: polygon(0 38px, 6% 0, 94% 0, 100% 38px, 100% 100%, 0 100%);
         clip-path: polygon(0 38px, 6% 0, 94% 0, 100% 38px, 100% 100%, 0 100%);
         z-index: 1;
@@ -151,8 +160,11 @@
 
     /* Red Floating CTA Box (100% SUDUT LANCIP SESUAI REFERENSI) */
     .mse-footer-cta-banner {
-        background: {{ $ctaBg }};
-        border-radius: 0; /* 100% SUDUT LANCIP INDUSTRIAL */
+        background:
+            {{ $ctaBg }}
+        ;
+        border-radius: 0;
+        /* 100% SUDUT LANCIP INDUSTRIAL */
         padding: 2.25rem 3.25rem;
         display: flex;
         align-items: center;
@@ -184,6 +196,7 @@
         flex-shrink: 0;
         transition: transform 0.3s ease;
     }
+
     .mse-footer-cta-banner:hover .mse-footer-cta-icon-circle {
         transform: scale(1.06) rotate(-6deg);
     }
@@ -221,6 +234,7 @@
         font-size: 0.92rem;
         transition: opacity 0.2s;
     }
+
     .mse-footer-cta-contact-link:hover {
         opacity: 0.85;
     }
@@ -257,6 +271,7 @@
         border: 2px solid #0A0A0C;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
+
     .mse-footer-btn-wa:hover {
         background: #18181B;
         border-color: #18181B;
@@ -271,16 +286,21 @@
         color: #ffffff;
         border: 1.8px solid #ffffff;
     }
+
     .mse-footer-btn-email:hover {
         background: #ffffff;
-        color: {{ $ctaBg }};
+        color:
+            {{ $ctaBg }}
+        ;
         transform: translateY(-2px);
         box-shadow: 0 6px 18px rgba(255, 255, 255, 0.25);
     }
 
     /* ── 3. FOOTER MAIN BODY (4 COLUMNS) ────────────── */
     .mse-footer-body {
-        background: {{ $footerBgColor }};
+        background:
+            {{ $footerBgColor }}
+        ;
         color: #94A3B8;
         padding: 2.5rem 1.25rem 5rem;
         position: relative;
@@ -358,6 +378,7 @@
         text-decoration: none;
         transition: all 0.25s ease;
     }
+
     .mse-footer-soc-circle:hover {
         border-color: #DC2626;
         background: #DC2626;
@@ -412,6 +433,7 @@
         transition: all 0.2s ease;
         display: inline-block;
     }
+
     .mse-footer-link-list a:hover {
         color: #ffffff;
         transform: translateX(4px);
@@ -445,7 +467,9 @@
 
     /* ── 4. FOOTER BOTTOM RED BAR ───────────────────── */
     .mse-footer-bottom-bar {
-        background: {{ $bottomBgColor }};
+        background:
+            {{ $bottomBgColor }}
+        ;
         color: #ffffff;
         padding: 1.15rem 1.25rem;
         position: relative;
@@ -492,6 +516,7 @@
         transition: opacity 0.2s;
         white-space: nowrap;
     }
+
     .mse-footer-legal-links a:hover {
         opacity: 0.85;
         text-decoration: underline;
@@ -513,6 +538,7 @@
         transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         flex-shrink: 0;
     }
+
     .mse-footer-backtop:hover {
         background: #B91C1C;
         border-color: #ffffff;
@@ -528,8 +554,10 @@
             grid-template-columns: 1fr 1fr;
             gap: 2.5rem;
         }
+
         .mse-footer-engineer-wrap {
-            display: none; /* Hide cutout on mid & small screens to preserve pristine mobile UX */
+            display: none;
+            /* Hide cutout on mid & small screens to preserve pristine mobile UX */
         }
     }
 
@@ -619,68 +647,67 @@
 </style>
 
 {{-- ══════════════════════════════════════════════════
-     HTML MARKUP — INDUSTRIAL FOOTER
-     ══════════════════════════════════════════════════ --}}
+HTML MARKUP — INDUSTRIAL FOOTER
+══════════════════════════════════════════════════ --}}
 <footer class="mse-footer-wrapper" role="contentinfo">
 
     {{-- 1. Full-Width Google Maps Embed --}}
     <div class="mse-footer-map-wrap">
-        <iframe 
-            src="{{ $mapsEmbed }}"
-            class="mse-footer-map-iframe"
-            loading="lazy"
-            allowfullscreen
-            referrerpolicy="no-referrer-when-downgrade"
-            title="Lokasi Kantor {{ $companyName }}"
-        ></iframe>
+        <iframe src="{{ $mapsEmbed }}" class="mse-footer-map-iframe" loading="lazy" allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade" title="Lokasi Kantor {{ $companyName }}"></iframe>
     </div>
 
     {{-- 2. Transition Bridge & Red Industrial Floating CTA Banner (Identik 100% Image 2) --}}
     @if(($s['section_show_footer_cta'] ?? '1') === '1')
-    <div class="mse-footer-transition-wrap">
-        {{-- The Black Angled Shape Wings behind/below the banner --}}
-        <div class="mse-footer-angled-backdrop"></div>
+        <div class="mse-footer-transition-wrap">
+            {{-- The Black Angled Shape Wings behind/below the banner --}}
+            <div class="mse-footer-angled-backdrop"></div>
 
-        <div class="mse-footer-cta-container">
-            <div class="mse-footer-cta-banner">
-                {{-- Left: Circle Phone Badge + Title + Contacts --}}
-                <div class="mse-footer-cta-left">
-                    <div class="mse-footer-cta-icon-circle">
-                        <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.5 12.05a19.79 19.79 0 01-3.07-8.67A2 2 0 012.41 1.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.69 6.69l1.27-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
-                        </svg>
+            <div class="mse-footer-cta-container">
+                <div class="mse-footer-cta-banner">
+                    {{-- Left: Circle Phone Badge + Title + Contacts --}}
+                    <div class="mse-footer-cta-left">
+                        <div class="mse-footer-cta-icon-circle">
+                            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.5 12.05a19.79 19.79 0 01-3.07-8.67A2 2 0 012.41 1.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.69 6.69l1.27-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                            </svg>
+                        </div>
+                        <div class="mse-footer-cta-info">
+                            <h3 class="mse-footer-cta-title">
+                                @if(str_contains($ctaTitle, 'dan Informasi'))
+                                    {!! str_replace('dan Informasi', '<br>dan Informasi', e($ctaTitle)) !!}
+                                @else
+                                    {{ $ctaTitle }}
+                                @endif
+                            </h3>
+
+                        </div>
                     </div>
-                    <div class="mse-footer-cta-info">
-                        <h3 class="mse-footer-cta-title">
-                            @if(str_contains($ctaTitle, 'dan Informasi'))
-                                {!! str_replace('dan Informasi', '<br>dan Informasi', e($ctaTitle)) !!}
-                            @else
-                                {{ $ctaTitle }}
-                            @endif
-                        </h3>
 
+                    {{-- Right: WhatsApp Pill & Email Pill --}}
+                    <div class="mse-footer-cta-right">
+                        <a href="{{ $ctaWaUrl }}" target="_blank" rel="noopener"
+                            class="mse-footer-pill-btn mse-footer-btn-wa">
+                            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                            </svg>
+                            <span>{{ $ctaWaLabel }}</span>
+                        </a>
+                        <a href="{{ $ctaEmailUrl }}" class="mse-footer-pill-btn mse-footer-btn-email">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                                viewBox="0 0 24 24">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,12 2,6" />
+                            </svg>
+                            <span>{{ $ctaEmailLabel }}</span>
+                        </a>
                     </div>
-                </div>
-
-                {{-- Right: WhatsApp Pill & Email Pill --}}
-                <div class="mse-footer-cta-right">
-                    <a href="{{ $ctaWaUrl }}" target="_blank" rel="noopener" class="mse-footer-pill-btn mse-footer-btn-wa">
-                        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                        </svg>
-                        <span>{{ $ctaWaLabel }}</span>
-                    </a>
-                    <a href="{{ $ctaEmailUrl }}" class="mse-footer-pill-btn mse-footer-btn-email">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                            <polyline points="22,6 12,12 2,6" />
-                        </svg>
-                        <span>{{ $ctaEmailLabel }}</span>
-                    </a>
                 </div>
             </div>
         </div>
-    </div>
     @endif
 
     {{-- 3. Main Footer Body (4 Columns) --}}
@@ -691,7 +718,8 @@
             <div class="mse-footer-col mse-footer-col-brand">
                 <a href="{{ route('home') }}" class="mse-footer-logo-wrap" title="{{ $companyName }}">
                     @if(!empty($footerLogo))
-                        <img src="{{ Str::startsWith($footerLogo, ['http', 'images/', 'storage/']) ? asset($footerLogo) : asset('storage/' . $footerLogo) }}" alt="{{ $companyName }}" class="mse-footer-logo-img">
+                        <img src="{{ Str::startsWith($footerLogo, ['http', 'images/', 'storage/']) ? asset($footerLogo) : asset('storage/' . $footerLogo) }}"
+                            alt="{{ $companyName }}" class="mse-footer-logo-img">
                     @else
                         <div class="mse-footer-logo-box">
                             <span>MSE</span>
@@ -705,23 +733,39 @@
 
                 <div class="mse-footer-socials">
                     @if(!empty($socialWa))
-                        <a href="{{ $socialWa }}" class="mse-footer-soc-circle" title="WhatsApp" target="_blank" rel="noopener">
-                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        <a href="{{ $socialWa }}" class="mse-footer-soc-circle" title="WhatsApp" target="_blank"
+                            rel="noopener">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                            </svg>
                         </a>
                     @endif
                     @if(!empty($socialIg))
-                        <a href="{{ $socialIg }}" class="mse-footer-soc-circle" title="Instagram" target="_blank" rel="noopener">
-                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <a href="{{ $socialIg }}" class="mse-footer-soc-circle" title="Instagram" target="_blank"
+                            rel="noopener">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
                         </a>
                     @endif
                     @if(!empty($socialTiktok))
-                        <a href="{{ $socialTiktok }}" class="mse-footer-soc-circle" title="TikTok" target="_blank" rel="noopener">
-                            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.29 0 .58.04.85.12V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 003 15.66a6.34 6.34 0 0010.82 4.48 6.34 6.34 0 001.88-4.48V8.78a8.18 8.18 0 004.89 1.62v-3.71z"/></svg>
+                        <a href="{{ $socialTiktok }}" class="mse-footer-soc-circle" title="TikTok" target="_blank"
+                            rel="noopener">
+                            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.29 0 .58.04.85.12V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 003 15.66a6.34 6.34 0 0010.82 4.48 6.34 6.34 0 001.88-4.48V8.78a8.18 8.18 0 004.89 1.62v-3.71z" />
+                            </svg>
                         </a>
                     @endif
                     @if(!empty($socialFb))
-                        <a href="{{ $socialFb }}" class="mse-footer-soc-circle" title="Facebook" target="_blank" rel="noopener">
-                            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        <a href="{{ $socialFb }}" class="mse-footer-soc-circle" title="Facebook" target="_blank"
+                            rel="noopener">
+                            <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
                         </a>
                     @endif
                 </div>
@@ -752,7 +796,7 @@
             {{-- Column 4: Contact Info --}}
             <div class="mse-footer-col mse-footer-col-contact">
                 <h4 class="mse-footer-col-title">{{ $col3Title }}</h4>
-                
+
                 <div class="mse-footer-contact-row">
                     <div class="mse-footer-contact-lbl">Address</div>
                     <div class="mse-footer-contact-val">{{ $contactAddress }}</div>
