@@ -18,7 +18,7 @@
 
         @php
             $activeMode = $settings['lead_mode'] ?? 'popup';
-            $defaultTpl = "Halo UD. Sukses Makmur, saya tertarik dengan produk piring & tableware keramik. (Kode Referensi: {code}, Halaman: {page})";
+            $defaultTpl = "Halo PT. Mardika Sarana Engineering, saya tertarik dengan layanan pemeliharaan transformator dan kelistrikan. (Kode Referensi: {code}, Halaman: {page})";
             $tplText    = $settings['wa_template_text'] ?? $defaultTpl;
         @endphp
 
@@ -53,10 +53,10 @@
                     <span>Template Pesan WhatsApp (Mode Kode Referensi)</span>
                     <span style="font-size:0.75rem;color:#0284C7;font-weight:600;">Gunakan Tag: {code}, {page}</span>
                 </label>
-                <textarea name="wa_template_text" style="width:100%;background:#FFFFFF;border:1.5px solid #CBD5E1;color:#0F172A;border-radius:10px;padding:0.75rem 1rem;font-size:0.875rem;font-family:Montserrat,sans-serif;outline:none;transition:all 0.2s;" rows="3" placeholder="Halo, saya tertarik dengan produk piring keramik. (Kode Referensi: {code}, Halaman: {page})">{{ $tplText }}</textarea>
+                <textarea name="wa_template_text" style="width:100%;background:#FFFFFF;border:1.5px solid #CBD5E1;color:#0F172A;border-radius:10px;padding:0.75rem 1rem;font-size:0.875rem;font-family:Montserrat,sans-serif;outline:none;transition:all 0.2s;" rows="3" placeholder="Halo, saya tertarik dengan layanan maintenance trafo. (Kode Referensi: {code}, Halaman: {page})">{{ $tplText }}</textarea>
                 <div style="font-size:0.75rem;color:#64748B;margin-top:0.4rem;line-height:1.4;">
-                    *Tag <code style="color:#0F172A;font-weight:700;">{code}</code> = Nomor urut unik tanpa reset (contoh: UDSM-0001, UDSM-9999, dst).<br>
-                    *Tag <code style="color:#0F172A;font-weight:700;">{page}</code> = Path URL halaman tempat tombol diklik (contoh: <code>/products/piring-keramik</code>).
+                    *Tag <code style="color:#0F172A;font-weight:700;">{code}</code> = Nomor urut unik tanpa reset (contoh: MSE-0001, MSE-9999, dst).<br>
+                    *Tag <code style="color:#0F172A;font-weight:700;">{page}</code> = Path URL halaman tempat tombol diklik (contoh: <code>/services/filtrasi-minyak-trafo</code>).
                 </div>
             </div>
 

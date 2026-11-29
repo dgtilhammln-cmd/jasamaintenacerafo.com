@@ -18,13 +18,13 @@ $iconLib = [
     'diamond'  => '<path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0L2.7 10.3z"/>',
 ];
 $cardDefaults = [
-    1 => ['num'=>'#1','title'=>'Kualitas Premium','desc'=>'Menyediakan produk piring keramik & tableware premium food grade yang tahan panas dan awet.','bg'=>'#0F172A','num_color'=>'#ffffff','title_color'=>'#ffffff','desc_color'=>'rgba(255,255,255,0.75)','icon_key'=>'shield','icon_bg'=>'#0F172A','icon_color'=>'#ffffff','span'=>'1'],
-    2 => ['num'=>'','title'=>'Cakupan Luas','desc'=>'Melayani pengiriman ke seluruh wilayah Indonesia dengan packing aman kayu & berasuransi.','bg'=>'#F1F5F9','num_color'=>'#0F172A','title_color'=>'#0F172A','desc_color'=>'#64748B','icon_key'=>'check','icon_bg'=>'#F1F5F9','icon_color'=>'#0F172A','span'=>'1'],
-    3 => ['num'=>'','title'=>'Distributor Resmi','desc'=>'Produk 100% original, tersertifikasi food grade dan didatangkan langsung dari pabrik resmi.','bg'=>'#F1F5F9','num_color'=>'#0F172A','title_color'=>'#0F172A','desc_color'=>'#64748B','icon_key'=>'award','icon_bg'=>'#F1F5F9','icon_color'=>'#0F172A','span'=>'1'],
-    4 => ['num'=>'HORECA','title'=>'Siap Skala Besar','desc'=>'Memiliki kapasitas suplai besar untuk memenuhi permintaan Hotel, Restoran, Kafe, dan Grosir.','bg'=>'#0F172A','num_color'=>'#ffffff','title_color'=>'rgba(255,255,255,0.9)','desc_color'=>'rgba(255,255,255,0.75)','icon_key'=>'users','icon_bg'=>'rgba(255,255,255,0.2)','icon_color'=>'#ffffff','span'=>'1'],
-    5 => ['num'=>'','title'=>'Desain Variatif','desc'=>'Beragam pilihan model piring keramik modern & vintage untuk mempercantik hidangan F&B.','bg'=>'#F1F5F9','num_color'=>'#334155','title_color'=>'#0F172A','desc_color'=>'#64748B','icon_key'=>'tag','icon_bg'=>'#F1F5F9','icon_color'=>'#0F172A','span'=>'1'],
-    6 => ['num'=>'','title'=>'Layanan Konsultasi','desc'=>'Tim kami selalu siap mendampingi Anda dalam memilih jenis tableware dan kuantitas paling tepat.','bg'=>'#F1F5F9','num_color'=>'#0F172A','title_color'=>'#0F172A','desc_color'=>'#64748B','icon_key'=>'chat','icon_bg'=>'#F1F5F9','icon_color'=>'#0F172A','span'=>'1'],
-    7 => ['num'=>'','title'=>'Terpercaya & Bergaransi','desc'=>'Dipercaya oleh ratusan hotel, restoran, catering, dan mitra usaha F&B di seluruh Indonesia.','bg'=>'#F1F5F9','num_color'=>'#0F172A','title_color'=>'#0F172A','desc_color'=>'#64748B','icon_key'=>'star','icon_bg'=>'#F1F5F9','icon_color'=>'#0F172A','span'=>'2'],
+    1 => ['num'=>'#1','title'=>'Berpengalaman Sejak 1982','desc'=>'Lebih dari 40 tahun melayani konstruksi kelistrikan dan maintenance transformator untuk industri besar Indonesia.','bg'=>'#0F172A','num_color'=>'#ffffff','title_color'=>'#ffffff','desc_color'=>'rgba(255,255,255,0.75)','icon_key'=>'shield','icon_bg'=>'#0F172A','icon_color'=>'#ffffff','span'=>'1'],
+    2 => ['num'=>'','title'=>'Bersertifikat ISO','desc'=>'Proses kerja berstandar ISO dengan SOP keselamatan K3 kelistrikan yang ketat pada setiap proyek lapangan.','bg'=>'#F1F5F9','num_color'=>'#0F172A','title_color'=>'#0F172A','desc_color'=>'#64748B','icon_key'=>'check','icon_bg'=>'#F1F5F9','icon_color'=>'#0F172A','span'=>'1'],
+    3 => ['num'=>'','title'=>'Teknisi Berpengalaman','desc'=>'Tim engineer dan teknisi tersertifikasi dengan keahlian di bidang tegangan tinggi, GIS, AIS, dan trafo daya.','bg'=>'#F1F5F9','num_color'=>'#0F172A','title_color'=>'#0F172A','desc_color'=>'#64748B','icon_key'=>'award','icon_bg'=>'#F1F5F9','icon_color'=>'#0F172A','span'=>'1'],
+    4 => ['num'=>'300+','title'=>'Klien Industri Nasional','desc'=>'Dipercaya PT. PLN, Pertamina, Krakatau Steel, Pelindo, dan ratusan klien industri utilitas di seluruh Indonesia.','bg'=>'#0F172A','num_color'=>'#ffffff','title_color'=>'rgba(255,255,255,0.9)','desc_color'=>'rgba(255,255,255,0.75)','icon_key'=>'users','icon_bg'=>'rgba(255,255,255,0.2)','icon_color'=>'#ffffff','span'=>'1'],
+    5 => ['num'=>'','title'=>'Layanan Komprehensif','desc'=>'Dari filtrasi minyak trafo online, pengujian laboratorium, hingga konstruksi gardu induk GIS/AIS skala besar.','bg'=>'#F1F5F9','num_color'=>'#334155','title_color'=>'#0F172A','desc_color'=>'#64748B','icon_key'=>'tag','icon_bg'=>'#F1F5F9','icon_color'=>'#0F172A','span'=>'1'],
+    6 => ['num'=>'','title'=>'Konsultasi Teknis Gratis','desc'=>'Tim engineer kami siap mendampingi survei lapangan, analisis kondisi trafo, dan estimasi biaya pemeliharaan.','bg'=>'#F1F5F9','num_color'=>'#0F172A','title_color'=>'#0F172A','desc_color'=>'#64748B','icon_key'=>'chat','icon_bg'=>'#F1F5F9','icon_color'=>'#0F172A','span'=>'1'],
+    7 => ['num'=>'','title'=>'Respon & Mobilisasi Cepat','desc'=>'Siap mobilisasi teknisi ke seluruh wilayah Indonesia dalam waktu singkat untuk penanganan darurat transformator.','bg'=>'#F1F5F9','num_color'=>'#0F172A','title_color'=>'#0F172A','desc_color'=>'#64748B','icon_key'=>'star','icon_bg'=>'#F1F5F9','icon_color'=>'#0F172A','span'=>'2'],
 ];
 $cards = [];
 foreach ($cardDefaults as $i => $def) {
@@ -78,10 +78,10 @@ foreach ($cardDefaults as $i => $def) {
         <div class="cv-adv-header">
             <div>
                 <div class="cv-adv-section-label">{{ \App\Models\Setting::get('value_section_label') ?? 'KEUNGGULAN' }}</div>
-                <h2 class="cv-adv-section-title">{{ \App\Models\Setting::get('value_section_title') ?? 'Mengapa Pilih ' . ($companyName ?? 'Pusat Piring Keramik') . '?' }}</h2>
+                <h2 class="cv-adv-section-title">{{ \App\Models\Setting::get('value_section_title') ?? 'Mengapa Pilih ' . ($companyName ?? 'PT. Mardika Sarana Engineering') . '?' }}</h2>
             </div>
             <p style="max-width:320px;font-size:.875rem;color:#64748B;line-height:1.65;text-align:right;">
-                {{ \App\Models\Setting::get('value_section_desc') ?? 'Solusi suplai tableware dan piring keramik berkualitas tinggi untuk kebutuhan restoran, hotel, catering, dan bisnis F&B di seluruh Indonesia.' }}
+                {{ \App\Models\Setting::get('value_section_desc') ?? 'Layanan konstruksi kelistrikan dan pemeliharaan transformator berkualitas tinggi untuk industri besar, utilitas, dan infrastruktur di seluruh Indonesia.' }}
             </p>
         </div>
 

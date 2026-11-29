@@ -18,9 +18,35 @@
     $_phSettings = \App\Models\Setting::getAllAsArray();
     $_pfx        = $heroSettingPrefix ?? 'global';
 
-    // Prioritas: prop eksplisit > setting per-page > setting global > fallback
-    $_phBgImage   = $bgImage    ?? ($_phSettings["page_hero_{$_pfx}_bg_image"]        ?? ($_phSettings['page_hero_global_bg_image']        ?? ($_phSettings['breadcrumb_bg'] ?? null)));
-    $_phBgColor   = $bgColor    ?? ($_phSettings["page_hero_{$_pfx}_bg_color"]        ?? ($_phSettings['page_hero_global_bg_color']        ?? '#0F172A'));
+    // Prioritas: prop eksplisit > setting per-page > setting global > fallback (filter empty string!)
+    $_candidateImages = array_filter([
+        $bgImage ?? null,
+        $_phSettings["page_hero_{$_pfx}_bg_image"] ?? null,
+        $_phSettings['page_hero_global_bg_image'] ?? null,
+        $_phSettings['breadcrumb_bg'] ?? null,
+        $_phSettings['hero_bg_image'] ?? null,
+    ], fn($v) => !empty(trim((string)$v)));
+
+    $_phBgImage = !empty($_candidateImages) ? reset($_candidateImages) : null;
+    $_phBgUrl = null;
+    if ($_phBgImage) {
+        if (str_starts_with($_phBgImage, 'http://') || str_starts_with($_phBgImage, 'https://')) {
+            $_phBgUrl = $_phBgImage;
+        } elseif (str_starts_with($_phBgImage, 'storage/')) {
+            $_phBgUrl = asset($_phBgImage);
+        } else {
+            $_phBgUrl = asset('storage/' . ltrim($_phBgImage, '/'));
+        }
+    }
+
+    $_candidateBgColors = array_filter([
+        $bgColor ?? null,
+        $_phSettings["page_hero_{$_pfx}_bg_color"] ?? null,
+        $_phSettings['page_hero_global_bg_color'] ?? null,
+        '#0F172A'
+    ], fn($v) => !empty(trim((string)$v)));
+    $_phBgColor = reset($_candidateBgColors);
+
     $_phOverlayOp = $bgOpacity  ?? ($_phSettings["page_hero_{$_pfx}_overlay_opacity"] ?? ($_phSettings['page_hero_global_overlay_opacity'] ?? 65));
     $_phImgOp     = $imgOpacity ?? ($_phSettings["page_hero_{$_pfx}_img_opacity"]     ?? ($_phSettings['page_hero_global_img_opacity']     ?? 100));
 
@@ -50,8 +76,8 @@
 
 <section class="ph-hero ph-hero-{{ $_headerModel }}" style="--ph-pt:{{ $_ptDesk }}; --ph-pb:{{ $_pbDesk }}; --ph-pt-mob:{{ $_ptMob }}; --ph-pb-mob:{{ $_pbMob }};" aria-label="Page Header">
     {{-- Background image layer (bisa diatur opacity-nya agar dominan atau samar) --}}
-    @if($_phBgImage)
-        <div class="ph-bg-img" style="background-image:url('{{ asset('storage/'.$_phBgImage) }}'); opacity:{{ $_phImgOp / 100 }};"></div>
+    @if($_phBgUrl)
+        <div class="ph-bg-img" style="background-image:url('{{ $_phBgUrl }}'); opacity:{{ $_phImgOp / 100 }};"></div>
     @endif
 
     {{-- Background overlay / tint color --}}

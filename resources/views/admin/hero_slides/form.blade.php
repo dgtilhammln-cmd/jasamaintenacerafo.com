@@ -28,18 +28,18 @@
                         <div>
                             <label class="form-label">Sub-Judul / Label Atas</label>
                             <input type="text" name="subtitle" value="{{ old('subtitle', $slide->subtitle ?? '') }}"
-                                class="form-input" placeholder="Trusted Tableware Distributor">
+                                class="form-input" placeholder="PT. Mardika Sarana Engineering">
                         </div>
                         <div>
                             <label class="form-label">Judul Utama Slide <span style="color:#64748B;">*</span> (Gunakan Enter
                                 untuk buat 2 baris)</label>
                             <textarea name="title" class="form-input" rows="2" required
-                                placeholder="Solusi Tableware Keramik&#10;Premium untuk Bisnis F&B">{{ old('title', $slide->title ?? '') }}</textarea>
+                                placeholder="Solusi Konstruksi & Maintenance&#10;Transformator Terpercaya">{{ old('title', $slide->title ?? '') }}</textarea>
                         </div>
                         <div>
                             <label class="form-label">Tags / Layanan</label>
                             <input type="text" name="tags" value="{{ old('tags', $slide->tags ?? '') }}" class="form-input"
-                                placeholder="Piring Keramik, Tableware, Porselen, Food Grade">
+                                placeholder="Maintenance Trafo, Filtrasi Minyak, Gardu Induk, ISO Certified">
                             <p style="font-size:.7rem;color:rgba(255,255,255,.25);margin:.375rem 0 0;">Pisahkan dengan koma.
                             </p>
                         </div>

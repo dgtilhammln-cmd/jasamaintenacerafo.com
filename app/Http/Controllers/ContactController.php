@@ -26,24 +26,24 @@ class ContactController extends Controller
 
         $defaultFaqs = [
             [
-                'q' => 'Apakah Pusat Piring Keramik melayani pemesanan grosir untuk restoran, cafe, dan hotel?',
-                'a' => 'Ya, kami melayani pengadaan piring keramik & tableware secara grosir dengan harga pabrik langsung. Kami rutin memasok kebutuhan peralatan makan untuk restoran, kafe, hotel, catering, dan usaha F&B di seluruh Indonesia.'
+                'q' => 'Apakah PT. Mardika Sarana Engineering melayani filtrasi minyak trafo tanpa pemadaman listrik?',
+                'a' => 'Ya, kami melayani purifikasi dan degasifikasi minyak transformator secara online (live transformer) menggunakan unit High Vacuum Oil Purifier modern, sehingga operasional pabrik atau fasilitas Anda tetap berjalan lancar tanpa downtime.'
             ],
             [
-                'q' => 'Apakah piring keramik dijamin aman untuk microwave, oven, dan dishwasher (Food Grade)?',
-                'a' => 'Tentu saja. Seluruh piring keramik dan tableware kami terbuat dari material porselen/stoneware berkualitas tinggi yang 100% Food Grade, bebas timbal & cadmium, serta tahan panas aman digunakan di microwave, oven, maupun mesin cuci piring.'
+                'q' => 'Layanan apa saja yang disediakan untuk pemeliharaan gardu induk dan trafo?',
+                'a' => 'Kami melayani konstruksi gardu induk GIS/AIS, testing & commissioning relai proteksi, pengujian tegangan tembus minyak isolasi (breakdown voltage), uji DGA, pengujian tahanan isolasi/winding, pengujian gas SF6, dan overhaul transformator tenaga.'
             ],
             [
-                'q' => 'Apakah pengiriman piring keramik aman dan garansi pecah saat perjalanan luar kota?',
-                'a' => 'Pengiriman kami sangat aman. Setiap produk dikemas rapi memakai bubble wrap tebal, dus khusus, dan palet/peti kayu kuat. Kami memberikan garansi pecah saat pengiriman — jika produk diterima pecah, akan langsung kami ganti baru.'
+                'q' => 'Apakah PT. Mardika Sarana Engineering memiliki sertifikasi resmi?',
+                'a' => 'Ya, perusahaan kami beroperasi dengan sistem manajemen mutu dan keselamatan kerja bersertifikat ISO, serta didukung oleh tenaga engineer dan teknisi berpengalaman di bidang tegangan tinggi dan bersertifikat keahlian.'
             ],
             [
-                'q' => 'Berapa minimal order (MOQ) untuk pembelian grosir atau cetak custom logo?',
-                'a' => 'Untuk produk ready stock, kami menerima pemesanan grosir tanpa minimum order yang memberatkan. Khusus pemesanan custom logo resto atau desain khusus, MOQ menyesuaikan dengan tipe produk dan teknik cetak yang diinginkan.'
+                'q' => 'Apakah melayani proyek atau panggilan darurat di luar wilayah Jawa Timur?',
+                'a' => 'Tentu. Kami melayani proyek di seluruh wilayah Indonesia dari Sabang sampai Merauke, dan tim kami siap dimobilisasi dengan cepat untuk kebutuhan penanganan darurat maupun pemeliharaan preventif berkala.'
             ],
             [
-                'q' => 'Bagaimana cara meminta penawaran harga (pricelist) atau sampel produk?',
-                'a' => 'Anda dapat dengan mudah menghubungi tim customer service kami melalui tombol WhatsApp yang tersedia atau mengisi form kontak di halaman ini. Tim kami akan segera mengirimkan katalog digital beserta daftar harga grosir terbaik.'
+                'q' => 'Bagaimana cara meminta penawaran harga (quotation) atau survei teknis lapangan?',
+                'a' => 'Anda dapat menghubungi tim teknis kami melalui tombol WhatsApp yang tersedia, mengirim email ke office@mse.co.id, atau mengisi form kontak di halaman ini. Tim kami akan segera menindaklanjuti untuk jadwal survei dan penawaran teknis.'
             ]
         ];
 

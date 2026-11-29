@@ -28,70 +28,70 @@
     }
     $defaultPhoneIntl = '+' . ltrim($cleanWa, '+');
 
-    $globalStreet     = \App\Models\Setting::get('address_full', \App\Models\Setting::get('address_street', 'Jl. Semarang No. 88'));
-    $globalCity       = \App\Models\Setting::get('address_city', 'Semarang');
-    $globalProv       = \App\Models\Setting::get('address_province', 'Jawa Tengah');
-    $globalPostal     = \App\Models\Setting::get('address_postal', '50123');
+    $globalStreet     = \App\Models\Setting::get('address_full', \App\Models\Setting::get('address_street', 'Jl. Tenggilis Lama IV No. 54'));
+    $globalCity       = \App\Models\Setting::get('address_city', 'Surabaya');
+    $globalProv       = \App\Models\Setting::get('address_province', 'Jawa Timur');
+    $globalPostal     = \App\Models\Setting::get('address_postal', '60299');
 
     // Dynamic settings from DB
-    $companyName      = $cleanText(\App\Models\Setting::get('company_name', 'Pusat Piring Keramik'));
-    if (empty($companyName)) $companyName = 'Pusat Piring Keramik';
+    $companyName      = $cleanText(\App\Models\Setting::get('company_name', 'PT. Mardika Sarana Engineering'));
+    if (empty($companyName)) $companyName = 'PT. Mardika Sarana Engineering';
 
-    $companyLegalName = $cleanText(\App\Models\Setting::get('company_legal_name', 'UD. Sukses Makmur'));
-    if (empty($companyLegalName)) $companyLegalName = 'UD. Sukses Makmur';
+    $companyLegalName = $cleanText(\App\Models\Setting::get('company_legal_name', 'PT. Mardika Sarana Engineering'));
+    if (empty($companyLegalName)) $companyLegalName = 'PT. Mardika Sarana Engineering';
 
-    $companyTagline   = $cleanText(\App\Models\Setting::get('company_tagline', 'Distributor & Supplier Piring Keramik Indonesia'));
-    if (empty($companyTagline)) $companyTagline = 'Distributor & Supplier Piring Keramik Terpercaya';
+    $companyTagline   = $cleanText(\App\Models\Setting::get('company_tagline', 'Jasa Konstruksi Kelistrikan & Maintenance Transformator'));
+    if (empty($companyTagline)) $companyTagline = 'Jasa Konstruksi Kelistrikan & Maintenance Transformator';
 
     // Address & City/Province
     $seoCity          = \App\Models\Setting::get('address_city_name');
     $rawCity          = !empty(trim($seoCity)) ? $seoCity : $globalCity;
     $addressCity      = $cleanText((is_numeric($rawCity) || preg_match('/^[0-9]+$/', trim($rawCity))) ? 'Semarang' : $rawCity);
-    if (empty($addressCity)) $addressCity = 'Semarang';
+    if (empty($addressCity)) $addressCity = 'Surabaya';
 
     $seoProv          = \App\Models\Setting::get('address_province_name');
     $rawProvince      = !empty(trim($seoProv)) ? $seoProv : $globalProv;
     $addressProvince  = $cleanText((is_numeric($rawProvince) || preg_match('/^[0-9]+$/', trim($rawProvince))) ? 'Jawa Tengah' : $rawProvince);
-    if (empty($addressProvince)) $addressProvince = 'Jawa Tengah';
+    if (empty($addressProvince)) $addressProvince = 'Jawa Timur';
 
     $seoStreet        = \App\Models\Setting::get('address_street_full');
     $addressStreet    = $cleanText(!empty(trim($seoStreet)) ? $seoStreet : $globalStreet);
-    if (empty($addressStreet)) $addressStreet = 'Jl. Semarang No. 88';
+    if (empty($addressStreet)) $addressStreet = 'Jl. Tenggilis Lama IV No. 54';
 
     $seoPostal        = \App\Models\Setting::get('address_postal_code');
     $addressPostal    = $cleanText(!empty(trim($seoPostal)) ? $seoPostal : $globalPostal);
-    if (empty($addressPostal)) $addressPostal = '50123';
+    if (empty($addressPostal)) $addressPostal = '60299';
 
     // Phone International Format
     $seoPhoneIntl     = \App\Models\Setting::get('phone_international');
     $phoneIntl        = $cleanText(!empty(trim($seoPhoneIntl)) ? $seoPhoneIntl : $defaultPhoneIntl);
     if (empty($phoneIntl)) $phoneIntl = '+6281805890181';
 
-    $companyEmail     = $cleanText(\App\Models\Setting::get('email', 'admin@pusatpiringkeramik.com'));
+    $companyEmail     = $cleanText(\App\Models\Setting::get('email', 'office@mse.co.id'));
 
     // Geo Coordinates Fix (Only output if numeric & valid!)
     $rawLat           = trim(\App\Models\Setting::get('geo_latitude', ''));
     $rawLng           = trim(\App\Models\Setting::get('geo_longitude', ''));
     $hasValidGeo      = is_numeric($rawLat) && is_numeric($rawLng) && (float)$rawLat != 0;
-    $geoLat           = $hasValidGeo ? (float)$rawLat : -6.9932;
-    $geoLng           = $hasValidGeo ? (float)$rawLng : 110.4203;
+    $geoLat           = $hasValidGeo ? (float)$rawLat : -7.3197;
+    $geoLng           = $hasValidGeo ? (float)$rawLng : 112.7563;
 
     // Google Maps URL (hasMap) Fix
-    $hasMapUrl        = $cleanText(\App\Models\Setting::get('google_maps_url', 'https://maps.app.goo.gl/nwSPbvpqsipMNvpm8'));
+    $hasMapUrl        = $cleanText(\App\Models\Setting::get('google_maps_url', ''));
     if (empty($hasMapUrl) || str_contains($hasMapUrl, 'maps.google.com/?cid=')) {
-        $hasMapUrl    = 'https://maps.app.goo.gl/nwSPbvpqsipMNvpm8';
+        $hasMapUrl    = '';
     }
 
     // SEO Attributes
-    $priceRange       = $cleanText(\App\Models\Setting::get('seo_price_range', 'Rp5.000 - Rp500.000'));
-    $seoSlogan        = $cleanText(\App\Models\Setting::get('seo_slogan', 'Distributor & Supplier Piring Keramik Terpercaya'));
-    $foundingDate     = $cleanText(\App\Models\Setting::get('seo_founding_date', '2015'));
-    $founderName      = $cleanText(\App\Models\Setting::get('seo_founder_name', 'UD. Sukses Makmur'));
+    $priceRange       = $cleanText(\App\Models\Setting::get('seo_price_range', ''));
+    $seoSlogan        = $cleanText(\App\Models\Setting::get('seo_slogan', 'Solusi Kelistrikan & Maintenance Transformator Terpercaya'));
+    $foundingDate     = $cleanText(\App\Models\Setting::get('seo_founding_date', '1982'));
+    $founderName      = $cleanText(\App\Models\Setting::get('seo_founder_name', 'PT. Mardika Sarana Engineering'));
 
-    $knowsAboutRaw    = \App\Models\Setting::get('seo_knows_about', 'Piring Keramik, Mangkok Keramik, Perabotan Restoran & Hotel, Tableware, Dinnerware, Keramik Custom Logo');
+    $knowsAboutRaw    = \App\Models\Setting::get('seo_knows_about', 'Maintenance Trafo, Filtrasi Minyak Trafo Online, Purifikasi Oli Trafo, Gardu Induk GIS AIS, Testing Commissioning, Overhaul Trafo, Konstruksi Kelistrikan');
     $knowsAboutArr    = array_values(array_filter(array_map($cleanText, explode(',', $knowsAboutRaw))));
 
-    $areaServedRaw    = \App\Models\Setting::get('seo_area_served', 'Semarang, Jawa Tengah, Indonesia');
+    $areaServedRaw    = \App\Models\Setting::get('seo_area_served', 'Surabaya, Jawa Timur, Indonesia');
     $areaServedItems  = array_values(array_filter(array_map($cleanText, explode(',', $areaServedRaw))));
 
     $areaServedEntities = [];
@@ -130,7 +130,7 @@
 
     $rawDesc          = $cleanText($seoData['description'] ?? '');
     if (empty($rawDesc)) {
-        $rawDesc = $companyName . ' - ' . $companyTagline . '. Distributor piring keramik grosir dan eceran berkualitas tinggi.';
+        $rawDesc = $companyName . ' - ' . $companyTagline . '. Layanan konstruksi gardu induk, filtrasi minyak trafo online, testing commissioning bersertifikat ISO sejak 1982.';
     }
     $siteDescription  = $rawDesc;
 
@@ -158,23 +158,23 @@
     if (!is_array($faqItems) || count($faqItems) === 0) {
         $faqItems = [
             [
-                'question' => 'Apakah menjual piring keramik secara grosir?',
-                'answer'   => 'Ya, kami adalah distributor utama piring keramik yang melayani pembelian grosir dan eceran dengan harga pabrik langsung.',
+                'question' => 'Apa saja layanan yang disediakan PT. Mardika Sarana Engineering?',
+                'answer'   => 'Kami menyediakan jasa konstruksi gardu induk GIS/AIS, filtrasi minyak transformator online tanpa pemadaman, testing & commissioning proteksi kelistrikan, serta pengujian laboratorium minyak isolasi.',
                 'show'     => '1'
             ],
             [
-                'question' => 'Apakah pengiriman piring keramik aman sampai luar kota/luar pulau?',
-                'answer'   => 'Sangat aman. Setiap piring keramik dipack berlapis menggunakan bubble wrap tebal dan packing kayu terstandar dengan garansi pengiriman aman.',
+                'question' => 'Apakah proses filtrasi minyak trafo memerlukan pemadaman listrik?',
+                'answer'   => 'Tidak, dengan teknologi High Vacuum Oil Purifier modern kami, proses purifikasi dan degasifikasi minyak isolasi dapat dilakukan secara online (live transformer) tanpa harus memadamkan operasional pabrik atau gardu.',
                 'show'     => '1'
             ],
             [
-                'question' => 'Apakah bisa custom logo resto atau hotel di piring keramik?',
-                'answer'   => 'Bisa. Kami menerima pemesanan piring keramik custom cetak logo untuk restoran, café, hotel, dan souvenir pernikahan.',
+                'question' => 'Apakah PT. Mardika Sarana Engineering melayani proyek di luar Jawa?',
+                'answer'   => 'Ya, tim engineer kami melayani survei, commissioning, dan pekerjaan pemeliharaan transformator di seluruh wilayah Indonesia dari Sabang sampai Merauke.',
                 'show'     => '1'
             ],
             [
-                'question' => 'Bagaimana cara melakukan pemesanan dan konsultasi produk?',
-                'answer'   => 'Anda dapat menghubungi tim customer service kami melalui WhatsApp di ' . $phoneIntl . ' atau menekan tombol Konsultasi di website kami.',
+                'question' => 'Bagaimana cara berkonsultasi atau meminta penawaran teknis?',
+                'answer'   => 'Anda dapat menghubungi tim teknis kami melalui WhatsApp di ' . $phoneIntl . ', email ke office@mse.co.id, atau melalui form kontak di website kami.',
                 'show'     => '1'
             ]
         ];

@@ -65,7 +65,7 @@ a { text-decoration: none; color: inherit; }
 /* Category badge */
 .ar-cat-badge {
     display:inline-flex; align-items:center; gap:0.375rem;
-    font-size:0.65rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
+    font-size:0.75rem; font-weight:600;
     background:rgba(14,165,233,0.08); color:var(--c-accent);
     padding:0.3rem 0.875rem; border-radius:50px;
     border:1px solid rgba(14,165,233,0.15);
@@ -399,17 +399,43 @@ a { text-decoration: none; color: inherit; }
 }
 </style>
 
+@php
+    $_phSettings = \App\Models\Setting::getAllAsArray();
+    $_candidateImages = array_filter([
+        $_phSettings['page_hero_artikel_bg_image'] ?? null,
+        $_phSettings['page_hero_global_bg_image'] ?? null,
+        $_phSettings['breadcrumb_bg'] ?? null,
+        $_phSettings['hero_bg_image'] ?? null,
+    ], fn($v) => !empty(trim((string)$v)));
+    $_phBgImage = !empty($_candidateImages) ? reset($_candidateImages) : null;
+    $_phBgUrl = null;
+    if ($_phBgImage) {
+        if (str_starts_with($_phBgImage, 'http://') || str_starts_with($_phBgImage, 'https://')) {
+            $_phBgUrl = $_phBgImage;
+        } elseif (str_starts_with($_phBgImage, 'storage/')) {
+            $_phBgUrl = asset($_phBgImage);
+        } else {
+            $_phBgUrl = asset('storage/' . ltrim($_phBgImage, '/'));
+        }
+    }
+    $_phImgOp = (int)($_phSettings['page_hero_global_img_opacity'] ?? 85);
+@endphp
+
 {{-- ════ HERO ════ --}}
-<section class="sv-hero-premium">
-    <div class="sv-hero-inner">
+<section class="sv-hero-premium" style="position:relative; overflow:hidden;">
+    @if($_phBgUrl)
+        <div style="position:absolute; inset:0; background-image:url('{{ $_phBgUrl }}'); background-size:cover; background-position:center; opacity:{{ $_phImgOp / 100 }}; z-index:0;"></div>
+        <div style="position:absolute; inset:0; background:rgba(15,23,42,0.88); z-index:1;"></div>
+    @endif
+    <div class="sv-hero-inner" style="position:relative; z-index:2; @if($_phBgUrl) color:#FFFFFF; @endif">
 
         {{-- Breadcrumb — identik dengan /products /about /gallery ════ --}}
         <nav class="sv-breadcrumb" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}">Beranda</a>
-            <span class="sv-breadcrumb-sep">/</span>
-            <a href="{{ route('articles') }}">Artikel &amp; Tips</a>
-            <span class="sv-breadcrumb-sep">/</span>
-            <span class="sv-breadcrumb-current">{{ Str::limit($article->title, 50) }}</span>
+            <a href="{{ route('home') }}" style="@if($_phBgUrl) color:rgba(255,255,255,0.7); @endif">Beranda</a>
+            <span class="sv-breadcrumb-sep" style="@if($_phBgUrl) color:rgba(255,255,255,0.4); @endif">/</span>
+            <a href="{{ route('articles') }}" style="@if($_phBgUrl) color:rgba(255,255,255,0.7); @endif">Artikel</a>
+            <span class="sv-breadcrumb-sep" style="@if($_phBgUrl) color:rgba(255,255,255,0.4); @endif">/</span>
+            <span class="sv-breadcrumb-current" style="@if($_phBgUrl) color:#FFFFFF; @endif">{{ Str::limit($article->title, 50) }}</span>
         </nav>
 
         @if($article->category)

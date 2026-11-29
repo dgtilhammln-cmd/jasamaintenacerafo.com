@@ -9,38 +9,38 @@ class SeoSeeder extends Seeder
 {
     public function run(): void
     {
-        $companyName = Setting::get('company_name', 'Pusat Piring Keramik');
+        $companyName = Setting::get('company_name', 'PT. Mardika Sarana Engineering');
 
         $seo = [
             'home' => [
-                'title'    => $companyName . ' | Grosir Piring Keramik untuk Hotel, Restoran & Kafe',
-                'desc'     => 'Pusat Piring Keramik - supplier & distributor piring keramik, porselen, dan peralatan makan grosir terpercaya di Indonesia. Melayani hotel bintang, restoran, kafe, katering, dan EO. Harga kompetitif, kualitas premium, pengiriman ke seluruh Indonesia.',
-                'keywords' => 'grosir piring keramik, supplier piring hotel, distributor piring restoran, piring porselen grosir, peralatan makan hotel bintang, piring kafe, grosir peralatan makan indonesia, supplier tableware indonesia',
+                'title'    => $companyName . ' | Jasa Konstruksi Kelistrikan & Maintenance Trafo',
+                'desc'     => 'PT. Mardika Sarana Engineering - penyedia jasa konstruksi gardu induk, filtrasi minyak trafo online, testing & commissioning, serta overhaul transformator daya berstandar ISO sejak 1982.',
+                'keywords' => 'maintenance trafo, jasa filtrasi minyak trafo, purifikasi oli trafo online, konstruksi gardu induk, testing commissioning gardu induk, treatment minyak isolasi, overhaull trafo surabaya, pt mardika sarana engineering',
             ],
             'about' => [
-                'title'    => 'Tentang ' . $companyName . ' | Supplier Tableware B2B Terpercaya',
-                'desc'     => $companyName . ' adalah distributor dan supplier tableware keramik terpercaya untuk segmen B2B. Melayani hotel, restoran, kafe, dan katering di seluruh Indonesia dengan produk berstandar food-grade internasional.',
-                'keywords' => 'profil pusat piring keramik, supplier tableware b2b indonesia, distributor peralatan makan hotel, vendor tableware restoran indonesia, mitra katering peralatan makan',
+                'title'    => 'Tentang ' . $companyName . ' | Kontraktor Kelistrikan & Trafo Sejak 1982',
+                'desc'     => 'Profil PT. Mardika Sarana Engineering, perusahaan spesialis konstruksi kelistrikan tegangan menengah & tinggi serta pemeliharaan transformator terpercaya untuk PLN dan industri nasional.',
+                'keywords' => 'profil pt mse, kontraktor gardu induk pln, perusahaan maintenance trafo surabaya, sejarah pt mardika sarana engineering, spesialis kelistrikan tegangan tinggi',
             ],
             'services' => [
-                'title'    => 'Katalog Produk Keramik & Tableware Grosir | ' . $companyName,
-                'desc'     => 'Temukan koleksi lengkap piring keramik, mangkuk, cangkir, piring porselen, dan aksesori makan lainnya. Tersedia dalam berbagai ukuran dan model untuk hotel, restoran, kafe, dan catering. Pembelian partai besar harga spesial.',
-                'keywords' => 'katalog piring keramik, piring makan grosir, mangkuk keramik hotel, cangkir porselen restoran, set tableware kafe, piring partai besar, peralatan makan catering, harga tableware grosir indonesia',
+                'title'    => 'Layanan Maintenance Trafo & Gardu Induk | ' . $companyName,
+                'desc'     => 'Layanan komprehensif: filtrasi minyak transformator online, testing commissioning relai proteksi, gas SF6, pengujian laboratorium oli trafo, dan pengadaan komponen trafo.',
+                'keywords' => 'layanan maintenance trafo, pemeliharaan gardu induk, pengujian oli trafo lab, dga test, breakdown voltage test trafo, sewa oil purifier, jasa purifikasi minyak trafo',
             ],
             'gallery' => [
-                'title'    => 'Galeri Produk & Portofolio Klien | ' . $companyName,
-                'desc'     => 'Koleksi tableware dan piring keramik kami yang telah digunakan oleh hotel bintang 5, restoran fine dining, kafe modern, dan katering ternama di Indonesia. Kualitas premium, desain elegan.',
-                'keywords' => 'galeri piring keramik, portofolio tableware hotel, foto piring restoran, koleksi keramik kafe, referensi peralatan makan catering, tableware hotel bintang 5',
+                'title'    => 'Dokumentasi Proyek & Portofolio | ' . $companyName,
+                'desc'     => 'Portofolio pelaksanaan proyek konstruksi gardu induk, komisioning GIS/AIS, dan pemeliharaan transformator tenaga untuk utilitas dan industri di seluruh Indonesia.',
+                'keywords' => 'proyek gardu induk, dokumentasi maintenance trafo, portofolio pt mse, commissioning trafo pln, proyek filtrasi minyak trafo',
             ],
             'articles' => [
-                'title'    => 'Tips & Panduan Memilih Tableware untuk Bisnis F&B | ' . $companyName,
-                'desc'     => 'Artikel, tips, dan panduan lengkap seputar pemilihan piring keramik dan tableware untuk hotel, restoran, kafe, dan bisnis F&B. Dapatkan insight dari para ahli ' . $companyName . '.',
-                'keywords' => 'tips memilih piring hotel, panduan tableware restoran, cara pilih piring kafe, standar tableware f&b, keramik food grade hotel, edukasi peralatan makan bisnis',
+                'title'    => 'Wawasan Teknis Transformator & Gardu Induk | ' . $companyName,
+                'desc'     => 'Artikel, panduan teknis purifikasi oli trafo, prosedur testing & commissioning gardu induk, standar pengujian laboratorium, dan K3 kelistrikan dari ' . $companyName . '.',
+                'keywords' => 'artikel trafo, panduan purifikasi oli trafo, standar iec transformator, prosedur dga trafo, pengujian relai proteksi gardu induk, edukasi kelistrikan industri',
             ],
             'contact' => [
-                'title'    => 'Hubungi Kami - Konsultasi & Penawaran Grosir | ' . $companyName,
-                'desc'     => 'Dapatkan penawaran harga grosir piring keramik dan tableware terbaik untuk bisnis Anda. Konsultasi gratis, request sampel produk, dan negosiasi harga untuk pembelian partai besar.',
-                'keywords' => 'kontak grosir piring keramik, penawaran tableware hotel, konsultasi peralatan makan restoran, order piring kafe grosir, nomor wa supplier tableware, request sampel piring porselen',
+                'title'    => 'Hubungi Kami - Konsultasi Teknis & Penawaran | ' . $companyName,
+                'desc'     => 'Hubungi tim engineer PT. Mardika Sarana Engineering untuk konsultasi teknis, survei lapangan, dan penawaran biaya perawatan trafo atau proyek kelistrikan Anda.',
+                'keywords' => 'kontak pt mardika sarana engineering, alamat mse surabaya, no telp jasa maintenance trafo, wa teknisi trafo, email office mse, penawaran harga filtrasi trafo',
             ],
         ];
 

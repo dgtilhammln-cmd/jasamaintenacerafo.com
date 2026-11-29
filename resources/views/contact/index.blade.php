@@ -284,7 +284,7 @@ body { background: var(--c-bg); font-family: var(--font); color: var(--c-text); 
 
 {{-- ════ HERO ════ --}}
 @include('components.page-hero', [
-    'pageTitle'         => $settings['page_contact_hero_title'] ?? 'Hubungi Kami',
+    'pageTitle'         => 'Hubungi Kami',
     'heroSettingPrefix' => 'contact',
     'crumbs'            => [
         ['label' => 'Beranda', 'url' => route('home')],

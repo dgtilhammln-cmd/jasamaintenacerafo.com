@@ -33,7 +33,7 @@ class Client extends Model
 
     public function getAutoAltAttribute(): string
     {
-        $companyName = Setting::get('company_name') ?: 'Pusat Piring Keramik';
+        $companyName = Setting::get('company_name') ?: 'PT. Mardika Sarana Engineering';
         if (!empty($this->alt_text)) {
             if (str_contains(strtolower($this->alt_text), 'customer')) {
                 return $this->alt_text;

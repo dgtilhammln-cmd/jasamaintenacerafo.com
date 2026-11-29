@@ -34,7 +34,7 @@ class Setting extends Model
         if (!empty(trim($appName))) {
             return trim($appName);
         }
-        return trim(static::get('company_name', config('app.name', 'Pusat Piring Keramik')));
+        return trim(static::get('company_name', config('app.name', 'PT. Mardika Sarana Engineering')));
     }
 
     /**

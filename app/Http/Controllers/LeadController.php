@@ -97,8 +97,8 @@ class LeadController extends Controller
         }
 
         // 4. Build WA Template Message
-        $comp = \App\Models\Setting::get('company_name', config('app.name'));
-        $defaultTpl = "Halo {$comp}, saya tertarik dengan produk piring & tableware keramik. (Kode Referensi: {code}, Halaman: {page})";
+        $comp = \App\Models\Setting::get('company_name', config('app.name', 'PT. Mardika Sarana Engineering'));
+        $defaultTpl = "Halo {$comp}, saya tertarik dengan layanan pemeliharaan transformator dan kelistrikan. (Kode Referensi: {code}, Halaman: {page})";
         $rawTpl = \App\Models\Setting::get('wa_template_text', $defaultTpl);
         if (empty(trim($rawTpl))) {
             $rawTpl = $defaultTpl;

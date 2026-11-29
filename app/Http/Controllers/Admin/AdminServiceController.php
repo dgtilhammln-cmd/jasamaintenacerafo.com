@@ -461,62 +461,62 @@ class AdminServiceController extends Controller
             fprintf($h, chr(0xEF).chr(0xBB).chr(0xBF));
             fputcsv($h, $columns);
 
-            // 3 baris contoh produk keramik riil
+            // 3 baris contoh layanan & produk trafo riil
             fputcsv($h, [
-                'Piring Keramik Makan Polos 9 Inch',
-                'Piring Keramik',
-                '25000',
-                'Piring makan keramik putih polos standar hotel & resto',
-                'Piring makan keramik berkualitas tinggi dengan glasur halus, tahan microwave dan dishwasher safe.',
-                '4.9',
-                '250',
-                'https://shopee.co.id/pusatpiringkeramik',
-                'https://tokopedia.com/pusatpiringkeramik',
-                '',
-                'Material:Keramik Porselen SNI|Diameter:23 cm (9 inch)|Warna:Putih Glossy|Microwave Safe:Ya',
-                'Apakah bisa beli grosir?:Bisa, tersedia harga khusus pembelian di atas 50 pcs|Apakah aman kirim luar kota?:Sangat aman dengan packing bubble tebal dan peti kayu',
-                '1',
-                'Piring Keramik Makan Polos 9 Inch Grosir',
-                'Jual piring makan keramik polos 9 inch kualitas terbaik untuk resto dan hotel.',
-                'piring keramik, piring makan keramik, piring hotel'
-            ]);
-
-            fputcsv($h, [
-                'Mangkok Keramik Sup Ramen 7 Inch',
-                'Mangkok Keramik',
-                '32000',
-                'Mangkok keramik tebal untuk sup, ramen, dan bakso',
-                'Mangkok keramik tahan panas dengan desain elegan cocok untuk usaha kuliner maupun sajian rumah tangga.',
+                'Jasa Filtrasi Minyak Trafo Online',
+                'Maintenance Trafo',
+                '0',
+                'Layanan purifikasi dan degasifikasi minyak trafo online tanpa pemadaman',
+                'Treatment minyak transformator daya dan distribusi menggunakan High Vacuum Oil Purifier berstandar IEC.',
                 '5.0',
-                '180',
+                '120',
                 '',
                 '',
                 '',
-                'Material:Stoneware Keramik|Kapasitas:800 ml|Diameter:18 cm|Tinggi:8 cm',
-                'Apakah bisa custom logo sablon?:Bisa, silakan hubungi tim kami via WhatsApp',
-                '2',
-                'Mangkok Keramik Sup Ramen 7 Inch',
-                'Mangkok keramik sup ramen tebal dan tahan panas.',
-                'mangkok keramik, mangkok ramen, mangkok sup'
+                'Metode:High Vacuum Oil Purification|Standar:IEC 60296 & 60422|Kapasitas:6000 L/jam|Downtime:Tanpa Pemadaman',
+                'Apakah mengganggu operasional?:Tidak, dilakukan secara live|Apakah bergaransi?:Ya, hasil uji tegangan tembus terjamin',
+                '1',
+                'Jasa Filtrasi Minyak Trafo Online Surabaya',
+                'Layanan purifikasi minyak transformator online tanpa pemadaman listrik di seluruh Indonesia.',
+                'filtrasi minyak trafo, purifikasi oli trafo, treatment trafo'
             ]);
 
             fputcsv($h, [
-                'Mug Keramik Kopi Cangkir Souvenir',
-                'Mug & Cangkir',
-                '18000',
-                'Mug keramik 300ml untuk kopi dan souvenir pernikahan / event',
-                'Mug keramik polos siap cetak sablon decal custom kualitas premium dan tahan cuci berkali-kali.',
-                '4.8',
-                '500',
+                'Testing & Commissioning Gardu Induk',
+                'Gardu Induk',
+                '0',
+                'Pengujian relai proteksi, gas SF6, dan komisioning bay trafo TM/TT',
+                'Pengujian menyeluruh peralatan gardu induk sesuai standar PLN dan sertifikasi kelaikan operasi.',
+                '5.0',
+                '85',
                 '',
                 '',
                 '',
-                'Material:Porcelain Keramik|Volume:330 ml (11 oz)|Warna:Putih Polos',
-                'Minimal order untuk sablon berapa pcs?:Minimal order cetak custom 50 pcs',
+                'Lingkup:Relai Proteksi, SF6, CT/PT|Standar:IEC 60255 & PLN|Lokasi:Seluruh Indonesia',
+                'Apakah melayani pengujian lapangan?:Ya, teknisi kami siap mobilisasi ke lokasi gardu',
+                '2',
+                'Testing Commissioning Gardu Induk Surabaya',
+                'Jasa testing dan komisioning gardu induk GIS AIS terpercaya.',
+                'testing commissioning, gardu induk, uji proteksi trafo'
+            ]);
+
+            fputcsv($h, [
+                'Overhaul & Rewinding Trafo Distribusi',
+                'Perbaikan Trafo',
+                '0',
+                'Perbaikan kumparan, ganti gasket, dan overhaul transformator tenaga',
+                'Layanan rekondisi dan overhaul trafo distribusi dan daya untuk mengembalikan performa optimal trafo.',
+                '4.9',
+                '60',
+                '',
+                '',
+                '',
+                'Layanan:Rewinding, Gasket, Cat Ulang, Bushing|Garansi:1 Tahun',
+                'Berapa lama proses pengerjaan?:Tergantung kapasitas trafo, umumnya 7-14 hari kerja',
                 '3',
-                'Mug Keramik Kopi Cangkir Souvenir Custom',
-                'Mug keramik polos dan custom souvenir untuk kantor atau pernikahan.',
-                'mug keramik, cangkir souvenir, souvenir keramik'
+                'Jasa Overhaul dan Rewinding Trafo Daya',
+                'Perbaikan kumparan dan overhaul trafo distribusi profesional.',
+                'overhaul trafo, rewinding trafo, perbaikan transformator'
             ]);
 
             fclose($h);

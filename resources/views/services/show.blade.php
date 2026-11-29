@@ -1849,7 +1849,7 @@
               "description": "{{ addslashes(strip_tags($service->short_desc ?? $service->name)) }}",
               "brand": {
                 "@@type": "Brand",
-                "name": "{{ addslashes($companyName ?? 'UD. Sukses Makmur') }}"
+                "name": "{{ addslashes($companyName ?? 'PT. Mardika Sarana Engineering') }}"
               }
               @if($service->price && $service->price > 0),
                   "offers": {

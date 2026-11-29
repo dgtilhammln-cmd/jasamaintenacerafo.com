@@ -61,7 +61,7 @@ class GalleryProject extends Model
     }
     public function getAutoAltAttribute(): string
     {
-        $comp = \App\Models\Setting::get('company_name', 'Pusat Piring Keramik');
+        $comp = \App\Models\Setting::get('company_name', 'PT. Mardika Sarana Engineering');
         if (!empty($this->attributes['alt_text'] ?? null)) {
             $alt = $this->attributes['alt_text'];
             if (str_contains(strtolower($alt), strtolower($comp))) {

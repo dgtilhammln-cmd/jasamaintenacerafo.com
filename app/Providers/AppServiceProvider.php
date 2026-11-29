@@ -35,7 +35,7 @@ class AppServiceProvider extends ServiceProvider
             View::share('companyName', Setting::get('company_name', config('app.name')));
             View::share('companyTagline', Setting::get('company_tagline', ''));
         } catch (\Throwable $e) {
-            View::share('companyName', config('app.name', 'Pusat Piring Keramik'));
+            View::share('companyName', config('app.name', 'PT. Mardika Sarana Engineering'));
             View::share('companyTagline', '');
         }
     }

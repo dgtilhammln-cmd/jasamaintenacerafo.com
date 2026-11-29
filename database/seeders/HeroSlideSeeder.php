@@ -8,7 +8,7 @@ use App\Models\HeroSlide;
 class HeroSlideSeeder extends Seeder
 {
     /**
-     * Seed 2 Hero Slides untuk homepage Pusat Piring Keramik.
+     * Seed 3 Hero Slides untuk homepage PT. Mardika Sarana Engineering.
      * Upload gambar via: Admin -> Page Management -> Tab "Hero Section" -> Edit slide.
      */
     public function run(): void
@@ -18,46 +18,46 @@ class HeroSlideSeeder extends Seeder
 
         $slides = [
             [
-                'title'        => "Solusi Tableware Keramik\nPremium untuk Bisnis F&B",
-                'subtitle'     => 'Grosir & Eceran Piring Keramik',
-                'description'  => 'Kami menyediakan piring keramik, mangkuk, dan tableware berkualitas tinggi untuk hotel, restoran, katering, dan usaha F&B skala besar di seluruh Indonesia.',
-                'tags'         => 'Piring Keramik, Hotel & Restoran, Food Grade, Grosir, Tahan Lama',
-                'stat_1_value' => '10+',
+                'title'        => "Solusi Konstruksi & Maintenance\nTransformator Terpercaya",
+                'subtitle'     => 'PT. Mardika Sarana Engineering',
+                'description'  => 'Layanan konstruksi gardu induk, filtrasi minyak trafo online tanpa downtime, serta testing & commissioning berpengalaman sejak 1982.',
+                'tags'         => 'Maintenance Trafo, Filtrasi Minyak, Gardu Induk, Testing Commissioning, ISO Certified',
+                'stat_1_value' => '40+',
                 'stat_1_label' => 'Tahun Pengalaman',
-                'stat_2_value' => '500+',
-                'stat_2_label' => 'Proyek Selesai',
-                'stat_3_value' => '50+',
-                'stat_3_label' => 'Kota Terjangkau',
+                'stat_2_value' => '300+',
+                'stat_2_label' => 'Klien Industri',
+                'stat_3_value' => '500+',
+                'stat_3_label' => 'Unit Trafo Ditangani',
                 'order'        => 1,
                 'is_active'    => true,
                 'image'        => null,
             ],
             [
-                'title'        => "Keramik Berkualitas\nuntuk Setiap Kebutuhan",
-                'subtitle'     => 'Distributor Resmi Keramik Premium',
-                'description'  => 'Dari piring keramik, mangkok, mug promosi, hingga tableware stainless - kami hadir sebagai mitra terpercaya untuk kebutuhan tableware hotel, resto, dan katering.',
-                'tags'         => 'Piring Keramik, Mangkok, Mug Promosi, Stainless Ware, Grosir',
-                'stat_1_value' => '1.000+',
-                'stat_1_label' => 'Produk Tersedia',
-                'stat_2_value' => '100%',
-                'stat_2_label' => 'Kepuasan Klien',
-                'stat_3_value' => '30+',
-                'stat_3_label' => 'Mitra Horeca',
+                'title'        => "Filtrasi Minyak Trafo Online\nTanpa Pemadaman Listrik",
+                'subtitle'     => 'High Vacuum Oil Purifier',
+                'description'  => 'Meningkatkan breakdown voltage dan keandalan dielektrik minyak trafo menggunakan unit degasifikasi vakum modern tanpa mengganggu operasional.',
+                'tags'         => 'Purifikasi Minyak, Breakdown Voltage, Uji DGA, Treatment Oli, Live Trafo',
+                'stat_1_value' => '100%',
+                'stat_1_label' => 'Online Treatment',
+                'stat_2_value' => '80 kV',
+                'stat_2_label' => 'Tegangan Tembus',
+                'stat_3_value' => '24/7',
+                'stat_3_label' => 'Siap Mobilisasi',
                 'order'        => 2,
                 'is_active'    => true,
                 'image'        => null,
             ],
             [
-                'title'        => "Peralatan Makan Keramik & Stainless\nKualitas Terbaik",
-                'subtitle'     => 'UD. Sukses Makmur',
-                'description'  => 'Distributor resmi peralatan makan keramik dan stainless terpercaya untuk kebutuhan usaha F&B, resto, katering, dan rumah tangga.',
-                'tags'         => 'Peralatan Makan, Stainless Steel, Piring Set, Mangkok Keramik, Grosir Murah',
-                'stat_1_value' => '100%',
-                'stat_1_label' => 'Porselen Asli',
-                'stat_2_value' => '24/7',
-                'stat_2_label' => 'Layanan Katering',
-                'stat_3_value' => '10.000+',
-                'stat_3_label' => 'Stok Terjaga',
+                'title'        => "Testing & Commissioning Gardu Induk\nStandar PLN & IEC",
+                'subtitle'     => 'Spesialis Tegangan Tinggi TM/TT',
+                'description'  => 'Pengujian relai proteksi, gas SF6, tahanan isolasi, dan komisioning gardu induk GIS/AIS untuk utilitas dan industri berat di seluruh Indonesia.',
+                'tags'         => 'Gardu Induk GIS AIS, Relai Proteksi, Uji SF6, Tegangan Tinggi, Standar IEC',
+                'stat_1_value' => '1982',
+                'stat_1_label' => 'Tahun Berdiri',
+                'stat_2_value' => 'ISO',
+                'stat_2_label' => 'Sertifikasi K3 & Mutu',
+                'stat_3_value' => 'Nasional',
+                'stat_3_label' => 'Jangkauan Proyek',
                 'order'        => 3,
                 'is_active'    => true,
                 'image'        => null,
@@ -68,7 +68,7 @@ class HeroSlideSeeder extends Seeder
             HeroSlide::create($data);
         }
 
-        $this->command->info('[OK] HeroSlideSeeder: 3 slide hero berhasil dibuat.');
+        $this->command->info('[OK] HeroSlideSeeder: 3 slide hero MSE berhasil dibuat.');
         $this->command->info('     Upload gambar via Admin -> Page Management -> tab Hero Section.');
     }
 }

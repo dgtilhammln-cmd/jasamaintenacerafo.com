@@ -634,11 +634,11 @@
 
     {{-- ════ HERO ════ --}}
     @include('components.page-hero', [
-        'pageTitle'         => $settings['page_article_hero_title'] ?? 'Artikel & Tips',
+        'pageTitle'         => 'Artikel',
         'heroSettingPrefix' => 'artikel',
         'crumbs'            => [
             ['label' => 'Beranda', 'url' => route('home')],
-            ['label' => 'Artikel & Tips'],
+            ['label' => 'Artikel'],
         ],
     ])
 

@@ -135,22 +135,25 @@
       display: flex;
       align-items: center;
       gap: 1rem;
-      background: linear-gradient(90deg,#EFF6FF 0%,#F0FDF4 100%);
+      background: linear-gradient(90deg, #EFF6FF 0%, #F0FDF4 100%);
       border: 1.5px solid #BFDBFE;
       border-radius: 14px;
       padding: 0.85rem 1.25rem;
       margin-bottom: 1.25rem;
     }
+
     .pm-section-toggle-bar.is-hidden {
-      background: linear-gradient(90deg,#FEF2F2 0%,#FFF7ED 100%);
+      background: linear-gradient(90deg, #FEF2F2 0%, #FFF7ED 100%);
       border-color: #FECACA;
     }
+
     .pm-toggle-label {
       font-size: 0.875rem;
       font-weight: 700;
       color: #0F172A;
       flex: 1;
     }
+
     .pm-toggle-label span {
       display: block;
       font-size: 0.75rem;
@@ -158,6 +161,7 @@
       color: #64748B;
       margin-top: 2px;
     }
+
     .pm-toggle-switch {
       position: relative;
       display: inline-flex;
@@ -166,12 +170,14 @@
       cursor: pointer;
       user-select: none;
     }
+
     .pm-toggle-switch input[type=checkbox] {
       position: absolute;
       opacity: 0;
       width: 0;
       height: 0;
     }
+
     .pm-toggle-track {
       width: 48px;
       height: 26px;
@@ -181,9 +187,11 @@
       position: relative;
       flex-shrink: 0;
     }
-    .pm-toggle-switch input:checked ~ .pm-toggle-track {
+
+    .pm-toggle-switch input:checked~.pm-toggle-track {
       background: #22C55E;
     }
+
     .pm-toggle-thumb {
       position: absolute;
       top: 3px;
@@ -192,12 +200,14 @@
       height: 20px;
       background: #fff;
       border-radius: 50%;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
-      transition: transform 0.25s cubic-bezier(.4,0,.2,1);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s cubic-bezier(.4, 0, .2, 1);
     }
-    .pm-toggle-switch input:checked ~ .pm-toggle-track .pm-toggle-thumb {
+
+    .pm-toggle-switch input:checked~.pm-toggle-track .pm-toggle-thumb {
       transform: translateX(22px);
     }
+
     .pm-toggle-status {
       font-size: 0.8125rem;
       font-weight: 700;
@@ -206,8 +216,16 @@
       padding: 0.25rem 0.75rem;
       border-radius: 999px;
     }
-    .pm-toggle-status.on  { background:#DCFCE7; color:#15803D; }
-    .pm-toggle-status.off { background:#FEE2E2; color:#DC2626; }
+
+    .pm-toggle-status.on {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .pm-toggle-status.off {
+      background: #FEE2E2;
+      color: #DC2626;
+    }
 
     .pm-sub-tab-btn.active {
       background: #3B82F6;
@@ -378,9 +396,9 @@
       <div class="pm-card mb-4">
         <div class="pm-card-header">
           <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="2" y="3" width="20" height="18" rx="2" ry="2"/>
-            <line x1="2" y1="9" x2="22" y2="9"/>
-            <line x1="2" y1="15" x2="22" y2="15"/>
+            <rect x="2" y="3" width="20" height="18" rx="2" ry="2" />
+            <line x1="2" y1="9" x2="22" y2="9" />
+            <line x1="2" y1="15" x2="22" y2="15" />
           </svg>
           <div>
             <div class="pm-card-title">Pilihan Model Tampilan Header Navigasi</div>
@@ -392,11 +410,14 @@
           $headerModel = $settings['header_model'] ?? 'model_1';
         @endphp
 
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem; margin-bottom:1.25rem;">
+        <div
+          style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem; margin-bottom:1.25rem;">
           {{-- Option 1 --}}
-          <label style="border: 2px solid {{ $headerModel === 'model_1' ? '#2563EB' : '#E2E8F0' }}; background: {{ $headerModel === 'model_1' ? '#EFF6FF' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
+          <label
+            style="border: 2px solid {{ $headerModel === 'model_1' ? '#2563EB' : '#E2E8F0' }}; background: {{ $headerModel === 'model_1' ? '#EFF6FF' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
             <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
-              <input type="radio" name="header_model" value="model_1" {{ $headerModel === 'model_1' ? 'checked' : '' }} onchange="toggleHeaderModelSettings(this.value)">
+              <input type="radio" name="header_model" value="model_1" {{ $headerModel === 'model_1' ? 'checked' : '' }}
+                onchange="toggleHeaderModelSettings(this.value)">
               <div style="font-weight:800; font-size:0.95rem; color:#0F172A;">Model 1: Floating Pill Navbar</div>
             </div>
             <div style="font-size:0.8rem; color:#64748B; line-height:1.5;">
@@ -405,21 +426,30 @@
           </label>
 
           {{-- Option 2 --}}
-          <label style="border: 2px solid {{ $headerModel === 'model_2' ? '#2563EB' : '#E2E8F0' }}; background: {{ $headerModel === 'model_2' ? '#EFF6FF' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
+          <label
+            style="border: 2px solid {{ $headerModel === 'model_2' ? '#2563EB' : '#E2E8F0' }}; background: {{ $headerModel === 'model_2' ? '#EFF6FF' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
             <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
-              <input type="radio" name="header_model" value="model_2" {{ $headerModel === 'model_2' ? 'checked' : '' }} onchange="toggleHeaderModelSettings(this.value)">
-              <div style="font-weight:800; font-size:0.95rem; color:#0F172A;">Model 2: Corporate Topbar + Navbar (Sesuai Referensi)</div>
+              <input type="radio" name="header_model" value="model_2" {{ $headerModel === 'model_2' ? 'checked' : '' }}
+                onchange="toggleHeaderModelSettings(this.value)">
+              <div style="font-weight:800; font-size:0.95rem; color:#0F172A;">Model 2: Corporate Topbar + Navbar (Sesuai
+                Referensi)</div>
             </div>
             <div style="font-size:0.8rem; color:#64748B; line-height:1.5;">
-              Header korporat penuh: Topbar hitam (Email, Alamat, Social Icons) + Navbar putih penuh dengan indikator garis merah aktif, search, dan tombol Request Quote.
+              Header korporat penuh: Topbar hitam (Email, Alamat, Social Icons) + Navbar putih penuh dengan indikator
+              garis merah aktif, search, dan tombol Request Quote.
             </div>
           </label>
         </div>
 
         {{-- Detail Pengaturan Khusus Model 2 --}}
-        <div id="header-model-2-fields" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:1.25rem; {{ $headerModel === 'model_2' ? 'display:block;' : 'display:none;' }}">
-          <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:1rem; display:flex; align-items:center; gap:6px;">
-            <svg width="18" height="18" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <div id="header-model-2-fields"
+          style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:1.25rem; {{ $headerModel === 'model_2' ? 'display:block;' : 'display:none;' }}">
+          <div
+            style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:1rem; display:flex; align-items:center; gap:6px;">
+            <svg width="18" height="18" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
             Detail Konten Topbar Header Model 2
           </div>
 
@@ -427,13 +457,15 @@
             <div>
               <label class="pm-label">Email di Topbar</label>
               <input type="email" name="header_topbar_email" class="pm-input"
-                value="{{ $settings['header_topbar_email'] ?? ($settings['company_email'] ?? 'office@mse.co.id') }}" placeholder="office@mse.co.id">
+                value="{{ $settings['header_topbar_email'] ?? ($settings['company_email'] ?? 'office@mse.co.id') }}"
+                placeholder="office@mse.co.id">
             </div>
 
             <div>
               <label class="pm-label">Alamat / Lokasi di Topbar</label>
               <input type="text" name="header_topbar_address" class="pm-input"
-                value="{{ $settings['header_topbar_address'] ?? ($settings['company_address'] ?? 'Jl. Tenggilis Lama IV No 54, Surabaya.') }}" placeholder="Jl. Tenggilis Lama IV No 54, Surabaya.">
+                value="{{ $settings['header_topbar_address'] ?? ($settings['company_address'] ?? 'Jl. Tenggilis Lama IV No 54, Surabaya.') }}"
+                placeholder="Jl. Tenggilis Lama IV No 54, Surabaya.">
             </div>
 
             <div>
@@ -445,8 +477,10 @@
             <div>
               <label class="pm-label">Tampilkan Tombol Search (Icon Kaca Pembesar)</label>
               <select name="header_model2_search_show" class="pm-input">
-                <option value="1" {{ ($settings['header_model2_search_show'] ?? '1') === '1' ? 'selected' : '' }}>Ya, Tampilkan Tombol Search</option>
-                <option value="0" {{ ($settings['header_model2_search_show'] ?? '1') === '0' ? 'selected' : '' }}>Sembunyikan</option>
+                <option value="1" {{ ($settings['header_model2_search_show'] ?? '1') === '1' ? 'selected' : '' }}>Ya,
+                  Tampilkan Tombol Search</option>
+                <option value="0" {{ ($settings['header_model2_search_show'] ?? '1') === '0' ? 'selected' : '' }}>
+                  Sembunyikan</option>
               </select>
             </div>
           </div>
@@ -579,13 +613,15 @@
       <div class="pm-card">
         <div class="pm-card-header">
           <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-            <line x1="3" y1="9" x2="21" y2="9"/>
-            <line x1="9" y1="21" x2="9" y2="9"/>
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+            <line x1="3" y1="9" x2="21" y2="9" />
+            <line x1="9" y1="21" x2="9" y2="9" />
           </svg>
           <div>
             <div class="pm-card-title">Banner Breadcrumb / Header Halaman (Page Hero)</div>
-            <div class="pm-help">Atur gambar background, warna dasar / overlay, serta kepekatan (opacity) gambar untuk banner judul & alur breadcrumb di semua halaman (Equipment, Layanan, Tentang Kami, Artikel, Galeri, Kontak).</div>
+            <div class="pm-help">Atur gambar background, warna dasar / overlay, serta kepekatan (opacity) gambar untuk
+              banner judul & alur breadcrumb di semua halaman (Equipment, Layanan, Tentang Kami, Artikel, Galeri, Kontak).
+            </div>
           </div>
         </div>
 
@@ -598,13 +634,22 @@
 
         {{-- Live Preview Box --}}
         <div style="margin-bottom:1.5rem;">
-          <label class="pm-label" style="margin-bottom:0.4rem;">Pratinjau Tampilan Banner Breadcrumb (Live Real-Time Preview)</label>
-          <div id="ph_preview_box" style="position:relative; border-radius:10px; overflow:hidden; min-height:120px; display:flex; align-items:center; padding:1.75rem 2rem; background:#0F172A; border:1px solid #CBD5E1;">
-            <div id="ph_preview_img" style="position:absolute; inset:0; background-size:cover; background-position:center; {{ $bgImgHero ? 'background-image:url(\''.asset('storage/'.$bgImgHero).'\');' : '' }} opacity:{{ $heroImgOp / 100 }}; z-index:0; transition:all 0.2s;"></div>
-            <div id="ph_preview_overlay" style="position:absolute; inset:0; background:{{ $heroBgColor }}; opacity:{{ $heroOverlayOp / 100 }}; z-index:1; transition:all 0.2s;"></div>
+          <label class="pm-label" style="margin-bottom:0.4rem;">Pratinjau Tampilan Banner Breadcrumb (Live Real-Time
+            Preview)</label>
+          <div id="ph_preview_box"
+            style="position:relative; border-radius:10px; overflow:hidden; min-height:120px; display:flex; align-items:center; padding:1.75rem 2rem; background:#0F172A; border:1px solid #CBD5E1;">
+            <div id="ph_preview_img"
+              style="position:absolute; inset:0; background-size:cover; background-position:center; {{ $bgImgHero ? 'background-image:url(\'' . asset('storage/' . $bgImgHero) . '\');' : '' }} opacity:{{ $heroImgOp / 100 }}; z-index:0; transition:all 0.2s;">
+            </div>
+            <div id="ph_preview_overlay"
+              style="position:absolute; inset:0; background:{{ $heroBgColor }}; opacity:{{ $heroOverlayOp / 100 }}; z-index:1; transition:all 0.2s;">
+            </div>
             <div style="position:relative; z-index:2; text-align:left;">
-              <div style="font-family:'Montserrat',sans-serif; font-size:1.6rem; font-weight:700; color:#FFFFFF; margin-bottom:0.35rem; line-height:1.2; text-shadow:0 2px 8px rgba(0,0,0,0.3);">Equipment</div>
-              <div style="font-family:'Montserrat',sans-serif; font-size:0.85rem; font-weight:500; color:rgba(255,255,255,0.75); display:flex; align-items:center; gap:0.4rem;">
+              <div
+                style="font-family:'Montserrat',sans-serif; font-size:1.6rem; font-weight:700; color:#FFFFFF; margin-bottom:0.35rem; line-height:1.2; text-shadow:0 2px 8px rgba(0,0,0,0.3);">
+                Equipment</div>
+              <div
+                style="font-family:'Montserrat',sans-serif; font-size:0.85rem; font-weight:500; color:rgba(255,255,255,0.75); display:flex; align-items:center; gap:0.4rem;">
                 <span style="color:rgba(255,255,255,0.65);">Beranda</span>
                 <span style="color:rgba(255,255,255,0.4); font-size:0.7rem;">/</span>
                 <span style="color:#FFFFFF; font-weight:700;">Equipment</span>
@@ -619,17 +664,22 @@
             <label class="pm-label">Foto / Gambar Background Banner</label>
             @if($bgImgHero)
               <div style="margin-bottom:0.75rem; display:flex; align-items:center; gap:0.75rem;">
-                <img src="{{ asset('storage/'.$bgImgHero) }}" alt="Preview" style="height:60px; width:100px; object-fit:cover; border-radius:6px; border:1px solid #CBD5E1;">
+                <img src="{{ asset('storage/' . $bgImgHero) }}" alt="Preview"
+                  style="height:60px; width:100px; object-fit:cover; border-radius:6px; border:1px solid #CBD5E1;">
                 <div>
                   <div style="font-size:0.75rem; color:#475569; margin-bottom:0.25rem;">Gambar aktif tersimpan</div>
-                  <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.75rem; color:#DC2626; cursor:pointer;">
-                    <input type="checkbox" name="delete_page_hero_global_bg_image" value="1" onchange="togglePreviewImg(this.checked)"> Hapus gambar (gunakan warna saja)
+                  <label
+                    style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.75rem; color:#DC2626; cursor:pointer;">
+                    <input type="checkbox" name="delete_page_hero_global_bg_image" value="1"
+                      onchange="togglePreviewImg(this.checked)"> Hapus gambar (gunakan warna saja)
                   </label>
                 </div>
               </div>
             @endif
-            <input type="file" name="page_hero_global_bg_image" accept="image/*" class="pm-input" style="padding:0.4rem;" onchange="previewHeroFile(this)">
-            <div class="pm-help">Format: WebP/JPG/PNG. Disarankan rasio lebar (1920x600 atau 1600x500px). Otomatis dioptimasi ke WebP.</div>
+            <input type="file" name="page_hero_global_bg_image" accept="image/*" class="pm-input" style="padding:0.4rem;"
+              onchange="previewHeroFile(this)">
+            <div class="pm-help">Format: WebP/JPG/PNG. Disarankan rasio lebar (1920x600 atau 1600x500px). Otomatis
+              dioptimasi ke WebP.</div>
           </div>
 
           {{-- 2. Warna Background / Lapisan Overlay --}}
@@ -642,34 +692,49 @@
                 value="{{ $heroBgColor }}" oninput="updateHeroBgColor(this.value)">
             </div>
             <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
-              <button type="button" onclick="setHeroColor('#0F172A')" style="font-size:0.7rem; padding:0.2rem 0.5rem; background:#0F172A; color:#fff; border:none; border-radius:4px; cursor:pointer;">Dark Navy</button>
-              <button type="button" onclick="setHeroColor('#1E293B')" style="font-size:0.7rem; padding:0.2rem 0.5rem; background:#1E293B; color:#fff; border:none; border-radius:4px; cursor:pointer;">Slate</button>
-              <button type="button" onclick="setHeroColor('#7F1D1D')" style="font-size:0.7rem; padding:0.2rem 0.5rem; background:#7F1D1D; color:#fff; border:none; border-radius:4px; cursor:pointer;">Deep Red</button>
-              <button type="button" onclick="setHeroColor('#000000')" style="font-size:0.7rem; padding:0.2rem 0.5rem; background:#000000; color:#fff; border:none; border-radius:4px; cursor:pointer;">Black</button>
+              <button type="button" onclick="setHeroColor('#0F172A')"
+                style="font-size:0.7rem; padding:0.2rem 0.5rem; background:#0F172A; color:#fff; border:none; border-radius:4px; cursor:pointer;">Dark
+                Navy</button>
+              <button type="button" onclick="setHeroColor('#1E293B')"
+                style="font-size:0.7rem; padding:0.2rem 0.5rem; background:#1E293B; color:#fff; border:none; border-radius:4px; cursor:pointer;">Slate</button>
+              <button type="button" onclick="setHeroColor('#7F1D1D')"
+                style="font-size:0.7rem; padding:0.2rem 0.5rem; background:#7F1D1D; color:#fff; border:none; border-radius:4px; cursor:pointer;">Deep
+                Red</button>
+              <button type="button" onclick="setHeroColor('#000000')"
+                style="font-size:0.7rem; padding:0.2rem 0.5rem; background:#000000; color:#fff; border:none; border-radius:4px; cursor:pointer;">Black</button>
             </div>
-            <div class="pm-help" style="margin-top:0.4rem;">Warna dasar atau lapisan warna di atas foto agar teks putih selalu kontras terbaca.</div>
+            <div class="pm-help" style="margin-top:0.4rem;">Warna dasar atau lapisan warna di atas foto agar teks putih
+              selalu kontras terbaca.</div>
           </div>
         </div>
 
         {{-- 3. Slider Opacity Gambar & Opacity Overlay --}}
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-top:1.25rem;">
+        <div
+          style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-top:1.25rem;">
           {{-- Slider Opacity Gambar --}}
           <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:1.25rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
               <label class="pm-label" style="margin:0;">Kepekatan Gambar (Image Opacity)</label>
-              <span id="badge_hero_img_op" style="font-weight:800; font-size:0.85rem; color:#DC2626; background:#FEF2F2; padding:2px 8px; border-radius:6px; border:1px solid #FECACA;">{{ $heroImgOp }}%</span>
+              <span id="badge_hero_img_op"
+                style="font-weight:800; font-size:0.85rem; color:#DC2626; background:#FEF2F2; padding:2px 8px; border-radius:6px; border:1px solid #FECACA;">{{ $heroImgOp }}%</span>
             </div>
-            <input type="range" name="page_hero_global_img_opacity" min="0" max="100" value="{{ $heroImgOp }}" class="pm-input" style="padding:0; height:8px; accent-color:#DC2626; cursor:pointer;" oninput="updateHeroImgOp(this.value)">
-            <div class="pm-help">Atur seberapa dominan foto background terlihat (0% = tersembunyi, 100% = gambar sangat dominan & jelas).</div>
+            <input type="range" name="page_hero_global_img_opacity" min="0" max="100" value="{{ $heroImgOp }}"
+              class="pm-input" style="padding:0; height:8px; accent-color:#DC2626; cursor:pointer;"
+              oninput="updateHeroImgOp(this.value)">
+            <div class="pm-help">Atur seberapa dominan foto background terlihat (0% = tersembunyi, 100% = gambar sangat
+              dominan & jelas).</div>
           </div>
 
           {{-- Slider Opacity Overlay --}}
           <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:1.25rem;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
               <label class="pm-label" style="margin:0;">Kepekatan Lapisan Warna (Overlay Opacity)</label>
-              <span id="badge_hero_overlay_op" style="font-weight:800; font-size:0.85rem; color:#2563EB; background:#EFF6FF; padding:2px 8px; border-radius:6px; border:1px solid #BFDBFE;">{{ $heroOverlayOp }}%</span>
+              <span id="badge_hero_overlay_op"
+                style="font-weight:800; font-size:0.85rem; color:#2563EB; background:#EFF6FF; padding:2px 8px; border-radius:6px; border:1px solid #BFDBFE;">{{ $heroOverlayOp }}%</span>
             </div>
-            <input type="range" name="page_hero_global_overlay_opacity" min="0" max="100" value="{{ $heroOverlayOp }}" class="pm-input" style="padding:0; height:8px; accent-color:#2563EB; cursor:pointer;" oninput="updateHeroOverlayOp(this.value)">
+            <input type="range" name="page_hero_global_overlay_opacity" min="0" max="100" value="{{ $heroOverlayOp }}"
+              class="pm-input" style="padding:0; height:8px; accent-color:#2563EB; cursor:pointer;"
+              oninput="updateHeroOverlayOp(this.value)">
             <div class="pm-help">Lapisan warna gelap di atas foto agar teks putih tidak silau dan terbaca sempurna.</div>
           </div>
         </div>
@@ -705,7 +770,7 @@
           function previewHeroFile(input) {
             if (input.files && input.files[0]) {
               const reader = new FileReader();
-              reader.onload = function(e) {
+              reader.onload = function (e) {
                 const img = document.getElementById('ph_preview_img');
                 if (img) {
                   img.style.backgroundImage = 'url(' + e.target.result + ')';
@@ -895,7 +960,8 @@
               onchange="updateToggleBar('toggle-bar-hero','status-hero',this.checked)">
             <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
           </label>
-          <span class="pm-toggle-status {{ $heroShow ? 'on' : 'off' }}" id="status-hero">{{ $heroShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+          <span class="pm-toggle-status {{ $heroShow ? 'on' : 'off' }}"
+            id="status-hero">{{ $heroShow ? 'TAMPIL' : 'HIDDEN' }}</span>
         </div>
 
         {{-- ═ PILIHAN MODEL TAMPILAN HERO SECTION ═ --}}
@@ -905,42 +971,55 @@
         <div class="pm-card mb-4" style="border: 2px solid #3B82F6;">
           <div class="pm-card-header" style="background:#EFF6FF;">
             <svg width="22" height="22" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-              <line x1="3" y1="9" x2="21" y2="9"/>
-              <line x1="9" y1="21" x2="9" y2="9"/>
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+              <line x1="3" y1="9" x2="21" y2="9" />
+              <line x1="9" y1="21" x2="9" y2="9" />
             </svg>
             <div>
               <div class="pm-card-title" style="color:#1E40AF;">Pilihan Model Tampilan Hero Section</div>
-              <div class="pm-help" style="color:#3B82F6;">Pilih salah satu dari 2 opsi model Hero Section di halaman utama website Anda.</div>
+              <div class="pm-help" style="color:#3B82F6;">Pilih salah satu dari 2 opsi model Hero Section di halaman utama
+                website Anda.</div>
             </div>
           </div>
           <div class="pm-card-body">
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:1.25rem;">
               {{-- Opsi 1: Model 1 --}}
-              <label id="hero-model-card-1" style="border: 2px solid {{ $heroModel === 'model_1' ? '#2563EB' : '#E2E8F0' }}; background: {{ $heroModel === 'model_1' ? '#F0F7FF' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
+              <label id="hero-model-card-1"
+                style="border: 2px solid {{ $heroModel === 'model_1' ? '#2563EB' : '#E2E8F0' }}; background: {{ $heroModel === 'model_1' ? '#F0F7FF' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
                 <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
-                  <input type="radio" name="hero_model" value="model_1" {{ $heroModel === 'model_1' ? 'checked' : '' }} onchange="switchHeroModelSettings(this.value)">
+                  <input type="radio" name="hero_model" value="model_1" {{ $heroModel === 'model_1' ? 'checked' : '' }}
+                    onchange="switchHeroModelSettings(this.value)">
                   <div>
-                    <div style="font-weight:800; font-size:0.95rem; color:#0F172A;">Model 1: Split Form & Foto Banner</div>
-                    <span style="font-size:0.72rem; font-weight:700; color:#2563EB; background:#DBEAFE; padding:2px 8px; border-radius:4px;">Hero Biru / Form Penawaran</span>
+                    <div style="font-weight:800; font-size:0.95rem; color:#0F172A;">Model 1: Split Form & Foto Banner
+                    </div>
+                    <span
+                      style="font-size:0.72rem; font-weight:700; color:#2563EB; background:#DBEAFE; padding:2px 8px; border-radius:4px;">Hero
+                      Biru / Form Penawaran</span>
                   </div>
                 </div>
                 <div style="font-size:0.8rem; color:#64748B; line-height:1.5;">
-                  Model hero dengan background biru/gradient, headline di atas, foto di kiri, dan formulir request penawaran resmi di sebelah kanan.
+                  Model hero dengan background biru/gradient, headline di atas, foto di kiri, dan formulir request
+                  penawaran resmi di sebelah kanan.
                 </div>
               </label>
 
               {{-- Opsi 2: Model 2 --}}
-              <label id="hero-model-card-2" style="border: 2px solid {{ $heroModel === 'model_2' ? '#DC2626' : '#E2E8F0' }}; background: {{ $heroModel === 'model_2' ? '#FEF2F2' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
+              <label id="hero-model-card-2"
+                style="border: 2px solid {{ $heroModel === 'model_2' ? '#DC2626' : '#E2E8F0' }}; background: {{ $heroModel === 'model_2' ? '#FEF2F2' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
                 <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
-                  <input type="radio" name="hero_model" value="model_2" {{ $heroModel === 'model_2' ? 'checked' : '' }} onchange="switchHeroModelSettings(this.value)">
+                  <input type="radio" name="hero_model" value="model_2" {{ $heroModel === 'model_2' ? 'checked' : '' }}
+                    onchange="switchHeroModelSettings(this.value)">
                   <div>
-                    <div style="font-weight:800; font-size:0.95rem; color:#0F172A;">Model 2: Modern Editorial & Big Slider</div>
-                    <span style="font-size:0.72rem; font-weight:700; color:#DC2626; background:#FEE2E2; padding:2px 8px; border-radius:4px;">Sesuai Referensi Gambar Baru</span>
+                    <div style="font-weight:800; font-size:0.95rem; color:#0F172A;">Model 2: Modern Editorial & Big Slider
+                    </div>
+                    <span
+                      style="font-size:0.72rem; font-weight:700; color:#DC2626; background:#FEE2E2; padding:2px 8px; border-radius:4px;">Sesuai
+                      Referensi Gambar Baru</span>
                   </div>
                 </div>
                 <div style="font-size:0.8rem; color:#64748B; line-height:1.5;">
-                  Model editorial modern: Headline besar dengan icon badge dan kotak highlight (default merah), deskripsi & link di kanan, serta banner slider touch-friendly di bawahnya.
+                  Model editorial modern: Headline besar dengan icon badge dan kotak highlight (default merah), deskripsi
+                  & link di kanan, serta banner slider touch-friendly di bawahnya.
                 </div>
               </label>
             </div>
@@ -948,242 +1027,287 @@
         </div>
 
         {{-- ══════════════════════════════════════════════════════
-             KONTROL PENGATURAN HERO MODEL 1 (SPLIT FORM & FOTO)
-             ══════════════════════════════════════════════════════ --}}
+        KONTROL PENGATURAN HERO MODEL 1 (SPLIT FORM & FOTO)
+        ══════════════════════════════════════════════════════ --}}
         <div id="hero-model-1-section" style="{{ $heroModel === 'model_1' ? '' : 'display:none;' }}">
 
-        {{-- ═ CARD 1: TEKS & HEADLINE HERO ═ --}}
-        <div class="pm-card mb-4">
-          <div class="pm-card-header">
-            <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
-              <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
-            </svg>
-            <div class="pm-card-title">Teks Utama & Headline Hero Section</div>
-          </div>
-          <div class="pm-card-body">
-            <div class="pm-row" style="margin-bottom:1rem;">
-              <div class="pm-col">
-                <label class="pm-label">Judul Utama Hero (Headline) <small class="text-muted">(Gunakan baris baru untuk pemisah teks)</small></label>
-                <textarea name="page_home_hero_title" class="pm-input" rows="2">{{ $settings['page_home_hero_title'] ?? "Solusi Rekayasa & Perawatan\nTransformator Andal di Indonesia" }}</textarea>
-              </div>
-            </div>
-            <div class="pm-row" style="margin-bottom:1rem;">
-              <div class="pm-col">
-                <label class="pm-label">Deskripsi Singkat Hero</label>
-                <textarea name="page_home_hero_desc" class="pm-input" rows="3">{{ $settings['page_home_hero_desc'] ?? "PT. Mardika Sarana Engineering menyediakan layanan profesional uji lab oli trafo, purifikasi, overhaul, dan instalasi gardu listrik berstandar keselamatan tinggi untuk efisiensi sistem industri Anda." }}</textarea>
-              </div>
-            </div>
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem;">
-              <div>
-                <label class="pm-label">Teks Badge Bulat Kanan Atas <small class="text-muted">(Tombol panah melingkar)</small></label>
-                <input type="text" name="page_home_hero_badge_text" class="pm-input"
-                  value="{{ $settings['page_home_hero_badge_text'] ?? 'Konsultasi Cepat' }}">
-              </div>
-              <div>
-                <label class="pm-label">Background Section Biru (Gradient / Hex)</label>
-                <div style="display:flex; gap:0.5rem; align-items:center;">
-                  <input type="color" id="hero_bg_picker"
-                    value="{{ (isset($settings['page_home_hero_bg']) && preg_match('/^#[a-fA-F0-9]{6}$/', $settings['page_home_hero_bg'])) ? $settings['page_home_hero_bg'] : '#072B61' }}"
-                    onchange="document.getElementById('page_home_hero_bg_input').value=this.value"
-                    style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
-                  <input type="text" name="page_home_hero_bg" id="page_home_hero_bg_input" class="pm-input"
-                    value="{{ $settings['page_home_hero_bg'] ?? 'linear-gradient(135deg, #072B61 0%, #0B4592 50%, #083474 100%)' }}"
-                    placeholder="linear-gradient(...) atau #072B61">
-                </div>
-                <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.5rem;">
-                  <button type="button" onclick="document.getElementById('page_home_hero_bg_input').value='linear-gradient(135deg, #072B61 0%, #0B4592 50%, #083474 100%)'" style="font-size:0.72rem; padding:0.25rem 0.6rem; background:#EFF6FF; border:1px solid #BFDBFE; color:#1E40AF; border-radius:6px; cursor:pointer;">Default Gradient Biru</button>
-                  <button type="button" onclick="document.getElementById('page_home_hero_bg_input').value='#072B61'; document.getElementById('hero_bg_picker').value='#072B61';" style="font-size:0.72rem; padding:0.25rem 0.6rem; background:#F8FAFC; border:1px solid #CBD5E1; color:#0F172A; border-radius:6px; cursor:pointer;">Navy Solid (#072B61)</button>
-                  <button type="button" onclick="document.getElementById('page_home_hero_bg_input').value='#0A3B82'; document.getElementById('hero_bg_picker').value='#0A3B82';" style="font-size:0.72rem; padding:0.25rem 0.6rem; background:#F8FAFC; border:1px solid #CBD5E1; color:#0F172A; border-radius:6px; cursor:pointer;">Royal Blue (#0A3B82)</button>
-                  <button type="button" onclick="document.getElementById('page_home_hero_bg_input').value='#0F172A'; document.getElementById('hero_bg_picker').value='#0F172A';" style="font-size:0.72rem; padding:0.25rem 0.6rem; background:#F8FAFC; border:1px solid #CBD5E1; color:#0F172A; border-radius:6px; cursor:pointer;">Dark Slate (#0F172A)</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {{-- ═ CARD 2: BACKGROUND HERO & KONTROL OPACITY ═ --}}
-        <div class="pm-card mb-4">
-          <div class="pm-card-header" style="justify-content:space-between; align-items:center;">
-            <div style="display:flex; align-items:center; gap:0.75rem;">
+          {{-- ═ CARD 1: TEKS & HEADLINE HERO ═ --}}
+          <div class="pm-card mb-4">
+            <div class="pm-card-header">
               <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                <circle cx="8.5" cy="8.5" r="1.5"/>
-                <polyline points="21 15 16 10 5 21"/>
+                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
               </svg>
-              <div>
-                <div class="pm-card-title">Background Hero & Pengaturan Opacity Transparansi</div>
-                <div class="pm-help">Upload foto latar hero (bisa lebih dari 1 gambar). Gambar akan otomatis berganti / crossfade lembut dan memiliki efek fadeout ke bawah ke warna putih.</div>
+              <div class="pm-card-title">Teks Utama & Headline Hero Section</div>
+            </div>
+            <div class="pm-card-body">
+              <div class="pm-row" style="margin-bottom:1rem;">
+                <div class="pm-col">
+                  <label class="pm-label">Judul Utama Hero (Headline) <small class="text-muted">(Gunakan baris baru untuk
+                      pemisah teks)</small></label>
+                  <textarea name="page_home_hero_title" class="pm-input"
+                    rows="2">{{ $settings['page_home_hero_title'] ?? "Solusi Rekayasa & Perawatan\nTransformator Andal di Indonesia" }}</textarea>
+                </div>
+              </div>
+              <div class="pm-row" style="margin-bottom:1rem;">
+                <div class="pm-col">
+                  <label class="pm-label">Deskripsi Singkat Hero</label>
+                  <textarea name="page_home_hero_desc" class="pm-input"
+                    rows="3">{{ $settings['page_home_hero_desc'] ?? "PT. Mardika Sarana Engineering menyediakan layanan profesional uji lab oli trafo, purifikasi, overhaul, dan instalasi gardu listrik berstandar keselamatan tinggi untuk efisiensi sistem industri Anda." }}</textarea>
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem;">
+                <div>
+                  <label class="pm-label">Teks Badge Bulat Kanan Atas <small class="text-muted">(Tombol panah
+                      melingkar)</small></label>
+                  <input type="text" name="page_home_hero_badge_text" class="pm-input"
+                    value="{{ $settings['page_home_hero_badge_text'] ?? 'Konsultasi Cepat' }}">
+                </div>
+                <div>
+                  <label class="pm-label">Background Section Biru (Gradient / Hex)</label>
+                  <div style="display:flex; gap:0.5rem; align-items:center;">
+                    <input type="color" id="hero_bg_picker"
+                      value="{{ (isset($settings['page_home_hero_bg']) && preg_match('/^#[a-fA-F0-9]{6}$/', $settings['page_home_hero_bg'])) ? $settings['page_home_hero_bg'] : '#072B61' }}"
+                      onchange="document.getElementById('page_home_hero_bg_input').value=this.value"
+                      style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
+                    <input type="text" name="page_home_hero_bg" id="page_home_hero_bg_input" class="pm-input"
+                      value="{{ $settings['page_home_hero_bg'] ?? 'linear-gradient(135deg, #072B61 0%, #0B4592 50%, #083474 100%)' }}"
+                      placeholder="linear-gradient(...) atau #072B61">
+                  </div>
+                  <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.5rem;">
+                    <button type="button"
+                      onclick="document.getElementById('page_home_hero_bg_input').value='linear-gradient(135deg, #072B61 0%, #0B4592 50%, #083474 100%)'"
+                      style="font-size:0.72rem; padding:0.25rem 0.6rem; background:#EFF6FF; border:1px solid #BFDBFE; color:#1E40AF; border-radius:6px; cursor:pointer;">Default
+                      Gradient Biru</button>
+                    <button type="button"
+                      onclick="document.getElementById('page_home_hero_bg_input').value='#072B61'; document.getElementById('hero_bg_picker').value='#072B61';"
+                      style="font-size:0.72rem; padding:0.25rem 0.6rem; background:#F8FAFC; border:1px solid #CBD5E1; color:#0F172A; border-radius:6px; cursor:pointer;">Navy
+                      Solid (#072B61)</button>
+                    <button type="button"
+                      onclick="document.getElementById('page_home_hero_bg_input').value='#0A3B82'; document.getElementById('hero_bg_picker').value='#0A3B82';"
+                      style="font-size:0.72rem; padding:0.25rem 0.6rem; background:#F8FAFC; border:1px solid #CBD5E1; color:#0F172A; border-radius:6px; cursor:pointer;">Royal
+                      Blue (#0A3B82)</button>
+                    <button type="button"
+                      onclick="document.getElementById('page_home_hero_bg_input').value='#0F172A'; document.getElementById('hero_bg_picker').value='#0F172A';"
+                      style="font-size:0.72rem; padding:0.25rem 0.6rem; background:#F8FAFC; border:1px solid #CBD5E1; color:#0F172A; border-radius:6px; cursor:pointer;">Dark
+                      Slate (#0F172A)</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-          <div class="pm-card-body">
-            {{-- Multiple Image Uploaders --}}
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem; margin-bottom:1.5rem;">
-              @for($b = 1; $b <= 4; $b++)
-                @php 
-                  $bgKey = 'hero_bg_image_' . $b; 
-                  $bgVal = $settings[$bgKey] ?? null;
-                @endphp
-                <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
-                  <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Background Image #{{ $b }}</div>
-                  <div style="height:110px; border-radius:8px; border:2px solid #CBD5E1; margin:0 auto 0.75rem; overflow:hidden; background:#072B61; display:flex; align-items:center; justify-content:center;">
-                    @if(!empty($bgVal))
-                      <img src="{{ Str::startsWith($bgVal, ['http', 'images/', 'storage/']) ? asset($bgVal) : asset('storage/' . $bgVal) }}" alt="BG {{ $b }}" style="width:100%; height:100%; object-fit:cover;">
-                    @else
-                      <div style="text-align:center; padding:0.5rem;">
-                        <svg width="24" height="24" fill="none" stroke="#94A3B8" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 0.25rem;">
-                          <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                        <span style="font-size:0.72rem; color:#94A3B8; font-weight:600;">(Belum Ada Gambar)</span>
-                      </div>
-                    @endif
-                  </div>
-                  <label class="pm-label" style="font-size:0.75rem; margin-bottom:0.35rem;">Pilih File (Auto WebP)</label>
-                  <input type="file" name="{{ $bgKey }}" class="pm-input" accept="image/*" style="font-size:0.75rem; padding:0.4rem;">
-                </div>
-              @endfor
-            </div>
 
-            {{-- Kekuatan Opacity / Transparansi Controls --}}
-            <div style="background:#F1F5F9; border:1px solid #CBD5E1; border-radius:12px; padding:1.25rem;">
-              <div style="font-weight:700; font-size:0.9rem; color:#0F172A; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
-                <svg width="18" height="18" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="5"/>
-                  <line x1="12" y1="1" x2="12" y2="3"/>
-                  <line x1="12" y1="21" x2="12" y2="23"/>
-                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                  <line x1="1" y1="12" x2="3" y2="12"/>
-                  <line x1="21" y1="12" x2="23" y2="12"/>
-                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          {{-- ═ CARD 2: BACKGROUND HERO & KONTROL OPACITY ═ --}}
+          <div class="pm-card mb-4">
+            <div class="pm-card-header" style="justify-content:space-between; align-items:center;">
+              <div style="display:flex; align-items:center; gap:0.75rem;">
+                <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <polyline points="21 15 16 10 5 21" />
                 </svg>
-                Pengaturan Kekuatan Transparansi & Fadeout Hero
+                <div>
+                  <div class="pm-card-title">Background Hero & Pengaturan Opacity Transparansi</div>
+                  <div class="pm-help">Upload foto latar hero (bisa lebih dari 1 gambar). Gambar akan otomatis berganti /
+                    crossfade lembut dan memiliki efek fadeout ke bawah ke warna putih.</div>
+                </div>
+              </div>
+            </div>
+            <div class="pm-card-body">
+              {{-- Multiple Image Uploaders --}}
+              <div
+                style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem; margin-bottom:1.5rem;">
+                @for($b = 1; $b <= 4; $b++)
+                  @php 
+                                    $bgKey = 'hero_bg_image_' . $b;
+                    $bgVal = $settings[$bgKey] ?? null;
+                  @endphp
+                  <div
+                    style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
+                    <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Background Image
+                      #{{ $b }}</div>
+                    <div
+                      style="height:110px; border-radius:8px; border:2px solid #CBD5E1; margin:0 auto 0.75rem; overflow:hidden; background:#072B61; display:flex; align-items:center; justify-content:center;">
+                      @if(!empty($bgVal))
+                        <img
+                          src="{{ Str::startsWith($bgVal, ['http', 'images/', 'storage/']) ? asset($bgVal) : asset('storage/' . $bgVal) }}"
+                          alt="BG {{ $b }}" style="width:100%; height:100%; object-fit:cover;">
+                      @else
+                        <div style="text-align:center; padding:0.5rem;">
+                          <svg width="24" height="24" fill="none" stroke="#94A3B8" stroke-width="1.5" viewBox="0 0 24 24"
+                            style="margin:0 auto 0.25rem;">
+                            <path
+                              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                          </svg>
+                          <span style="font-size:0.72rem; color:#94A3B8; font-weight:600;">(Belum Ada Gambar)</span>
+                        </div>
+                      @endif
+                    </div>
+                    <label class="pm-label" style="font-size:0.75rem; margin-bottom:0.35rem;">Pilih File (Auto WebP)</label>
+                    <input type="file" name="{{ $bgKey }}" class="pm-input" accept="image/*"
+                      style="font-size:0.75rem; padding:0.4rem;">
+                  </div>
+                @endfor
               </div>
 
-              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem;">
-                {{-- 1. Opacity Gambar Background --}}
-                <div>
-                  @php $bgImgOp = $settings['hero_bg_image_opacity'] ?? 35; @endphp
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
-                    <label class="pm-label" style="margin:0;">Kekuatan Gambar Background</label>
-                    <span id="hero_bg_img_op_badge" style="font-weight:800; font-size:0.85rem; color:#2563EB; background:#EFF6FF; padding:2px 8px; border-radius:6px; border:1px solid #BFDBFE;">{{ $bgImgOp }}%</span>
-                  </div>
-                  <input type="range" name="hero_bg_image_opacity" min="0" max="100" value="{{ $bgImgOp }}" class="pm-input" style="padding:0; height:8px; accent-color:#2563EB; cursor:pointer;" oninput="document.getElementById('hero_bg_img_op_badge').innerText=this.value+'%'">
-                  <div class="pm-help">Atur kepekatan gambar latar belakang hero (Default: 35%).</div>
+              {{-- Kekuatan Opacity / Transparansi Controls --}}
+              <div style="background:#F1F5F9; border:1px solid #CBD5E1; border-radius:12px; padding:1.25rem;">
+                <div
+                  style="font-weight:700; font-size:0.9rem; color:#0F172A; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                  <svg width="18" height="18" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                  </svg>
+                  Pengaturan Kekuatan Transparansi & Fadeout Hero
                 </div>
 
-                {{-- 2. Opacity Lapisan Biru (Overlay) --}}
-                <div>
-                  @php $overlayOp = $settings['hero_overlay_opacity'] ?? 85; @endphp
-                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
-                    <label class="pm-label" style="margin:0;">Kepekatan Overlay Biru (Overlay)</label>
-                    <span id="hero_overlay_op_badge" style="font-weight:800; font-size:0.85rem; color:#2563EB; background:#EFF6FF; padding:2px 8px; border-radius:6px; border:1px solid #BFDBFE;">{{ $overlayOp }}%</span>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem;">
+                  {{-- 1. Opacity Gambar Background --}}
+                  <div>
+                    @php $bgImgOp = $settings['hero_bg_image_opacity'] ?? 35; @endphp
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                      <label class="pm-label" style="margin:0;">Kekuatan Gambar Background</label>
+                      <span id="hero_bg_img_op_badge"
+                        style="font-weight:800; font-size:0.85rem; color:#2563EB; background:#EFF6FF; padding:2px 8px; border-radius:6px; border:1px solid #BFDBFE;">{{ $bgImgOp }}%</span>
+                    </div>
+                    <input type="range" name="hero_bg_image_opacity" min="0" max="100" value="{{ $bgImgOp }}"
+                      class="pm-input" style="padding:0; height:8px; accent-color:#2563EB; cursor:pointer;"
+                      oninput="document.getElementById('hero_bg_img_op_badge').innerText=this.value+'%'">
+                    <div class="pm-help">Atur kepekatan gambar latar belakang hero (Default: 35%).</div>
                   </div>
-                  <input type="range" name="hero_overlay_opacity" min="0" max="100" value="{{ $overlayOp }}" class="pm-input" style="padding:0; height:8px; accent-color:#2563EB; cursor:pointer;" oninput="document.getElementById('hero_overlay_op_badge').innerText=this.value+'%'">
-                  <div class="pm-help">Kepekatan lapisan gradasi biru radial di atas gambar (Default: 85%).</div>
-                </div>
 
-                {{-- 3. Ketinggian Fadeout Putih ke Bawah --}}
-                <div>
-                  <label class="pm-label">Ketinggian Fadeout ke Bawah</label>
-                  <div style="display:flex; align-items:center; gap:0.5rem;">
-                    <input type="number" name="hero_fadeout_height" min="100" max="450" value="{{ $settings['hero_fadeout_height'] ?? 240 }}" class="pm-input" style="max-width:120px;">
-                    <span style="font-size:0.82rem; font-weight:700; color:#64748B;">Pixel (Default: 240px)</span>
+                  {{-- 2. Opacity Lapisan Biru (Overlay) --}}
+                  <div>
+                    @php $overlayOp = $settings['hero_overlay_opacity'] ?? 85; @endphp
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                      <label class="pm-label" style="margin:0;">Kepekatan Overlay Biru (Overlay)</label>
+                      <span id="hero_overlay_op_badge"
+                        style="font-weight:800; font-size:0.85rem; color:#2563EB; background:#EFF6FF; padding:2px 8px; border-radius:6px; border:1px solid #BFDBFE;">{{ $overlayOp }}%</span>
+                    </div>
+                    <input type="range" name="hero_overlay_opacity" min="0" max="100" value="{{ $overlayOp }}"
+                      class="pm-input" style="padding:0; height:8px; accent-color:#2563EB; cursor:pointer;"
+                      oninput="document.getElementById('hero_overlay_op_badge').innerText=this.value+'%'">
+                    <div class="pm-help">Kepekatan lapisan gradasi biru radial di atas gambar (Default: 85%).</div>
                   </div>
-                  <div class="pm-help">Ketebalan gradasi putih halus di bagian bawah section hero.</div>
+
+                  {{-- 3. Ketinggian Fadeout Putih ke Bawah --}}
+                  <div>
+                    <label class="pm-label">Ketinggian Fadeout ke Bawah</label>
+                    <div style="display:flex; align-items:center; gap:0.5rem;">
+                      <input type="number" name="hero_fadeout_height" min="100" max="450"
+                        value="{{ $settings['hero_fadeout_height'] ?? 240 }}" class="pm-input" style="max-width:120px;">
+                      <span style="font-size:0.82rem; font-weight:700; color:#64748B;">Pixel (Default: 240px)</span>
+                    </div>
+                    <div class="pm-help">Ketebalan gradasi putih halus di bagian bawah section hero.</div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {{-- ═ CARD 3: FOTO UTAMA / VBANNER (KOLOM KIRI HERO) & PENGATURAN RASIO ═ --}}
-        <div class="pm-card mb-4">
-          <div class="pm-card-header">
-            <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <div class="pm-card-title">Foto Utama / vBanner (Kolom Kiri Hero)</div>
-          </div>
-          <div class="pm-card-body">
-            @php
-              $featHero = !empty($settings['hero_featured_image']) 
-                ? asset('storage/' . $settings['hero_featured_image']) 
-                : (isset($heroSlides) && $heroSlides->count() > 0 && !empty($heroSlides->first()->image) 
-                    ? asset('storage/' . $heroSlides->first()->image) 
+          {{-- ═ CARD 3: FOTO UTAMA / VBANNER (KOLOM KIRI HERO) & PENGATURAN RASIO ═ --}}
+          <div class="pm-card mb-4">
+            <div class="pm-card-header">
+              <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+                <path
+                  d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <div class="pm-card-title">Foto Utama / vBanner (Kolom Kiri Hero)</div>
+            </div>
+            <div class="pm-card-body">
+              @php
+                $featHero = !empty($settings['hero_featured_image'])
+                  ? asset('storage/' . $settings['hero_featured_image'])
+                  : (isset($heroSlides) && $heroSlides->count() > 0 && !empty($heroSlides->first()->image)
+                    ? asset('storage/' . $heroSlides->first()->image)
                     : asset('images/about-featured-default.jpg'));
-            @endphp
-            <div style="display:grid; grid-template-columns: 260px 1fr; gap:1.5rem; align-items:flex-start;">
-              <div>
-                <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-bottom:0.5rem;">Preview Banner Utama:</div>
-                <img src="{{ $featHero }}" alt="Hero Featured" style="width:100%; aspect-ratio: 4/3; max-height:220px; object-fit:cover; border:2px solid #E2E8F0; border-radius:0; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
-              </div>
-              <div>
-                <div class="pm-row">
-                  <div class="pm-col">
-                    <label class="pm-label">Upload & Ganti Foto Utama / vBanner <small class="text-muted">(Foto 4:3 Landscape, otomatis dikonversi WebP)</small></label>
-                    <input type="file" name="hero_featured_image" class="pm-input" accept="image/*">
-                    <div class="pm-help" style="margin-top:0.4rem; line-height:1.5;">
-                      Foto ini tampil di sebelah kiri formulir request penawaran harga dengan rasio 4:3 landscape, sudut tajam presisi tanpa outline hitam.
+              @endphp
+              <div style="display:grid; grid-template-columns: 260px 1fr; gap:1.5rem; align-items:flex-start;">
+                <div>
+                  <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-bottom:0.5rem;">Preview Banner
+                    Utama:</div>
+                  <img src="{{ $featHero }}" alt="Hero Featured"
+                    style="width:100%; aspect-ratio: 4/3; max-height:220px; object-fit:cover; border:2px solid #E2E8F0; border-radius:0; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+                </div>
+                <div>
+                  <div class="pm-row">
+                    <div class="pm-col">
+                      <label class="pm-label">Upload & Ganti Foto Utama / vBanner <small class="text-muted">(Foto 4:3
+                          Landscape, otomatis dikonversi WebP)</small></label>
+                      <input type="file" name="hero_featured_image" class="pm-input" accept="image/*">
+                      <div class="pm-help" style="margin-top:0.4rem; line-height:1.5;">
+                        Foto ini tampil di sebelah kiri formulir request penawaran harga dengan rasio 4:3 landscape, sudut
+                        tajam presisi tanpa outline hitam.
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {{-- ═ CARD 4: FORM REQUEST PENAWARAN (KOLOM KANAN HERO) ═ --}}
-        <div class="pm-card mb-4">
-          <div class="pm-card-header">
-            <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-            </svg>
-            <div class="pm-card-title">Pengaturan Formulir Request Penawaran (Kolom Kanan Hero)</div>
-          </div>
-          <div class="pm-card-body">
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem; margin-bottom:1rem;">
-              <div>
-                <label class="pm-label">Judul Formulir Penawaran</label>
-                <input type="text" name="hero_form_title" class="pm-input"
-                  value="{{ $settings['hero_form_title'] ?? 'Request Penawaran Harga' }}">
-              </div>
-              <div>
-                <label class="pm-label">Teks Tombol Submit (Warna Merah)</label>
-                <input type="text" name="hero_form_btn_text" class="pm-input"
-                  value="{{ $settings['hero_form_btn_text'] ?? 'KIRIM REQUEST PENAWARAN' }}">
-              </div>
-            </div>
-            <div class="pm-row" style="margin-bottom:1rem;">
-              <div class="pm-col">
-                <label class="pm-label">Subjudul / Deskripsi Formulir</label>
-                <input type="text" name="hero_form_desc" class="pm-input"
-                  value="{{ $settings['hero_form_desc'] ?? 'Isi data proyek Anda untuk mendapatkan estimasi biaya dan proposal resmi dari teknisi kami.' }}">
-              </div>
-            </div>
-            <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:0.875rem 1rem; font-size:0.82rem; color:#1E40AF; line-height:1.6; display:flex; align-items:flex-start; gap:0.6rem;">
-              <svg width="20" height="20" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0; margin-top:2px;">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="12" y1="16" x2="12" y2="12"/>
-                <line x1="12" y1="8" x2="12.01" y2="8"/>
+          {{-- ═ CARD 4: FORM REQUEST PENAWARAN (KOLOM KANAN HERO) ═ --}}
+          <div class="pm-card mb-4">
+            <div class="pm-card-header">
+              <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                <path
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              <div>
-                <strong>Informasi Struktur Field Form Penawaran:</strong>
-                <br>Formulir secara otomatis memuat 5 input wajib diisi:
-                <strong>1. Nama Lengkap</strong>, <strong>2. Perusahaan / Pabrik</strong>, <strong>3. Lokasi / Kota</strong>, <strong>4. No. WhatsApp</strong>, dan <strong>5. Kebutuhan Layanan Trafo</strong>.
-                <br>Ketika pengunjung mengklik tombol submit merah, data tersimpan otomatis ke database Lead Manajemen dan browser langsung membuka WhatsApp teknisi/admin dengan template pesan terformat rapi.
+              <div class="pm-card-title">Pengaturan Formulir Request Penawaran (Kolom Kanan Hero)</div>
+            </div>
+            <div class="pm-card-body">
+              <div
+                style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem; margin-bottom:1rem;">
+                <div>
+                  <label class="pm-label">Judul Formulir Penawaran</label>
+                  <input type="text" name="hero_form_title" class="pm-input"
+                    value="{{ $settings['hero_form_title'] ?? 'Request Penawaran Harga' }}">
+                </div>
+                <div>
+                  <label class="pm-label">Teks Tombol Submit (Warna Merah)</label>
+                  <input type="text" name="hero_form_btn_text" class="pm-input"
+                    value="{{ $settings['hero_form_btn_text'] ?? 'KIRIM REQUEST PENAWARAN' }}">
+                </div>
+              </div>
+              <div class="pm-row" style="margin-bottom:1rem;">
+                <div class="pm-col">
+                  <label class="pm-label">Subjudul / Deskripsi Formulir</label>
+                  <input type="text" name="hero_form_desc" class="pm-input"
+                    value="{{ $settings['hero_form_desc'] ?? 'Isi data proyek Anda untuk mendapatkan estimasi biaya dan proposal resmi dari teknisi kami.' }}">
+                </div>
+              </div>
+              <div
+                style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:0.875rem 1rem; font-size:0.82rem; color:#1E40AF; line-height:1.6; display:flex; align-items:flex-start; gap:0.6rem;">
+                <svg width="20" height="20" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24"
+                  style="flex-shrink:0; margin-top:2px;">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="16" x2="12" y2="12" />
+                  <line x1="12" y1="8" x2="12.01" y2="8" />
+                </svg>
+                <div>
+                  <strong>Informasi Struktur Field Form Penawaran:</strong>
+                  <br>Formulir secara otomatis memuat 5 input wajib diisi:
+                  <strong>1. Nama Lengkap</strong>, <strong>2. Perusahaan / Pabrik</strong>, <strong>3. Lokasi /
+                    Kota</strong>, <strong>4. No. WhatsApp</strong>, dan <strong>5. Kebutuhan Layanan Trafo</strong>.
+                  <br>Ketika pengunjung mengklik tombol submit merah, data tersimpan otomatis ke database Lead Manajemen
+                  dan browser langsung membuka WhatsApp teknisi/admin dengan template pesan terformat rapi.
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
         </div> {{-- END #hero-model-1-section --}}
 
         {{-- ══════════════════════════════════════════════════════
-             KONTROL PENGATURAN HERO MODEL 2 (MODERN EDITORIAL & BIG SLIDER)
-             ══════════════════════════════════════════════════════ --}}
+        KONTROL PENGATURAN HERO MODEL 2 (MODERN EDITORIAL & BIG SLIDER)
+        ══════════════════════════════════════════════════════ --}}
         <div id="hero-model-2-section" style="{{ $heroModel === 'model_2' ? '' : 'display:none;' }}">
 
           {{-- CARD 1: HEADLINE, KOTAK SHAPE HIGHLIGHT & ICON BADGE --}}
@@ -1195,17 +1319,21 @@
               </svg>
               <div>
                 <div class="pm-card-title">Headline Utama, Icon Badge & Shape Kotak (Model 2)</div>
-                <div class="pm-help">Atur kalimat headline baris 1, prefix baris 2, serta kata yang diberi kotak shape (default warna merah).</div>
+                <div class="pm-help">Atur kalimat headline baris 1, prefix baris 2, serta kata yang diberi kotak shape
+                  (default warna merah).</div>
               </div>
             </div>
             <div class="pm-card-body">
               {{-- UKURAN FONT & POSISI SHAPE KOTAK --}}
-              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem; margin-bottom:1.25rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.25rem;">
+              <div
+                style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem; margin-bottom:1.25rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.25rem;">
                 <div>
-                  <label class="pm-label">Ukuran Font Headline <small class="text-muted">(Pilih 'Sedang' agar pas 2 baris)</small></label>
+                  <label class="pm-label">Ukuran Font Headline <small class="text-muted">(Pilih 'Sedang' agar pas 2
+                      baris)</small></label>
                   @php $h2Fs = $settings['hero_model2_font_size'] ?? 'medium'; @endphp
                   <select name="hero_model2_font_size" class="pm-input">
-                    <option value="medium" {{ $h2Fs === 'medium' ? 'selected' : '' }}>Sedang (Rekomendasi 2 Baris Proporsional)</option>
+                    <option value="medium" {{ $h2Fs === 'medium' ? 'selected' : '' }}>Sedang (Rekomendasi 2 Baris
+                      Proporsional)</option>
                     <option value="small" {{ $h2Fs === 'small' ? 'selected' : '' }}>Ringkas / Kecil</option>
                     <option value="large" {{ $h2Fs === 'large' ? 'selected' : '' }}>Besar</option>
                   </select>
@@ -1214,16 +1342,19 @@
                   <label class="pm-label">Posisi & Penggunaan Shape Kotak Merah</label>
                   @php $h2Shape = $settings['hero_model2_has_shape'] ?? 'highlight'; @endphp
                   <select name="hero_model2_has_shape" class="pm-input">
-                    <option value="highlight" {{ $h2Shape === 'highlight' ? 'selected' : '' }}>Hanya pada Teks Highlight (Kata Akhir)</option>
+                    <option value="highlight" {{ $h2Shape === 'highlight' ? 'selected' : '' }}>Hanya pada Teks Highlight
+                      (Kata Akhir)</option>
                     <option value="line1" {{ $h2Shape === 'line1' ? 'selected' : '' }}>Hanya pada Baris 1</option>
                     <option value="both" {{ $h2Shape === 'both' ? 'selected' : '' }}>Pada Baris 1 & Teks Highlight</option>
-                    <option value="none" {{ $h2Shape === 'none' ? 'selected' : '' }}>Nonaktifkan Shape Kotak (Teks Tanpa Kotak)</option>
+                    <option value="none" {{ $h2Shape === 'none' ? 'selected' : '' }}>Nonaktifkan Shape Kotak (Teks Tanpa
+                      Kotak)</option>
                   </select>
                 </div>
               </div>
 
               {{-- KUSTOMISASI KETEBALAN TEKS (BOLD vs NORMAL) --}}
-              <div style="background:#F1F5F9; border:1px solid #CBD5E1; border-radius:12px; padding:1.25rem; margin-bottom:1.25rem;">
+              <div
+                style="background:#F1F5F9; border:1px solid #CBD5E1; border-radius:12px; padding:1.25rem; margin-bottom:1.25rem;">
                 <div style="font-weight:700; font-size:0.85rem; color:#1E293B; margin-bottom:0.75rem;">
                   Format Ketebalan Teks (Pilih mana yang Tebal / Bold dan mana yang Reguler / Normal):
                 </div>
@@ -1257,7 +1388,8 @@
 
               <div class="pm-row" style="margin-bottom:1rem;">
                 <div class="pm-col">
-                  <label class="pm-label">Headline Baris 1 <small class="text-muted">(Contoh: We design solutions atau Solusi Rekayasa Trafo)</small></label>
+                  <label class="pm-label">Headline Baris 1 <small class="text-muted">(Contoh: We design solutions atau
+                      Solusi Rekayasa Trafo)</small></label>
                   <input type="text" name="hero_model2_line1" class="pm-input"
                     value="{{ $settings['hero_model2_line1'] ?? 'We design solutions' }}"
                     placeholder="We design solutions">
@@ -1266,63 +1398,74 @@
 
               <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem; margin-bottom:1.25rem;">
                 <div>
-                  <label class="pm-label">Teks Baris 2 - Sebelum Kotak <small class="text-muted">(Contoh: that drive atau untuk Keandalan)</small></label>
+                  <label class="pm-label">Teks Baris 2 - Sebelum Kotak <small class="text-muted">(Contoh: that drive atau
+                      untuk Keandalan)</small></label>
                   <input type="text" name="hero_model2_prefix" class="pm-input"
-                    value="{{ $settings['hero_model2_prefix'] ?? 'that drive' }}"
-                    placeholder="that drive">
+                    value="{{ $settings['hero_model2_prefix'] ?? 'that drive' }}" placeholder="that drive">
                 </div>
                 <div>
-                  <label class="pm-label">Kata / Teks dengan Shape Kotak <small class="text-muted">(Contoh: business. atau Industri Anda.)</small></label>
+                  <label class="pm-label">Kata / Teks dengan Shape Kotak <small class="text-muted">(Contoh: business. atau
+                      Industri Anda.)</small></label>
                   <input type="text" name="hero_model2_highlight" class="pm-input"
-                    value="{{ $settings['hero_model2_highlight'] ?? 'business.' }}"
-                    placeholder="business.">
+                    value="{{ $settings['hero_model2_highlight'] ?? 'business.' }}" placeholder="business.">
                 </div>
               </div>
 
-              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.25rem; margin-bottom:1.25rem;">
+              <div
+                style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.25rem; margin-bottom:1.25rem;">
                 <div>
-                  <label class="pm-label">Warna Background Shape Kotak <small class="text-muted">(Default: Merah #DC2626)</small></label>
+                  <label class="pm-label">Warna Background Shape Kotak <small class="text-muted">(Default: Merah
+                      #DC2626)</small></label>
                   <div style="display:flex; gap:0.5rem; align-items:center;">
                     <input type="color" id="h2_hl_color_picker"
                       value="{{ $settings['hero_model2_highlight_color'] ?? '#DC2626' }}"
                       onchange="document.getElementById('hero_model2_highlight_color_input').value=this.value"
                       style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
-                    <input type="text" name="hero_model2_highlight_color" id="hero_model2_highlight_color_input" class="pm-input"
-                      value="{{ $settings['hero_model2_highlight_color'] ?? '#DC2626' }}" placeholder="#DC2626">
+                    <input type="text" name="hero_model2_highlight_color" id="hero_model2_highlight_color_input"
+                      class="pm-input" value="{{ $settings['hero_model2_highlight_color'] ?? '#DC2626' }}"
+                      placeholder="#DC2626">
                   </div>
                 </div>
 
                 <div>
-                  <label class="pm-label">Warna Teks di Dalam Kotak <small class="text-muted">(Default: Putih #FFFFFF)</small></label>
+                  <label class="pm-label">Warna Teks di Dalam Kotak <small class="text-muted">(Default: Putih
+                      #FFFFFF)</small></label>
                   <div style="display:flex; gap:0.5rem; align-items:center;">
                     <input type="color" id="h2_hl_text_picker"
                       value="{{ $settings['hero_model2_highlight_text_color'] ?? '#FFFFFF' }}"
                       onchange="document.getElementById('hero_model2_highlight_text_color_input').value=this.value"
                       style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
-                    <input type="text" name="hero_model2_highlight_text_color" id="hero_model2_highlight_text_color_input" class="pm-input"
-                      value="{{ $settings['hero_model2_highlight_text_color'] ?? '#FFFFFF' }}" placeholder="#FFFFFF">
+                    <input type="text" name="hero_model2_highlight_text_color" id="hero_model2_highlight_text_color_input"
+                      class="pm-input" value="{{ $settings['hero_model2_highlight_text_color'] ?? '#FFFFFF' }}"
+                      placeholder="#FFFFFF">
                   </div>
                 </div>
               </div>
 
               {{-- PENGATURAN ICON BADGE BULAT --}}
               <div style="background:#FFF5F5; border:1.5px solid #FCA5A5; border-radius:12px; padding:1.25rem;">
-                <div style="font-weight:800; font-size:0.9rem; color:#991B1B; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                <div
+                  style="font-weight:800; font-size:0.9rem; color:#991B1B; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
                   <svg width="20" height="20" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="#DC2626"/>
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="#DC2626" />
                   </svg>
                   Pengaturan Icon Badge Bulat (Samping Teks Baris 2)
                 </div>
 
-                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem; margin-bottom:1rem;">
+                <div
+                  style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem; margin-bottom:1rem;">
                   <div>
                     <label class="pm-label">Pilihan Icon</label>
                     @php $iconT = $settings['hero_model2_icon_type'] ?? 'sparkle'; @endphp
-                    <select name="hero_model2_icon_type" id="hero_model2_icon_type_select" class="pm-input" onchange="toggleCustomSvgField(this.value)">
-                      <option value="sparkle" {{ $iconT === 'sparkle' ? 'selected' : '' }}>Sparkle / Bintang 4 Sisi (Default Referensi)</option>
-                      <option value="bolt" {{ $iconT === 'bolt' ? 'selected' : '' }}>Petir Trafo Listrik (High Voltage)</option>
-                      <option value="shield" {{ $iconT === 'shield' ? 'selected' : '' }}>Perisai Keamanan (Safety Standard)</option>
+                    <select name="hero_model2_icon_type" id="hero_model2_icon_type_select" class="pm-input"
+                      onchange="toggleCustomSvgField(this.value)">
+                      <option value="sparkle" {{ $iconT === 'sparkle' ? 'selected' : '' }}>Sparkle / Bintang 4 Sisi (Default
+                        Referensi)</option>
+                      <option value="bolt" {{ $iconT === 'bolt' ? 'selected' : '' }}>Petir Trafo Listrik (High Voltage)
+                      </option>
+                      <option value="shield" {{ $iconT === 'shield' ? 'selected' : '' }}>Perisai Keamanan (Safety Standard)
+                      </option>
                       <option value="check" {{ $iconT === 'check' ? 'selected' : '' }}>Centang Garansi (Verified)</option>
                       <option value="gear" {{ $iconT === 'gear' ? 'selected' : '' }}>Roda Gigi (Engineering)</option>
                       <option value="custom" {{ $iconT === 'custom' ? 'selected' : '' }}>Custom Kode SVG</option>
@@ -1332,8 +1475,7 @@
                   <div>
                     <label class="pm-label">Warna Background Icon Bulat</label>
                     <div style="display:flex; gap:0.5rem; align-items:center;">
-                      <input type="color" id="h2_ic_bg_picker"
-                        value="{{ $settings['hero_model2_icon_bg'] ?? '#DC2626' }}"
+                      <input type="color" id="h2_ic_bg_picker" value="{{ $settings['hero_model2_icon_bg'] ?? '#DC2626' }}"
                         onchange="document.getElementById('hero_model2_icon_bg_input').value=this.value"
                         style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
                       <input type="text" name="hero_model2_icon_bg" id="hero_model2_icon_bg_input" class="pm-input"
@@ -1355,8 +1497,10 @@
                 </div>
 
                 <div id="h2-custom-svg-wrap" style="{{ $iconT === 'custom' ? 'display:block;' : 'display:none;' }}">
-                  <label class="pm-label">Paste Kode SVG Custom Anda <small class="text-muted">(Contoh: &lt;svg viewBox="0 0 24 24" ...&gt;...&lt;/svg&gt;)</small></label>
-                  <textarea name="hero_model2_icon_svg" class="pm-input" rows="2" placeholder='<svg viewBox="0 0 24 24" fill="currentColor">...</svg>'>{{ $settings['hero_model2_icon_svg'] ?? '' }}</textarea>
+                  <label class="pm-label">Paste Kode SVG Custom Anda <small class="text-muted">(Contoh: &lt;svg viewBox="0
+                      0 24 24" ...&gt;...&lt;/svg&gt;)</small></label>
+                  <textarea name="hero_model2_icon_svg" class="pm-input" rows="2"
+                    placeholder='<svg viewBox="0 0 24 24" fill="currentColor">...</svg>'>{{ $settings['hero_model2_icon_svg'] ?? '' }}</textarea>
                 </div>
               </div>
             </div>
@@ -1374,7 +1518,8 @@
               <div class="pm-row" style="margin-bottom:1rem;">
                 <div class="pm-col">
                   <label class="pm-label">Deskripsi Paragraf Kanan</label>
-                  <textarea name="hero_model2_desc" class="pm-input" rows="3">{{ $settings['hero_model2_desc'] ?? 'At Opus, we help companies build stronger brands, better products, and websites that actually perform.' }}</textarea>
+                  <textarea name="hero_model2_desc" class="pm-input"
+                    rows="3">{{ $settings['hero_model2_desc'] ?? 'At Opus, we help companies build stronger brands, better products, and websites that actually perform.' }}</textarea>
                 </div>
               </div>
 
@@ -1399,11 +1544,14 @@
           <div class="pm-card mb-4">
             <div class="pm-card-header">
               <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
-                <line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/>
-                <line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/>
-                <line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/>
-                <line x1="17" y1="7" x2="22" y2="7"/>
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                <line x1="7" y1="2" x2="7" y2="22" />
+                <line x1="17" y1="2" x2="17" y2="22" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <line x1="2" y1="7" x2="7" y2="7" />
+                <line x1="2" y1="17" x2="7" y2="17" />
+                <line x1="17" y1="17" x2="22" y2="17" />
+                <line x1="17" y1="7" x2="22" y2="7" />
               </svg>
               <div class="pm-card-title">Background Section & Pengaturan Slider (Model 2)</div>
             </div>
@@ -1412,8 +1560,7 @@
                 <div>
                   <label class="pm-label">Warna Background Section Hero</label>
                   <div style="display:flex; gap:0.5rem; align-items:center;">
-                    <input type="color" id="h2_bg_picker"
-                      value="{{ $settings['hero_model2_bg'] ?? '#FAF9F6' }}"
+                    <input type="color" id="h2_bg_picker" value="{{ $settings['hero_model2_bg'] ?? '#FAF9F6' }}"
                       onchange="document.getElementById('hero_model2_bg_input').value=this.value"
                       style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
                     <input type="text" name="hero_model2_bg" id="hero_model2_bg_input" class="pm-input"
@@ -1425,17 +1572,21 @@
                   <label class="pm-label">Radius Sudut Bingkai Slider</label>
                   <select name="hero_model2_slider_radius" class="pm-input">
                     @php $rad = $settings['hero_model2_slider_radius'] ?? '16px'; @endphp
-                    <option value="16px" {{ $rad === '16px' ? 'selected' : '' }}>Melengkung Halus (16px - Sesuai Referensi)</option>
+                    <option value="16px" {{ $rad === '16px' ? 'selected' : '' }}>Melengkung Halus (16px - Sesuai Referensi)
+                    </option>
                     <option value="12px" {{ $rad === '12px' ? 'selected' : '' }}>Melengkung Sedang (12px)</option>
                     <option value="8px" {{ $rad === '8px' ? 'selected' : '' }}>Melengkung Minimalis (8px)</option>
-                    <option value="0px" {{ $rad === '0px' ? 'selected' : '' }}>Sudut Tajam Presisi (0px - Industrial)</option>
+                    <option value="0px" {{ $rad === '0px' ? 'selected' : '' }}>Sudut Tajam Presisi (0px - Industrial)
+                    </option>
                   </select>
                 </div>
 
                 <div>
                   <label class="pm-label">Kecepatan Autoplay Slider</label>
                   <div style="display:flex; align-items:center; gap:0.5rem;">
-                    <input type="number" name="hero_model2_slider_autoplay" min="1" max="30" value="{{ $settings['hero_model2_slider_autoplay'] ?? 5 }}" class="pm-input" style="max-width:110px;">
+                    <input type="number" name="hero_model2_slider_autoplay" min="1" max="30"
+                      value="{{ $settings['hero_model2_slider_autoplay'] ?? 5 }}" class="pm-input"
+                      style="max-width:110px;">
                     <span style="font-size:0.85rem; font-weight:700; color:#64748B;">Detik (Default: 5)</span>
                   </div>
                 </div>
@@ -1444,7 +1595,8 @@
                   <label class="pm-label">Sertakan Foto dari Hero Slide Database</label>
                   <select name="hero_model2_include_hero_slides" class="pm-input">
                     @php $incHS = $settings['hero_model2_include_hero_slides'] ?? '1'; @endphp
-                    <option value="1" {{ $incHS === '1' ? 'selected' : '' }}>Ya, Sertakan Foto Aktif dari Hero Slides</option>
+                    <option value="1" {{ $incHS === '1' ? 'selected' : '' }}>Ya, Sertakan Foto Aktif dari Hero Slides
+                    </option>
                     <option value="0" {{ $incHS === '0' ? 'selected' : '' }}>Hanya Foto Khusus Model 2 di Bawah</option>
                   </select>
                 </div>
@@ -1456,13 +1608,14 @@
           <div class="pm-card mb-4">
             <div class="pm-card-header">
               <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                <circle cx="8.5" cy="8.5" r="1.5"/>
-                <polyline points="21 15 16 10 5 21"/>
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
               </svg>
               <div>
                 <div class="pm-card-title">Upload Foto Slider Banner Utama (Model 2)</div>
-                <div class="pm-help">Upload foto banner besar beresolusi tinggi (rasio 16:9 / landscape). Otomatis dikonversi ke WebP dan 100% mobile touch-swipe friendly.</div>
+                <div class="pm-help">Upload foto banner besar beresolusi tinggi (rasio 16:9 / landscape). Otomatis
+                  dikonversi ke WebP dan 100% mobile touch-swipe friendly.</div>
               </div>
             </div>
             <div class="pm-card-body">
@@ -1472,22 +1625,30 @@
                     $sKey = 'hero_model2_slide_' . $s;
                     $sVal = $settings[$sKey] ?? null;
                   @endphp
-                  <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
-                    <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Slider Banner #{{ $s }}</div>
-                    <div style="height:120px; border-radius:8px; border:2px solid #CBD5E1; margin:0 auto 0.75rem; overflow:hidden; background:#F1F5F9; display:flex; align-items:center; justify-content:center;">
+                  <div
+                    style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
+                    <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Slider Banner
+                      #{{ $s }}</div>
+                    <div
+                      style="height:120px; border-radius:8px; border:2px solid #CBD5E1; margin:0 auto 0.75rem; overflow:hidden; background:#F1F5F9; display:flex; align-items:center; justify-content:center;">
                       @if(!empty($sVal))
-                        <img src="{{ Str::startsWith($sVal, ['http', 'images/', 'storage/']) ? asset($sVal) : asset('storage/' . $sVal) }}" alt="Slider {{ $s }}" style="width:100%; height:100%; object-fit:cover;">
+                        <img
+                          src="{{ Str::startsWith($sVal, ['http', 'images/', 'storage/']) ? asset($sVal) : asset('storage/' . $sVal) }}"
+                          alt="Slider {{ $s }}" style="width:100%; height:100%; object-fit:cover;">
                       @else
                         <div style="text-align:center; padding:0.5rem;">
-                          <svg width="26" height="26" fill="none" stroke="#94A3B8" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 0.25rem;">
-                            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                          <svg width="26" height="26" fill="none" stroke="#94A3B8" stroke-width="1.5" viewBox="0 0 24 24"
+                            style="margin:0 auto 0.25rem;">
+                            <path
+                              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                           </svg>
                           <span style="font-size:0.72rem; color:#94A3B8; font-weight:600;">(Belum Ada Gambar)</span>
                         </div>
                       @endif
                     </div>
                     <label class="pm-label" style="font-size:0.75rem; margin-bottom:0.35rem;">Pilih File (Auto WebP)</label>
-                    <input type="file" name="{{ $sKey }}" class="pm-input" accept="image/*" style="font-size:0.75rem; padding:0.4rem;">
+                    <input type="file" name="{{ $sKey }}" class="pm-input" accept="image/*"
+                      style="font-size:0.75rem; padding:0.4rem;">
                   </div>
                 @endfor
               </div>
@@ -1542,7 +1703,8 @@
               onchange="updateToggleBar('toggle-bar-client','status-client',this.checked)">
             <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
           </label>
-          <span class="pm-toggle-status {{ $clientShow ? 'on' : 'off' }}" id="status-client">{{ $clientShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+          <span class="pm-toggle-status {{ $clientShow ? 'on' : 'off' }}"
+            id="status-client">{{ $clientShow ? 'TAMPIL' : 'HIDDEN' }}</span>
         </div>
 
         {{-- Section General Options --}}
@@ -1603,7 +1765,7 @@
             </div>
             <div style="font-size:0.75rem; color:#64748B; margin-top:0.5rem;">
               * Tag <code>alt</code> gambar akan terformat otomatis:
-              <code>[Nama Klien] customer {{ $settings['company_name'] ?? 'Pusat Piring Keramik' }}</code>.
+              <code>[Nama Klien] customer {{ $settings['company_name'] ?? 'PT. Mardika Sarana Engineering' }}</code>.
             </div>
           </form>
         </div>
@@ -1685,223 +1847,242 @@
               onchange="updateToggleBar('toggle-bar-about','status-about',this.checked)">
             <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
           </label>
-          <span class="pm-toggle-status {{ $aboutShow ? 'on' : 'off' }}" id="status-about">{{ $aboutShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+          <span class="pm-toggle-status {{ $aboutShow ? 'on' : 'off' }}"
+            id="status-about">{{ $aboutShow ? 'TAMPIL' : 'HIDDEN' }}</span>
         </div>
 
-          {{-- CARD 1: Teks Utama --}}
-          <div class="pm-card mb-4">
-            <div class="pm-card-header">
-              <div class="pm-card-title">Teks Utama About Section</div>
+        {{-- CARD 1: Teks Utama --}}
+        <div class="pm-card mb-4">
+          <div class="pm-card-header">
+            <div class="pm-card-title">Teks Utama About Section</div>
+          </div>
+          <div class="pm-card-body">
+            <div class="pm-row">
+              <div class="pm-col">
+                <label class="pm-label">Badge Teks <small class="text-muted">(mis. "Who We Are")</small></label>
+                <input type="text" name="about_badge_text" class="pm-input"
+                  value="{{ $settings['about_badge_text'] ?? 'Who We Are' }}">
+              </div>
             </div>
-            <div class="pm-card-body">
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Badge Teks <small class="text-muted">(mis. "Who We Are")</small></label>
-                  <input type="text" name="about_badge_text" class="pm-input"
-                    value="{{ $settings['about_badge_text'] ?? 'Who We Are' }}">
+            <div class="pm-row">
+              <div class="pm-col">
+                <label class="pm-label">Heading Baris 1</label>
+                <input type="text" name="about_heading_line1" class="pm-input"
+                  value="{{ $settings['about_heading_line1'] ?? 'Solusi Maintenance' }}">
+              </div>
+              <div class="pm-col">
+                <label class="pm-label">Heading Baris 2 <small class="text-muted">(bold)</small></label>
+                <input type="text" name="about_heading_line2" class="pm-input"
+                  value="{{ $settings['about_heading_line2'] ?? 'Transformator Profesional' }}">
+              </div>
+            </div>
+            <div class="pm-row">
+              <div class="pm-col">
+                <label class="pm-label">Deskripsi Perusahaan</label>
+                <textarea name="about_desc" class="pm-input"
+                  rows="4">{{ $settings['about_desc'] ?? 'PT Mardika Sarana Engineering menyediakan layanan perawatan dan pemeliharaan transformator berkualitas tinggi.' }}</textarea>
+              </div>
+            </div>
+            <div class="pm-row">
+              <div class="pm-col">
+                <label class="pm-label">Tagline di Bawah Logo Klien</label>
+                <input type="text" name="about_client_tagline" class="pm-input"
+                  value="{{ $settings['about_client_tagline'] ?? 'Dipercaya ratusan klien industri dan utilitas di seluruh Indonesia' }}">
+              </div>
+            </div>
+            <div class="pm-row">
+              <div class="pm-col">
+                <label class="pm-label">Background Section <small class="text-muted">(color hex)</small></label>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <input type="color" name="page_home_about_bg" value="{{ $settings['page_home_about_bg'] ?? '#ffffff' }}"
+                    style="width:48px;height:36px;padding:2px;border:1px solid #ddd;border-radius:4px;cursor:pointer;">
+                  <input type="text" name="page_home_about_bg_text" class="pm-input"
+                    value="{{ $settings['page_home_about_bg'] ?? '#ffffff' }}" placeholder="#ffffff"
+                    style="max-width:120px;"
+                    oninput="document.querySelector('[name=page_home_about_bg]').value=this.value">
                 </div>
               </div>
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Heading Baris 1</label>
-                  <input type="text" name="about_heading_line1" class="pm-input"
-                    value="{{ $settings['about_heading_line1'] ?? 'Solusi Maintenance' }}">
-                </div>
-                <div class="pm-col">
-                  <label class="pm-label">Heading Baris 2 <small class="text-muted">(bold)</small></label>
-                  <input type="text" name="about_heading_line2" class="pm-input"
-                    value="{{ $settings['about_heading_line2'] ?? 'Transformator Profesional' }}">
-                </div>
+            </div>
+          </div>
+        </div>
+
+        {{-- CARD 2: 4 Avatar / Logo Klien (Lingkaran Di Bawah Deskripsi) --}}
+        <div class="pm-card mb-4">
+          <div class="pm-card-header" style="justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+                <path
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <div>
+                <h3 class="pm-card-title">Upload Foto Avatar Klien (4 Lingkaran di Bawah Deskripsi)</h3>
+                <div class="pm-help">Upload foto klien / profesional / logo untuk 4 lingkaran kecil di bawah teks
+                  deskripsi About.</div>
               </div>
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Deskripsi Perusahaan</label>
-                  <textarea name="about_desc" class="pm-input" rows="4">{{ $settings['about_desc'] ?? 'PT Mardika Sarana Engineering menyediakan layanan perawatan dan pemeliharaan transformator berkualitas tinggi.' }}</textarea>
+            </div>
+          </div>
+          <div class="pm-card-body">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem;">
+              @for($i = 1; $i <= 4; $i++)
+                @php $avKey = 'about_client_avatar_' . $i; @endphp
+                <div
+                  style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
+                  <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Avatar Klien
+                    #{{ $i }}</div>
+                  <div
+                    style="width:72px; height:72px; border-radius:50%; border:2px solid #3B82F6; margin:0 auto 0.75rem; overflow:hidden; background:#ffffff; display:flex; align-items:center; justify-content:center;">
+                    @if(!empty($settings[$avKey]))
+                      <img
+                        src="{{ Str::startsWith($settings[$avKey], ['http', 'images/', 'storage/']) ? asset($settings[$avKey]) : asset('storage/' . $settings[$avKey]) }}"
+                        alt="Avatar {{ $i }}" style="width:100%; height:100%; object-fit:contain; padding:4px;">
+                    @else
+                      <span style="font-weight:800; font-size:1.25rem; color:#64748B;">{{ $i }}</span>
+                    @endif
+                  </div>
+                  <label class="pm-label" style="font-size:0.75rem;">Ganti Logo / Foto</label>
+                  <input type="file" name="{{ $avKey }}" class="pm-input" accept="image/*"
+                    style="font-size:0.75rem; padding:0.4rem;">
                 </div>
+              @endfor
+            </div>
+          </div>
+        </div>
+
+        {{-- CARD 3: Gambar Featured --}}
+        <div class="pm-card mb-4">
+          <div class="pm-card-header">
+            <h3 class="pm-card-title">Gambar Featured Utama (Kolom Kanan)</h3>
+          </div>
+          <div class="pm-card-body">
+            <div style="display:grid; grid-template-columns: 240px 1fr; gap:1.5rem; align-items:flex-start;">
+              <div>
+                <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-bottom:0.5rem;">Preview Gambar Saat
+                  Ini:</div>
+                @php
+                  $featImg = !empty($settings['about_featured_image']) ? asset('storage/' . $settings['about_featured_image']) : asset('images/about-featured-default.jpg');
+                @endphp
+                <img src="{{ $featImg }}" alt="Featured"
+                  style="width:100%; max-height:180px; object-fit:cover; border:2px solid #E2E8F0; border-radius:8px;">
               </div>
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Tagline di Bawah Logo Klien</label>
-                  <input type="text" name="about_client_tagline" class="pm-input"
-                    value="{{ $settings['about_client_tagline'] ?? 'Dipercaya ratusan klien industri dan utilitas di seluruh Indonesia' }}">
+              <div>
+                <div class="pm-row">
+                  <div class="pm-col">
+                    <label class="pm-label">Upload & Ganti Foto Featured <small class="text-muted">(disarankan 4:3
+                        landscape, otomatis dikonversi WebP)</small></label>
+                    <input type="file" name="about_featured_image" class="pm-input" accept="image/*">
+                  </div>
                 </div>
-              </div>
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Background Section <small class="text-muted">(color hex)</small></label>
-                  <div style="display:flex;gap:8px;align-items:center;">
-                    <input type="color" name="page_home_about_bg"
-                      value="{{ $settings['page_home_about_bg'] ?? '#ffffff' }}"
-                      style="width:48px;height:36px;padding:2px;border:1px solid #ddd;border-radius:4px;cursor:pointer;">
-                    <input type="text" name="page_home_about_bg_text" class="pm-input"
-                      value="{{ $settings['page_home_about_bg'] ?? '#ffffff' }}"
-                      placeholder="#ffffff" style="max-width:120px;"
-                      oninput="document.querySelector('[name=page_home_about_bg]').value=this.value">
+                <div class="pm-row" style="margin-top:0.75rem;">
+                  <div class="pm-col">
+                    <label class="pm-label">Teks Floating Badge <small class="text-muted">(badge merah di pojok kanan
+                        bawah gambar)</small></label>
+                    <input type="text" name="about_floating_badge_text" class="pm-input"
+                      value="{{ $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 2013' }}">
                   </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          {{-- CARD 2: 4 Avatar / Logo Klien (Lingkaran Di Bawah Deskripsi) --}}
-          <div class="pm-card mb-4">
-            <div class="pm-card-header" style="justify-content:space-between; align-items:center;">
-              <div style="display:flex; align-items:center; gap:0.75rem;">
-                <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                </svg>
-                <div>
-                  <h3 class="pm-card-title">Upload Foto Avatar Klien (4 Lingkaran di Bawah Deskripsi)</h3>
-                  <div class="pm-help">Upload foto klien / profesional / logo untuk 4 lingkaran kecil di bawah teks deskripsi About.</div>
-                </div>
+        {{-- CARD 3: 5 Kartu Counter Statistik & Efek Hover (Image 1 & 3) --}}
+        <div class="pm-card mb-4">
+          <div class="pm-card-header">
+            <h3 class="pm-card-title">5 Kartu Counter Statistik (Sudut Lancip &amp; Hover Image)</h3>
+          </div>
+          <div class="pm-card-body">
+            <div class="pm-row">
+              <div class="pm-col">
+                <label class="pm-label">Counter 1 — Nilai</label>
+                <input type="text" name="about_stat1_val" class="pm-input"
+                  value="{{ $settings['about_stat1_val'] ?? '44+' }}">
+              </div>
+              <div class="pm-col">
+                <label class="pm-label">Counter 1 — Label</label>
+                <input type="text" name="about_stat1_label" class="pm-input"
+                  value="{{ $settings['about_stat1_label'] ?? 'Years Experience' }}">
               </div>
             </div>
-            <div class="pm-card-body">
-              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem;">
-                @for($i = 1; $i <= 4; $i++)
-                  @php $avKey = 'about_client_avatar_' . $i; @endphp
-                  <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
-                    <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Avatar Klien #{{ $i }}</div>
-                    <div style="width:72px; height:72px; border-radius:50%; border:2px solid #3B82F6; margin:0 auto 0.75rem; overflow:hidden; background:#ffffff; display:flex; align-items:center; justify-content:center;">
-                      @if(!empty($settings[$avKey]))
-                        <img src="{{ Str::startsWith($settings[$avKey], ['http', 'images/', 'storage/']) ? asset($settings[$avKey]) : asset('storage/' . $settings[$avKey]) }}" alt="Avatar {{ $i }}" style="width:100%; height:100%; object-fit:contain; padding:4px;">
-                      @else
-                        <span style="font-weight:800; font-size:1.25rem; color:#64748B;">{{ $i }}</span>
-                      @endif
-                    </div>
-                    <label class="pm-label" style="font-size:0.75rem;">Ganti Logo / Foto</label>
-                    <input type="file" name="{{ $avKey }}" class="pm-input" accept="image/*" style="font-size:0.75rem; padding:0.4rem;">
+
+            <div class="pm-row">
+              <div class="pm-col">
+                <label class="pm-label">Counter 2 — Nilai</label>
+                <input type="text" name="about_stat2_val" class="pm-input"
+                  value="{{ $settings['about_stat2_val'] ?? '459+' }}">
+              </div>
+              <div class="pm-col">
+                <label class="pm-label">Counter 2 — Label</label>
+                <input type="text" name="about_stat2_label" class="pm-input"
+                  value="{{ $settings['about_stat2_label'] ?? 'Projects Completed' }}">
+              </div>
+            </div>
+
+            <div class="pm-row">
+              <div class="pm-col">
+                <label class="pm-label">Counter 3 — Nilai</label>
+                <input type="text" name="about_stat3_val" class="pm-input"
+                  value="{{ $settings['about_stat3_val'] ?? '173+' }}">
+              </div>
+              <div class="pm-col">
+                <label class="pm-label">Counter 3 — Label</label>
+                <input type="text" name="about_stat3_label" class="pm-input"
+                  value="{{ $settings['about_stat3_label'] ?? 'Total Clients' }}">
+              </div>
+            </div>
+
+            <div class="pm-row">
+              <div class="pm-col">
+                <label class="pm-label">Counter 4 — Nilai</label>
+                <input type="text" name="about_stat4_val" class="pm-input"
+                  value="{{ $settings['about_stat4_val'] ?? '0' }}">
+              </div>
+              <div class="pm-col">
+                <label class="pm-label">Counter 4 — Label</label>
+                <input type="text" name="about_stat4_label" class="pm-input"
+                  value="{{ $settings['about_stat4_label'] ?? 'Projects On Going' }}">
+              </div>
+            </div>
+
+            <div class="pm-row">
+              <div class="pm-col">
+                <label class="pm-label">Counter 5 — Nilai</label>
+                <input type="text" name="about_stat5_val" class="pm-input"
+                  value="{{ $settings['about_stat5_val'] ?? '258+' }}">
+              </div>
+              <div class="pm-col">
+                <label class="pm-label">Counter 5 — Label</label>
+                <input type="text" name="about_stat5_label" class="pm-input"
+                  value="{{ $settings['about_stat5_label'] ?? 'Total Locations' }}">
+              </div>
+            </div>
+
+            <div class="pm-row">
+              <div class="pm-col">
+                @if(!empty($settings['about_stats_hover_bg']))
+                  <div class="mb-2">
+                    <img src="{{ asset('storage/' . $settings['about_stats_hover_bg']) }}" alt="Hover Background"
+                      style="max-height:120px;object-fit:cover;border:1px solid #ddd;border-radius:0;">
+                    <small class="d-block text-muted">Gambar latar saat hover saat ini</small>
                   </div>
-                @endfor
+                @endif
+                <label class="pm-label">Upload Gambar Background Hover Card <small class="text-muted">(tema konstruksi /
+                    industri, otomatis WebP)</small></label>
+                <input type="file" name="about_stats_hover_bg" class="pm-input" accept="image/*">
               </div>
             </div>
           </div>
-
-          {{-- CARD 3: Gambar Featured --}}
-          <div class="pm-card mb-4">
-            <div class="pm-card-header">
-              <h3 class="pm-card-title">Gambar Featured Utama (Kolom Kanan)</h3>
-            </div>
-            <div class="pm-card-body">
-              <div style="display:grid; grid-template-columns: 240px 1fr; gap:1.5rem; align-items:flex-start;">
-                <div>
-                  <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-bottom:0.5rem;">Preview Gambar Saat Ini:</div>
-                  @php
-                    $featImg = !empty($settings['about_featured_image']) ? asset('storage/'.$settings['about_featured_image']) : asset('images/about-featured-default.jpg');
-                  @endphp
-                  <img src="{{ $featImg }}" alt="Featured" style="width:100%; max-height:180px; object-fit:cover; border:2px solid #E2E8F0; border-radius:8px;">
-                </div>
-                <div>
-                  <div class="pm-row">
-                    <div class="pm-col">
-                      <label class="pm-label">Upload & Ganti Foto Featured <small class="text-muted">(disarankan 4:3 landscape, otomatis dikonversi WebP)</small></label>
-                      <input type="file" name="about_featured_image" class="pm-input" accept="image/*">
-                    </div>
-                  </div>
-                  <div class="pm-row" style="margin-top:0.75rem;">
-                    <div class="pm-col">
-                      <label class="pm-label">Teks Floating Badge <small class="text-muted">(badge merah di pojok kanan bawah gambar)</small></label>
-                      <input type="text" name="about_floating_badge_text" class="pm-input"
-                        value="{{ $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 2013' }}">
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {{-- CARD 3: 5 Kartu Counter Statistik & Efek Hover (Image 1 & 3) --}}
-          <div class="pm-card mb-4">
-            <div class="pm-card-header">
-              <h3 class="pm-card-title">5 Kartu Counter Statistik (Sudut Lancip &amp; Hover Image)</h3>
-            </div>
-            <div class="pm-card-body">
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Counter 1 — Nilai</label>
-                  <input type="text" name="about_stat1_val" class="pm-input"
-                    value="{{ $settings['about_stat1_val'] ?? '44+' }}">
-                </div>
-                <div class="pm-col">
-                  <label class="pm-label">Counter 1 — Label</label>
-                  <input type="text" name="about_stat1_label" class="pm-input"
-                    value="{{ $settings['about_stat1_label'] ?? 'Years Experience' }}">
-                </div>
-              </div>
-
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Counter 2 — Nilai</label>
-                  <input type="text" name="about_stat2_val" class="pm-input"
-                    value="{{ $settings['about_stat2_val'] ?? '459+' }}">
-                </div>
-                <div class="pm-col">
-                  <label class="pm-label">Counter 2 — Label</label>
-                  <input type="text" name="about_stat2_label" class="pm-input"
-                    value="{{ $settings['about_stat2_label'] ?? 'Projects Completed' }}">
-                </div>
-              </div>
-
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Counter 3 — Nilai</label>
-                  <input type="text" name="about_stat3_val" class="pm-input"
-                    value="{{ $settings['about_stat3_val'] ?? '173+' }}">
-                </div>
-                <div class="pm-col">
-                  <label class="pm-label">Counter 3 — Label</label>
-                  <input type="text" name="about_stat3_label" class="pm-input"
-                    value="{{ $settings['about_stat3_label'] ?? 'Total Clients' }}">
-                </div>
-              </div>
-
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Counter 4 — Nilai</label>
-                  <input type="text" name="about_stat4_val" class="pm-input"
-                    value="{{ $settings['about_stat4_val'] ?? '0' }}">
-                </div>
-                <div class="pm-col">
-                  <label class="pm-label">Counter 4 — Label</label>
-                  <input type="text" name="about_stat4_label" class="pm-input"
-                    value="{{ $settings['about_stat4_label'] ?? 'Projects On Going' }}">
-                </div>
-              </div>
-
-              <div class="pm-row">
-                <div class="pm-col">
-                  <label class="pm-label">Counter 5 — Nilai</label>
-                  <input type="text" name="about_stat5_val" class="pm-input"
-                    value="{{ $settings['about_stat5_val'] ?? '258+' }}">
-                </div>
-                <div class="pm-col">
-                  <label class="pm-label">Counter 5 — Label</label>
-                  <input type="text" name="about_stat5_label" class="pm-input"
-                    value="{{ $settings['about_stat5_label'] ?? 'Total Locations' }}">
-                </div>
-              </div>
-
-              <div class="pm-row">
-                <div class="pm-col">
-                  @if(!empty($settings['about_stats_hover_bg']))
-                    <div class="mb-2">
-                      <img src="{{ asset('storage/'.$settings['about_stats_hover_bg']) }}"
-                        alt="Hover Background" style="max-height:120px;object-fit:cover;border:1px solid #ddd;border-radius:0;">
-                      <small class="d-block text-muted">Gambar latar saat hover saat ini</small>
-                    </div>
-                  @endif
-                  <label class="pm-label">Upload Gambar Background Hover Card <small class="text-muted">(tema konstruksi / industri, otomatis WebP)</small></label>
-                  <input type="file" name="about_stats_hover_bg" class="pm-input" accept="image/*">
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="pm-form-footer">
-            <button type="button" onclick="document.getElementById('page-management-form').submit()" class="pm-btn pm-btn-primary">
-              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-              Simpan About Section
-            </button>
-          </div>
+        </div>
+        <div class="pm-form-footer">
+          <button type="button" onclick="document.getElementById('page-management-form').submit()"
+            class="pm-btn pm-btn-primary">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" />
+              <polyline points="17 21 17 13 7 13 7 21" />
+              <polyline points="7 3 7 8 15 8" />
+            </svg>
+            Simpan About Section
+          </button>
+        </div>
       </div>
 
       <div id="sub-sect-product" class="sub-tab-content"
@@ -1920,7 +2101,8 @@
               onchange="updateToggleBar('toggle-bar-product','status-product',this.checked)">
             <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
           </label>
-          <span class="pm-toggle-status {{ $productShow ? 'on' : 'off' }}" id="status-product">{{ $productShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+          <span class="pm-toggle-status {{ $productShow ? 'on' : 'off' }}"
+            id="status-product">{{ $productShow ? 'TAMPIL' : 'HIDDEN' }}</span>
         </div>
 
         <div class="pm-card">
@@ -1949,8 +2131,10 @@
               <label class="pm-label">Background Section — Upload Gambar (Auto WebP)</label>
               @if(!empty($settings['page_home_product_bg_image']))
                 <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.75rem;">
-                  <div style="width:120px; height:70px; border-radius:8px; overflow:hidden; border:1px solid #E2E8F0; flex-shrink:0;">
-                    <img src="{{ asset('storage/' . $settings['page_home_product_bg_image']) }}" style="width:100%;height:100%;object-fit:cover;">
+                  <div
+                    style="width:120px; height:70px; border-radius:8px; overflow:hidden; border:1px solid #E2E8F0; flex-shrink:0;">
+                    <img src="{{ asset('storage/' . $settings['page_home_product_bg_image']) }}"
+                      style="width:100%;height:100%;object-fit:cover;">
                   </div>
                   <div>
                     <span style="font-size:.75rem; color:#10B981; font-weight:700;">&#10003; Gambar aktif</span>
@@ -1959,13 +2143,13 @@
                 </div>
               @endif
               <input type="file" name="page_home_product_bg_image" class="pm-input" accept="image/*">
-              <div class="pm-help">Gambar akan ditampilkan sebagai background section. Otomatis dikonversi ke WebP. Warna di atas tetap aktif sebagai overlay.</div>
+              <div class="pm-help">Gambar akan ditampilkan sebagai background section. Otomatis dikonversi ke WebP. Warna
+                di atas tetap aktif sebagai overlay.</div>
             </div>
             <div>
               <label class="pm-label">Opacity Gambar Background (0.0 – 1.0)</label>
               <input type="number" name="page_home_product_bg_opacity" class="pm-input" min="0" max="1" step="0.05"
-                value="{{ $settings['page_home_product_bg_opacity'] ?? '0.25' }}"
-                placeholder="0.25">
+                value="{{ $settings['page_home_product_bg_opacity'] ?? '0.25' }}" placeholder="0.25">
               <div class="pm-help">Misal: 0.15 = gambar samar, 0.5 = setengah transparan, 1.0 = penuh. Default 0.25.</div>
             </div>
             <div>
@@ -2020,7 +2204,7 @@
             <div style="grid-column: span 2;">
               <label class="pm-label">Deskripsi / Subtitle Section Produk</label>
               <textarea name="product_section_desc" class="pm-input"
-                rows="2">{{ $settings['product_section_desc'] ?? 'Solusi tableware keramik premium terpercaya untuk berbagai skala bisnis F&B di Indonesia.' }}</textarea>
+                rows="2">{{ $settings['product_section_desc'] ?? 'Solusi komprehensif pemeliharaan transformator, filtrasi minyak trafo, dan pengadaan perlengkapan trafo industri.' }}</textarea>
             </div>
           </div>
 
@@ -2091,7 +2275,8 @@
               onchange="updateToggleBar('toggle-bar-gallery','status-gallery',this.checked)">
             <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
           </label>
-          <span class="pm-toggle-status {{ $galleryShow ? 'on' : 'off' }}" id="status-gallery">{{ $galleryShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+          <span class="pm-toggle-status {{ $galleryShow ? 'on' : 'off' }}"
+            id="status-gallery">{{ $galleryShow ? 'TAMPIL' : 'HIDDEN' }}</span>
         </div>
 
         <div class="pm-card">
@@ -2184,7 +2369,7 @@
             <div style="grid-column: span 2;">
               <label class="pm-label">Deskripsi / Subtitle Section Galeri</label>
               <textarea name="gallery_section_desc" class="pm-input"
-                rows="2">{{ $settings['gallery_section_desc'] ?? 'Dokumentasi proyek pemasangan & instalasi Pusat Piring Keramik di berbagai sektor industri dan komersial di seluruh Indonesia.' }}</textarea>
+                rows="2">{{ $settings['gallery_section_desc'] ?? 'Dokumentasi proyek pengerjaan konstruksi gardu induk, komisioning GIS/AIS, dan maintenance transformator oleh PT. Mardika Sarana Engineering di seluruh Indonesia.' }}</textarea>
             </div>
           </div>
         </div>
@@ -2207,7 +2392,8 @@
               onchange="updateToggleBar('toggle-bar-value','status-value',this.checked)">
             <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
           </label>
-          <span class="pm-toggle-status {{ $valueShow ? 'on' : 'off' }}" id="status-value">{{ $valueShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+          <span class="pm-toggle-status {{ $valueShow ? 'on' : 'off' }}"
+            id="status-value">{{ $valueShow ? 'TAMPIL' : 'HIDDEN' }}</span>
         </div>
         <div class="pm-card">
           <div class="pm-card-header">
@@ -2249,12 +2435,12 @@
             <div>
               <label class="pm-label">Judul Section Keunggulan</label>
               <input type="text" name="value_section_title" class="pm-input"
-                value="{{ $settings['value_section_title'] ?? 'Mengapa Pilih Pusat Piring Keramik?' }}">
+                value="{{ $settings['value_section_title'] ?? 'Mengapa Pilih PT. Mardika Sarana Engineering?' }}">
             </div>
             <div style="grid-column: span 2;">
               <label class="pm-label">Deskripsi Section Keunggulan</label>
               <textarea name="value_section_desc" class="pm-input"
-                rows="2">{{ $settings['value_section_desc'] ?? 'Solusi suplai tableware dan piring keramik berkualitas tinggi untuk kebutuhan restoran, hotel, catering, dan bisnis F&B di seluruh Indonesia.' }}</textarea>
+                rows="2">{{ $settings['value_section_desc'] ?? 'Layanan konstruksi kelistrikan dan pemeliharaan transformator berkualitas tinggi untuk industri besar, utilitas, dan infrastruktur di seluruh Indonesia.' }}</textarea>
             </div>
           </div>
 
@@ -2266,13 +2452,13 @@
 
           @php
             $cardDefs = [
-              1 => ['num' => '#1', 'title' => 'Kualitas Premium', 'desc' => 'Menyediakan produk piring keramik & tableware premium food grade yang tahan panas dan awet.', 'bg' => '#0F172A', 'num_color' => '#ffffff', 'title_color' => '#ffffff', 'desc_color' => 'rgba(255,255,255,0.75)', 'icon_key' => 'shield', 'icon_bg' => '#0F172A', 'icon_color' => '#ffffff', 'span' => '1'],
-              2 => ['num' => '', 'title' => 'Cakupan Luas', 'desc' => 'Melayani pengiriman ke seluruh wilayah Indonesia dengan packing aman kayu & berasuransi.', 'bg' => '#F1F5F9', 'num_color' => '#0F172A', 'title_color' => '#0F172A', 'desc_color' => '#64748B', 'icon_key' => 'check', 'icon_bg' => '#F1F5F9', 'icon_color' => '#0F172A', 'span' => '1'],
-              3 => ['num' => '', 'title' => 'Distributor Resmi', 'desc' => 'Produk 100% original, tersertifikasi food grade dan didatangkan langsung dari pabrik resmi.', 'bg' => '#F1F5F9', 'num_color' => '#0F172A', 'title_color' => '#0F172A', 'desc_color' => '#64748B', 'icon_key' => 'award', 'icon_bg' => '#F1F5F9', 'icon_color' => '#0F172A', 'span' => '1'],
-              4 => ['num' => 'HORECA', 'title' => 'Siap Skala Besar', 'desc' => 'Memiliki kapasitas suplai besar untuk memenuhi permintaan Hotel, Restoran, Kafe, dan Grosir.', 'bg' => '#0F172A', 'num_color' => '#ffffff', 'title_color' => 'rgba(255,255,255,0.9)', 'desc_color' => 'rgba(255,255,255,0.75)', 'icon_key' => 'users', 'icon_bg' => 'rgba(255,255,255,0.2)', 'icon_color' => '#ffffff', 'span' => '1'],
-              5 => ['num' => '', 'title' => 'Desain Variatif', 'desc' => 'Beragam pilihan model piring keramik modern & vintage untuk mempercantik hidangan F&B.', 'bg' => '#F1F5F9', 'num_color' => '#334155', 'title_color' => '#0F172A', 'desc_color' => '#64748B', 'icon_key' => 'tag', 'icon_bg' => '#F1F5F9', 'icon_color' => '#0F172A', 'span' => '1'],
-              6 => ['num' => '', 'title' => 'Layanan Konsultasi', 'desc' => 'Tim kami selalu siap mendampingi Anda dalam memilih jenis tableware dan kuantitas paling tepat.', 'bg' => '#F1F5F9', 'num_color' => '#0F172A', 'title_color' => '#0F172A', 'desc_color' => '#64748B', 'icon_key' => 'chat', 'icon_bg' => '#F1F5F9', 'icon_color' => '#0F172A', 'span' => '1'],
-              7 => ['num' => '', 'title' => 'Terpercaya & Bergaransi', 'desc' => 'Dipercaya oleh ratusan hotel, restoran, catering, dan mitra usaha F&B di seluruh Indonesia.', 'bg' => '#F1F5F9', 'num_color' => '#0F172A', 'title_color' => '#0F172A', 'desc_color' => '#64748B', 'icon_key' => 'star', 'icon_bg' => '#F1F5F9', 'icon_color' => '#0F172A', 'span' => '2'],
+              1 => ['num' => '#1', 'title' => 'Berpengalaman Sejak 1982', 'desc' => 'Lebih dari 40 tahun melayani konstruksi kelistrikan dan maintenance transformator untuk industri besar Indonesia.', 'bg' => '#0F172A', 'num_color' => '#ffffff', 'title_color' => '#ffffff', 'desc_color' => 'rgba(255,255,255,0.75)', 'icon_key' => 'shield', 'icon_bg' => '#0F172A', 'icon_color' => '#ffffff', 'span' => '1'],
+              2 => ['num' => '', 'title' => 'Bersertifikat ISO', 'desc' => 'Proses kerja berstandar ISO dengan SOP keselamatan K3 kelistrikan yang ketat pada setiap proyek lapangan.', 'bg' => '#F1F5F9', 'num_color' => '#0F172A', 'title_color' => '#0F172A', 'desc_color' => '#64748B', 'icon_key' => 'check', 'icon_bg' => '#F1F5F9', 'icon_color' => '#0F172A', 'span' => '1'],
+              3 => ['num' => '', 'title' => 'Teknisi Berpengalaman', 'desc' => 'Tim engineer dan teknisi tersertifikasi dengan keahlian di bidang tegangan tinggi, GIS, AIS, dan trafo daya.', 'bg' => '#F1F5F9', 'num_color' => '#0F172A', 'title_color' => '#0F172A', 'desc_color' => '#64748B', 'icon_key' => 'award', 'icon_bg' => '#F1F5F9', 'icon_color' => '#0F172A', 'span' => '1'],
+              4 => ['num' => '300+', 'title' => 'Klien Industri Nasional', 'desc' => 'Dipercaya PT. PLN, Pertamina, Krakatau Steel, Pelindo, dan ratusan klien industri utilitas di seluruh Indonesia.', 'bg' => '#0F172A', 'num_color' => '#ffffff', 'title_color' => 'rgba(255,255,255,0.9)', 'desc_color' => 'rgba(255,255,255,0.75)', 'icon_key' => 'users', 'icon_bg' => 'rgba(255,255,255,0.2)', 'icon_color' => '#ffffff', 'span' => '1'],
+              5 => ['num' => '', 'title' => 'Layanan Komprehensif', 'desc' => 'Dari filtrasi minyak trafo online, pengujian laboratorium, hingga konstruksi gardu induk GIS/AIS skala besar.', 'bg' => '#F1F5F9', 'num_color' => '#334155', 'title_color' => '#0F172A', 'desc_color' => '#64748B', 'icon_key' => 'tag', 'icon_bg' => '#F1F5F9', 'icon_color' => '#0F172A', 'span' => '1'],
+              6 => ['num' => '', 'title' => 'Konsultasi Teknis Gratis', 'desc' => 'Tim engineer kami siap mendampingi survei lapangan, analisis kondisi trafo, dan estimasi biaya pemeliharaan.', 'bg' => '#F1F5F9', 'num_color' => '#0F172A', 'title_color' => '#0F172A', 'desc_color' => '#64748B', 'icon_key' => 'chat', 'icon_bg' => '#F1F5F9', 'icon_color' => '#0F172A', 'span' => '1'],
+              7 => ['num' => '', 'title' => 'Respon & Mobilisasi Cepat', 'desc' => 'Siap mobilisasi teknisi ke seluruh wilayah Indonesia dalam waktu singkat untuk penanganan darurat transformator.', 'bg' => '#F1F5F9', 'num_color' => '#0F172A', 'title_color' => '#0F172A', 'desc_color' => '#64748B', 'icon_key' => 'star', 'icon_bg' => '#F1F5F9', 'icon_color' => '#0F172A', 'span' => '2'],
             ];
             $iconOptions = [
               'shield' => 'Shield (Perisai)',
@@ -2438,7 +2624,8 @@
               onchange="updateToggleBar('toggle-bar-aplikasi','status-aplikasi',this.checked)">
             <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
           </label>
-          <span class="pm-toggle-status {{ $aplikasiShow ? 'on' : 'off' }}" id="status-aplikasi">{{ $aplikasiShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+          <span class="pm-toggle-status {{ $aplikasiShow ? 'on' : 'off' }}"
+            id="status-aplikasi">{{ $aplikasiShow ? 'TAMPIL' : 'HIDDEN' }}</span>
         </div>
         <div class="pm-card">
           <div class="pm-card-header">
@@ -2521,7 +2708,7 @@
             <div style="grid-column: span 2;">
               <label class="pm-label">Deskripsi Section Aplikasi</label>
               <textarea name="aplikasi_section_desc" class="pm-input"
-                rows="2">{{ $settings['aplikasi_section_desc'] ?? 'Pusat Piring Keramik menyediakan perlengkapan meja makan dan tableware premium yang dirancang khusus untuk memenuhi standar operasional berbagai sektor bisnis F&B.' }}</textarea>
+                rows="2">{{ $settings['aplikasi_section_desc'] ?? 'PT. Mardika Sarana Engineering menyediakan layanan konstruksi kelistrikan, pemeliharaan transformator, filtrasi minyak trafo, dan testing commissioning yang dirancang untuk berbagai sektor industri dan utilitas.' }}</textarea>
             </div>
           </div>
 
@@ -2580,7 +2767,8 @@
               onchange="updateToggleBar('toggle-bar-kota','status-kota',this.checked)">
             <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
           </label>
-          <span class="pm-toggle-status {{ $kotaShow ? 'on' : 'off' }}" id="status-kota">{{ $kotaShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+          <span class="pm-toggle-status {{ $kotaShow ? 'on' : 'off' }}"
+            id="status-kota">{{ $kotaShow ? 'TAMPIL' : 'HIDDEN' }}</span>
         </div>
 
         {{-- CARD 1: Tampilan & Skema Warna Section --}}
@@ -2771,12 +2959,12 @@
             <div>
               <label class="pm-label">Judul Utama Jangkauan Kota</label>
               <input type="text" name="kota_section_title" class="pm-input"
-                value="{{ $settings['kota_section_title'] ?? 'Melayani seluruh Indonesia dengan jangkauan 50+ Kota.' }}">
+                value="{{ $settings['kota_section_title'] ?? 'Melayani Proyek di Seluruh Indonesia' }}">
             </div>
             <div>
               <label class="pm-label">Deskripsi Paragraf Jangkauan Kota</label>
               <textarea name="kota_section_desc" class="pm-input"
-                rows="3">{{ $settings['kota_section_desc'] ?? 'Pusat Piring Keramik bermitra dengan layanan ekspedisi kargo terpercaya untuk mendistribusikan produk piring keramik dan tableware berkualitas ke seluruh penjuru Nusantara secara cepat dan aman.' }}</textarea>
+                rows="3">{{ $settings['kota_section_desc'] ?? 'PT. Mardika Sarana Engineering siap memobilisasi tim engineer, peralatan uji berstandar internasional, dan unit oil purifier ke lokasi gardu induk dan fasilitas industri Anda di seluruh Nusantara.' }}</textarea>
             </div>
           </div>
         </div>
@@ -2800,10 +2988,10 @@
               <div style="font-weight:700; font-size:.8rem; color:#475569; margin-bottom:.5rem;">Stat #1</div>
               <label class="pm-label" style="font-size:.75rem;">Judul Stat 1</label>
               <input type="text" name="kota_stat_1_title" class="pm-input" style="margin-bottom:.5rem;"
-                value="{{ $settings['kota_stat_1_title'] ?? ('Berdiri Sejak ' . (\App\Models\Setting::get('founding_year') ?? '2013')) }}">
+                value="{{ $settings['kota_stat_1_title'] ?? ('Berdiri Sejak ' . (\App\Models\Setting::get('founding_year') ?? '1982')) }}">
               <label class="pm-label" style="font-size:.75rem;">Deskripsi Stat 1</label>
               <textarea name="kota_stat_1_sub" class="pm-input"
-                rows="2">{{ $settings['kota_stat_1_sub'] ?? 'Berpengalaman lebih dari satu dekade melayani pengadaan tableware hotel, resto & catering.' }}</textarea>
+                rows="2">{{ $settings['kota_stat_1_sub'] ?? 'Berpengalaman lebih dari empat dekade dalam bidang konstruksi kelistrikan dan maintenance trafo.' }}</textarea>
             </div>
 
             {{-- Stat 2 --}}
@@ -2811,10 +2999,10 @@
               <div style="font-weight:700; font-size:.8rem; color:#475569; margin-bottom:.5rem;">Stat #2</div>
               <label class="pm-label" style="font-size:.75rem;">Judul Stat 2</label>
               <input type="text" name="kota_stat_2_title" class="pm-input" style="margin-bottom:.5rem;"
-                value="{{ $settings['kota_stat_2_title'] ?? '500+ Klien Aktif' }}">
+                value="{{ $settings['kota_stat_2_title'] ?? '300+ Klien Industri' }}">
               <label class="pm-label" style="font-size:.75rem;">Deskripsi Stat 2</label>
               <textarea name="kota_stat_2_sub" class="pm-input"
-                rows="2">{{ $settings['kota_stat_2_sub'] ?? 'Dipercaya oleh ratusan usaha F&B terkemuka di seluruh Indonesia.' }}</textarea>
+                rows="2">{{ $settings['kota_stat_2_sub'] ?? 'Dipercaya oleh PLN, BUMN, dan perusahaan manufaktur terkemuka di seluruh Indonesia.' }}</textarea>
             </div>
 
             {{-- Stat 3 --}}
@@ -2873,30 +3061,32 @@
               onchange="updateToggleBar('toggle-bar-footer-cta','status-footer-cta',this.checked)">
             <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
           </label>
-          <span class="pm-toggle-status {{ $footerCtaShow ? 'on' : 'off' }}" id="status-footer-cta">{{ $footerCtaShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+          <span class="pm-toggle-status {{ $footerCtaShow ? 'on' : 'off' }}"
+            id="status-footer-cta">{{ $footerCtaShow ? 'TAMPIL' : 'HIDDEN' }}</span>
         </div>
 
         {{-- CARD 1: Google Maps Embed --}}
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-              <circle cx="12" cy="9" r="2.5"/>
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+              <circle cx="12" cy="9" r="2.5" />
             </svg>
             <div>
               <div class="pm-card-title">1. Google Maps Embed (Header Footer)</div>
-              <div class="pm-help">URL peta ditarik & tersinkronisasi otomatis dengan <strong>Admin Settings → URL Google Maps Embed</strong>.</div>
+              <div class="pm-help">URL peta ditarik & tersinkronisasi otomatis dengan <strong>Admin Settings → URL Google
+                  Maps Embed</strong>.</div>
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns: 2fr 1fr 1fr; gap:1.25rem;">
             <div style="grid-column: 1 / -1;">
               <label class="pm-label">URL Google Maps Embed (iframe src)</label>
-              <input type="text" name="maps_embed" class="pm-input"
-                value="{{ $settings['maps_embed'] ?? '' }}"
+              <input type="text" name="maps_embed" class="pm-input" value="{{ $settings['maps_embed'] ?? '' }}"
                 placeholder="https://www.google.com/maps/embed?pb=...">
               <p style="font-size:.75rem; color:#64748B; margin-top:.35rem;">
-                Tersinkron dengan <em>/admin/settings</em>. Jika dikosongkan, otomatis menggunakan lokasi kantor Jl. Tenggilis Lama IV No. 54 Surabaya.
+                Tersinkron dengan <em>/admin/settings</em>. Jika dikosongkan, otomatis menggunakan lokasi kantor Jl.
+                Tenggilis Lama IV No. 54 Surabaya.
               </p>
             </div>
 
@@ -2910,7 +3100,8 @@
               <label class="pm-label">Filter Tampilan Peta</label>
               <select name="footer_maps_filter" class="pm-input">
                 <option value="grayscale" {{ ($settings['footer_maps_filter'] ?? 'grayscale') === 'grayscale' ? 'selected' : '' }}>Grayscale Industrial (Monokrom)</option>
-                <option value="normal" {{ ($settings['footer_maps_filter'] ?? '') === 'normal' ? 'selected' : '' }}>Warna Asli Google Maps</option>
+                <option value="normal" {{ ($settings['footer_maps_filter'] ?? '') === 'normal' ? 'selected' : '' }}>Warna
+                  Asli Google Maps</option>
               </select>
             </div>
           </div>
@@ -2920,7 +3111,8 @@
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              <path
+                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
             </svg>
             <div>
               <div class="pm-card-title">2. Red Floating CTA Banner (Box Merah Melayang)</div>
@@ -2968,7 +3160,8 @@
             <div>
               <label class="pm-label">Link Khusus Email</label>
               <input type="text" name="footer_cta_email_url" class="pm-input"
-                value="{{ $settings['footer_cta_email_url'] ?? 'mailto:office@mse.co.id' }}" placeholder="mailto:office@mse.co.id">
+                value="{{ $settings['footer_cta_email_url'] ?? 'mailto:office@mse.co.id' }}"
+                placeholder="mailto:office@mse.co.id">
             </div>
 
             <div>
@@ -2987,18 +3180,21 @@
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+              <path
+                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
             </svg>
             <div>
               <div class="pm-card-title">3. Kolom 1: Brand, Bio Perusahaan & Media Sosial</div>
-              <div class="pm-help">Logo, deskripsi singkat visi perusahaan, link sosial media, dan foto cutout teknisi.</div>
+              <div class="pm-help">Logo, deskripsi singkat visi perusahaan, link sosial media, dan foto cutout teknisi.
+              </div>
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem;">
             <div style="grid-column: 1 / -1;">
               <label class="pm-label">Deskripsi / Bio Perusahaan di Kolom 1</label>
-              <textarea name="footer_brand_bio" class="pm-input" rows="3">{{ $settings['footer_brand_bio'] ?? ($settings['footer_desc'] ?? "we're committed to elevating the construction experience for our clients. With a passion for innovation and quality craftsmanship,") }}</textarea>
+              <textarea name="footer_brand_bio" class="pm-input"
+                rows="3">{{ $settings['footer_brand_bio'] ?? ($settings['footer_desc'] ?? "we're committed to elevating the construction experience for our clients. With a passion for innovation and quality craftsmanship,") }}</textarea>
             </div>
 
             <div>
@@ -3006,7 +3202,8 @@
               <input type="file" name="footer_logo" class="pm-input" accept="image/*">
               @if(!empty($settings['footer_logo']))
                 <div style="margin-top:0.5rem; display:flex; align-items:center; gap:0.5rem;">
-                  <img src="{{ asset('storage/' . $settings['footer_logo']) }}" style="height:36px; border-radius:4px; border:1px solid #ddd; padding:2px;">
+                  <img src="{{ asset('storage/' . $settings['footer_logo']) }}"
+                    style="height:36px; border-radius:4px; border:1px solid #ddd; padding:2px;">
                   <span style="font-size:0.75rem; color:#64748B;">Logo aktif tersimpan</span>
                 </div>
               @endif
@@ -3015,8 +3212,10 @@
             <div>
               <label class="pm-label">Tampilkan Foto Engineer di Bawah Kolom 1</label>
               <select name="footer_engineer_show" class="pm-input">
-                <option value="1" {{ ($settings['footer_engineer_show'] ?? '1') === '1' ? 'selected' : '' }}>Ya, Tampilkan Cutout Engineer</option>
-                <option value="0" {{ ($settings['footer_engineer_show'] ?? '') === '0' ? 'selected' : '' }}>Sembunyikan</option>
+                <option value="1" {{ ($settings['footer_engineer_show'] ?? '1') === '1' ? 'selected' : '' }}>Ya, Tampilkan
+                  Cutout Engineer</option>
+                <option value="0" {{ ($settings['footer_engineer_show'] ?? '') === '0' ? 'selected' : '' }}>Sembunyikan
+                </option>
               </select>
             </div>
 
@@ -3056,7 +3255,8 @@
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#10B981" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+              <path
+                d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
             </svg>
             <div>
               <div class="pm-card-title">4. Kolom 2 (Useful Links) & Kolom 3 (Quick Services)</div>
@@ -3069,20 +3269,24 @@
               <label class="pm-label">Judul Kolom 2</label>
               <input type="text" name="footer_col_1_title" class="pm-input"
                 value="{{ $settings['footer_col_1_title'] ?? 'Useful Links' }}" style="margin-bottom:0.75rem;">
-              
+
               <label class="pm-label">Daftar Link Kolom 2 (Useful Links)</label>
-              <textarea name="footer_col_1_links" class="pm-input" rows="6">{{ $settings['footer_col_1_links'] ?? "About Us | /tentang-kami\nOur Projects | /galeri\nOur Services | /produk\nOur Blogs | /artikel\nContact Us | /kontak" }}</textarea>
-              <p style="font-size:0.75rem; color:#64748B; margin-top:0.35rem;">Satu baris per link. Contoh: <code>About Us | /tentang-kami</code></p>
+              <textarea name="footer_col_1_links" class="pm-input"
+                rows="6">{{ $settings['footer_col_1_links'] ?? "About Us | /tentang-kami\nOur Projects | /galeri\nOur Services | /produk\nOur Blogs | /artikel\nContact Us | /kontak" }}</textarea>
+              <p style="font-size:0.75rem; color:#64748B; margin-top:0.35rem;">Satu baris per link. Contoh:
+                <code>About Us | /tentang-kami</code></p>
             </div>
 
             <div>
               <label class="pm-label">Judul Kolom 3</label>
               <input type="text" name="footer_col_2_title" class="pm-input"
                 value="{{ $settings['footer_col_2_title'] ?? 'Quick Services' }}" style="margin-bottom:0.75rem;">
-              
+
               <label class="pm-label">Daftar Link Kolom 3 (Quick Services)</label>
-              <textarea name="footer_col_2_links" class="pm-input" rows="6">{{ $settings['footer_col_2_links'] ?? "About Company | /tentang-kami\nOur Projects | /galeri\nLatest news | /artikel\nContact Us | /kontak" }}</textarea>
-              <p style="font-size:0.75rem; color:#64748B; margin-top:0.35rem;">Satu baris per link. Contoh: <code>Latest news | /artikel</code></p>
+              <textarea name="footer_col_2_links" class="pm-input"
+                rows="6">{{ $settings['footer_col_2_links'] ?? "About Company | /tentang-kami\nOur Projects | /galeri\nLatest news | /artikel\nContact Us | /kontak" }}</textarea>
+              <p style="font-size:0.75rem; color:#64748B; margin-top:0.35rem;">Satu baris per link. Contoh:
+                <code>Latest news | /artikel</code></p>
             </div>
           </div>
         </div>
@@ -3091,8 +3295,8 @@
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#F59E0B" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-              <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
             <div>
               <div class="pm-card-title">5. Kolom 4: Contact Info (Alamat & Jam Operasional)</div>
@@ -3109,12 +3313,14 @@
 
             <div>
               <label class="pm-label">Alamat Lengkap</label>
-              <textarea name="footer_contact_address" class="pm-input" rows="3">{{ $settings['footer_contact_address'] ?? ($settings['address_full'] ?? 'Jl. Tenggilis Lama IV No 54, Surabaya.') }}</textarea>
+              <textarea name="footer_contact_address" class="pm-input"
+                rows="3">{{ $settings['footer_contact_address'] ?? ($settings['address_full'] ?? 'Jl. Tenggilis Lama IV No 54, Surabaya.') }}</textarea>
             </div>
 
             <div>
               <label class="pm-label">Jam Operasional / Kerja</label>
-              <textarea name="footer_contact_hours" class="pm-input" rows="3">{{ $settings['footer_contact_hours'] ?? "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 13:00 WIB" }}</textarea>
+              <textarea name="footer_contact_hours" class="pm-input"
+                rows="3">{{ $settings['footer_contact_hours'] ?? "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 13:00 WIB" }}</textarea>
             </div>
           </div>
         </div>
@@ -3123,7 +3329,8 @@
         <div class="pm-card" style="margin-bottom:1.5rem;">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              <path
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
             </svg>
             <div>
               <div class="pm-card-title">6. Bottom Bar (Copyright, Tautan Legal & Warna Footer)</div>
@@ -3140,7 +3347,8 @@
 
             <div style="grid-column: 1 / -1;">
               <label class="pm-label">Tautan Legal Bar Bawah (Format: <code>Label | /url</code>)</label>
-              <textarea name="footer_bottom_links" class="pm-input" rows="3">{{ $settings['footer_bottom_links'] ?? "Terms & Condition | #\nPrivacy Policy | #\nContact Us | /kontak" }}</textarea>
+              <textarea name="footer_bottom_links" class="pm-input"
+                rows="3">{{ $settings['footer_bottom_links'] ?? "Terms & Condition | #\nPrivacy Policy | #\nContact Us | /kontak" }}</textarea>
             </div>
 
             <div>
@@ -3286,7 +3494,7 @@
         <div>
           <label class="pm-label">Daftar Link Profil Eksternal (sameAs)</label>
           <textarea name="seo_same_as_urls" class="pm-input" rows="5"
-            placeholder="https://g.co/kgs/... (Google Business Profile)&#10;https://www.instagram.com/pusatpiringkeramik&#10;https://shopee.co.id/pusatpiringkeramik&#10;https://www.tokopedia.com/pusatpiringkeramik">{{ $settings['seo_same_as_urls'] ?? '' }}</textarea>
+            placeholder="https://g.co/kgs/... (Google Business Profile)&#10;https://www.instagram.com/ptmse&#10;https://www.linkedin.com/company/pt-mse">{{ $settings['seo_same_as_urls'] ?? '' }}</textarea>
           <div class="pm-help">Pisahkan setiap URL dengan baris baru (Enter).</div>
         </div>
       </div>
@@ -3330,35 +3538,35 @@
           <div>
             <label class="pm-label">Slogan Bisnis (slogan)</label>
             <input type="text" name="seo_slogan" class="pm-input"
-              value="{{ $settings['seo_slogan'] ?? 'Distributor & Supplier Piring Keramik Terpercaya' }}"
-              placeholder="Distributor & Supplier Piring Keramik Terpercaya">
+              value="{{ $settings['seo_slogan'] ?? 'Solusi Kelistrikan & Maintenance Transformator Terpercaya' }}"
+              placeholder="Solusi Kelistrikan & Maintenance Transformator Terpercaya">
           </div>
 
           <div>
             <label class="pm-label">Tahun Pendirian (foundingDate)</label>
             <input type="text" name="seo_founding_date" class="pm-input"
-              value="{{ $settings['seo_founding_date'] ?? '2015' }}" placeholder="2015">
+              value="{{ $settings['seo_founding_date'] ?? '1982' }}" placeholder="1982">
           </div>
 
           <div>
             <label class="pm-label">Nama Pendiri / Founder / EEAT (founder)</label>
             <input type="text" name="seo_founder_name" class="pm-input"
-              value="{{ $settings['seo_founder_name'] ?? 'UD. Sukses Makmur' }}" placeholder="UD. Sukses Makmur">
+              value="{{ $settings['seo_founder_name'] ?? 'PT. Mardika Sarana Engineering' }}" placeholder="PT. Mardika Sarana Engineering">
           </div>
 
           <div>
             <label class="pm-label">Nama Legal Perusahaan (legalName)</label>
             <input type="text" name="company_legal_name" class="pm-input"
-              value="{{ $settings['company_legal_name'] ?? 'UD. Sukses Makmur' }}" placeholder="UD. Sukses Makmur">
-            <div class="pm-help">Disimpan terpisah dari brand `name` ("Pusat Piring Keramik") untuk Schema.org legalName.
+              value="{{ $settings['company_legal_name'] ?? 'PT. Mardika Sarana Engineering' }}" placeholder="PT. Mardika Sarana Engineering">
+            <div class="pm-help">Disimpan untuk Schema.org legalName.
             </div>
           </div>
 
           <div style="grid-column: span 2;">
             <label class="pm-label">Topik Keahlian Entitas (knowsAbout)</label>
             <input type="text" name="seo_knows_about" class="pm-input"
-              value="{{ $settings['seo_knows_about'] ?? 'Piring Keramik, Mangkok Keramik, Perabotan Restoran & Hotel, Tableware, Dinnerware, Keramik Custom Logo' }}"
-              placeholder="Piring Keramik, Mangkok Keramik, Perabotan Restoran & Hotel">
+              value="{{ $settings['seo_knows_about'] ?? 'Maintenance Trafo, Filtrasi Minyak Trafo Online, Purifikasi Oli Trafo, Gardu Induk GIS AIS, Testing Commissioning, Overhaul Trafo, Konstruksi Kelistrikan' }}"
+              placeholder="Maintenance Trafo, Filtrasi Minyak Trafo Online, Gardu Induk">
             <div class="pm-help">Pisahkan setiap kata kunci keahlian dengan koma.</div>
           </div>
 
@@ -3439,23 +3647,23 @@
           $rawFaqs = $settings['seo_faq_json'] ?? null;
           $defaultFaqs = [
             [
-              'question' => 'Apakah menjual piring keramik secara grosir?',
-              'answer' => 'Ya, kami adalah distributor utama piring keramik yang melayani pembelian grosir dan eceran dengan harga pabrik langsung.',
+              'question' => 'Apa saja layanan yang disediakan PT. Mardika Sarana Engineering?',
+              'answer' => 'Kami menyediakan jasa konstruksi gardu induk GIS/AIS, filtrasi minyak transformator online tanpa pemadaman, testing & commissioning proteksi kelistrikan, serta pengujian laboratorium minyak isolasi.',
               'show' => '1'
             ],
             [
-              'question' => 'Apakah pengiriman piring keramik aman sampai luar kota/luar pulau?',
-              'answer' => 'Sangat aman. Setiap piring keramik dipack berlapis menggunakan bubble wrap tebal dan peti kayu standar ekspor dengan garansi pecah diganti baru.',
+              'question' => 'Apakah proses filtrasi minyak trafo memerlukan pemadaman listrik?',
+              'answer' => 'Tidak, dengan teknologi High Vacuum Oil Purifier modern kami, proses purifikasi dan degasifikasi minyak isolasi dapat dilakukan secara online (live transformer) tanpa harus memadamkan operasional pabrik atau gardu.',
               'show' => '1'
             ],
             [
-              'question' => 'Apakah bisa custom logo resto atau hotel di piring keramik?',
-              'answer' => 'Bisa. Kami menerima pemesanan piring keramik custom cetak logo untuk restoran, café, hotel, dan souvenir pernikahan.',
+              'question' => 'Apakah PT. Mardika Sarana Engineering melayani proyek di luar Jawa?',
+              'answer' => 'Ya, tim engineer kami melayani survei, commissioning, dan pekerjaan pemeliharaan transformator di seluruh wilayah Indonesia dari Sabang sampai Merauke.',
               'show' => '1'
             ],
             [
-              'question' => 'Bagaimana cara melakukan pemesanan dan konsultasi produk?',
-              'answer' => 'Anda dapat menghubungi tim customer service kami melalui WhatsApp di +6287832505656 atau menekan tombol Konsultasi di website kami.',
+              'question' => 'Bagaimana cara berkonsultasi atau meminta penawaran teknis?',
+              'answer' => 'Anda dapat menghubungi tim teknis kami melalui WhatsApp di 0818-0589-0181, email ke office@mse.co.id, atau melalui form kontak di website kami.',
               'show' => '1'
             ]
           ];
@@ -3511,7 +3719,8 @@
     {{-- ABOUT PAGE CONTAINER --}}
     <div id="page-about" style="{{ $isAboutTab ? 'display:block;' : 'display:none;' }}">
       {{-- Banner Quick Switch --}}
-      <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:14px; padding:1rem 1.25rem; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
+      <div
+        style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:14px; padding:1rem 1.25rem; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;">
         <div style="display:flex; align-items:center; gap:0.75rem;">
           <svg width="24" height="24" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24">
             <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -3520,7 +3729,8 @@
             Pengaturan Section About di Halaman Depan & Halaman /about sudah terintegrasi di sini.
           </div>
         </div>
-        <button type="button" onclick="switchMainTab('homepage'); switchSubTab('sect-about');" style="background:#2563EB; color:#fff; border:none; padding:0.5rem 1rem; border-radius:8px; font-weight:700; font-size:0.8rem; cursor:pointer;">
+        <button type="button" onclick="switchMainTab('homepage'); switchSubTab('sect-about');"
+          style="background:#2563EB; color:#fff; border:none; padding:0.5rem 1rem; border-radius:8px; font-weight:700; font-size:0.8rem; cursor:pointer;">
           Buka Tab Homepage About &rarr;
         </button>
       </div>
@@ -3560,28 +3770,36 @@
       <div class="pm-card" style="margin-bottom:1.5rem;">
         <div class="pm-card-header">
           <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path
+              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
           <div>
             <h3 class="pm-card-title">Upload Foto Avatar Klien (4 Lingkaran di Bawah Deskripsi)</h3>
-            <div class="pm-help">Upload foto profil klien / profesional / logo instansi untuk 4 lingkaran kecil di section About.</div>
+            <div class="pm-help">Upload foto profil klien / profesional / logo instansi untuk 4 lingkaran kecil di section
+              About.</div>
           </div>
         </div>
         <div class="pm-card-body">
           <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem;">
             @for($i = 1; $i <= 4; $i++)
               @php $avKey = 'about_client_avatar_' . $i; @endphp
-              <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
-                <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Avatar Klien #{{ $i }}</div>
-                <div style="width:72px; height:72px; border-radius:50%; border:2px solid #3B82F6; margin:0 auto 0.75rem; overflow:hidden; background:#E2E8F0; display:flex; align-items:center; justify-content:center;">
+              <div
+                style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
+                <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Avatar Klien
+                  #{{ $i }}</div>
+                <div
+                  style="width:72px; height:72px; border-radius:50%; border:2px solid #3B82F6; margin:0 auto 0.75rem; overflow:hidden; background:#E2E8F0; display:flex; align-items:center; justify-content:center;">
                   @if(!empty($settings[$avKey]))
-                    <img src="{{ Str::startsWith($settings[$avKey], ['http', 'images/', 'storage/']) ? asset($settings[$avKey]) : asset('storage/' . $settings[$avKey]) }}" alt="Avatar {{ $i }}" style="width:100%; height:100%; object-fit:cover;">
+                    <img
+                      src="{{ Str::startsWith($settings[$avKey], ['http', 'images/', 'storage/']) ? asset($settings[$avKey]) : asset('storage/' . $settings[$avKey]) }}"
+                      alt="Avatar {{ $i }}" style="width:100%; height:100%; object-fit:cover;">
                   @else
                     <span style="font-weight:800; font-size:1.25rem; color:#64748B;">{{ $i }}</span>
                   @endif
                 </div>
                 <label class="pm-label" style="font-size:0.75rem;">Ganti Foto (1:1 Bulat)</label>
-                <input type="file" name="{{ $avKey }}" class="pm-input" accept="image/*" style="font-size:0.75rem; padding:0.4rem;">
+                <input type="file" name="{{ $avKey }}" class="pm-input" accept="image/*"
+                  style="font-size:0.75rem; padding:0.4rem;">
               </div>
             @endfor
           </div>
@@ -3592,7 +3810,8 @@
       <div class="pm-card" style="margin-bottom:1.5rem;">
         <div class="pm-card-header">
           <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            <path
+              d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
           <div>
             <h3 class="pm-card-title">Gambar Featured Utama (Kolom Kanan)</h3>
@@ -3602,17 +3821,21 @@
         <div class="pm-card-body">
           <div style="display:grid; grid-template-columns: 240px 1fr; gap:1.5rem; align-items:flex-start;">
             <div>
-              <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-bottom:0.5rem;">Preview Gambar Saat Ini:</div>
+              <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-bottom:0.5rem;">Preview Gambar Saat
+                Ini:</div>
               @php
-                $featImg2 = !empty($settings['about_featured_image']) ? asset('storage/'.$settings['about_featured_image']) : asset('images/about-featured-default.jpg');
+                $featImg2 = !empty($settings['about_featured_image']) ? asset('storage/' . $settings['about_featured_image']) : asset('images/about-featured-default.jpg');
               @endphp
-              <img src="{{ $featImg2 }}" alt="Featured" style="width:100%; max-height:180px; object-fit:cover; border:2px solid #E2E8F0; border-radius:8px;">
+              <img src="{{ $featImg2 }}" alt="Featured"
+                style="width:100%; max-height:180px; object-fit:cover; border:2px solid #E2E8F0; border-radius:8px;">
             </div>
             <div>
-              <label class="pm-label">Upload & Ganti Foto Featured <small class="text-muted">(disarankan 4:3 landscape, otomatis dikonversi WebP)</small></label>
+              <label class="pm-label">Upload & Ganti Foto Featured <small class="text-muted">(disarankan 4:3 landscape,
+                  otomatis dikonversi WebP)</small></label>
               <input type="file" name="about_featured_image" class="pm-input" accept="image/*">
               <div style="margin-top:0.75rem;">
-                <label class="pm-label">Teks Floating Badge <small class="text-muted">(badge merah pojok kanan bawah)</small></label>
+                <label class="pm-label">Teks Floating Badge <small class="text-muted">(badge merah pojok kanan
+                    bawah)</small></label>
                 <input type="text" name="about_floating_badge_text" class="pm-input"
                   value="{{ $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 2013' }}">
               </div>
@@ -3639,17 +3862,17 @@
           <div>
             <label class="pm-label">Label / Badge Hero (Di atas Judul)</label>
             <input type="text" name="page_product_hero_label" class="pm-input"
-              value="{{ $settings['page_product_hero_label'] ?? 'KATALOG PRODUK' }}" placeholder="Contoh: KATALOG PRODUK">
+              value="{{ $settings['page_product_hero_label'] ?? 'LAYANAN & PRODUK' }}" placeholder="Contoh: LAYANAN & PRODUK">
           </div>
           <div>
             <label class="pm-label">Judul Utama Hero (Gunakan Enter untuk Baris Baru)</label>
             <textarea name="page_product_hero_title" class="pm-input" rows="2"
-              placeholder="Judul katalog produk">{{ $settings['page_product_hero_title'] ?? "Katalog Piring Keramik & Tableware Berkualitas" }}</textarea>
+              placeholder="Judul katalog produk">{{ $settings['page_product_hero_title'] ?? "Layanan Maintenance Trafo & Komponen" }}</textarea>
           </div>
           <div>
             <label class="pm-label">Deskripsi / Subtitle Hero</label>
             <textarea name="page_product_hero_desc" class="pm-input" rows="3"
-              placeholder="Deskripsi katalog produk">{{ $settings['page_product_hero_desc'] ?? 'Jelajahi koleksi piring keramik, mangkuk, cangkir, dan perlengkapan meja makan dari UD. Sukses Makmur untuk resto, hotel, cafe, dan rumah tangga.' }}</textarea>
+              placeholder="Deskripsi katalog produk">{{ $settings['page_product_hero_desc'] ?? 'Solusi pemeliharaan transformator komprehensif, filtrasi minyak trafo online, overhaul, dan pengadaan perlengkapan trafo berstandar internasional.' }}</textarea>
           </div>
         </div>
       </div>
@@ -3673,18 +3896,18 @@
           <div>
             <label class="pm-label">Label / Badge Hero (Di atas Judul)</label>
             <input type="text" name="page_article_hero_label" class="pm-input"
-              value="{{ $settings['page_article_hero_label'] ?? 'INFORMASI & WAWASAN' }}"
-              placeholder="Contoh: INFORMASI & WAWASAN">
+              value="{{ $settings['page_article_hero_label'] ?? 'INFORMASI & TEKNIS' }}"
+              placeholder="Contoh: INFORMASI & TEKNIS">
           </div>
           <div>
             <label class="pm-label">Judul Utama Hero (Gunakan Enter untuk Baris Baru)</label>
             <textarea name="page_article_hero_title" class="pm-input" rows="2"
-              placeholder="Judul halaman artikel">{{ $settings['page_article_hero_title'] ?? "Artikel, Tips & Wawasan Tableware Keramik" }}</textarea>
+              placeholder="Judul halaman artikel">{{ $settings['page_article_hero_title'] ?? "Wawasan & Artikel Maintenance Transformator" }}</textarea>
           </div>
           <div>
             <label class="pm-label">Deskripsi / Subtitle Hero</label>
             <textarea name="page_article_hero_desc" class="pm-input" rows="3"
-              placeholder="Deskripsi halaman artikel">{{ $settings['page_article_hero_desc'] ?? 'Temukan berbagai artikel menarik, panduan memilih piring keramik, serta tips perawatan tableware dari Pusat Piring Keramik.' }}</textarea>
+              placeholder="Deskripsi halaman artikel">{{ $settings['page_article_hero_desc'] ?? 'Pelajari panduan teknis purifikasi oli trafo, prosedur testing & commissioning gardu induk, standar pengujian laboratorium, dan K3 kelistrikan dari PT. Mardika Sarana Engineering.' }}</textarea>
           </div>
         </div>
       </div>
@@ -3706,17 +3929,17 @@
           <div>
             <label class="pm-label">Label / Subtitle Card</label>
             <input type="text" name="page_articles_side_card_label" class="pm-input"
-              value="{{ $settings['page_articles_side_card_label'] ?? 'KONSULTASI GRATIS' }}">
+              value="{{ $settings['page_articles_side_card_label'] ?? 'KONSULTASI TEKNIS' }}">
           </div>
           <div>
             <label class="pm-label">Judul Card Samping</label>
             <input type="text" name="page_articles_side_card_title" class="pm-input"
-              value="{{ $settings['page_articles_side_card_title'] ?? 'Butuh Tableware Keramik?' }}">
+              value="{{ $settings['page_articles_side_card_title'] ?? 'Butuh Layanan Maintenance Trafo?' }}">
           </div>
           <div style="grid-column: 1 / -1;">
             <label class="pm-label">Deskripsi Card Samping</label>
             <textarea name="page_articles_side_card_desc" class="pm-input"
-              rows="2">{{ $settings['page_articles_side_card_desc'] ?? 'Tim kami siap membantu memilih produk piring & tableware keramik terbaik untuk kebutuhan usaha F&B atau rumah tangga Anda.' }}</textarea>
+              rows="2">{{ $settings['page_articles_side_card_desc'] ?? 'Tim engineer PT. Mardika Sarana Engineering siap membantu perawatan, filtrasi oli trafo online tanpa downtime, dan pengujian gardu induk di lokasi Anda.' }}</textarea>
           </div>
           <div>
             <label class="pm-label">Teks Tombol Card</label>
@@ -3829,12 +4052,12 @@
           <div>
             <label class="pm-label">Judul Utama Hero (Gunakan Enter untuk Baris Baru)</label>
             <textarea name="page_contact_hero_title" class="pm-input" rows="2"
-              placeholder="Judul halaman kontak">{{ $settings['page_contact_hero_title'] ?? "Hubungi UD. Sukses Makmur / Pusat Piring Keramik" }}</textarea>
+              placeholder="Judul halaman kontak">{{ $settings['page_contact_hero_title'] ?? "Kontak Kami" }}</textarea>
           </div>
           <div>
             <label class="pm-label">Deskripsi / Subtitle Hero</label>
             <textarea name="page_contact_hero_desc" class="pm-input" rows="3"
-              placeholder="Deskripsi halaman kontak">{{ $settings['page_contact_hero_desc'] ?? 'Tim UD. Sukses Makmur siap membantu menemukan produk piring dan keramik terbaik untuk kebutuhan Anda. Hubungi kami sekarang - respon cepat!' }}</textarea>
+              placeholder="Deskripsi halaman kontak">{{ $settings['page_contact_hero_desc'] ?? 'Tim PT. Mardika Sarana Engineering siap membantu kebutuhan proyek dan pemeliharaan transformator Anda. Hubungi kami untuk konsultasi teknis, penawaran harga, dan kunjungan lapangan.' }}</textarea>
           </div>
         </div>
       </div>
@@ -3867,28 +4090,28 @@
           $rawContactFaqs = $settings['contact_faq_json'] ?? null;
           $defaultContactFaqs = [
             [
-              'q' => 'Apakah Pusat Piring Keramik melayani pemesanan grosir untuk restoran, cafe, dan hotel?',
-              'a' => 'Ya, kami melayani pengadaan piring keramik & tableware secara grosir dengan harga pabrik langsung. Kami rutin memasok kebutuhan peralatan makan untuk restoran, kafe, hotel, catering, dan usaha F&B di seluruh Indonesia.',
+              'q' => 'Apakah PT. Mardika Sarana Engineering melayani filtrasi minyak trafo tanpa pemadaman listrik?',
+              'a' => 'Ya, kami melayani purifikasi dan degasifikasi minyak transformator secara online (live transformer) menggunakan unit High Vacuum Oil Purifier modern, sehingga operasional pabrik atau fasilitas Anda tetap berjalan lancar tanpa downtime.',
               'show' => '1'
             ],
             [
-              'q' => 'Apakah piring keramik dijamin aman untuk microwave, oven, dan dishwasher (Food Grade)?',
-              'a' => 'Tentu saja. Seluruh piring keramik dan tableware kami terbuat dari material porselen/stoneware berkualitas tinggi yang 100% Food Grade, bebas timbal & cadmium, serta tahan panas aman digunakan di microwave, oven, maupun mesin cuci piring.',
+              'q' => 'Layanan apa saja yang disediakan untuk pemeliharaan gardu induk dan trafo?',
+              'a' => 'Kami melayani konstruksi gardu induk GIS/AIS, testing & commissioning relai proteksi, pengujian tegangan tembus minyak isolasi (breakdown voltage), uji DGA, pengujian tahanan isolasi/winding, pengujian gas SF6, dan overhaul transformator tenaga.',
               'show' => '1'
             ],
             [
-              'q' => 'Apakah pengiriman piring keramik aman dan garansi pecah saat perjalanan luar kota?',
-              'a' => 'Pengiriman kami sangat aman. Setiap produk dikemas rapi memakai bubble wrap tebal, dus khusus, dan palet/peti kayu kuat. Kami memberikan garansi pecah saat pengiriman — jika produk diterima pecah, akan langsung kami ganti baru.',
+              'q' => 'Apakah PT. Mardika Sarana Engineering memiliki sertifikasi resmi?',
+              'a' => 'Ya, perusahaan kami beroperasi dengan sistem manajemen mutu dan keselamatan kerja bersertifikat ISO, serta didukung oleh tenaga engineer dan teknisi berpengalaman di bidang tegangan tinggi dan bersertifikat keahlian.',
               'show' => '1'
             ],
             [
-              'q' => 'Berapa minimal order (MOQ) untuk pembelian grosir atau cetak custom logo?',
-              'a' => 'Untuk produk ready stock, kami menerima pemesanan grosir tanpa minimum order yang memberatkan. Khusus pemesanan custom logo resto atau desain khusus, MOQ menyesuaikan dengan tipe produk dan teknik cetak yang diinginkan.',
+              'q' => 'Apakah melayani proyek atau panggilan darurat di luar wilayah Jawa Timur?',
+              'a' => 'Tentu. Kami melayani proyek di seluruh wilayah Indonesia dari Sabang sampai Merauke, dan tim kami siap dimobilisasi dengan cepat untuk kebutuhan penanganan darurat maupun pemeliharaan preventif berkala.',
               'show' => '1'
             ],
             [
-              'q' => 'Bagaimana cara meminta penawaran harga (pricelist) atau sampel produk?',
-              'a' => 'Anda dapat dengan mudah menghubungi tim customer service kami melalui tombol WhatsApp yang tersedia atau mengisi form kontak di halaman ini. Tim kami akan segera mengirimkan katalog digital beserta daftar harga grosir terbaik.',
+              'q' => 'Bagaimana cara meminta penawaran harga (quotation) atau survei teknis lapangan?',
+              'a' => 'Anda dapat menghubungi tim teknis kami melalui tombol WhatsApp yang tersedia, mengirim email ke office@mse.co.id, atau mengisi form kontak di halaman ini. Tim kami akan segera menindaklanjuti untuk jadwal survei dan penawaran teknis.',
               'show' => '1'
             ]
           ];
@@ -3963,12 +4186,12 @@
           <div style="grid-column: span 2;">
             <label class="pm-label">Judul Utama Slide * (Gunakan Enter untuk buat 2 baris)</label>
             <textarea name="title" id="slide_title" class="pm-input" rows="2" required
-              placeholder="Contoh: Solusi Tableware Keramik&#10;Premium untuk Bisnis F&B"></textarea>
+              placeholder="Contoh: Solusi Konstruksi & Maintenance&#10;Transformator Terpercaya"></textarea>
           </div>
           <div>
             <label class="pm-label">Subtitle / Badge Tagline Atas</label>
             <input type="text" name="subtitle" id="slide_subtitle" class="pm-input"
-              placeholder="Contoh: Trusted Tableware Distributor">
+              placeholder="Contoh: PT. Mardika Sarana Engineering">
           </div>
           <div>
             <label class="pm-label">Urutan Tampil (Order)</label>
@@ -3982,7 +4205,7 @@
           <div style="grid-column: span 2;">
             <label class="pm-label">Tag Chips (Pisahkan dengan koma)</label>
             <input type="text" name="tags" id="slide_tags" class="pm-input"
-              placeholder="Piring Keramik, Tableware, Porselen, Food Grade">
+              placeholder="Maintenance Trafo, Filtrasi Minyak, Gardu Induk, ISO Certified">
           </div>
           <div style="grid-column: span 2;">
             <label class="pm-label">Gambar Slide Hero Desktop (WebP / JPG / PNG)</label>
@@ -4097,28 +4320,28 @@
       row.className = 'pm-menu-item-row';
       row.style.cssText = 'display:grid; grid-template-columns: 2fr 3fr 1.2fr 40px; gap:0.75rem; align-items:center; background:#F8FAFC; padding:0.75rem 1rem; border-radius:12px; border:1px solid #E2E8F0;';
       row.innerHTML = `
-                <div>
-                  <label class="pm-label" style="font-size:0.75rem;">Label Menu</label>
-                  <input type="text" name="header_menus[${headerMenuIndex}][label]" class="pm-input" value="" placeholder="Menu Baru">
-                </div>
-                <div>
-                  <label class="pm-label" style="font-size:0.75rem;">Tujuan Link / URL</label>
-                  <input type="text" name="header_menus[${headerMenuIndex}][url]" class="pm-input" value="#" placeholder="/halaman-tujuan">
-                </div>
-                <div>
-                  <label class="pm-label" style="font-size:0.75rem;">Status Tampil</label>
-                  <select name="header_menus[${headerMenuIndex}][show]" class="pm-input" style="padding:.75rem .5rem !important;">
-                    <option value="1" selected>Tampil</option>
-                    <option value="0">Sembunyi</option>
-                  </select>
-                </div>
-                <div style="padding-top:1.25rem;">
-                  <button type="button" onclick="this.closest('.pm-menu-item-row').remove()"
-                    style="background:#F1F5F9; border:none; color:#334155; width:36px; height:36px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center;" title="Hapus Menu">
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                  </button>
-                </div>
-              `;
+                  <div>
+                    <label class="pm-label" style="font-size:0.75rem;">Label Menu</label>
+                    <input type="text" name="header_menus[${headerMenuIndex}][label]" class="pm-input" value="" placeholder="Menu Baru">
+                  </div>
+                  <div>
+                    <label class="pm-label" style="font-size:0.75rem;">Tujuan Link / URL</label>
+                    <input type="text" name="header_menus[${headerMenuIndex}][url]" class="pm-input" value="#" placeholder="/halaman-tujuan">
+                  </div>
+                  <div>
+                    <label class="pm-label" style="font-size:0.75rem;">Status Tampil</label>
+                    <select name="header_menus[${headerMenuIndex}][show]" class="pm-input" style="padding:.75rem .5rem !important;">
+                      <option value="1" selected>Tampil</option>
+                      <option value="0">Sembunyi</option>
+                    </select>
+                  </div>
+                  <div style="padding-top:1.25rem;">
+                    <button type="button" onclick="this.closest('.pm-menu-item-row').remove()"
+                      style="background:#F1F5F9; border:none; color:#334155; width:36px; height:36px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center;" title="Hapus Menu">
+                      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                    </button>
+                  </div>
+                `;
       container.appendChild(row);
       headerMenuIndex++;
     }
@@ -4131,30 +4354,30 @@
       row.className = 'pm-faq-item-row';
       row.style.cssText = 'background:#F8FAFC; padding:1rem; border-radius:14px; border:1px solid #E2E8F0; display:flex; flex-direction:column; gap:0.75rem;';
       row.innerHTML = `
-                <div style="display:grid; grid-template-columns: 1fr 120px 40px; gap:0.75rem; align-items:center;">
-                  <div>
-                    <label class="pm-label" style="font-size:0.75rem;">Pertanyaan (Question)</label>
-                    <input type="text" name="seo_faq_json[${seoFaqIndex}][question]" class="pm-input" value="" placeholder="Pertanyaan FAQ Baru">
+                  <div style="display:grid; grid-template-columns: 1fr 120px 40px; gap:0.75rem; align-items:center;">
+                    <div>
+                      <label class="pm-label" style="font-size:0.75rem;">Pertanyaan (Question)</label>
+                      <input type="text" name="seo_faq_json[${seoFaqIndex}][question]" class="pm-input" value="" placeholder="Pertanyaan FAQ Baru">
+                    </div>
+                    <div>
+                      <label class="pm-label" style="font-size:0.75rem;">Status</label>
+                      <select name="seo_faq_json[${seoFaqIndex}][show]" class="pm-input" style="padding:.75rem .5rem !important;">
+                        <option value="1" selected>Tampil</option>
+                        <option value="0">Sembunyi</option>
+                      </select>
+                    </div>
+                    <div style="padding-top:1.25rem;">
+                      <button type="button" onclick="this.closest('.pm-faq-item-row').remove()"
+                        style="background:#F1F5F9; border:none; color:#334155; width:36px; height:36px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center;" title="Hapus FAQ">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                      </button>
+                    </div>
                   </div>
                   <div>
-                    <label class="pm-label" style="font-size:0.75rem;">Status</label>
-                    <select name="seo_faq_json[${seoFaqIndex}][show]" class="pm-input" style="padding:.75rem .5rem !important;">
-                      <option value="1" selected>Tampil</option>
-                      <option value="0">Sembunyi</option>
-                    </select>
+                    <label class="pm-label" style="font-size:0.75rem;">Jawaban (Answer)</label>
+                    <textarea name="seo_faq_json[${seoFaqIndex}][answer]" class="pm-input" rows="2" placeholder="Jawaban lengkap FAQ"></textarea>
                   </div>
-                  <div style="padding-top:1.25rem;">
-                    <button type="button" onclick="this.closest('.pm-faq-item-row').remove()"
-                      style="background:#F1F5F9; border:none; color:#334155; width:36px; height:36px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center;" title="Hapus FAQ">
-                      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                    </button>
-                  </div>
-                </div>
-                <div>
-                  <label class="pm-label" style="font-size:0.75rem;">Jawaban (Answer)</label>
-                  <textarea name="seo_faq_json[${seoFaqIndex}][answer]" class="pm-input" rows="2" placeholder="Jawaban lengkap FAQ"></textarea>
-                </div>
-              `;
+                `;
       container.appendChild(row);
       seoFaqIndex++;
     }
@@ -4174,28 +4397,28 @@
       row.className = 'contact-faq-item-row';
       row.style.cssText = 'background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.25rem; position:relative;';
       row.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:.75rem;">
-              <span style="font-size:.75rem; font-weight:800; color:#475569; text-transform:uppercase; letter-spacing:.05em;">FAQ Kontak #<span class="contact-faq-num">${rowCount + 1}</span></span>
-              <div style="display:flex; align-items:center; gap:1rem;">
-                <label style="display:flex; align-items:center; gap:.375rem; font-size:.75rem; font-weight:600; color:#475569; cursor:pointer;">
-                  <input type="checkbox" name="contact_faq[${contactFaqIndex}][show]" value="1" checked> Tampilkan di Halaman Kontak
-                </label>
-                <button type="button" onclick="removeContactFaqRow(this)" style="background:none; border:none; color:#EF4444; cursor:pointer; font-size:.8rem; font-weight:700; display:flex; align-items:center; gap:.25rem;">
-                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg> Hapus
-                </button>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:.75rem;">
+                <span style="font-size:.75rem; font-weight:800; color:#475569; text-transform:uppercase; letter-spacing:.05em;">FAQ Kontak #<span class="contact-faq-num">${rowCount + 1}</span></span>
+                <div style="display:flex; align-items:center; gap:1rem;">
+                  <label style="display:flex; align-items:center; gap:.375rem; font-size:.75rem; font-weight:600; color:#475569; cursor:pointer;">
+                    <input type="checkbox" name="contact_faq[${contactFaqIndex}][show]" value="1" checked> Tampilkan di Halaman Kontak
+                  </label>
+                  <button type="button" onclick="removeContactFaqRow(this)" style="background:none; border:none; color:#EF4444; cursor:pointer; font-size:.8rem; font-weight:700; display:flex; align-items:center; gap:.25rem;">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg> Hapus
+                  </button>
+                </div>
               </div>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr; gap:.75rem;">
-              <div>
-                <label class="pm-label" style="font-size:.75rem;">Pertanyaan (Q)</label>
-                <input type="text" name="contact_faq[${contactFaqIndex}][q]" class="pm-input" value="" placeholder="Tuliskan pertanyaan...">
+              <div style="display:grid; grid-template-columns:1fr; gap:.75rem;">
+                <div>
+                  <label class="pm-label" style="font-size:.75rem;">Pertanyaan (Q)</label>
+                  <input type="text" name="contact_faq[${contactFaqIndex}][q]" class="pm-input" value="" placeholder="Tuliskan pertanyaan...">
+                </div>
+                <div>
+                  <label class="pm-label" style="font-size:.75rem;">Jawaban (A)</label>
+                  <textarea name="contact_faq[${contactFaqIndex}][a]" class="pm-input" rows="2" placeholder="Tuliskan jawaban lengkap..."></textarea>
+                </div>
               </div>
-              <div>
-                <label class="pm-label" style="font-size:.75rem;">Jawaban (A)</label>
-                <textarea name="contact_faq[${contactFaqIndex}][a]" class="pm-input" rows="2" placeholder="Tuliskan jawaban lengkap..."></textarea>
-              </div>
-            </div>
-          `;
+            `;
       container.appendChild(row);
       contactFaqIndex++;
       updateContactFaqNumbers();

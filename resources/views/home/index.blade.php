@@ -4328,7 +4328,7 @@
                 </div>
                 <div class="cv-catalog-header-right">
                     <div class="cv-catalog-right-info">
-                        <p>{{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'solusi cat') ? $settings['product_section_desc'] : 'Solusi piring keramik dan tableware premium terpercaya untuk hotel, restoran, dan katering di Indonesia.' }}
+                        <p>{{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'solusi cat') && !str_contains(strtolower($settings['product_section_desc']), 'piring') ? $settings['product_section_desc'] : 'Solusi komprehensif pemeliharaan transformator, filtrasi minyak trafo, dan pengadaan perlengkapan trafo industri.' }}
                         </p>
                         <small>{{ $settings['product_section_note'] ?? 'Tersedia berbagai varian dan spesifikasi' }}</small>
                     </div>
@@ -5164,7 +5164,7 @@
                     <div style="flex: 1; min-width: 300px; max-width: 500px; display: flex; align-items: center;"
                         data-aos="fade-left">
                         <p style="color: {{ $kotaDescColor }}; font-size: 1.1rem; line-height: 1.6; margin: 0;">
-                            {{ $settings['kota_section_desc'] ?? $companyName . ' bermitra dengan layanan ekspedisi kargo terpercaya untuk mendistribusikan produk piring keramik dan tableware berkualitas ke seluruh penjuru Nusantara secara cepat dan aman.' }}
+                            {{ $settings['kota_section_desc'] ?? $companyName . ' siap memobilisasi tim engineer, peralatan uji, dan unit oil purifier ke lokasi gardu induk dan fasilitas industri Anda di seluruh Nusantara.' }}
                         </p>
                     </div>
                 </div>

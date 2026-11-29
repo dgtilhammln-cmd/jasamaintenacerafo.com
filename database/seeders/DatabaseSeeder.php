@@ -44,65 +44,71 @@ class DatabaseSeeder extends Seeder
         ]);
 
         // ── WA Settings ─────────────────────────────────────────────
-        if (\App\Models\WaSetting::count() === 0) {
-            WaSetting::insert([
-                ['label'=>'WA Utama','nomor_wa'=>'081805890181','template_pesan'=>'Halo Pusat Piring Keramik, saya ingin menanyakan produk [produk]. Mohon informasi harga dan ketersediaannya. Terima kasih.','is_active'=>1,'is_primary'=>1,'order'=>1,'created_at'=>now(),'updated_at'=>now()],
-            ]);
-        }
+        WaSetting::updateOrCreate(['nomor_wa' => '081805890181'], [
+            'label'          => 'WA Utama',
+            'nomor_wa'       => '081805890181',
+            'template_pesan' => 'Halo PT. Mardika Sarana Engineering, saya ingin konsultasi layanan [produk]. Mohon informasi lebih lanjut. Terima kasih.',
+            'is_active'      => 1,
+            'is_primary'     => 1,
+            'order'          => 1,
+            'updated_at'     => now(),
+        ]);
 
         // ── Site Settings ────────────────────────────────────────────
         $settings = [
             // Company
-            ['key'=>'company_name',     'value'=>'Jasa Maintenance Trafo',                     'type'=>'text','group'=>'general','label'=>'Nama Perusahaan'],
-            ['key'=>'app_name',         'value'=>'Jasa Maintenance Trafo',                     'type'=>'text','group'=>'seo','label'=>'Nama Aplikasi'],
-            ['key'=>'app_url',          'value'=>'https://jasamaintenancetrafo.hvmdigital.id', 'type'=>'text','group'=>'seo','label'=>'URL Domain'],
-            ['key'=>'company_phone',    'value'=>'0818-0589-0181',                              'type'=>'text','group'=>'contact','label'=>'Telepon / WA Utama'],
+            ['key'=>'company_name',       'value'=>'PT. Mardika Sarana Engineering',            'type'=>'text','group'=>'general','label'=>'Nama Perusahaan'],
+            ['key'=>'company_legal_name', 'value'=>'PT. Mardika Sarana Engineering',            'type'=>'text','group'=>'general','label'=>'Nama Legal Perusahaan'],
+            ['key'=>'app_name',           'value'=>'PT. Mardika Sarana Engineering',            'type'=>'text','group'=>'seo','label'=>'Nama Aplikasi'],
+            ['key'=>'app_url',            'value'=>'https://jasamaintenancetrafo.hvmdigital.id', 'type'=>'text','group'=>'seo','label'=>'URL Domain'],
+            ['key'=>'company_phone',      'value'=>'0818-0589-0181',                            'type'=>'text','group'=>'contact','label'=>'Telepon / WA Utama'],
             // Hero
-            ['key'=>'hero_headline',    'value'=>'Distributor Piring Keramik & Tableware Premium #1', 'type'=>'text','group'=>'hero','label'=>'Hero Headline'],
-            ['key'=>'hero_subheadline', 'value'=>'Pusat Piring Keramik - distributor resmi piring keramik, mangkuk, piranti porselen, dan stainless steel terpercaya untuk HORECA, catering, dan grosir di seluruh Indonesia.','type'=>'text','group'=>'hero','label'=>'Hero Sub-headline'],
-            ['key'=>'hero_cta_primary', 'value'=>'Hubungi WhatsApp',                           'type'=>'text','group'=>'hero','label'=>'CTA Primary Text'],
-            ['key'=>'hero_cta_secondary','value'=>'Lihat Katalog Produk',                     'type'=>'text','group'=>'hero','label'=>'CTA Secondary Text'],
+            ['key'=>'hero_headline',      'value'=>'Solusi Konstruksi & Maintenance Transformator Terpercaya', 'type'=>'text','group'=>'hero','label'=>'Hero Headline'],
+            ['key'=>'hero_subheadline',   'value'=>'PT. Mardika Sarana Engineering menyediakan layanan filtrasi minyak trafo online, testing & commissioning gardu induk, dan perawatan kelistrikan terintegrasi sejak 1982.','type'=>'text','group'=>'hero','label'=>'Hero Sub-headline'],
+            ['key'=>'hero_cta_primary',   'value'=>'Hubungi WhatsApp',                          'type'=>'text','group'=>'hero','label'=>'CTA Primary Text'],
+            ['key'=>'hero_cta_secondary', 'value'=>'Lihat Layanan Kami',                        'type'=>'text','group'=>'hero','label'=>'CTA Secondary Text'],
             // Section 1: KEUNGGULAN
-            ['key'=>'value_section_label', 'value'=>'KEUNGGULAN',                              'type'=>'text','group'=>'section','label'=>'Label Keunggulan'],
-            ['key'=>'value_section_title', 'value'=>'Mengapa Pilih Pusat Piring Keramik?',      'type'=>'text','group'=>'section','label'=>'Judul Keunggulan'],
-            ['key'=>'value_section_desc',  'value'=>'Solusi suplai tableware dan piring keramik berkualitas tinggi untuk kebutuhan restoran, hotel, catering, dan bisnis F&B di seluruh Indonesia.','type'=>'text','group'=>'section','label'=>'Deskripsi Keunggulan'],
+            ['key'=>'value_section_label', 'value'=>'KEUNGGULAN',                               'type'=>'text','group'=>'section','label'=>'Label Keunggulan'],
+            ['key'=>'value_section_title', 'value'=>'Mengapa Pilih PT. Mardika Sarana Engineering?', 'type'=>'text','group'=>'section','label'=>'Judul Keunggulan'],
+            ['key'=>'value_section_desc',  'value'=>'Layanan konstruksi kelistrikan dan pemeliharaan transformator berkualitas tinggi untuk industri besar, utilitas, dan infrastruktur di seluruh Indonesia.','type'=>'text','group'=>'section','label'=>'Deskripsi Keunggulan'],
             // Section 2: APLIKASI
-            ['key'=>'aplikasi_section_label', 'value'=>'APLIKASI',                             'type'=>'text','group'=>'section','label'=>'Label Aplikasi'],
-            ['key'=>'aplikasi_section_title', 'value'=>"Cocok untuk\nBerbagai Industri",        'type'=>'text','group'=>'section','label'=>'Judul Aplikasi'],
-            ['key'=>'aplikasi_section_desc',  'value'=>'Pusat Piring Keramik menyediakan perlengkapan meja makan dan tableware premium yang dirancang khusus untuk memenuhi standar operasional berbagai sektor bisnis F&B.','type'=>'text','group'=>'section','label'=>'Deskripsi Aplikasi'],
+            ['key'=>'aplikasi_section_label', 'value'=>'APLIKASI',                              'type'=>'text','group'=>'section','label'=>'Label Aplikasi'],
+            ['key'=>'aplikasi_section_title', 'value'=>"Cocok untuk\nBerbagai Industri",         'type'=>'text','group'=>'section','label'=>'Judul Aplikasi'],
+            ['key'=>'aplikasi_section_desc',  'value'=>'PT. Mardika Sarana Engineering menyediakan layanan konstruksi kelistrikan, pemeliharaan transformator, filtrasi minyak trafo, dan testing commissioning yang dirancang untuk berbagai sektor industri dan utilitas.','type'=>'text','group'=>'section','label'=>'Deskripsi Aplikasi'],
             // Section 3: JANGKAUAN KOTA
-            ['key'=>'kota_section_title', 'value'=>'Melayani seluruh Indonesia dengan jangkauan 50+ Kota.', 'type'=>'text','group'=>'section','label'=>'Judul Jangkauan Kota'],
-            ['key'=>'kota_section_desc',  'value'=>'Pusat Piring Keramik bermitra dengan layanan ekspedisi kargo terpercaya untuk mendistribusikan produk piring keramik dan tableware berkualitas ke seluruh penjuru Nusantara secara cepat dan aman.','type'=>'text','group'=>'section','label'=>'Deskripsi Jangkauan Kota'],
+            ['key'=>'kota_section_title', 'value'=>'Melayani Proyek di Seluruh Indonesia',      'type'=>'text','group'=>'section','label'=>'Judul Jangkauan Kota'],
+            ['key'=>'kota_section_desc',  'value'=>'PT. Mardika Sarana Engineering siap memobilisasi tim engineer, peralatan uji berstandar internasional, dan unit oil purifier ke lokasi gardu induk dan fasilitas industri Anda di seluruh Nusantara.','type'=>'text','group'=>'section','label'=>'Deskripsi Jangkauan Kota'],
             // About
-            ['key'=>'about_heading',    'value'=>'Distributor Piring Keramik<br>Berstandar Restoran & Hotel',  'type'=>'text','group'=>'about','label'=>'About Heading'],
-            ['key'=>'about_text',       'value'=>'Pusat Piring Keramik adalah supplier dan distributor tableware keramik berkualitas tinggi. Kami menyediakan ribuan pilihan piring keramik, mangkuk, cangkir, dan perlengkapan meja makan untuk hotel, restoran, kafe, catering, dan bisnis F&B di seluruh Indonesia.','type'=>'text','group'=>'about','label'=>'About Text'],
-            ['key'=>'visi',             'value'=>'Menjadi distributor piring keramik dan tableware HORECA terpercaya #1 di Indonesia yang berorientasi pada kepuasan pelanggan, kualitas produk food-grade, dan kecepatan pengiriman.','type'=>'text','group'=>'about','label'=>'Visi'],
-            ['key'=>'misi',             'value'=>'Menyediakan produk piring keramik dan perlengkapan makan berkualitas tinggi dengan layanan cepat, harga grosir kompetitif, serta pengiriman aman ke seluruh wilayah Indonesia.','type'=>'text','group'=>'about','label'=>'Misi'],
+            ['key'=>'about_heading',      'value'=>'Solusi Kelistrikan & Maintenance Transformator Terintegrasi', 'type'=>'text','group'=>'about','label'=>'About Heading'],
+            ['key'=>'about_text',         'value'=>'PT. Mardika Sarana Engineering (MSE) adalah perusahaan kontraktor kelistrikan dan spesialis pemeliharaan transformator yang berdiri sejak tahun 1982. Kami berkomitmen memberikan solusi teknis terbaik dengan standar mutu dan keselamatan kerja tertinggi.','type'=>'text','group'=>'about','label'=>'About Text'],
+            ['key'=>'visi',               'value'=>'Menjadi perusahaan penyedia jasa konstruksi kelistrikan dan maintenance transformator terkemuka di Indonesia yang mengutamakan mutu, keandalan, dan keselamatan kerja.','type'=>'text','group'=>'about','label'=>'Visi'],
+            ['key'=>'misi',               'value'=>'Memberikan layanan engineering, filtrasi minyak trafo, pengujian, dan komisioning gardu induk dengan keahlian teknis tinggi, integritas profesional, dan kepuasan pelanggan maksimal.','type'=>'text','group'=>'about','label'=>'Misi'],
             // Stats
-            ['key'=>'stat_years',    'value'=>'10+',                'type'=>'text','group'=>'stats','label'=>'Tahun Pengalaman'],
-            ['key'=>'stat_clients',  'value'=>'500+',               'type'=>'text','group'=>'stats','label'=>'Klien Aktif'],
-            ['key'=>'stat_products', 'value'=>'1.000+',             'type'=>'text','group'=>'stats','label'=>'SKU Produk'],
-            ['key'=>'stat_coverage', 'value'=>'50+ Kota Indonesia', 'type'=>'text','group'=>'stats','label'=>'Jangkauan Kota'],
+            ['key'=>'stat_years',         'value'=>'40+',                'type'=>'text','group'=>'stats','label'=>'Tahun Pengalaman'],
+            ['key'=>'stat_clients',       'value'=>'300+',               'type'=>'text','group'=>'stats','label'=>'Klien Aktif'],
+            ['key'=>'stat_products',      'value'=>'500+ Trafo',         'type'=>'text','group'=>'stats','label'=>'Unit Trafo Ditangani'],
+            ['key'=>'stat_coverage',      'value'=>'Seluruh Indonesia',  'type'=>'text','group'=>'stats','label'=>'Jangkauan Layanan'],
             // Contact
-            ['key'=>'phone',    'value'=>'0818-0589-0181',                                          'type'=>'text','group'=>'contact','label'=>'Telepon'],
-            ['key'=>'wa1',      'value'=>'081805890181',                                            'type'=>'text','group'=>'contact','label'=>'WhatsApp Utama'],
-            ['key'=>'email',    'value'=>'admin@pusatpiringkeramik.com',                            'type'=>'text','group'=>'contact','label'=>'Email'],
-            ['key'=>'address',  'value'=>'Pusat Piring Keramik - Semarang, Jawa Tengah, Indonesia', 'type'=>'text','group'=>'contact','label'=>'Alamat'],
+            ['key'=>'phone',              'value'=>'0818-0589-0181',                                          'type'=>'text','group'=>'contact','label'=>'Telepon'],
+            ['key'=>'wa1',                'value'=>'081805890181',                                            'type'=>'text','group'=>'contact','label'=>'WhatsApp Utama'],
+            ['key'=>'email',              'value'=>'office@mse.co.id',                                        'type'=>'text','group'=>'contact','label'=>'Email'],
+            ['key'=>'contact_email',      'value'=>'office@mse.co.id',                                        'type'=>'text','group'=>'contact','label'=>'Contact Email'],
+            ['key'=>'address',            'value'=>'Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur, Indonesia', 'type'=>'text','group'=>'contact','label'=>'Alamat'],
             // Footer
-            ['key'=>'footer_desc', 'value'=>'Distributor piring keramik dan tableware premium terpercaya. Melayani kebutuhan hotel, restoran, catering, dan grosir seluruh Indonesia.','type'=>'text','group'=>'footer','label'=>'Footer Description'],
-            ['key'=>'copyright',   'value'=>'© 2016-2026 Pusat Piring Keramik. All rights reserved.','type'=>'text','group'=>'footer','label'=>'Copyright'],
+            ['key'=>'footer_desc',        'value'=>'Penyedia jasa konstruksi kelistrikan terintegrasi, filtrasi & uji minyak trafo online, serta testing & commissioning gardu induk berpengalaman sejak 1982.','type'=>'text','group'=>'footer','label'=>'Footer Description'],
+            ['key'=>'copyright',          'value'=>'© 1982-2026 PT. Mardika Sarana Engineering. All rights reserved.','type'=>'text','group'=>'footer','label'=>'Copyright'],
             // Page Heroes (About, Product, Article, Contact)
-            ['key'=>'page_about_hero_label',  'value'=>'PROFIL PERUSAHAAN', 'type'=>'text','group'=>'page_hero','label'=>'About Hero Label'],
-            ['key'=>'page_about_hero_title',  'value'=>'Mitra Solusi Tableware & Piring Keramik Terpercaya', 'type'=>'text','group'=>'page_hero','label'=>'About Hero Title'],
-            ['key'=>'page_about_hero_desc',   'value'=>'UD. Sukses Makmur (Pusat Piring Keramik) hadir untuk menjawab kebutuhan produk piring keramik, porselen, dan tableware berkualitas tinggi di seluruh wilayah Indonesia dengan standar terbaik.', 'type'=>'text','group'=>'page_hero','label'=>'About Hero Description'],
+            ['key'=>'page_about_hero_label',   'value'=>'TENTANG KAMI', 'type'=>'text','group'=>'page_hero','label'=>'About Hero Label'],
+            ['key'=>'page_about_hero_title',   'value'=>'Profil PT. Mardika Sarana Engineering', 'type'=>'text','group'=>'page_hero','label'=>'About Hero Title'],
+            ['key'=>'page_about_hero_desc',    'value'=>'Berpengalaman lebih dari 40 tahun dalam konstruksi kelistrikan, pengujian gardu induk, dan pemeliharaan transformator di seluruh Indonesia.', 'type'=>'text','group'=>'page_hero','label'=>'About Hero Description'],
 
-            ['key'=>'page_product_hero_label','value'=>'KATALOG PRODUK', 'type'=>'text','group'=>'page_hero','label'=>'Product Hero Label'],
-            ['key'=>'page_product_hero_title','value'=>'Katalog Piring Keramik & Tableware Berkualitas', 'type'=>'text','group'=>'page_hero','label'=>'Product Hero Title'],
-            ['key'=>'page_product_hero_desc', 'value'=>'Jelajahi koleksi piring keramik, mangkuk, cangkir, dan perlengkapan meja makan dari UD. Sukses Makmur untuk resto, hotel, cafe, dan rumah tangga.', 'type'=>'text','group'=>'page_hero','label'=>'Product Hero Description'],
+            ['key'=>'page_product_hero_label', 'value'=>'LAYANAN & PRODUK', 'type'=>'text','group'=>'page_hero','label'=>'Product Hero Label'],
+            ['key'=>'page_product_hero_title', 'value'=>'Layanan Maintenance Trafo & Komponen', 'type'=>'text','group'=>'page_hero','label'=>'Product Hero Title'],
+            ['key'=>'page_product_hero_desc',  'value'=>'Solusi pemeliharaan transformator komprehensif, filtrasi minyak trafo online, overhaul, dan pengadaan perlengkapan trafo berstandar internasional.', 'type'=>'text','group'=>'page_hero','label'=>'Product Hero Description'],
 
-            ['key'=>'page_article_hero_label','value'=>'INFORMASI & TEKNIS', 'type'=>'text','group'=>'page_hero','label'=>'Article Hero Label'],
-            ['key'=>'page_article_hero_title','value'=>'Wawasan & Artikel Maintenance Transformator', 'type'=>'text','group'=>'page_hero','label'=>'Article Hero Title'],
-            ['key'=>'page_article_hero_desc', 'value'=>'Pelajari panduan teknis purifikasi oli trafo, prosedur testing & commissioning gardu induk, standar pengujian laboratorium, dan K3 kelistrikan dari PT. Mardika Sarana Engineering.', 'type'=>'text','group'=>'page_hero','label'=>'Article Hero Description'],
+            ['key'=>'page_article_hero_label', 'value'=>'INFORMASI & TEKNIS', 'type'=>'text','group'=>'page_hero','label'=>'Article Hero Label'],
+            ['key'=>'page_article_hero_title', 'value'=>'Wawasan & Artikel Maintenance Transformator', 'type'=>'text','group'=>'page_hero','label'=>'Article Hero Title'],
+            ['key'=>'page_article_hero_desc',  'value'=>'Pelajari panduan teknis purifikasi oli trafo, prosedur testing & commissioning gardu induk, standar pengujian laboratorium, dan K3 kelistrikan dari PT. Mardika Sarana Engineering.', 'type'=>'text','group'=>'page_hero','label'=>'Article Hero Description'],
 
             // Article Side Card & Bottom CTA settings
             ['key'=>'page_articles_side_card_label', 'value'=>'KONSULTASI TEKNIS', 'type'=>'text','group'=>'page_hero','label'=>'Article Side Card Label'],
@@ -122,12 +128,12 @@ class DatabaseSeeder extends Seeder
             ['key'=>'page_articles_cta_bg_end',  'value'=>'#0F172A', 'type'=>'text','group'=>'page_hero','label'=>'Article Bottom CTA End Color'],
             ['key'=>'page_articles_cta_text_color','value'=>'#FFFFFF', 'type'=>'text','group'=>'page_hero','label'=>'Article Bottom CTA Text Color'],
 
-            ['key'=>'page_contact_hero_label','value'=>'KONTAK KAMI', 'type'=>'text','group'=>'page_hero','label'=>'Contact Hero Label'],
-            ['key'=>'page_contact_hero_title','value'=>'Hubungi UD. Sukses Makmur / Pusat Piring Keramik', 'type'=>'text','group'=>'page_hero','label'=>'Contact Hero Title'],
-            ['key'=>'page_contact_hero_desc', 'value'=>'Tim UD. Sukses Makmur siap membantu menemukan produk piring dan keramik terbaik untuk kebutuhan Anda. Hubungi kami sekarang - respon cepat!', 'type'=>'text','group'=>'page_hero','label'=>'Contact Hero Description'],
+            ['key'=>'page_contact_hero_label', 'value'=>'KONTAK KAMI', 'type'=>'text','group'=>'page_hero','label'=>'Contact Hero Label'],
+            ['key'=>'page_contact_hero_title', 'value'=>'Hubungi PT. Mardika Sarana Engineering', 'type'=>'text','group'=>'page_hero','label'=>'Contact Hero Title'],
+            ['key'=>'page_contact_hero_desc',  'value'=>'Tim PT. Mardika Sarana Engineering siap membantu kebutuhan proyek dan pemeliharaan transformator Anda. Hubungi kami untuk konsultasi teknis, penawaran harga, dan kunjungan lapangan.', 'type'=>'text','group'=>'page_hero','label'=>'Contact Hero Description'],
             // SEO
-            ['key'=>'meta_title_home','value'=>'Pusat Piring Keramik - Distributor Piring Keramik & Tableware HORECA #1',  'type'=>'text','group'=>'seo','label'=>'Meta Title Home'],
-            ['key'=>'meta_desc_home', 'value'=>'Distributor resmi piring keramik, mangkuk, dan tableware restoran & hotel. Melayani grosir & eceran seluruh Indonesia. Hubungi WA: 0818-0589-0181.','type'=>'text','group'=>'seo','label'=>'Meta Desc Home'],
+            ['key'=>'meta_title_home',   'value'=>'PT. Mardika Sarana Engineering | Jasa Konstruksi Kelistrikan & Maintenance Trafo',  'type'=>'text','group'=>'seo','label'=>'Meta Title Home'],
+            ['key'=>'meta_desc_home',    'value'=>'PT. MSE - layanan konstruksi gardu induk, filtrasi minyak trafo online, dan testing commissioning bersertifikat ISO sejak 1982. Hubungi: office@mse.co.id','type'=>'text','group'=>'seo','label'=>'Meta Desc Home'],
         ];
         foreach ($settings as $s) {
             Setting::updateOrCreate(['key' => $s['key']], array_merge($s, ['created_at'=>now(),'updated_at'=>now()]));
@@ -140,10 +146,10 @@ class DatabaseSeeder extends Seeder
 
         // ── Clients ──────────────────────────────────────────────────
         $clients = [
-            ['name'=>'PT. Hotel Indonesia Natour',      'city'=>'Jakarta',      'order'=>1],
-            ['name'=>'PT. Aerofood Indonesia',         'city'=>'Jakarta',      'order'=>2],
-            ['name'=>'PT. Sari Reksa Restora',          'city'=>'Surabaya',     'order'=>3],
-            ['name'=>'PT. Boga Group Indonesia',       'city'=>'Jakarta',      'order'=>4],
+            ['name'=>'PT. PLN (Persero)',               'city'=>'Indonesia',    'order'=>1],
+            ['name'=>'PT. Krakatau Steel (Persero) Tbk','city'=>'Cilegon',      'order'=>2],
+            ['name'=>'PT. Pertamina (Persero)',         'city'=>'Indonesia',    'order'=>3],
+            ['name'=>'PT. Pelabuhan Indonesia (Pelindo)','city'=>'Surabaya',     'order'=>4],
         ];
         foreach ($clients as $c) {
             Client::updateOrCreate(['name'=>$c['name']], array_merge($c, [
@@ -152,31 +158,30 @@ class DatabaseSeeder extends Seeder
         }
 
         // ── Testimonials ─────────────────────────────────────────────
-        if (\App\Models\Testimonial::count() === 0) {
-            Testimonial::insert([
-                [
-                    'name'=>'Bambang Sutrisno',
-                    'company'=>'Hotel Grand Surabaya',
-                    'position'=>'Executive Chef',
-                    'content'=>'Pusat Piring Keramik membuktikan diri sebagai supplier tableware keramik yang sangat profesional. Produk piring dan mangkuk berstandar bintang lima yang mereka suplai sangat kokoh, tebal, dan memiliki glazuur mengkilap tahan gores.',
-                    'rating'=>5,'is_active'=>1,'order'=>1,'created_at'=>now(),'updated_at'=>now()
-                ],
-                [
-                    'name'=>'Hendra Wijaya',
-                    'company'=>'Resto Nusantara Bistro',
-                    'position'=>'Operational Manager',
-                    'content'=>'Sudah 3 tahun kami mempercayakan suplai piring keramik dan cangkir porselen ke Pusat Piring Keramik. Kualitas barang konsisten, kemasan peti kayu sangat aman, dan harga grosirnya terbaik untuk bisnis F&B.',
-                    'rating'=>5,'is_active'=>1,'order'=>2,'created_at'=>now(),'updated_at'=>now()
-                ],
-                [
-                    'name'=>'Agus Firmansyah',
-                    'company'=>'Berkah Catering Surabaya',
-                    'position'=>'Owner',
-                    'content'=>'Pengadaan piranti makan untuk catering pernikahan kami dilayani dengan sangat cepat oleh Pusat Piring Keramik. Piringnya food-grade, tahan bentur, dan tampilan meja prasmanan jadi sangat berkelas.',
-                    'rating'=>5,'is_active'=>1,'order'=>3,'created_at'=>now(),'updated_at'=>now()
-                ],
-            ]);
-        }
+        Testimonial::truncate();
+        Testimonial::insert([
+            [
+                'name'=>'Ir. Bambang Trihatmojo',
+                'company'=>'PT. Krakatau Steel Tbk',
+                'position'=>'Maintenance Manager',
+                'content'=>'PT. Mardika Sarana Engineering telah menjadi mitra andalan kami dalam purifikasi oli trafo secara online. Pekerjaan terlaksana tepat waktu tanpa ada downtime pada lini produksi baja kami.',
+                'rating'=>5,'is_active'=>1,'order'=>1,'created_at'=>now(),'updated_at'=>now()
+            ],
+            [
+                'name'=>'Dwi Kurniawan, ST',
+                'company'=>'PT. PLN (Persero) Transmisi',
+                'position'=>'Supervisor Gardu Induk',
+                'content'=>'Kualitas pengerjaan testing & commissioning relai proteksi dan bay trafo oleh tim MSE sangat teliti dan memenuhi seluruh SOP keselamatan kelistrikan tegangan tinggi.',
+                'rating'=>5,'is_active'=>1,'order'=>2,'created_at'=>now(),'updated_at'=>now()
+            ],
+            [
+                'name'=>'Hendra Sasmita',
+                'company'=>'PT. Pelabuhan Indonesia',
+                'position'=>'Kabag Fasilitas Listrik',
+                'content'=>'Respon cepat dan komitmen tinggi. Ketika terjadi indikasi anomali pada transformator gardu kami, tim MSE langsung siap memobilisasi peralatan uji dan memberikan laporan DGA yang akurat.',
+                'rating'=>5,'is_active'=>1,'order'=>3,'created_at'=>now(),'updated_at'=>now()
+            ],
+        ]);
     }
 }
 

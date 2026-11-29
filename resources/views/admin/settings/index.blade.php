@@ -449,8 +449,8 @@ button[style*="background:rgba(37,211,102,.15)"]:hover {
             URL Domain (App URL)
           </label>
           <input type="url" name="app_url" id="s-app_url" class="form-input" 
-                 value="{{ $settings['app_url'] ?? config('app.url', 'https://pusatpiringkeramik.hvmdigital.id') }}" 
-                 placeholder="https://pusatpiringkeramik.hvmdigital.id">
+                 value="{{ $settings['app_url'] ?? config('app.url', 'https://jasamaintenancetrafo.hvmdigital.id') }}" 
+                 placeholder="https://jasamaintenancetrafo.hvmdigital.id">
           <p style="font-size:.75rem;color:#64748B;margin:.375rem 0 0;line-height:1.4;">
             <strong style="color:#0F172A;">Sinkron Otomatis:</strong> Diperbarui ke <code>.env (APP_URL)</code>, <code>sitemap.xml</code>, dan <code>robots.txt</code>.
           </p>
@@ -464,9 +464,9 @@ button[style*="background:rgba(37,211,102,.15)"]:hover {
           </label>
           <input type="text" name="app_name" id="s-app_name" class="form-input" 
                  value="{{ $settings['app_name'] ?? '' }}" 
-                 placeholder="{{ $settings['company_name'] ?? 'Pusat Piring Keramik' }}">
+                 placeholder="{{ $settings['company_name'] ?? 'PT. Mardika Sarana Engineering' }}">
           <p style="font-size:.75rem;color:#64748B;margin:.375rem 0 0;line-height:1.4;">
-            <strong style="color:#0F172A;">Fallback Otomatis:</strong> Jika dikosongkan, akan menggunakan Nama Perusahaan (<em>{{ $settings['company_name'] ?? 'Pusat Piring Keramik' }}</em>). Diperbarui ke <code>.env (APP_NAME)</code> & <code>sitemap</code>.
+            <strong style="color:#0F172A;">Fallback Otomatis:</strong> Jika dikosongkan, akan menggunakan Nama Perusahaan (<em>{{ $settings['company_name'] ?? 'PT. Mardika Sarana Engineering' }}</em>). Diperbarui ke <code>.env (APP_NAME)</code> & <code>sitemap</code>.
           </p>
         </div>
       </div>
@@ -478,49 +478,51 @@ button[style*="background:rgba(37,211,102,.15)"]:hover {
           Konten <code>llms.txt</code> (Format Informasi AI Search Engines)
         </label>
         @php
-          $siteUrlDefault = $settings['app_url'] ?? config('app.url', 'https://pusatpiringkeramik.hvmdigital.id');
-          $compNameDefault = !empty($settings['app_name']) ? $settings['app_name'] : ($settings['company_name'] ?? 'Pusat Piring Keramik');
+          $siteUrlDefault = $settings['app_url'] ?? config('app.url', 'https://jasamaintenancetrafo.hvmdigital.id');
+          $compNameDefault = !empty($settings['app_name']) ? $settings['app_name'] : ($settings['company_name'] ?? 'PT. Mardika Sarana Engineering');
           $defaultLlms = "# {$compNameDefault}
 
 "
-              . "> Distributor resmi & supplier piring keramik, mangkuk, tableware, dan peralatan makan HORECA terpercaya di Indonesia.
+              . "> Jasa konstruksi kelistrikan, filtrasi minyak trafo online, testing & commissioning gardu induk, dan maintenance transformator berstandar ISO sejak 1982.
 
 "
               . "## Informasi Utama
 "
-              . "- **Nama Perusahaan**: {$compNameDefault} (UD. Sukses Makmur)
+              . "- **Nama Perusahaan**: {$compNameDefault}
 "
               . "- **Situs Resmi**: {$siteUrlDefault}
 "
+              . "- **Email**: office@mse.co.id
+"
               . "- **Telepon / WhatsApp**: 0818-0589-0181
 "
-              . "- **Alamat**: Semarang, Jawa Tengah, Indonesia
+              . "- **Alamat**: Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur, Indonesia
 
 "
-              . "## Kategori Produk Utama
+              . "## Layanan Utama
 "
-              . "- Mug Promosi Cap Gunung (Custom Logo)
+              . "- Filtrasi Minyak Trafo Online (High Vacuum Oil Purifier)
 "
-              . "- Kaibon (Porcelain & Ceramic Tableware)
+              . "- Testing & Commissioning Gardu Induk GIS / AIS
 "
-              . "- Toyoki (Japanese Style Stoneware & Fine Dining)
+              . "- Pengujian Laboratorium Minyak Trafo (DGA, BDV, Kadar Air)
 "
-              . "- Cap Gunung (Stainless Ware Peralatan Makan)
+              . "- Overhaul & Rewinding Transformator Distribusi & Daya
 "
-              . "- Piring Cap Gunung (Piring Cekung, Ceper, List Mas, Porselen)
-"
-              . "- Mangkok Cap Gunung (Mangkok Bakso, Sup, Mie Ayam, Cobek)
+              . "- Pengadaan Komponen & Perlengkapan Transformator
 
 "
               . "## Halaman Penting
 "
-              . "- Katalog Produk: {$siteUrlDefault}/product
+              . "- Layanan Kami: {$siteUrlDefault}/products
+"
+              . "- Equipment & Peralatan Uji: {$siteUrlDefault}/equipment
 "
               . "- Profil Perusahaan: {$siteUrlDefault}/about
 "
-              . "- Artikel & Tips Tableware: {$siteUrlDefault}/articles
+              . "- Artikel & Edukasi Teknis: {$siteUrlDefault}/articles
 "
-              . "- Kontak & Whatsapp: {$siteUrlDefault}/contact
+              . "- Kontak & Lokasi: {$siteUrlDefault}/contact
 "
               . "- Sitemap XML: {$siteUrlDefault}/sitemap.xml
 ";
@@ -829,7 +831,7 @@ button[style*="background:rgba(37,211,102,.15)"]:hover {
         </div>
         <div style="margin-top:.75rem;">
           <label class="form-label">Template Pesan WA</label>
-          <input type="text" name="template_pesan[{{ $wa->id }}]" class="form-input" value="{{ $wa->template_pesan }}" placeholder="Halo Pusat Piring Keramik, saya ingin menanyakan produk [produk]">
+          <input type="text" name="template_pesan[{{ $wa->id }}]" class="form-input" value="{{ $wa->template_pesan }}" placeholder="Halo PT. Mardika Sarana Engineering, saya ingin konsultasi layanan [produk]">
           <p style="font-size:.7rem;color:#94A3B8;margin:.25rem 0 0;">Gunakan [produk] untuk diganti nama produk secara otomatis.</p>
         </div>
       </div>
@@ -859,7 +861,7 @@ button[style*="background:rgba(37,211,102,.15)"]:hover {
         </div>
         <div style="grid-column:span 2;">
           <label class="form-label">Template Pesan</label>
-          <input type="text" name="template_pesan" class="form-input" value="Halo Pusat Piring Keramik, saya ingin menanyakan produk [produk]. Mohon informasi harga dan ketersediaannya. Terima kasih." placeholder="Halo Pusat Piring Keramik, saya ingin menanyakan produk [produk]" required>
+          <input type="text" name="template_pesan" class="form-input" value="Halo PT. Mardika Sarana Engineering, saya ingin konsultasi layanan [produk]. Mohon informasi lebih lanjut. Terima kasih." placeholder="Halo PT. Mardika Sarana Engineering, saya ingin konsultasi layanan [produk]" required>
         </div>
       </div>
       <button type="submit" style="margin-top:.75rem;display:inline-flex;align-items:center;gap:.375rem;padding:.5rem 1rem;font-size:.8rem;font-weight:700;background:rgba(37,211,102,.15);color:#166534;border:1px solid rgba(37,211,102,.4);border-radius:6px;cursor:pointer;">

@@ -89,6 +89,9 @@ class AdminPageManagementController extends Controller
             if (!$file->isValid()) continue;
             $path = $this->storeWebP($file, 'pages', 1920, 1080, 85);
             Setting::set($key, $path, 'image', 'page_management');
+            if ($key === 'page_hero_global_bg_image') {
+                Setting::set('breadcrumb_bg', $path, 'image', 'page_management');
+            }
         }
 
         Setting::clearCache();

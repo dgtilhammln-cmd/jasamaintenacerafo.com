@@ -77,6 +77,8 @@ jobs:
               php artisan db:seed --class=EquipmentSeeder --force 2>&1 || true
               php artisan db:seed --class=TrafoProductSeeder --force 2>&1 || true
               php artisan db:seed --class=MSEArticleSeeder --force 2>&1 || true
+              php artisan db:seed --class=HeroSlideSeeder --force 2>&1 || true
+              php artisan db:seed --class=SeoSeeder --force 2>&1 || true
               php artisan optimize:clear 2>&1 || true
               php artisan view:cache 2>&1 || true
               cd /home/u664715641

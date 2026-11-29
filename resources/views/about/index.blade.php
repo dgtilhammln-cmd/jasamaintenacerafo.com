@@ -328,7 +328,7 @@
 
 {{-- ════ 1. HERO ════ --}}
 @include('components.page-hero', [
-    'pageTitle'         => $settings['page_about_hero_title'] ?? 'Tentang Kami',
+    'pageTitle'         => 'Tentang Kami',
     'heroSettingPrefix' => 'about',
     'crumbs'            => [
         ['label' => 'Beranda', 'url' => route('home')],
@@ -350,7 +350,7 @@
                     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
                 </div>
                 <h3 class="ab-vm-heading">Visi</h3>
-                <p class="ab-vm-text">{{ $settings['visi'] ?? 'Menjadi perusahaan penyedia tableware dan keramik berkualitas berskala nasional yang berfokus pada kualitas dan pelayanan unggul.' }}</p>
+                <p class="ab-vm-text">{{ $settings['visi'] ?? 'Menjadi perusahaan penyedia jasa konstruksi kelistrikan dan maintenance transformator terkemuka di Indonesia yang mengutamakan mutu, keandalan, dan keselamatan kerja.' }}</p>
             </div>
             <div class="ab-vm-card" data-aos="fade-up" data-aos-delay="100">
                 <div class="ab-vm-icon">
