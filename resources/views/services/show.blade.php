@@ -289,10 +289,11 @@
             background: rgba(15, 23, 42, 0.75) !important;
             border-radius: 0 !important;
             color: #ffffff !important;
-            box-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+            box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
             border: 1px solid #E2E8F0;
             transition: all 0.2s;
         }
+
         .sh-swiper-main .swiper-button-next:hover,
         .sh-swiper-main .swiper-button-prev:hover {
             background: #DC2626 !important;
@@ -543,7 +544,11 @@
             letter-spacing: .01em;
             pointer-events: none;
         }
-        .sh-img-badge .star { color: #F59E0B; font-size: .95rem; }
+
+        .sh-img-badge .star {
+            color: #F59E0B;
+            font-size: .95rem;
+        }
 
         .sh-btn-primary {
             display: flex;
@@ -1559,20 +1564,22 @@
             <nav class="sh-breadcrumb" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}">Beranda</a>
                 <span class="sh-breadcrumb-sep">/</span>
-                <a href="{{ route('products') }}">Produk &amp; Layanan</a>
+                <a href="{{ route('products') }}">Layanan</a>
                 <span class="sh-breadcrumb-sep">/</span>
                 <span class="sh-breadcrumb-current">{{ $service->name }}</span>
             </nav>
 
-            <div class="sh-label">Detail Produk</div>
+            <div class="sh-label">Detail Layanan</div>
             <h1 class="sh-h1">{{ $service->name }}</h1>
             @if($service->short_desc)
                 <p class="sh-short-desc">{{ $service->short_desc }}</p>
             @endif
 
             @if($service->price && $service->price > 0)
-                <div style="display:flex; align-items:center; justify-content:center; gap:12px; margin-top:1.5rem; flex-wrap:wrap;">
-                    <div style="font-size: 1.5rem; font-weight: 800; color: #0F172A; background: #ffffff; padding: 6px 18px; border-radius: 30px; border: 1.5px solid #E2E8F0; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+                <div
+                    style="display:flex; align-items:center; justify-content:center; gap:12px; margin-top:1.5rem; flex-wrap:wrap;">
+                    <div
+                        style="font-size: 1.5rem; font-weight: 800; color: #0F172A; background: #ffffff; padding: 6px 18px; border-radius: 30px; border: 1.5px solid #E2E8F0; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
                         {{ $service->formatted_price }}
                     </div>
                 </div>
@@ -1645,19 +1652,23 @@
                     <div>
                         <div class="sh-sidebar-badge">Konsultasi Gratis</div>
                         <h3 class="sh-sidebar-title">Tertarik dengan {{ $service->name }}?</h3>
-                        <p class="sh-sidebar-desc">Tim kami siap membantu Anda mendapatkan informasi lengkap, spesifikasi, dan penawaran harga terbaik.</p>
+                        <p class="sh-sidebar-desc">Tim kami siap membantu Anda mendapatkan informasi lengkap, spesifikasi,
+                            dan penawaran harga terbaik.</p>
 
                         <div class="sh-info-row">
                             <div class="sh-info-icon">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.9a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.9a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
                                 </svg>
                             </div>
                             <span>Konsultasi Teknis & Penawaran Siap Dilayani</span>
                         </div>
                         <div class="sh-info-row">
                             <div class="sh-info-icon">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
                                     <circle cx="12" cy="12" r="10" />
                                     <polyline points="12 6 12 12 16 14" />
                                 </svg>
@@ -1666,7 +1677,8 @@
                         </div>
                         <div class="sh-info-row">
                             <div class="sh-info-icon">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
                                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                                 </svg>
                             </div>
@@ -1678,33 +1690,40 @@
                         <a href="javascript:void(0)" onclick="openOrderModal('Produk: {{ addslashes($service->name) }}')"
                             class="sh-btn-primary">
                             <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
                             </svg>
                             Chat via WhatsApp
                         </a>
 
                         @if($service->shopee_link)
-                            <a href="{{ $service->shopee_link }}" target="_blank" rel="noopener noreferrer" class="sh-btn-shopee">
+                            <a href="{{ $service->shopee_link }}" target="_blank" rel="noopener noreferrer"
+                                class="sh-btn-shopee">
                                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/>
+                                    <path
+                                        d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z" />
                                 </svg>
                                 Beli di Shopee
                             </a>
                         @endif
 
                         @if($service->tokopedia_link)
-                            <a href="{{ $service->tokopedia_link }}" target="_blank" rel="noopener noreferrer" class="sh-btn-tokopedia">
+                            <a href="{{ $service->tokopedia_link }}" target="_blank" rel="noopener noreferrer"
+                                class="sh-btn-tokopedia">
                                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z"/>
+                                    <path
+                                        d="M19 6h-2c0-2.76-2.24-5-5-5S7 3.24 7 6H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-7-3c1.66 0 3 1.34 3 3H9c0-1.66 1.34-3 3-3zm7 17H5V8h14v12zm-7-8c-1.66 0-3-1.34-3-3H7c0 2.76 2.24 5 5 5s5-2.24 5-5h-2c0 1.66-1.34 3-3 3z" />
                                 </svg>
                                 Beli di Tokopedia
                             </a>
                         @endif
 
                         @if($service->tiktok_link)
-                            <a href="{{ $service->tiktok_link }}" target="_blank" rel="noopener noreferrer" class="sh-btn-tiktok">
+                            <a href="{{ $service->tiktok_link }}" target="_blank" rel="noopener noreferrer"
+                                class="sh-btn-tiktok">
                                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
-                                    <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 11-2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 105.55 6.29V9a8.27 8.27 0 004.84 1.54V7.08a4.85 4.85 0 01-1.07-.39z"/>
+                                    <path
+                                        d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 11-2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 105.55 6.29V9a8.27 8.27 0 004.84 1.54V7.08a4.85 4.85 0 01-1.07-.39z" />
                                 </svg>
                                 Beli di TikTok Shop
                             </a>
@@ -1712,7 +1731,8 @@
 
                         @if($service->brochure)
                             <a href="{{ asset('storage/' . $service->brochure) }}" target="_blank" class="sh-btn-outline">
-                                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                                 </svg>
@@ -1733,13 +1753,17 @@
             {{-- Spesifikasi Table --}}
             @if(is_array($service->specifications) && count($service->specifications) > 0)
                 <div style="margin-top:3rem;">
-                    <h2 style="font-size:1.5rem; font-weight:800; color:var(--text); margin-bottom:1.25rem; letter-spacing:-0.02em;">Spesifikasi Teknis Lengkap</h2>
+                    <h2
+                        style="font-size:1.5rem; font-weight:800; color:var(--text); margin-bottom:1.25rem; letter-spacing:-0.02em;">
+                        Spesifikasi Teknis Lengkap</h2>
                     <div style="overflow-x:auto; -webkit-overflow-scrolling: touch;">
-                        <table style="width:100%; border-collapse:collapse; text-align:left; font-size:.9rem; color:var(--muted); border:1.5px solid #E2E8F0;">
+                        <table
+                            style="width:100%; border-collapse:collapse; text-align:left; font-size:.9rem; color:var(--muted); border:1.5px solid #E2E8F0;">
                             <tbody>
                                 @foreach($service->specifications as $spec)
                                     <tr style="border-bottom:1px solid #E2E8F0;">
-                                        <td style="padding:1rem; width:35%; font-weight:700; color:#0F172A; background:#F8FAFC; border-right:1px solid #E2E8F0;">
+                                        <td
+                                            style="padding:1rem; width:35%; font-weight:700; color:#0F172A; background:#F8FAFC; border-right:1px solid #E2E8F0;">
                                             {{ $spec['key'] }}
                                         </td>
                                         <td style="padding:1rem; color:#334155;">{{ $spec['value'] }}</td>
@@ -1762,15 +1786,20 @@
             @if(count($faqs) > 0)
                 <div style="margin-top:3rem;" id="faq-section">
                     <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem;">
-                        <h2 style="font-size:1.5rem;font-weight:800;color:var(--text);margin:0;letter-spacing:-0.02em;">FAQ - {{ $service->name }}</h2>
+                        <h2 style="font-size:1.5rem;font-weight:800;color:var(--text);margin:0;letter-spacing:-0.02em;">FAQ -
+                            {{ $service->name }}</h2>
                     </div>
                     <div class="sh-faq-list" itemscope itemtype="https://schema.org/FAQPage">
                         @foreach($faqs as $idx => $f)
-                            <div class="sh-faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="border-radius:0 !important; border:1.5px solid #E2E8F0; margin-bottom:.75rem;">
-                                <div class="sh-faq-q" onclick="shToggleFaq(this.parentElement)" aria-expanded="false" role="button" style="border-radius:0 !important;">
-                                    <span class="sh-faq-q-text" itemprop="name" style="font-weight:700; color:#0F172A;">{{ $f['q'] ?? '' }}</span>
+                            <div class="sh-faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"
+                                style="border-radius:0 !important; border:1.5px solid #E2E8F0; margin-bottom:.75rem;">
+                                <div class="sh-faq-q" onclick="shToggleFaq(this.parentElement)" aria-expanded="false" role="button"
+                                    style="border-radius:0 !important;">
+                                    <span class="sh-faq-q-text" itemprop="name"
+                                        style="font-weight:700; color:#0F172A;">{{ $f['q'] ?? '' }}</span>
                                     <div class="sh-faq-chevron" aria-hidden="true">
-                                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"
+                                            viewBox="0 0 24 24">
                                             <polyline points="6 9 12 15 18 9" />
                                         </svg>
                                     </div>
@@ -1785,218 +1814,219 @@
 
                 {{-- JSON-LD FAQ Schema --}}
                 <script type="application/ld+json">
-                {
-                  "@@context": "https://schema.org",
-                  "@@type": "FAQPage",
-                  "mainEntity": [
-                    @foreach($faqs as $idx => $f)
                         {
-                          "@@type": "Question",
-                          "name": "{{ addslashes(strip_tags($f['q'] ?? '')) }}",
-                          "acceptedAnswer": {
-                            "@@type": "Answer",
-                            "text": "{{ addslashes(strip_tags($f['a'] ?? '')) }}"
-                          }
-                        }{{ $idx < count($faqs) - 1 ? ',' : '' }}
-                    @endforeach
-                  ]
-                }
-                </script>
+                          "@@context": "https://schema.org",
+                          "@@type": "FAQPage",
+                          "mainEntity": [
+                            @foreach($faqs as $idx => $f)
+                                {
+                                  "@@type": "Question",
+                                  "name": "{{ addslashes(strip_tags($f['q'] ?? '')) }}",
+                                  "acceptedAnswer": {
+                                    "@@type": "Answer",
+                                    "text": "{{ addslashes(strip_tags($f['a'] ?? '')) }}"
+                                  }
+                                }{{ $idx < count($faqs) - 1 ? ',' : '' }}
+                            @endforeach
+                          ]
+                        }
+                        </script>
             @endif
         </div>
     </section>
 
-        {{-- JSON-LD Product Schema --}}
-        <script type="application/ld+json">
-        {
-          "@@context": "https://schema.org/",
-          "@@type": "Product",
-          "name": "{{ addslashes($service->name) }}",
-          "image": [
-            @foreach($imgs as $idx => $img)
-              "{{ $img }}"{{ $idx < count($imgs) - 1 ? ',' : '' }}
-            @endforeach
-          ],
-          "description": "{{ addslashes(strip_tags($service->short_desc ?? $service->name)) }}",
-          "brand": {
-            "@@type": "Brand",
-            "name": "{{ addslashes($companyName ?? 'UD. Sukses Makmur') }}"
-          }
-          @if($service->price && $service->price > 0),
-          "offers": {
-            "@@type": "Offer",
-            "url": "{{ url()->current() }}",
-            "priceCurrency": "IDR",
-            "price": "{{ (int) $service->price }}",
-            "itemCondition": "https://schema.org/NewCondition",
-            "availability": "https://schema.org/InStock"
-          }
-          @endif
-          @if($service->rating && $service->rating > 0),
-          "aggregateRating": {
-            "@@type": "AggregateRating",
-            "ratingValue": "{{ number_format($service->rating, 1) }}",
-            "reviewCount": "{{ (int) preg_replace('/[^0-9]/', '', $service->sold_count) ?: 10 }}"
-          }
-          @endif
-        }
-        </script>
+    {{-- JSON-LD Product Schema --}}
+    <script type="application/ld+json">
+            {
+              "@@context": "https://schema.org/",
+              "@@type": "Product",
+              "name": "{{ addslashes($service->name) }}",
+              "image": [
+                @foreach($imgs as $idx => $img)
+                      "{{ $img }}"{{ $idx < count($imgs) - 1 ? ',' : '' }}
+                @endforeach
+              ],
+              "description": "{{ addslashes(strip_tags($service->short_desc ?? $service->name)) }}",
+              "brand": {
+                "@@type": "Brand",
+                "name": "{{ addslashes($companyName ?? 'UD. Sukses Makmur') }}"
+              }
+              @if($service->price && $service->price > 0),
+                  "offers": {
+                    "@@type": "Offer",
+                    "url": "{{ url()->current() }}",
+                    "priceCurrency": "IDR",
+                    "price": "{{ (int) $service->price }}",
+                    "itemCondition": "https://schema.org/NewCondition",
+                    "availability": "https://schema.org/InStock"
+                  }
+              @endif
+              @if($service->rating && $service->rating > 0),
+                  "aggregateRating": {
+                    "@@type": "AggregateRating",
+                    "ratingValue": "{{ number_format($service->rating, 1) }}",
+                    "reviewCount": "{{ (int) preg_replace('/[^0-9]/', '', $service->sold_count) ?: 10 }}"
+                  }
+              @endif
+            }
+            </script>
 
 
-        {{-- ═══ LIGHTBOX MODAL ═══ --}}
-        <div id="sh-lightbox" role="dialog" aria-modal="true" aria-label="Lihat gambar">
-            <button id="sh-lightbox-close" aria-label="Tutup">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-            </button>
-            <button id="sh-lightbox-prev" aria-label="Sebelumnya">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <polyline points="15 18 9 12 15 6" />
-                </svg>
-            </button>
-            <img id="sh-lightbox-img" src="" alt="Zoom gambar produk">
-            <button id="sh-lightbox-next" aria-label="Selanjutnya">
-                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <polyline points="9 18 15 12 9 6" />
-                </svg>
-            </button>
-            <div id="sh-lightbox-counter"></div>
-        </div>
+    {{-- ═══ LIGHTBOX MODAL ═══ --}}
+    <div id="sh-lightbox" role="dialog" aria-modal="true" aria-label="Lihat gambar">
+        <button id="sh-lightbox-close" aria-label="Tutup">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+        </button>
+        <button id="sh-lightbox-prev" aria-label="Sebelumnya">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <polyline points="15 18 9 12 15 6" />
+            </svg>
+        </button>
+        <img id="sh-lightbox-img" src="" alt="Zoom gambar produk">
+        <button id="sh-lightbox-next" aria-label="Selanjutnya">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <polyline points="9 18 15 12 9 6" />
+            </svg>
+        </button>
+        <div id="sh-lightbox-counter"></div>
+    </div>
 
-        {{-- ═══ KEUNGGULAN ═══ --}}
-        <div style="margin-top: 4rem;">
-            @include('components.keunggulan')
-        </div>
+    {{-- ═══ KEUNGGULAN ═══ --}}
+    <div style="margin-top: 4rem;">
+        @include('components.keunggulan')
+    </div>
 
 
-        
 
-        {{-- ═══ RELATED ═══ --}}
-        @if($related->count() > 0)
-            <section class="sh-related">
-                <div class="sh-related-inner">
-                    <div class="cv-section-label" style="margin-bottom:.75rem;">Produk Lainnya</div>
-                    <h3 class="sh-related-title">Produk &amp; Layanan Lainnya</h3>
-                    <div class="sh-related-grid">
-                        @foreach($related as $r)
-                            <a href="{{ route('products.show', $r->slug) }}" class="sh-related-card">
-                                <img src="{{ $r->image_url }}" alt="{{ $r->alt_text }}" class="sh-related-img" loading="lazy">
-                                <div class="sh-related-body">
-                                    <div>
-                                        <div class="sh-related-name">{{ $r->name }}</div>
-                                        <p class="sh-related-desc">{{ $r->short_desc }}</p>
-                                    </div>
-                                    <div class="sh-related-btn">
-                                        Selengkapnya
-                                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                                        </svg>
-                                    </div>
+
+    {{-- ═══ RELATED ═══ --}}
+    @if($related->count() > 0)
+        <section class="sh-related">
+            <div class="sh-related-inner">
+                <div class="cv-section-label" style="margin-bottom:.75rem;">Layanan Lainnya</div>
+                <h3 class="sh-related-title">Layanan Lainnya</h3>
+                <div class="sh-related-grid">
+                    @foreach($related as $r)
+                        <a href="{{ route('products.show', $r->slug) }}" class="sh-related-card">
+                            <img src="{{ $r->image_url }}" alt="{{ $r->alt_text }}" class="sh-related-img" loading="lazy">
+                            <div class="sh-related-body">
+                                <div>
+                                    <div class="sh-related-name">{{ $r->name }}</div>
+                                    <p class="sh-related-desc">{{ $r->short_desc }}</p>
                                 </div>
-                            </a>
-                        @endforeach
-                    </div>
+                                <div class="sh-related-btn">
+                                    Selengkapnya
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                    @endforeach
                 </div>
-            </section>
-        @endif
+            </div>
+        </section>
+    @endif
 
-        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                // ── GALLERY SWIPER ──
-                var imgs = @json($imgs ?? []);
-                var thumbsEl = document.getElementById('sh-swiper-thumbs');
-                var mainSwiper;
-                if (thumbsEl) {
-                    var swiperThumbs = new Swiper('#sh-swiper-thumbs', {
-                        spaceBetween: 8,
-                        slidesPerView: 'auto',
-                        freeMode: true,
-                        watchSlidesProgress: true,
-                    });
-                    mainSwiper = new Swiper('#sh-swiper-main', {
-                        spaceBetween: 0,
-                        navigation: {
-                            nextEl: '.swiper-button-next',
-                            prevEl: '.swiper-button-prev',
-                        },
-                        thumbs: { swiper: swiperThumbs },
-                    });
-                } else {
-                    var mainEl = document.getElementById('sh-swiper-main');
-                    if (mainEl) mainSwiper = new Swiper('#sh-swiper-main', { spaceBetween: 0 });
-                }
-
-                // ── LIGHTBOX ──
-                var lb = document.getElementById('sh-lightbox');
-                var lbImg = document.getElementById('sh-lightbox-img');
-                var lbCounter = document.getElementById('sh-lightbox-counter');
-                var lbIdx = 0;
-
-                function lbOpen(idx) {
-                    lbIdx = idx;
-                    lbImg.src = imgs[lbIdx];
-                    lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
-                    lb.classList.add('open');
-                    document.body.style.overflow = 'hidden';
-                }
-                function lbClose() {
-                    lb.classList.remove('open');
-                    lbImg.src = '';
-                    document.body.style.overflow = '';
-                }
-                function lbNext() {
-                    lbIdx = (lbIdx + 1) % imgs.length;
-                    lbImg.src = imgs[lbIdx];
-                    lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
-                }
-                function lbPrev() {
-                    lbIdx = (lbIdx - 1 + imgs.length) % imgs.length;
-                    lbImg.src = imgs[lbIdx];
-                    lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
-                }
-
-                document.getElementById('sh-lightbox-close').onclick = lbClose;
-                document.getElementById('sh-lightbox-prev').onclick = function (e) { e.stopPropagation(); lbPrev(); };
-                document.getElementById('sh-lightbox-next').onclick = function (e) { e.stopPropagation(); lbNext(); };
-                lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
-                document.addEventListener('keydown', function (e) {
-                    if (!lb.classList.contains('open')) return;
-                    if (e.key === 'Escape') lbClose();
-                    if (e.key === 'ArrowRight') lbNext();
-                    if (e.key === 'ArrowLeft') lbPrev();
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // ── GALLERY SWIPER ──
+            var imgs = @json($imgs ?? []);
+            var thumbsEl = document.getElementById('sh-swiper-thumbs');
+            var mainSwiper;
+            if (thumbsEl) {
+                var swiperThumbs = new Swiper('#sh-swiper-thumbs', {
+                    spaceBetween: 8,
+                    slidesPerView: 'auto',
+                    freeMode: true,
+                    watchSlidesProgress: true,
                 });
+                mainSwiper = new Swiper('#sh-swiper-main', {
+                    spaceBetween: 0,
+                    navigation: {
+                        nextEl: '.swiper-button-next',
+                        prevEl: '.swiper-button-prev',
+                    },
+                    thumbs: { swiper: swiperThumbs },
+                });
+            } else {
+                var mainEl = document.getElementById('sh-swiper-main');
+                if (mainEl) mainSwiper = new Swiper('#sh-swiper-main', { spaceBetween: 0 });
+            }
 
-                // Attach click on main swiper slides
-                var mainEl2 = document.getElementById('sh-swiper-main');
-                if (mainEl2 && imgs.length > 0) {
-                    mainEl2.addEventListener('click', function () {
-                        var active = mainSwiper ? mainSwiper.activeIndex : 0;
-                        lbOpen(active);
-                    });
-                }
+            // ── LIGHTBOX ──
+            var lb = document.getElementById('sh-lightbox');
+            var lbImg = document.getElementById('sh-lightbox-img');
+            var lbCounter = document.getElementById('sh-lightbox-counter');
+            var lbIdx = 0;
+
+            function lbOpen(idx) {
+                lbIdx = idx;
+                lbImg.src = imgs[lbIdx];
+                lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
+                lb.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+            function lbClose() {
+                lb.classList.remove('open');
+                lbImg.src = '';
+                document.body.style.overflow = '';
+            }
+            function lbNext() {
+                lbIdx = (lbIdx + 1) % imgs.length;
+                lbImg.src = imgs[lbIdx];
+                lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
+            }
+            function lbPrev() {
+                lbIdx = (lbIdx - 1 + imgs.length) % imgs.length;
+                lbImg.src = imgs[lbIdx];
+                lbCounter.textContent = (lbIdx + 1) + ' / ' + imgs.length;
+            }
+
+            document.getElementById('sh-lightbox-close').onclick = lbClose;
+            document.getElementById('sh-lightbox-prev').onclick = function (e) { e.stopPropagation(); lbPrev(); };
+            document.getElementById('sh-lightbox-next').onclick = function (e) { e.stopPropagation(); lbNext(); };
+            lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
+            document.addEventListener('keydown', function (e) {
+                if (!lb.classList.contains('open')) return;
+                if (e.key === 'Escape') lbClose();
+                if (e.key === 'ArrowRight') lbNext();
+                if (e.key === 'ArrowLeft') lbPrev();
             });
 
-            // ── FAQ ACCORDION ──
-            function shToggleFaq(item) {
-                var isOpen = item.classList.contains('open');
-                // Close all
-                document.querySelectorAll('.sh-faq-item.open').forEach(function (el) {
-                    el.classList.remove('open');
-                    el.querySelector('.sh-faq-q').setAttribute('aria-expanded', 'false');
+            // Attach click on main swiper slides
+            var mainEl2 = document.getElementById('sh-swiper-main');
+            if (mainEl2 && imgs.length > 0) {
+                mainEl2.addEventListener('click', function () {
+                    var active = mainSwiper ? mainSwiper.activeIndex : 0;
+                    lbOpen(active);
                 });
-                // Open clicked (unless it was already open)
-                if (!isOpen) {
-                    item.classList.add('open');
-                    item.querySelector('.sh-faq-q').setAttribute('aria-expanded', 'true');
-                    // Smooth scroll into view on mobile
-                    if (window.innerWidth < 768) {
-                        setTimeout(function () { item.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50);
-                    }
+            }
+        });
+
+        // ── FAQ ACCORDION ──
+        function shToggleFaq(item) {
+            var isOpen = item.classList.contains('open');
+            // Close all
+            document.querySelectorAll('.sh-faq-item.open').forEach(function (el) {
+                el.classList.remove('open');
+                el.querySelector('.sh-faq-q').setAttribute('aria-expanded', 'false');
+            });
+            // Open clicked (unless it was already open)
+            if (!isOpen) {
+                item.classList.add('open');
+                item.querySelector('.sh-faq-q').setAttribute('aria-expanded', 'true');
+                // Smooth scroll into view on mobile
+                if (window.innerWidth < 768) {
+                    setTimeout(function () { item.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 50);
                 }
             }
-        </script>
+        }
+    </script>
 
 @endsection
