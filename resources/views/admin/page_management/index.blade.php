@@ -676,7 +676,7 @@
               <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
               <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
             </svg>
-            <div class="pm-card-title">📝 Teks Utama & Headline Hero Section</div>
+            <div class="pm-card-title">Teks Utama & Headline Hero Section</div>
           </div>
           <div class="pm-card-body">
             <div class="pm-row" style="margin-bottom:1rem;">
@@ -691,7 +691,7 @@
                 <textarea name="page_home_hero_desc" class="pm-input" rows="3">{{ $settings['page_home_hero_desc'] ?? "PT. Mardika Sarana Engineering menyediakan layanan profesional uji lab oli trafo, purifikasi, overhaul, dan instalasi gardu listrik berstandar keselamatan tinggi untuk efisiensi sistem industri Anda." }}</textarea>
               </div>
             </div>
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem;">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1.25rem;">
               <div>
                 <label class="pm-label">Teks Badge Bulat Kanan Atas <small class="text-muted">(Tombol panah melingkar)</small></label>
                 <input type="text" name="page_home_hero_badge_text" class="pm-input"
@@ -699,18 +699,27 @@
               </div>
               <div>
                 <label class="pm-label">Background Section Biru (Gradient / Hex)</label>
-                <div class="pm-color-picker-wrap">
-                  <input type="color" value="#072B61"
-                    onchange="document.getElementById('c_hero_bg').value=this.value">
-                  <input type="text" name="page_home_hero_bg" id="c_hero_bg" class="pm-input"
-                    value="{{ $settings['page_home_hero_bg'] ?? 'linear-gradient(135deg, #072B61 0%, #0B4592 50%, #083474 100%)' }}">
+                <div style="display:flex; gap:0.5rem; align-items:center;">
+                  <input type="color" id="hero_bg_picker"
+                    value="{{ (isset($settings['page_home_hero_bg']) && preg_match('/^#[a-fA-F0-9]{6}$/', $settings['page_home_hero_bg'])) ? $settings['page_home_hero_bg'] : '#072B61' }}"
+                    onchange="document.getElementById('page_home_hero_bg_input').value=this.value"
+                    style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
+                  <input type="text" name="page_home_hero_bg" id="page_home_hero_bg_input" class="pm-input"
+                    value="{{ $settings['page_home_hero_bg'] ?? 'linear-gradient(135deg, #072B61 0%, #0B4592 50%, #083474 100%)' }}"
+                    placeholder="linear-gradient(...) atau #072B61">
+                </div>
+                <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:0.5rem;">
+                  <button type="button" onclick="document.getElementById('page_home_hero_bg_input').value='linear-gradient(135deg, #072B61 0%, #0B4592 50%, #083474 100%)'" style="font-size:0.72rem; padding:0.25rem 0.6rem; background:#EFF6FF; border:1px solid #BFDBFE; color:#1E40AF; border-radius:6px; cursor:pointer;">Default Gradient Biru</button>
+                  <button type="button" onclick="document.getElementById('page_home_hero_bg_input').value='#072B61'; document.getElementById('hero_bg_picker').value='#072B61';" style="font-size:0.72rem; padding:0.25rem 0.6rem; background:#F8FAFC; border:1px solid #CBD5E1; color:#0F172A; border-radius:6px; cursor:pointer;">Navy Solid (#072B61)</button>
+                  <button type="button" onclick="document.getElementById('page_home_hero_bg_input').value='#0A3B82'; document.getElementById('hero_bg_picker').value='#0A3B82';" style="font-size:0.72rem; padding:0.25rem 0.6rem; background:#F8FAFC; border:1px solid #CBD5E1; color:#0F172A; border-radius:6px; cursor:pointer;">Royal Blue (#0A3B82)</button>
+                  <button type="button" onclick="document.getElementById('page_home_hero_bg_input').value='#0F172A'; document.getElementById('hero_bg_picker').value='#0F172A';" style="font-size:0.72rem; padding:0.25rem 0.6rem; background:#F8FAFC; border:1px solid #CBD5E1; color:#0F172A; border-radius:6px; cursor:pointer;">Dark Slate (#0F172A)</button>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {{-- ═ CARD 2: MULTIPLE BACKGROUND IMAGE UPLOADER (AUTO WEBP & FADEOUT) ═ --}}
+        {{-- ═ CARD 2: BACKGROUND HERO & KONTROL OPACITY ═ --}}
         <div class="pm-card mb-4">
           <div class="pm-card-header" style="justify-content:space-between; align-items:center;">
             <div style="display:flex; align-items:center; gap:0.75rem;">
@@ -720,13 +729,14 @@
                 <polyline points="21 15 16 10 5 21"/>
               </svg>
               <div>
-                <div class="pm-card-title">🌌 Background Hero (Bisa Upload > 1 Gambar, Auto WebP & Fadeout ke Bawah)</div>
-                <div class="pm-help">Upload foto background bernuansa biru/industri. Jika lebih dari 1 gambar diupload, background akan berganti / crossfade otomatis. Bagian bawah secara otomatis memiliki efek fadeout ke warna putih.</div>
+                <div class="pm-card-title">Background Hero & Pengaturan Opacity Transparansi</div>
+                <div class="pm-help">Upload foto latar hero (bisa lebih dari 1 gambar). Gambar akan otomatis berganti / crossfade lembut dan memiliki efek fadeout ke bawah ke warna putih.</div>
               </div>
             </div>
           </div>
           <div class="pm-card-body">
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem;">
+            {{-- Multiple Image Uploaders --}}
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem; margin-bottom:1.5rem;">
               @for($b = 1; $b <= 4; $b++)
                 @php 
                   $bgKey = 'hero_bg_image_' . $b; 
@@ -751,16 +761,68 @@
                 </div>
               @endfor
             </div>
+
+            {{-- Kekuatan Opacity / Transparansi Controls --}}
+            <div style="background:#F1F5F9; border:1px solid #CBD5E1; border-radius:12px; padding:1.25rem;">
+              <div style="font-weight:700; font-size:0.9rem; color:#0F172A; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                <svg width="18" height="18" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="5"/>
+                  <line x1="12" y1="1" x2="12" y2="3"/>
+                  <line x1="12" y1="21" x2="12" y2="23"/>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                  <line x1="1" y1="12" x2="3" y2="12"/>
+                  <line x1="21" y1="12" x2="23" y2="12"/>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                Pengaturan Kekuatan Transparansi & Fadeout Hero
+              </div>
+
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem;">
+                {{-- 1. Opacity Gambar Background --}}
+                <div>
+                  @php $bgImgOp = $settings['hero_bg_image_opacity'] ?? 35; @endphp
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                    <label class="pm-label" style="margin:0;">Kekuatan Gambar Background</label>
+                    <span id="hero_bg_img_op_badge" style="font-weight:800; font-size:0.85rem; color:#2563EB; background:#EFF6FF; padding:2px 8px; border-radius:6px; border:1px solid #BFDBFE;">{{ $bgImgOp }}%</span>
+                  </div>
+                  <input type="range" name="hero_bg_image_opacity" min="0" max="100" value="{{ $bgImgOp }}" class="pm-input" style="padding:0; height:8px; accent-color:#2563EB; cursor:pointer;" oninput="document.getElementById('hero_bg_img_op_badge').innerText=this.value+'%'">
+                  <div class="pm-help">Atur kepekatan gambar latar belakang hero (Default: 35%).</div>
+                </div>
+
+                {{-- 2. Opacity Lapisan Biru (Overlay) --}}
+                <div>
+                  @php $overlayOp = $settings['hero_overlay_opacity'] ?? 85; @endphp
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                    <label class="pm-label" style="margin:0;">Kepekatan Overlay Biru (Overlay)</label>
+                    <span id="hero_overlay_op_badge" style="font-weight:800; font-size:0.85rem; color:#2563EB; background:#EFF6FF; padding:2px 8px; border-radius:6px; border:1px solid #BFDBFE;">{{ $overlayOp }}%</span>
+                  </div>
+                  <input type="range" name="hero_overlay_opacity" min="0" max="100" value="{{ $overlayOp }}" class="pm-input" style="padding:0; height:8px; accent-color:#2563EB; cursor:pointer;" oninput="document.getElementById('hero_overlay_op_badge').innerText=this.value+'%'">
+                  <div class="pm-help">Kepekatan lapisan gradasi biru radial di atas gambar (Default: 85%).</div>
+                </div>
+
+                {{-- 3. Ketinggian Fadeout Putih ke Bawah --}}
+                <div>
+                  <label class="pm-label">Ketinggian Fadeout ke Bawah</label>
+                  <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <input type="number" name="hero_fadeout_height" min="100" max="450" value="{{ $settings['hero_fadeout_height'] ?? 240 }}" class="pm-input" style="max-width:120px;">
+                    <span style="font-size:0.82rem; font-weight:700; color:#64748B;">Pixel (Default: 240px)</span>
+                  </div>
+                  <div class="pm-help">Ketebalan gradasi putih halus di bagian bawah section hero.</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {{-- ═ CARD 3: FOTO UTAMA / VBANNER (KOLOM KIRI HERO) ═ --}}
+        {{-- ═ CARD 3: FOTO UTAMA / VBANNER (KOLOM KIRI HERO) & PENGATURAN RASIO ═ --}}
         <div class="pm-card mb-4">
           <div class="pm-card-header">
             <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
               <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
-            <div class="pm-card-title">🖼️ Foto Utama / vBanner (Kolom Kiri Hero)</div>
+            <div class="pm-card-title">Foto Utama / vBanner (Kolom Kiri Hero)</div>
           </div>
           <div class="pm-card-body">
             @php
@@ -770,19 +832,43 @@
                     ? asset('storage/' . $heroSlides->first()->image) 
                     : asset('images/about-featured-default.jpg'));
             @endphp
-            <div style="display:grid; grid-template-columns: 280px 1fr; gap:1.5rem; align-items:flex-start;">
+            <div style="display:grid; grid-template-columns: 260px 1fr; gap:1.5rem; align-items:flex-start;">
               <div>
                 <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-bottom:0.5rem;">Preview Banner Utama:</div>
-                <img src="{{ $featHero }}" alt="Hero Featured" style="width:100%; height:180px; object-fit:cover; border:2px solid #E2E8F0; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+                <img src="{{ $featHero }}" alt="Hero Featured" style="width:100%; aspect-ratio: {{ ($settings['hero_banner_aspect_ratio'] ?? '1/1') === '1/1' ? '1/1' : 'auto' }}; max-height:220px; object-fit:cover; border:2px solid #E2E8F0; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
               </div>
               <div>
-                <div class="pm-row">
+                <div class="pm-row" style="margin-bottom:1rem;">
                   <div class="pm-col">
-                    <label class="pm-label">Upload & Ganti Foto Utama / vBanner <small class="text-muted">(disarankan rasio 16:10 / 4:3, otomatis WebP)</small></label>
+                    <label class="pm-label">Upload & Ganti Foto Utama / vBanner <small class="text-muted">(Bisa foto 1:1, 4:3, dll - otomatis dikonversi WebP)</small></label>
                     <input type="file" name="hero_featured_image" class="pm-input" accept="image/*">
-                    <div class="pm-help" style="margin-top:0.75rem; line-height:1.5;">
-                      Foto ini adalah banner representatif utama yang tampil di sebelah kiri formulir request penawaran harga. Foto ini memiliki sudut melengkung modern dan badge identitas perusahaan.
+                    <div class="pm-help" style="margin-top:0.4rem; line-height:1.5;">
+                      Foto ini tampil di sebelah kiri formulir request penawaran harga dengan sudut rounded modern dan watermark nama perusahaan.
                     </div>
+                  </div>
+                </div>
+
+                {{-- Pengaturan Rasio Tampilan Foto Banner --}}
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:1rem;">
+                  <div>
+                    <label class="pm-label">Rasio Tampilan Bingkai Foto</label>
+                    <select name="hero_banner_aspect_ratio" class="pm-input">
+                      <option value="1/1" {{ ($settings['hero_banner_aspect_ratio'] ?? '1/1') == '1/1' ? 'selected' : '' }}>1:1 Persegi (Square - Pas untuk Foto 1:1)</option>
+                      <option value="auto" {{ ($settings['hero_banner_aspect_ratio'] ?? '') == 'auto' ? 'selected' : '' }}>Rasio Asli Foto (Natural / Auto)</option>
+                      <option value="4/3" {{ ($settings['hero_banner_aspect_ratio'] ?? '') == '4/3' ? 'selected' : '' }}>4:3 Landscape</option>
+                      <option value="16/10" {{ ($settings['hero_banner_aspect_ratio'] ?? '') == '16/10' ? 'selected' : '' }}>16:10 Lebar</option>
+                      <option value="fill" {{ ($settings['hero_banner_aspect_ratio'] ?? '') == 'fill' ? 'selected' : '' }}>Penuh Mengikuti Tinggi Form</option>
+                    </select>
+                    <div class="pm-help">Pilih 1:1 agar foto 1:1 tampil presisi tanpa terpotong atau gepeng.</div>
+                  </div>
+
+                  <div>
+                    <label class="pm-label">Metode Pas Gambar (Object Fit)</label>
+                    <select name="hero_banner_object_fit" class="pm-input">
+                      <option value="cover" {{ ($settings['hero_banner_object_fit'] ?? 'cover') == 'cover' ? 'selected' : '' }}>Cover (Isi Penuh Bingkai - Rapi)</option>
+                      <option value="contain" {{ ($settings['hero_banner_object_fit'] ?? '') == 'contain' ? 'selected' : '' }}>Contain (Tampilkan Utuh 100% Tanpa Terpotong)</option>
+                    </select>
+                    <div class="pm-help">Pilih Cover untuk bingkai penuh rapi, atau Contain untuk menjaga seluruh sudut foto.</div>
                   </div>
                 </div>
               </div>
@@ -796,7 +882,7 @@
             <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
               <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
             </svg>
-            <div class="pm-card-title">📋 Pengaturan Formulir Request Penawaran (Kolom Kanan Hero)</div>
+            <div class="pm-card-title">Pengaturan Formulir Request Penawaran (Kolom Kanan Hero)</div>
           </div>
           <div class="pm-card-body">
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem; margin-bottom:1rem;">
@@ -818,333 +904,20 @@
                   value="{{ $settings['hero_form_desc'] ?? 'Isi data proyek Anda untuk mendapatkan estimasi biaya dan proposal resmi dari teknisi kami.' }}">
               </div>
             </div>
-            <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:0.875rem 1rem; font-size:0.82rem; color:#1E40AF; line-height:1.6;">
-              <strong>ℹ️ Struktur Data Form Penawaran:</strong>
-              <br>Formulir secara otomatis memuat 5 input wajib diisi:
-              <strong>1. Nama Lengkap</strong>, <strong>2. Perusahaan / Pabrik</strong>, <strong>3. Lokasi / Kota</strong>, <strong>4. No. WhatsApp</strong>, dan <strong>5. Kebutuhan Layanan Trafo</strong>.
-              <br>Ketika pengunjung mengklik tombol submit merah, data tersimpan otomatis ke database Lead Manajemen dan browser langsung membuka WhatsApp teknisi/admin dengan template pesan terformat rapi.
-            </div>
-          </div>
-        </div>
-
-        {{-- Color & Styling Settings --}}
-        <div class="pm-card">
-          <div class="pm-card-header">
-            <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-              <path
-                d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            <div class="pm-card-title">Tampilan & Warna Section Hero</div>
-          </div>
-
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem;">
-            <div>
-              <label class="pm-label">Background Section</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ $settings['page_home_hero_bg'] ?? '#FAFAFA' }}"
-                  onchange="document.getElementById('c_hero_bg').value=this.value">
-                <input type="text" name="page_home_hero_bg" id="c_hero_bg" class="pm-input"
-                  value="{{ $settings['page_home_hero_bg'] ?? '#FAFAFA' }}">
-              </div>
-            </div>
-            <div>
-              <label class="pm-label">Warna Judul (Title Color)</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ $settings['page_home_hero_title_color'] ?? '#0A1930' }}"
-                  onchange="document.getElementById('c_hero_title').value=this.value">
-                <input type="text" name="page_home_hero_title_color" id="c_hero_title" class="pm-input"
-                  value="{{ $settings['page_home_hero_title_color'] ?? '#0A1930' }}">
-              </div>
-            </div>
-            <div>
-              <label class="pm-label">Warna Teks & Deskripsi</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ $settings['page_home_hero_text_color'] ?? '#64748b' }}"
-                  onchange="document.getElementById('c_hero_text').value=this.value">
-                <input type="text" name="page_home_hero_text_color" id="c_hero_text" class="pm-input"
-                  value="{{ $settings['page_home_hero_text_color'] ?? '#64748b' }}">
-              </div>
-            </div>
-            <div>
-              <label class="pm-label">Warna Background Card Stat</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color" value="{{ $settings['page_home_hero_card_bg'] ?? '#0A1930' }}"
-                  onchange="document.getElementById('c_hero_card_bg').value=this.value">
-                <input type="text" name="page_home_hero_card_bg" id="c_hero_card_bg" class="pm-input"
-                  value="{{ $settings['page_home_hero_card_bg'] ?? '#0A1930' }}">
-              </div>
-            </div>
-            <div>
-              <label class="pm-label">Warna Aksen (Brand Color Sitewide)</label>
-              <div class="pm-color-picker-wrap">
-                <input type="color"
-                  value="{{ $settings['brand_color'] ?? $settings['header_accent_color'] ?? '#0F172A' }}"
-                  onchange="document.getElementById('c_brand_color').value=this.value">
-                <input type="text" name="brand_color" id="c_brand_color" class="pm-input"
-                  value="{{ $settings['brand_color'] ?? $settings['header_accent_color'] ?? '#0F172A' }}">
-              </div>
-              <div class="pm-help">Default: #0F172A — Aksen merah yang muncul di garis hero, badge, sparkle, stat, tombol,
-                dan seluruh halaman.</div>
-            </div>
-            <div>
-              <label class="pm-label">Durasi Transisi Slide Otomatis (Detik)</label>
-              <div style="display:flex; align-items:center; gap:0.5rem;">
-                <input type="number" name="hero_autoplay_interval" class="pm-input"
-                  value="{{ $settings['hero_autoplay_interval'] ?? '5' }}" min="0" max="60" placeholder="5"
-                  style="width:100px;">
-                <span style="font-size:0.8rem; font-weight:700; color:#3B82F6;">Detik (0 = Transisi Manual /
-                  Nonaktif)</span>
-              </div>
-              <div class="pm-help">Waktu pergantian otomatis antar slide banner hero. Contoh: 5 = pergantian tiap 5 detik.
-              </div>
-            </div>
-          </div>
-
-          {{-- Mobile Hero Button & Overlay Styling --}}
-          <div style="margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px dashed #CBD5E1;">
-            <div
-              style="font-weight: 700; font-size: 0.9rem; color: #0F172A; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
-              <svg width="18" height="18" fill="none" stroke="#00A664" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="5" y="2" width="14" height="20" rx="3" />
-                <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="3" />
-              </svg>
-              Pengaturan Tombol & Background Hero Mobile (Capsule Gradient)
-            </div>
-            <div class="pm-help"
-              style="margin-bottom: 1.25rem; background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; padding: 0.75rem 1rem; border-radius: 10px; font-size: 0.82rem; line-height: 1.5; display: flex; align-items: flex-start; gap: 0.5rem;">
-              <svg width="18" height="18" fill="none" stroke="#166534" stroke-width="2" viewBox="0 0 24 24"
-                style="flex-shrink:0; margin-top:2px;">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 16v-4" />
-                <path d="M12 8h.01" />
-              </svg>
-              <div><strong>Panduan Mobile:</strong> Pada layar smartphone, Hero Section akan tampil modern dengan layout
-                full background & 2 tombol capsule (Utama: Lihat Katalog & Sekunder: Hubungi Kami). Warna gradasi
-                dihasilkan dari perpaduan <em>Warna Awal</em> & <em>Warna Akhir</em>.</div>
-            </div>
-
-            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem;">
-              {{-- Primary Button Start Color --}}
-              <div>
-                <label class="pm-label">Tombol Utama: Warna Awal (Start Color)</label>
-                <div class="pm-color-picker-wrap">
-                  <input type="color" value="{{ $settings['hero_btn_primary_start'] ?? '#00D68F' }}"
-                    onchange="document.getElementById('c_hero_btn_primary_start').value=this.value">
-                  <input type="text" name="hero_btn_primary_start" id="c_hero_btn_primary_start" class="pm-input"
-                    value="{{ $settings['hero_btn_primary_start'] ?? '#00D68F' }}">
-                </div>
-              </div>
-
-              {{-- Primary Button End Color --}}
-              <div>
-                <label class="pm-label">Tombol Utama: Warna Akhir (Gradasi End)</label>
-                <div class="pm-color-picker-wrap">
-                  <input type="color" value="{{ $settings['hero_btn_primary_end'] ?? '#00A664' }}"
-                    onchange="document.getElementById('c_hero_btn_primary_end').value=this.value">
-                  <input type="text" name="hero_btn_primary_end" id="c_hero_btn_primary_end" class="pm-input"
-                    value="{{ $settings['hero_btn_primary_end'] ?? '#00A664' }}">
-                </div>
-              </div>
-
-              {{-- Primary Button Gradient Angle --}}
-              <div>
-                <label class="pm-label">Sudut Gradasi Tombol Utama</label>
-                <input type="text" name="hero_btn_primary_dir" class="pm-input"
-                  value="{{ $settings['hero_btn_primary_dir'] ?? '135deg' }}" placeholder="135deg">
-                <div class="pm-help">Contoh: 135deg, 90deg, to right</div>
-              </div>
-
-              {{-- Secondary Button Color/Start --}}
-              <div>
-                <label class="pm-label">Tombol Sekunder: Gradasi Start Color</label>
-                <div class="pm-color-picker-wrap">
-                  <input type="color" value="#1E293B"
-                    onchange="document.getElementById('c_hero_btn_sec_start').value=this.value">
-                  <input type="text" name="hero_btn_secondary_start" id="c_hero_btn_sec_start" class="pm-input"
-                    value="{{ $settings['hero_btn_secondary_start'] ?? 'rgba(255,255,255,0.18)' }}">
-                </div>
-              </div>
-
-              {{-- Secondary Button End Color --}}
-              <div>
-                <label class="pm-label">Tombol Sekunder: Gradasi End Color</label>
-                <div class="pm-color-picker-wrap">
-                  <input type="color" value="#0F172A"
-                    onchange="document.getElementById('c_hero_btn_sec_end').value=this.value">
-                  <input type="text" name="hero_btn_secondary_end" id="c_hero_btn_sec_end" class="pm-input"
-                    value="{{ $settings['hero_btn_secondary_end'] ?? 'rgba(255,255,255,0.08)' }}">
-                </div>
-              </div>
-
-              {{-- Secondary Button Border Color --}}
-              <div>
-                <label class="pm-label">Tombol Sekunder: Warna Border</label>
-                <div class="pm-color-picker-wrap">
-                  <input type="color" value="#ffffff"
-                    onchange="document.getElementById('c_hero_btn_sec_border').value=this.value">
-                  <input type="text" name="hero_btn_secondary_border" id="c_hero_btn_sec_border" class="pm-input"
-                    value="{{ $settings['hero_btn_secondary_border'] ?? 'rgba(255,255,255,0.45)' }}">
-                </div>
-              </div>
-
-              {{-- Hero Mobile Background Darkness / Overlay --}}
-              <div>
-                <label class="pm-label">Kegelapan Background Overlay (Mobile)</label>
-                <select name="hero_mob_overlay_darkness" class="pm-input">
-                  <option value="ultra" {{ ($settings['hero_mob_overlay_darkness'] ?? 'ultra') == 'ultra' ? 'selected' : '' }}>Sangat Gelap (Ultra Dark - 95% Opacity - Rekomendasi)</option>
-                  <option value="dark" {{ ($settings['hero_mob_overlay_darkness'] ?? '') == 'dark' ? 'selected' : '' }}>
-                    Gelap (Dark - 80% Opacity)</option>
-                  <option value="medium" {{ ($settings['hero_mob_overlay_darkness'] ?? '') == 'medium' ? 'selected' : '' }}>
-                    Sedang (Medium - 60% Opacity)</option>
-                </select>
-                <div class="pm-help">Memastikan teks putih & tombol capsule selalu kontras dan terbaca jelas.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {{-- HERO SLIDES CRUD MANAGER (1 - MAX 5 SLIDES) --}}
-        <div class="pm-card">
-          <div class="pm-card-header" style="justify-content:space-between; flex-wrap:wrap; gap:1rem;">
-            <div style="display:flex; align-items:center; gap:.75rem;">
-              <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
-                <rect x="2" y="3" width="20" height="14" rx="2" />
-                <path d="M8 21h8M12 17v4" />
+            <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:0.875rem 1rem; font-size:0.82rem; color:#1E40AF; line-height:1.6; display:flex; align-items:flex-start; gap:0.6rem;">
+              <svg width="20" height="20" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0; margin-top:2px;">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
               </svg>
               <div>
-                <div class="pm-card-title">Kelola Slide Hero (Maks. 5 Slide)</div>
-                <div style="font-size:.75rem; color:#64748B; margin-top:.15rem;">Tambah, urutkan, dan ubah banner slide
-                  hero utama yang tampil di beranda website.</div>
+                <strong>Informasi Struktur Field Form Penawaran:</strong>
+                <br>Formulir secara otomatis memuat 5 input wajib diisi:
+                <strong>1. Nama Lengkap</strong>, <strong>2. Perusahaan / Pabrik</strong>, <strong>3. Lokasi / Kota</strong>, <strong>4. No. WhatsApp</strong>, dan <strong>5. Kebutuhan Layanan Trafo</strong>.
+                <br>Ketika pengunjung mengklik tombol submit merah, data tersimpan otomatis ke database Lead Manajemen dan browser langsung membuka WhatsApp teknisi/admin dengan template pesan terformat rapi.
               </div>
             </div>
-
-            <div style="display:flex; align-items:center; gap:1rem;">
-              <span
-                style="font-size:.8rem; font-weight:700; color:#3B82F6; background:#EFF6FF; padding:.4rem .8rem; border-radius:20px; border:1px solid #BFDBFE;">
-                {{ $heroSlides->count() }} / 5 Slide Aktif
-              </span>
-              @if($heroSlides->count() < 5)
-                <button type="button" onclick="openAddModal()"
-                  style="display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;font-size:.8rem;font-weight:700;background:#0F172A;color:#ffffff;border:none;border-radius:10px;cursor:pointer;transition:all .2s;">
-                  <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" />
-                  </svg>
-                  Tambah Hero Slide
-                </button>
-              @endif
-            </div>
           </div>
-
-          {{-- SLIDES LIST --}}
-          @if($heroSlides->isEmpty())
-            <div
-              style="text-align:center; padding:3rem 1.5rem; background:#F8FAFC; border:1.5px dashed #CBD5E1; border-radius:16px;">
-              <svg width="40" height="40" fill="none" stroke="#94A3B8" stroke-width="1.5" viewBox="0 0 24 24"
-                style="margin-bottom:.5rem;">
-                <rect x="3" y="3" width="18" height="18" rx="2" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <polyline points="21 15 16 10 5 21" />
-              </svg>
-              <div style="font-weight:700; color:#334155; margin-bottom:.25rem;">Belum ada Slide Hero</div>
-              <p style="font-size:.8rem; color:#64748B; margin:0 0 1rem;">Klik tombol "Tambah Hero Slide" di atas untuk
-                membuat banner slide hero pertama.</p>
-              <button type="button" onclick="openAddModal()"
-                style="display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;font-size:.8rem;font-weight:700;background:#3B82F6;color:#ffffff;border:none;border-radius:8px;cursor:pointer;">
-                + Tambah Slide Pertama
-              </button>
-            </div>
-          @else
-            <div style="display:flex; flex-direction:column; gap:1rem;">
-              @foreach($heroSlides as $slide)
-                <div class="pm-hero-slide-card">
-                  {{-- Thumbnail --}}
-                  <div
-                    style="width:110px; height:75px; border-radius:12px; overflow:hidden; flex-shrink:0; background:#0F172A; position:relative;">
-                    @if($slide->image)
-                      <img src="{{ asset('storage/' . $slide->image) }}" style="width:100%;height:100%;object-fit:cover;"
-                        alt="{{ $slide->title }}">
-                    @else
-                      <div
-                        style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.3);font-size:.7rem;font-weight:600;">
-                        No Image</div>
-                    @endif
-                    <div
-                      style="position:absolute; top:4px; left:4px; background:rgba(15,23,42,0.8); color:#fff; font-size:.65rem; font-weight:800; padding:2px 6px; border-radius:6px;">
-                      #{{ $slide->order }}
-                    </div>
-                  </div>
-
-                  {{-- Slide Info --}}
-                  <div style="flex:1; min-width:0;">
-                    <div style="display:flex; align-items:center; gap:.5rem; margin-bottom:.2rem;">
-                      <span
-                        style="font-size:.7rem; font-weight:700; color:#3B82F6; background:#EFF6FF; padding:2px 8px; border-radius:4px;">
-                        {{ $slide->subtitle ?: 'Slide Banner' }}
-                      </span>
-                      <span
-                        style="font-size:.7rem; padding:2px 8px; border-radius:20px; font-weight:700; {{ $slide->is_active ? 'background:#DCFCE7; color:#15803D;' : 'background:#F1F5F9; color:#64748B;' }}">
-                        {{ $slide->is_active ? 'Aktif' : 'Nonaktif' }}
-                      </span>
-                    </div>
-                    <div
-                      style="font-size:.9rem; font-weight:800; color:#0F172A; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                      {{ $slide->title }}
-                    </div>
-                    @if($slide->description)
-                      <div
-                        style="font-size:.78rem; color:#64748B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px;">
-                        {{ $slide->description }}
-                      </div>
-                    @endif
-                    <div style="display:flex; gap:1rem; margin-top:.35rem; font-size:.7rem; color:#94A3B8;">
-                      @if($slide->stat_1_value)
-                        <span style="display:inline-flex;align-items:center;gap:3px;">
-                          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <rect x="3" y="12" width="4" height="9" />
-                            <rect x="10" y="7" width="4" height="14" />
-                            <rect x="17" y="3" width="4" height="18" />
-                          </svg>
-                          {{ $slide->stat_1_value }} {{ $slide->stat_1_label }}
-                        </span>
-                      @endif
-                      @if($slide->stat_2_value)
-                        <span style="display:inline-flex;align-items:center;gap:3px;">
-                          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <rect x="3" y="12" width="4" height="9" />
-                            <rect x="10" y="7" width="4" height="14" />
-                            <rect x="17" y="3" width="4" height="18" />
-                          </svg>
-                          {{ $slide->stat_2_value }} {{ $slide->stat_2_label }}
-                        </span>
-                      @endif
-                      @if($slide->stat_3_value)
-                        <span style="display:inline-flex;align-items:center;gap:3px;">
-                          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <rect x="3" y="12" width="4" height="9" />
-                            <rect x="10" y="7" width="4" height="14" />
-                            <rect x="17" y="3" width="4" height="18" />
-                          </svg>
-                          {{ $slide->stat_3_value }} {{ $slide->stat_3_label }}
-                        </span>
-                      @endif
-                    </div>
-                  </div>
-
-                  {{-- Actions --}}
-                  <div style="display:flex; gap:.5rem; flex-shrink:0;">
-                    <button type="button" onclick="openEditModal({{ json_encode($slide) }})"
-                      style="background:#EFF6FF; color:#2563EB; border:1px solid #BFDBFE; padding:.5rem .875rem; border-radius:8px; font-size:.78rem; font-weight:700; cursor:pointer; transition:all .2s;">
-                      Edit
-                    </button>
-                    <button type="button" onclick="confirmDeleteSlide({{ $slide->id }})"
-                      style="background:#F8FAFC; color:#0F172A; border:1px solid #FECACA; padding:.5rem .875rem; border-radius:8px; font-size:.78rem; font-weight:700; cursor:pointer; transition:all .2s;">
-                      Hapus
-                    </button>
-                  </div>
-                </div>
-              @endforeach
-            </div>
-          @endif
         </div>
 
       </div>
@@ -1315,7 +1088,7 @@
           {{-- CARD 1: Teks Utama --}}
           <div class="pm-card mb-4">
             <div class="pm-card-header">
-              <h3 class="pm-card-title">📝 Teks Utama About Section</h3>
+              <div class="pm-card-title">Teks Utama About Section</div>
             </div>
             <div class="pm-card-body">
               <div class="pm-row">
@@ -1375,7 +1148,7 @@
                   <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
                 <div>
-                  <h3 class="pm-card-title">👥 Upload Foto Avatar Klien (4 Lingkaran di Bawah Deskripsi)</h3>
+                  <h3 class="pm-card-title">Upload Foto Avatar Klien (4 Lingkaran di Bawah Deskripsi)</h3>
                   <div class="pm-help">Upload foto klien / profesional / logo untuk 4 lingkaran kecil di bawah teks deskripsi About.</div>
                 </div>
               </div>
@@ -1386,14 +1159,14 @@
                   @php $avKey = 'about_client_avatar_' . $i; @endphp
                   <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
                     <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Avatar Klien #{{ $i }}</div>
-                    <div style="width:72px; height:72px; border-radius:50%; border:2px solid #3B82F6; margin:0 auto 0.75rem; overflow:hidden; background:#E2E8F0; display:flex; align-items:center; justify-content:center;">
+                    <div style="width:72px; height:72px; border-radius:10px; border:2px solid #3B82F6; margin:0 auto 0.75rem; overflow:hidden; background:#ffffff; display:flex; align-items:center; justify-content:center;">
                       @if(!empty($settings[$avKey]))
-                        <img src="{{ Str::startsWith($settings[$avKey], ['http', 'images/', 'storage/']) ? asset($settings[$avKey]) : asset('storage/' . $settings[$avKey]) }}" alt="Avatar {{ $i }}" style="width:100%; height:100%; object-fit:cover;">
+                        <img src="{{ Str::startsWith($settings[$avKey], ['http', 'images/', 'storage/']) ? asset($settings[$avKey]) : asset('storage/' . $settings[$avKey]) }}" alt="Avatar {{ $i }}" style="width:100%; height:100%; object-fit:contain; padding:4px;">
                       @else
                         <span style="font-weight:800; font-size:1.25rem; color:#64748B;">{{ $i }}</span>
                       @endif
                     </div>
-                    <label class="pm-label" style="font-size:0.75rem;">Ganti Foto (1:1 Bulat)</label>
+                    <label class="pm-label" style="font-size:0.75rem;">Ganti Logo / Foto</label>
                     <input type="file" name="{{ $avKey }}" class="pm-input" accept="image/*" style="font-size:0.75rem; padding:0.4rem;">
                   </div>
                 @endfor
@@ -1404,7 +1177,7 @@
           {{-- CARD 3: Gambar Featured --}}
           <div class="pm-card mb-4">
             <div class="pm-card-header">
-              <h3 class="pm-card-title">🖼️ Gambar Featured Utama (Kolom Kanan)</h3>
+              <h3 class="pm-card-title">Gambar Featured Utama (Kolom Kanan)</h3>
             </div>
             <div class="pm-card-body">
               <div style="display:grid; grid-template-columns: 240px 1fr; gap:1.5rem; align-items:flex-start;">
@@ -1437,7 +1210,7 @@
           {{-- CARD 3: 5 Kartu Counter Statistik & Efek Hover (Image 1 & 3) --}}
           <div class="pm-card mb-4">
             <div class="pm-card-header">
-              <h3 class="pm-card-title">📊 5 Kartu Counter Statistik (Sudut Lancip & Hover Image)</h3>
+              <h3 class="pm-card-title">5 Kartu Counter Statistik (Sudut Lancip &amp; Hover Image)</h3>
             </div>
             <div class="pm-card-body">
               <div class="pm-row">
@@ -3187,7 +2960,7 @@
             <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
           <div>
-            <h3 class="pm-card-title">👥 Upload Foto Avatar Klien (4 Lingkaran di Bawah Deskripsi)</h3>
+            <h3 class="pm-card-title">Upload Foto Avatar Klien (4 Lingkaran di Bawah Deskripsi)</h3>
             <div class="pm-help">Upload foto profil klien / profesional / logo instansi untuk 4 lingkaran kecil di section About.</div>
           </div>
         </div>
@@ -3219,7 +2992,7 @@
             <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
           <div>
-            <h3 class="pm-card-title">🖼️ Gambar Featured Utama (Kolom Kanan)</h3>
+            <h3 class="pm-card-title">Gambar Featured Utama (Kolom Kanan)</h3>
             <div class="pm-help">Foto besar di sisi kanan section About Us.</div>
           </div>
         </div>

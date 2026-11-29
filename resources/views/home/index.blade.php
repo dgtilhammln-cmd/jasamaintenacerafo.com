@@ -1441,6 +1441,15 @@
         }
 
         $heroBgColor = $settings['page_home_hero_bg'] ?? 'linear-gradient(135deg, #072B61 0%, #0B4592 50%, #083474 100%)';
+
+        // 5. Opacity & Visual Settings from Admin
+        $heroBgImgOpacity = number_format(($settings['hero_bg_image_opacity'] ?? 35) / 100, 2);
+        $heroOverlayOpacity = number_format(($settings['hero_overlay_opacity'] ?? 85) / 100, 2);
+        $heroFadeoutHeight = (int)($settings['hero_fadeout_height'] ?? 240);
+
+        // 6. Banner aspect ratio & object-fit
+        $heroBannerAspectRatio = $settings['hero_banner_aspect_ratio'] ?? '1/1';
+        $heroBannerObjectFit = $settings['hero_banner_object_fit'] ?? 'cover';
     @endphp
 
     <style>
@@ -1470,7 +1479,7 @@
             inset: 0;
             background-size: cover;
             background-position: center;
-            opacity: 0.28;
+            opacity: {{ $heroBgImgOpacity }};
             mix-blend-mode: overlay;
             transition: opacity 1.5s ease-in-out;
         }
@@ -1491,7 +1500,7 @@
         .mse-hero-blue-overlay {
             position: absolute;
             inset: 0;
-            background: radial-gradient(circle at 75% 20%, rgba(30, 95, 190, 0.4) 0%, rgba(7, 43, 97, 0.85) 75%);
+            background: radial-gradient(circle at 75% 20%, rgba(30, 95, 190, 0.4) 0%, rgba(7, 43, 97, {{ $heroOverlayOpacity }}) 75%);
             z-index: 2;
             pointer-events: none;
         }
@@ -1502,7 +1511,7 @@
             bottom: 0;
             left: 0;
             right: 0;
-            height: 240px;
+            height: {{ $heroFadeoutHeight }}px;
             background: linear-gradient(to bottom, rgba(7, 43, 97, 0) 0%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0.88) 85%, #ffffff 100%);
             z-index: 3;
             pointer-events: none;
@@ -1516,10 +1525,10 @@
             padding: 0 1.5rem;
         }
 
-        /* ── TOP HEADER ROW: TITLE LEFT, CIRCLE BADGE RIGHT ── */
+        /* ── TOP HEADER ROW: TITLE LEFT, CTA BUTTON RIGHT ── */
         .mse-hero-top-row {
             display: flex;
-            align-items: flex-start;
+            align-items: flex-end;
             justify-content: space-between;
             gap: 2.5rem;
             margin-bottom: 3.25rem;
@@ -1531,12 +1540,13 @@
 
         .mse-hero-title {
             font-family: 'Montserrat', sans-serif;
-            font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+            font-size: clamp(1.9rem, 3.2vw, 3rem);
             font-weight: 500;
             color: #ffffff;
-            line-height: 1.15;
+            line-height: 1.18;
             letter-spacing: -0.025em;
             margin: 0 0 1.25rem;
+            white-space: pre-line;
         }
 
         .mse-hero-title strong {
@@ -1552,61 +1562,49 @@
             margin: 0;
         }
 
-        /* ── CIRCLE BADGE (Identik Referensi) ── */
-        .mse-hero-circle-badge {
-            display: flex;
-            flex-direction: column;
+        /* ── KONSULTASI CEPAT BUTTON (Simple, Clean) ── */
+        .mse-hero-cta-btn {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            width: 104px;
-            height: 104px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
+            color: #ffffff;
             text-decoration: none !important;
-            flex-shrink: 0;
-            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-        }
-
-        .mse-hero-circle-badge:hover {
-            transform: scale(1.08) translateY(-4px);
-            background: rgba(255, 255, 255, 0.16);
-            border-color: #ffffff;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-        }
-
-        .mse-hero-circle-icon {
-            width: 38px;
-            height: 38px;
-            background: #ffffff;
-            color: #0B4592;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 6px;
-            transition: all 0.25s ease;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
-        }
-
-        .mse-hero-circle-badge:hover .mse-hero-circle-icon {
-            background: #DC2626;
-            color: #ffffff;
-            transform: rotate(45deg);
-        }
-
-        .mse-hero-circle-text {
-            font-size: 0.65rem;
+            padding: 0.65rem 1.4rem;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
             font-weight: 700;
-            color: #ffffff;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
-            text-align: center;
-            line-height: 1.2;
-            padding: 0 6px;
+            flex-shrink: 0;
+            align-self: flex-start;
+            margin-top: 0.5rem;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            white-space: nowrap;
+        }
+
+        .mse-hero-cta-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+            border-color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            color: #ffffff;
+        }
+
+        .mse-hero-cta-btn svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+
+        .mse-hero-cta-btn:hover svg {
+            transform: translate(2px, -2px);
         }
 
         /* ── 2 COLUMN CARDS ROW (FLOATING OVER BACKGROUND) ── */
@@ -1844,8 +1842,8 @@
                 margin-bottom: 2.25rem;
             }
 
-            .mse-hero-circle-badge {
-                display: none; /* Hide circle on tablet/mobile to keep header punchy */
+            .mse-hero-cta-btn {
+                display: none; /* Hide on tablet/mobile to keep header punchy */
             }
 
             .mse-hero-cards-row {
@@ -1910,25 +1908,20 @@
                     </p>
                 </div>
 
-                {{-- Floating Circle Badge (Identik Referensi) --}}
-                <a href="#request-penawaran" class="mse-hero-circle-badge" title="{{ $heroBadgeText }}">
-                    <div class="mse-hero-circle-icon">
-                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path d="M7 17L17 7M17 7H7M17 7V17" />
-                        </svg>
-                    </div>
-                    <span class="mse-hero-circle-text">{{ $heroBadgeText }}</span>
+                {{-- CTA Button: Konsultasi Cepat (clean pill button) --}}
+                <a href="#request-penawaran" class="mse-hero-cta-btn" title="{{ $heroBadgeText }}">
+                    <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                    {{ $heroBadgeText }}
                 </a>
             </div>
 
             {{-- 2 Columns Floating Cards: Kiri Foto Utama, Kanan Form Penawaran --}}
             <div class="mse-hero-cards-row">
                 {{-- Kolom Kiri: Foto Utama / vBanner --}}
-                <div class="mse-hero-banner-card">
-                    <img src="{{ $heroFeatImg }}" alt="{{ strip_tags($heroTitle) }}" class="mse-hero-banner-img" loading="eager" fetchpriority="high">
-                    <div class="mse-hero-banner-tag">
-                        <span>{{ $settings['company_name'] ?? 'PT. MARDIKA SARANA ENGINEERING' }}</span>
-                    </div>
+                <div class="mse-hero-banner-card" style="aspect-ratio: {{ $heroBannerAspectRatio }};">
+                    <img src="{{ $heroFeatImg }}" alt="{{ strip_tags($heroTitle) }}" class="mse-hero-banner-img" loading="eager" fetchpriority="high" style="object-fit: {{ $heroBannerObjectFit }};">
                 </div>
 
                 {{-- Kolom Kanan: Form Request Penawaran --}}
@@ -2424,27 +2417,28 @@
         }
 
         .mse-client-circle {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
             border: 2px solid #fff;
             overflow: hidden;
-            background: #e2e8f0;
+            background: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 0.75rem;
             font-weight: 700;
             color: #334155;
-            margin-right: -8px;
+            margin-right: -6px;
             flex-shrink: 0;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
         }
 
         .mse-client-circle img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
+            padding: 4px;
         }
 
         .mse-client-plus {
