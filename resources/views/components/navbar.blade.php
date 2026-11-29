@@ -400,6 +400,42 @@
             height: 42px;
             align-items: center;
             justify-content: center;
+            position: relative;
+            z-index: 50;
+            pointer-events: auto;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .corp-hamburger-btn:active {
+            background: #E2E8F0;
+        }
+
+        #corp-mobile-drawer {
+            position: fixed;
+            inset: 0;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 999999 !important;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-sizing: border-box;
+            overflow-y: auto;
+            pointer-events: none;
+            visibility: hidden;
+        }
+        #corp-mobile-drawer.open {
+            transform: translateX(0) !important;
+            pointer-events: auto !important;
+            visibility: visible !important;
+        }
+        #corp-mobile-drawer .corp-cta-btn {
+            display: inline-flex !important;
         }
 
         /* ── Search Popup Bar ── */
@@ -588,7 +624,7 @@
                     @endif
 
                     {{-- Mobile Hamburger --}}
-                    <button type="button" class="corp-hamburger-btn" onclick="document.getElementById('corp-mobile-drawer').classList.add('open')" aria-label="Menu Mobile">
+                    <button type="button" class="corp-hamburger-btn" onclick="openCorpMobileDrawer()" aria-label="Menu Mobile">
                         <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
                 </div>
@@ -605,9 +641,9 @@
     </header>
 
     {{-- ── Mobile Drawer untuk Model 2 ── --}}
-    <div id="corp-mobile-drawer" style="position:fixed;inset:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(16px);z-index:9999;display:flex;flex-direction:column;padding:2rem;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);box-sizing:border-box;">
-        <button aria-label="Tutup Menu" onclick="document.getElementById('corp-mobile-drawer').classList.remove('open')" style="position:absolute;top:1.25rem;right:1.25rem;background:#F1F5F9;border:none;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:#475569;cursor:pointer;">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    <div id="corp-mobile-drawer">
+        <button type="button" aria-label="Tutup Menu" onclick="closeCorpMobileDrawer()" style="position:absolute;top:1.25rem;right:1.25rem;background:#F1F5F9;border:none;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:#475569;cursor:pointer;">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
 
         <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;">
@@ -632,7 +668,7 @@
                         }
                         $isActive = ($currentUrl == $targetUrl || $currentUrl == url($targetUrl));
                     @endphp
-                    <a href="{{ $targetUrl }}" style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:700;color:{{ $isActive ? '#DC2626' : '#1e293b' }};text-decoration:none;display:flex;align-items:center;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid #F1F5F9;">
+                    <a href="{{ $targetUrl }}" onclick="closeCorpMobileDrawer()" style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:700;color:{{ $isActive ? '#DC2626' : '#1e293b' }};text-decoration:none;display:flex;align-items:center;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid #F1F5F9;">
                         <span>{{ $link['label'] ?? 'Menu' }}</span>
                         @if($isActive)
                             <span style="width:8px;height:8px;background:#DC2626;border-radius:50%;"></span>
@@ -659,7 +695,7 @@
             @endif
 
             @if(($headerCtaShow ?? '1') == '1' || ($headerCtaShow ?? '1') === 'on')
-                <a href="{{ $ctaHref }}" class="corp-cta-btn" style="justify-content:center;padding:0.85rem;" {{ $headerCtaType === 'wa' ? 'target="_blank" rel="noopener"' : '' }}>
+                <a href="{{ $ctaHref }}" class="corp-cta-btn" onclick="closeCorpMobileDrawer()" style="justify-content:center;padding:0.85rem;" {{ $headerCtaType === 'wa' ? 'target="_blank" rel="noopener"' : '' }}>
                     <span>{{ $headerCtaText ?? 'Request Quote' }}</span>
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
                 </a>
@@ -668,6 +704,22 @@
     </div>
 
     <script>
+        function openCorpMobileDrawer() {
+            var drawer = document.getElementById('corp-mobile-drawer');
+            if (drawer) {
+                drawer.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeCorpMobileDrawer() {
+            var drawer = document.getElementById('corp-mobile-drawer');
+            if (drawer) {
+                drawer.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        }
+
         function toggleCorpSearchBar() {
             const bar = document.getElementById('corp-search-bar');
             if (bar) {
