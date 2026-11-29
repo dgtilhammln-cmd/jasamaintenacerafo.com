@@ -143,7 +143,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     $bottomBgColor = !empty($s['footer_bottom_bg']) ? $s['footer_bottom_bg'] : '#DC2626';
     $footerCopyright = !empty($s['footer_copyright']) ? $s['footer_copyright'] : ('©' . date('Y') . ' HVM Digital ID. All rights reserved.');
 
-    $defaultBottomLinks = "Terms & Condition | #\nPrivacy Policy | #\nContact Us | /contact";
+    $defaultBottomLinks = "Terms & Condition | /terms-and-conditions\nPrivacy Policy | /privacy-policy\nContact Us | /contact";
     $bottomLinksRaw = !empty($s['footer_bottom_links']) ? $s['footer_bottom_links'] : $defaultBottomLinks;
     $bottomLinks = $parseLinks($bottomLinksRaw);
 

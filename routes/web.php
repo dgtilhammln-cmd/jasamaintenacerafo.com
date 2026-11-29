@@ -8,6 +8,7 @@ use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EquipmentController;
+use App\Http\Controllers\LegalController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\LeadController;
@@ -56,6 +57,12 @@ Route::middleware(['track.pageview'])->group(function () {
     Route::get('/articles/{slug}', [ArticleController::class, 'show'])->name('articles.show');
     Route::get('/contact', [ContactController::class, 'index'])->name('contact');
     Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
+
+    // Legal: Terms & Privacy Policy
+    Route::get('/terms-and-conditions', [LegalController::class, 'terms'])->name('legal.terms');
+    Route::get('/terms', function() { return redirect()->route('legal.terms', [], 301); });
+    Route::get('/privacy-policy', [LegalController::class, 'privacy'])->name('legal.privacy');
+    Route::get('/privacy', function() { return redirect()->route('legal.privacy', [], 301); });
 });
 
 // Lead / Request Order (AJAX - no page tracking)

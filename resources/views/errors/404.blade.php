@@ -63,27 +63,24 @@ body { background: var(--c-bg); font-family: var(--font); }
 
 /* Code */
 .err-code {
-    font-size: clamp(5rem, 15vw, 9rem);
-    font-weight: 800;
-    letter-spacing: -0.05em;
+    font-size: clamp(4.5rem, 12vw, 7.5rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
     line-height: 1;
-    background: linear-gradient(135deg, #0F172A, #1E293B);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 1.5rem;
+    color: #0F172A;
+    margin-bottom: 1.25rem;
     font-family: var(--font);
 }
 
 .err-label {
     display: inline-flex; align-items: center; gap: 0.5rem;
     font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em;
-    text-transform: uppercase; color: var(--c-muted);
+    text-transform: uppercase; color: #DC2626;
     margin-bottom: 1rem;
 }
 .err-label::before {
-    content: ''; display: block; width: 5px; height: 5px;
-    background: #0F172A; border-radius: 50%;
+    content: ''; display: block; width: 6px; height: 6px;
+    background: #DC2626; border-radius: 1px;
 }
 
 .err-title {
@@ -99,43 +96,24 @@ body { background: var(--c-bg); font-family: var(--font); }
 .err-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
 .err-btn-primary {
     display: inline-flex; align-items: center; gap: 0.5rem;
-    background: var(--c-accent); color: #fff; font-family: var(--font);
+    background: #DC2626; color: #fff; font-family: var(--font);
     font-size: 0.9375rem; font-weight: 600; padding: 0.875rem 2rem;
-    border-radius: 50px; text-decoration: none !important;
-    transition: all 0.3s; box-shadow: 0 8px 20px rgba(14,165,233,0.25);
+    border-radius: 2px; text-decoration: none !important;
+    transition: all 0.3s; box-shadow: 0 4px 14px rgba(220,38,38,0.25);
 }
-.err-btn-primary:hover { background: var(--c-accent-hover); transform: translateY(-2px); color: #fff !important; }
+.err-btn-primary:hover { background: #B91C1C; transform: translateY(-2px); color: #fff !important; }
 .err-btn-outline {
     display: inline-flex; align-items: center; gap: 0.5rem;
     background: transparent; color: var(--c-text); font-family: var(--font);
     font-size: 0.9375rem; font-weight: 600; padding: 0.875rem 2rem;
-    border-radius: 50px; border: 1.5px solid var(--c-border); text-decoration: none !important;
+    border-radius: 2px; border: 1.5px solid var(--c-border); text-decoration: none !important;
     transition: all 0.3s;
 }
-.err-btn-outline:hover { border-color: var(--c-accent); color: var(--c-accent) !important; }
-
-/* Illustration */
-.err-illustration {
-    margin-bottom: 2rem;
-    opacity: 0.15;
-}
+.err-btn-outline:hover { border-color: #DC2626; color: #DC2626 !important; }
 </style>
 
 <section class="err-page">
     <div class="err-inner">
-
-        {{-- Breadcrumb --}}
-        <nav class="err-breadcrumb" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}">Beranda</a>
-            <span class="err-breadcrumb-sep">›</span>
-            <span class="err-breadcrumb-current">Error 404</span>
-        </nav>
-
-        {{-- Icon --}}
-        <svg class="err-illustration" width="120" height="120" fill="none" stroke="#0F172A" stroke-width="1" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            <line x1="11" y1="8" x2="11" y2="12"/><circle cx="11" cy="15" r=".5" fill="#0F172A"/>
-        </svg>
 
         <div class="err-code">404</div>
         <div class="err-label">Halaman Tidak Ditemukan</div>
