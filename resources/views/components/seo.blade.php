@@ -349,9 +349,25 @@ if ($isArticleDetail && isset($article)) {
     }
 
 } else {
-    // On Homepage, Contact, and General Pages: Output Full LocalBusiness / HomeGoodsStore Entity
+    // On Homepage, Contact, and General Pages: Output Full LocalBusiness / Engineering Entity
+    $bizTypeRaw = \App\Models\Setting::get('seo_business_type');
+    $bizTypes = ['LocalBusiness', 'ProfessionalService', 'Electrician'];
+    if (!empty($bizTypeRaw)) {
+        if (str_starts_with(trim($bizTypeRaw), '[')) {
+            $parsed = json_decode($bizTypeRaw, true);
+            if (is_array($parsed) && count($parsed) > 0) {
+                $filtered = array_values(array_filter($parsed, fn($t) => !in_array($t, ['HomeGoodsStore', 'Store'])));
+                if (!empty($filtered)) {
+                    $bizTypes = $filtered;
+                }
+            }
+        } elseif (!in_array(trim($bizTypeRaw), ['HomeGoodsStore', 'Store'])) {
+            $bizTypes = trim($bizTypeRaw);
+        }
+    }
+
     $localBusinessEntity = [
-        '@type'         => 'HomeGoodsStore',
+        '@type'         => $bizTypes,
         '@id'           => $appUrl . '/#organization',
         'name'          => $companyName,
         'legalName'     => $companyLegalName,

@@ -3389,18 +3389,18 @@
         }
         $defaultPhoneIntl = '+' . ltrim($cleanWaPhone, '+');
 
-        $defaultCity = $settings['address_city'] ?? 'Semarang';
+        $defaultCity = $settings['address_city'] ?? 'Surabaya';
         if (is_numeric($defaultCity) || preg_match('/^[0-9]+$/', trim($defaultCity))) {
-          $defaultCity = 'Semarang';
+          $defaultCity = 'Surabaya';
         }
 
-        $defaultProv = $settings['address_province'] ?? 'Jawa Tengah';
+        $defaultProv = $settings['address_province'] ?? 'Jawa Timur';
         if (is_numeric($defaultProv) || preg_match('/^[0-9]+$/', trim($defaultProv))) {
-          $defaultProv = 'Jawa Tengah';
+          $defaultProv = 'Jawa Timur';
         }
 
-        $defaultStreet = $settings['address_full'] ?? ($settings['address_street'] ?? 'Jl. Semarang No. 88');
-        $defaultPostal = $settings['address_postal'] ?? '50123';
+        $defaultStreet = $settings['address_full'] ?? ($settings['address_street'] ?? 'Jl. Tenggilis Lama IV No. 54, Surabaya');
+        $defaultPostal = $settings['address_postal'] ?? '60292';
       @endphp
 
       {{-- CARD 1: Local SEO & Alamat Presisi (Tekstual & Koordinat) --}}
@@ -3458,21 +3458,21 @@
 
           <div>
             <label class="pm-label">Koordinat Latitude (geo.latitude)</label>
-            <input type="text" name="geo_latitude" class="pm-input" value="{{ $settings['geo_latitude'] ?? '-6.9932' }}"
-              placeholder="-6.9932">
+            <input type="text" name="geo_latitude" class="pm-input" value="{{ $settings['geo_latitude'] ?? '-7.3184' }}"
+              placeholder="-7.3184">
           </div>
 
           <div>
             <label class="pm-label">Koordinat Longitude (geo.longitude)</label>
             <input type="text" name="geo_longitude" class="pm-input"
-              value="{{ $settings['geo_longitude'] ?? '110.4203' }}" placeholder="110.4203">
+              value="{{ $settings['geo_longitude'] ?? '112.7540' }}" placeholder="112.7540">
           </div>
 
           <div>
             <label class="pm-label">Link Google Maps (hasMap)</label>
             <input type="text" name="google_maps_url" class="pm-input"
-              value="{{ $settings['google_maps_url'] ?? 'https://maps.google.com' }}"
-              placeholder="https://maps.google.com/?cid=...">
+              value="{{ $settings['google_maps_url'] ?? 'https://maps.app.goo.gl/B4bV2z6g4mX3uEsq5' }}"
+              placeholder="https://maps.app.goo.gl/...">
           </div>
         </div>
       </div>
@@ -3494,7 +3494,7 @@
         <div>
           <label class="pm-label">Daftar Link Profil Eksternal (sameAs)</label>
           <textarea name="seo_same_as_urls" class="pm-input" rows="5"
-            placeholder="https://g.co/kgs/... (Google Business Profile)&#10;https://www.instagram.com/ptmse&#10;https://www.linkedin.com/company/pt-mse">{{ $settings['seo_same_as_urls'] ?? '' }}</textarea>
+            placeholder="https://g.co/kgs/... (Google Business Profile)&#10;https://www.instagram.com/pt.mardikasaranaengineering&#10;https://www.linkedin.com/company/pt-mardika-sarana-engineering">{{ $settings['seo_same_as_urls'] ?? '' }}</textarea>
           <div class="pm-help">Pisahkan setiap URL dengan baris baru (Enter).</div>
         </div>
       </div>
@@ -3517,22 +3517,22 @@
           <div>
             <label class="pm-label">Tipe Spesifik Bisnis Schema.org (@type)</label>
             <input type="text" name="seo_business_type" class="pm-input"
-              value="{{ $settings['seo_business_type'] ?? '["LocalBusiness", "Store", "HomeGoodsStore"]' }}"
-              placeholder='["LocalBusiness", "Store", "HomeGoodsStore"]'>
-            <div class="pm-help">Default: ["LocalBusiness", "Store", "HomeGoodsStore"]</div>
+              value="{{ $settings['seo_business_type'] ?? '[\"LocalBusiness\", \"ProfessionalService\", \"Electrician\"]' }}"
+              placeholder='["LocalBusiness", "ProfessionalService", "Electrician"]'>
+            <div class="pm-help">Default: ["LocalBusiness", "ProfessionalService", "Electrician"]</div>
           </div>
 
           <div>
-            <label class="pm-label">Rentang Harga Produk (priceRange)</label>
+            <label class="pm-label">Rentang Harga Layanan (priceRange)</label>
             <input type="text" name="seo_price_range" class="pm-input"
-              value="{{ $settings['seo_price_range'] ?? 'Rp5.000 - Rp500.000' }}" placeholder="Rp5.000 - Rp500.000">
+              value="{{ $settings['seo_price_range'] ?? 'Rp1.500.000 - Rp150.000.000' }}" placeholder="Rp1.500.000 - Rp150.000.000">
           </div>
 
           <div>
             <label class="pm-label">Area Layanan (areaServed)</label>
             <input type="text" name="seo_area_served" class="pm-input"
-              value="{{ $settings['seo_area_served'] ?? 'Semarang, Jawa Tengah, Indonesia' }}"
-              placeholder="Semarang, Jawa Tengah, Indonesia">
+              value="{{ $settings['seo_area_served'] ?? 'Surabaya, Jawa Timur, Jakarta, Jawa Barat, Jawa Tengah, Seluruh Indonesia' }}"
+              placeholder="Surabaya, Jawa Timur, Seluruh Indonesia">
           </div>
 
           <div>
