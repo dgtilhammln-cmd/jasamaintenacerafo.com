@@ -5,10 +5,21 @@
        data-aos-delay="{{ ($i % 3) * 100 }}">
 
         <div class="sv-card-img">
+            @php
+                $secondImg = $service->secondary_image_url;
+            @endphp
+
             <img src="{{ $service->image_url }}"
                  alt="{{ $service->alt_text }}"
-                 loading="lazy"
-                 style="width:100%;height:100%;object-fit:cover;border-radius:0;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;">
+                 class="sv-card-main-img"
+                 loading="lazy">
+
+            @if($secondImg)
+                <img src="{{ $secondImg }}"
+                     alt="{{ $service->alt_text }} - Slide 2"
+                     class="sv-card-hover-img"
+                     loading="lazy">
+            @endif
 
             @if(($service->rating && $service->rating > 0) || !empty($service->sold_count) || ($service->price && $service->price > 0))
                 <div class="sv-card-badge-top">

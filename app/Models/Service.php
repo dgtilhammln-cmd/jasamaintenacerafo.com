@@ -101,6 +101,16 @@ class Service extends Model
         }
         return $urls;
     }
+    public function getSecondaryImageUrlAttribute(): ?string
+    {
+        if (is_array($this->gallery) && count($this->gallery) > 0 && !empty($this->gallery[0])) {
+            return asset('storage/' . $this->gallery[0]);
+        }
+        if ($this->category && $this->category->image && $this->image !== $this->category->image) {
+            return asset('storage/' . $this->category->image);
+        }
+        return null;
+    }
     public function getMetaTitleAttribute($v): string
     {
         return $v ?: $this->name . ' | ' . \App\Models\Setting::get('company_name', config('app.name'));

@@ -553,9 +553,29 @@
         border-radius: 0 !important;
         image-rendering: -webkit-optimize-contrast;
         image-rendering: crisp-edges;
-        transition: transform 0.55s var(--ease);
+        transition: opacity 0.4s ease-in-out;
     }
-    .sv-card:hover .sv-card-img img { transform: scale(1.07); }
+    .sv-card-main-img {
+        position: relative;
+        z-index: 1;
+        opacity: 1;
+    }
+    .sv-card-hover-img {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .sv-card:has(.sv-card-hover-img):hover .sv-card-main-img {
+        opacity: 0;
+    }
+    .sv-card:hover .sv-card-hover-img {
+        opacity: 1;
+    }
+    .sv-card:hover .sv-card-img img {
+        transform: none !important;
+    }
 
     /* CARD OVERLAY BADGES - GEOMETRIC INDUSTRIAL */
     .sv-card-badge-top {

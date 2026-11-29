@@ -374,7 +374,93 @@
 
     {{-- HEADER & PRELOADER MAIN CONTAINER --}}
     <div id="page-header" style="{{ $isHeaderTab ? 'display:block;' : 'display:none;' }}">
-      {{-- CARD 1: Warna & Aksent Header --}}
+      {{-- CARD 0: Pilihan Model Tampilan Header --}}
+      <div class="pm-card mb-4">
+        <div class="pm-card-header">
+          <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="2" y="3" width="20" height="18" rx="2" ry="2"/>
+            <line x1="2" y1="9" x2="22" y2="9"/>
+            <line x1="2" y1="15" x2="22" y2="15"/>
+          </svg>
+          <div>
+            <div class="pm-card-title">Pilihan Model Tampilan Header Navigasi</div>
+            <div class="pm-help">Pilih gaya header yang ingin ditampilkan pada seluruh halaman website.</div>
+          </div>
+        </div>
+
+        @php
+          $headerModel = $settings['header_model'] ?? 'model_1';
+        @endphp
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem; margin-bottom:1.25rem;">
+          {{-- Option 1 --}}
+          <label style="border: 2px solid {{ $headerModel === 'model_1' ? '#2563EB' : '#E2E8F0' }}; background: {{ $headerModel === 'model_1' ? '#EFF6FF' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+              <input type="radio" name="header_model" value="model_1" {{ $headerModel === 'model_1' ? 'checked' : '' }} onchange="toggleHeaderModelSettings(this.value)">
+              <div style="font-weight:800; font-size:0.95rem; color:#0F172A;">Model 1: Floating Pill Navbar</div>
+            </div>
+            <div style="font-size:0.8rem; color:#64748B; line-height:1.5;">
+              Header model kapsul melayang (floating pill) modern di tengah atas dengan transisi blur saat di-scroll.
+            </div>
+          </label>
+
+          {{-- Option 2 --}}
+          <label style="border: 2px solid {{ $headerModel === 'model_2' ? '#2563EB' : '#E2E8F0' }}; background: {{ $headerModel === 'model_2' ? '#EFF6FF' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+              <input type="radio" name="header_model" value="model_2" {{ $headerModel === 'model_2' ? 'checked' : '' }} onchange="toggleHeaderModelSettings(this.value)">
+              <div style="font-weight:800; font-size:0.95rem; color:#0F172A;">Model 2: Corporate Topbar + Navbar (Sesuai Referensi)</div>
+            </div>
+            <div style="font-size:0.8rem; color:#64748B; line-height:1.5;">
+              Header korporat penuh: Topbar hitam (Email, Alamat, Social Icons) + Navbar putih penuh dengan indikator garis merah aktif, search, dan tombol Request Quote.
+            </div>
+          </label>
+        </div>
+
+        {{-- Detail Pengaturan Khusus Model 2 --}}
+        <div id="header-model-2-fields" style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:1.25rem; {{ $headerModel === 'model_2' ? 'display:block;' : 'display:none;' }}">
+          <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:1rem; display:flex; align-items:center; gap:6px;">
+            <svg width="18" height="18" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Detail Konten Topbar Header Model 2
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1rem;">
+            <div>
+              <label class="pm-label">Email di Topbar</label>
+              <input type="email" name="header_topbar_email" class="pm-input"
+                value="{{ $settings['header_topbar_email'] ?? ($settings['company_email'] ?? 'office@mse.co.id') }}" placeholder="office@mse.co.id">
+            </div>
+
+            <div>
+              <label class="pm-label">Alamat / Lokasi di Topbar</label>
+              <input type="text" name="header_topbar_address" class="pm-input"
+                value="{{ $settings['header_topbar_address'] ?? ($settings['company_address'] ?? 'Jl. Tenggilis Lama IV No 54, Surabaya.') }}" placeholder="Jl. Tenggilis Lama IV No 54, Surabaya.">
+            </div>
+
+            <div>
+              <label class="pm-label">Teks Pengantar Media Sosial</label>
+              <input type="text" name="header_topbar_social_text" class="pm-input"
+                value="{{ $settings['header_topbar_social_text'] ?? 'Follow us:' }}" placeholder="Follow us:">
+            </div>
+
+            <div>
+              <label class="pm-label">Tampilkan Tombol Search (Icon Kaca Pembesar)</label>
+              <select name="header_model2_search_show" class="pm-input">
+                <option value="1" {{ ($settings['header_model2_search_show'] ?? '1') === '1' ? 'selected' : '' }}>Ya, Tampilkan Tombol Search</option>
+                <option value="0" {{ ($settings['header_model2_search_show'] ?? '1') === '0' ? 'selected' : '' }}>Sembunyikan</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        function toggleHeaderModelSettings(val) {
+          const m2Box = document.getElementById('header-model-2-fields');
+          if (m2Box) {
+            m2Box.style.display = (val === 'model_2') ? 'block' : 'none';
+          }
+        }
+      </script>
       <div class="pm-card">
         <div class="pm-card-header">
           <svg width="22" height="22" fill="none" stroke="#0F172A" stroke-width="2" viewBox="0 0 24 24">

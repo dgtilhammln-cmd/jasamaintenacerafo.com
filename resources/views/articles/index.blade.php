@@ -184,27 +184,28 @@
         }
 
         .ar-card {
-            background:
-                {{ $cardBgCss }}
-            ;
-            border: 1.5px solid var(--c-border);
-            border-radius: 20px;
+            background: {{ $cardBgCss }};
+            border: 1.5px solid #E2E8F0 !important;
+            border-radius: 0 !important;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             text-decoration: none !important;
-            transition: all 0.35s var(--ease);
+            transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.25s ease;
+            position: relative;
+            outline: none !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
         }
 
         .ar-card * {
             text-decoration: none !important;
         }
 
-        .ar-card:hover {
-            border-color: rgba(0, 0, 0, 0.05) !important;
-            transform: translateY(-8px) !important;
-            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12) !important;
+        .ar-card:hover, .ar-card:focus {
+            border-color: #DC2626 !important;
             outline: none !important;
+            transform: translateY(-6px) !important;
+            box-shadow: 0 12px 24px rgba(220, 38, 38, 0.15) !important;
         }
 
         .ar-card-img {
@@ -213,34 +214,41 @@
             overflow: hidden;
             position: relative;
             background: var(--c-surface);
+            border-radius: 0 !important;
+            border-bottom: 1.5px solid #E2E8F0;
         }
 
         .ar-card-img img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            border-radius: 0 !important;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
             transition: transform 0.55s var(--ease);
             display: block;
         }
 
         .ar-card:hover .ar-card-img img {
-            transform: scale(1.07);
+            transform: scale(1.05);
         }
 
         .ar-card-badge {
             position: absolute;
-            top: 1rem;
-            left: 1rem;
-            background: rgba(15, 23, 42, 0.82);
-            backdrop-filter: blur(6px);
-            color: #fff;
+            top: 12px;
+            left: 12px;
+            background: #0F172A;
+            border: 1px solid #334155;
+            border-left: 3px solid #DC2626;
+            color: #ffffff;
             font-size: 0.65rem;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            padding: 0.3rem 0.75rem;
-            border-radius: 50px;
+            padding: 0.35rem 0.75rem;
+            border-radius: 0 !important;
             font-family: var(--font);
+            z-index: 2;
         }
 
         .ar-card-body {
@@ -267,10 +275,8 @@
 
         .ar-card-title {
             font-size: 1.0625rem;
-            font-weight: 700;
-            color:
-                {{ $cardTextColor }}
-            ;
+            font-weight: 800;
+            color: {{ $cardTextColor }};
             line-height: 1.4;
             margin-bottom: 0.6rem;
             font-family: var(--font);
@@ -278,13 +284,16 @@
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
+            transition: color 0.3s;
+        }
+
+        .ar-card:hover .ar-card-title {
+            color: #DC2626;
         }
 
         .ar-card-excerpt {
             font-size: 0.875rem;
-            color:
-                {{ $cardTextColor }}
-            ;
+            color: {{ $cardTextColor }};
             opacity: 0.8;
             line-height: 1.65;
             font-family: var(--font);
@@ -311,10 +320,12 @@
         }
 
         .ar-card-read {
-            color: var(--c-accent);
+            color: #DC2626;
+            font-weight: 700;
             display: flex;
             align-items: center;
             gap: 0.35rem;
+            transition: color 0.2s;
         }
 
         .ar-card-read svg {
@@ -343,7 +354,7 @@
             justify-content: center;
             width: 38px;
             height: 38px;
-            border-radius: 10px;
+            border-radius: 0 !important;
             border: 1.5px solid var(--c-border);
             background: var(--c-card);
             color: var(--c-text);
@@ -356,9 +367,9 @@
 
         .ar-pagination .page-item.active .page-link,
         .ar-pagination .page-item .page-link:hover {
-            background: var(--c-accent);
-            border-color: var(--c-accent);
-            color: #fff;
+            background: #DC2626 !important;
+            border-color: #DC2626 !important;
+            color: #fff !important;
         }
 
         /* ════ SIDEBAR ════ */
@@ -372,22 +383,23 @@
 
         .ar-sidebar-card {
             background: var(--c-card);
-            border: 1.5px solid var(--c-border);
-            border-radius: 16px;
+            border: 1.5px solid #E2E8F0 !important;
+            border-radius: 0 !important;
             padding: 1.5rem;
             transition: border-color 0.3s;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
         }
 
         .ar-sidebar-card:hover {
-            border-color: rgba(14, 165, 233, 0.3);
+            border-color: #DC2626 !important;
         }
 
         .ar-sidebar-title {
             font-size: 0.7rem;
-            font-weight: 700;
+            font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.15em;
-            color: var(--c-accent);
+            color: #0F172A;
             margin-bottom: 1.25rem;
             padding-bottom: 0.75rem;
             border-bottom: 1px solid var(--c-border);
@@ -399,10 +411,10 @@
 
         .ar-sidebar-title::before {
             content: '';
-            width: 4px;
-            height: 4px;
-            background: var(--c-accent);
-            border-radius: 50%;
+            width: 6px;
+            height: 6px;
+            background: #DC2626;
+            border-radius: 0;
         }
 
         .ar-cat-link {
@@ -423,7 +435,7 @@
         }
 
         .ar-cat-link:hover {
-            color: var(--c-accent);
+            color: #DC2626;
         }
 
         .ar-popular-item {
@@ -459,7 +471,7 @@
         }
 
         .ar-popular-item:hover .ar-popular-title {
-            color: var(--c-accent);
+            color: #DC2626;
         }
 
         .ar-popular-views {
@@ -535,22 +547,22 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            background: var(--c-accent);
+            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%) !important;
             color: #fff;
             font-family: var(--font);
             font-size: 0.9375rem;
-            font-weight: 600;
+            font-weight: 700;
             padding: 1rem 2rem;
-            border-radius: 50px;
-            border: none;
+            border-radius: 0 !important;
+            border: 1px solid #991B1B;
             cursor: pointer;
             text-decoration: none !important;
             transition: all 0.3s;
-            box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.25);
         }
 
         .btn-primary-v2:hover {
-            background: var(--c-accent-hover);
+            background: linear-gradient(135deg, #EF4444 0%, #B91C1C 100%) !important;
             transform: translateY(-2px);
             color: #fff !important;
         }
@@ -563,9 +575,9 @@
             color: var(--c-text);
             font-family: var(--font);
             font-size: 0.9375rem;
-            font-weight: 600;
+            font-weight: 700;
             padding: 1rem 2rem;
-            border-radius: 50px;
+            border-radius: 0 !important;
             border: 1.5px solid var(--c-border);
             cursor: pointer;
             text-decoration: none !important;
@@ -573,8 +585,8 @@
         }
 
         .btn-outline-v2:hover {
-            border-color: var(--c-text);
-            color: var(--c-text) !important;
+            border-color: #DC2626 !important;
+            color: #DC2626 !important;
         }
 
         /* ════ RESPONSIVE ════ */
@@ -751,8 +763,8 @@
                     style="font-size:0.8125rem;color:{{ $sideTextColor }};opacity:0.85;line-height:1.6;margin-bottom:1.25rem;font-family:var(--font);">
                     {{ $sideDesc }}</p>
                 <a href="{{ $sideBtnUrl }}"
-                    style="display:inline-flex;align-items:center;gap:0.5rem;background:#ffffff;color:#0F172A;font-size:0.8125rem;font-weight:700;padding:0.75rem 1.5rem;border-radius:50px;text-decoration:none !important;font-family:var(--font);transition:opacity 0.2s;"
-                    onmouseover="this.style.opacity=0.9" onmouseout="this.style.opacity=1">
+                    style="display:inline-flex;align-items:center;gap:0.5rem;background:#DC2626;color:#ffffff;font-size:0.8125rem;font-weight:700;padding:0.75rem 1.5rem;border-radius:0 !important;text-decoration:none !important;font-family:var(--font);transition:background 0.2s;box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);"
+                    onmouseover="this.style.background='#B91C1C'" onmouseout="this.style.background='#DC2626'">
                     {{ $sideBtnText }}
                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <polyline points="9 18 15 12 9 6" />

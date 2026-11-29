@@ -10,6 +10,18 @@
     $headerCtaType  = \App\Models\Setting::get('header_cta_type', 'wa');
     $waNav          = \App\Models\WaSetting::primary();
 
+    $headerModel    = \App\Models\Setting::get('header_model', 'model_1');
+    $topbarEmail    = \App\Models\Setting::get('header_topbar_email') ?: (\App\Models\Setting::get('company_email') ?: 'office@mse.co.id');
+    $topbarAddress  = \App\Models\Setting::get('header_topbar_address') ?: (\App\Models\Setting::get('company_address') ?: 'Jl. Tenggilis Lama IV No 54, Surabaya.');
+    $topbarSocial   = \App\Models\Setting::get('header_topbar_social_text', 'Follow us:');
+    $model2SearchShow = \App\Models\Setting::get('header_model2_search_show', '1');
+
+    $socialWa       = $waNav?->nomor_wa ?? \App\Models\Setting::get('company_whatsapp', '6282241162788');
+    $socialIg       = \App\Models\Setting::get('social_instagram');
+    $socialTiktok   = \App\Models\Setting::get('social_tiktok');
+    $socialFb       = \App\Models\Setting::get('social_facebook');
+    $socialLi       = \App\Models\Setting::get('social_linkedin');
+
     $rawHeaderMenus = \App\Models\Setting::get('header_menus');
     $defaultNavs = [
         ['label' => 'Beranda',  'url' => route('home'),    'show' => '1'],
@@ -32,219 +44,814 @@
     $currentUrl = url()->current();
 @endphp
 
-<style>
-    /* ═══════════════════════════════════
-       NAVBAR ENTRY ANIMATIONS (Premium)
-    ═══════════════════════════════════ */
-    @keyframes navDropIn {
-        0%   { opacity: 0; transform: translateY(-24px) scale(0.97); filter: blur(4px); }
-        100% { opacity: 1; transform: translateY(0)     scale(1);    filter: blur(0); }
-    }
-    @keyframes navFadeIn {
-        0%   { opacity: 0; transform: translateY(-18px) scale(0.98); }
-        100% { opacity: 1; transform: translateY(0)     scale(1); }
-    }
+@if($headerModel === 'model_2')
+    {{-- ══════════════════════════════════════════════════
+         HEADER MODEL 2: CORPORATE TOPBAR + NAVBAR (IMAGE 1)
+         ══════════════════════════════════════════════════ --}}
+    <style>
+        .corp-header-wrapper {
+            width: 100%;
+            position: relative;
+            z-index: 998;
+            font-family: 'Montserrat', sans-serif;
+            background: #ffffff;
+        }
 
-    /* ═══════════════════════════════════
-       NAVBAR LAYOUT
-    ═══════════════════════════════════ */
-    .pill-navbar-wrapper {
-        position: fixed;
-        top: 1rem;
-        left: 0;
-        width: 100%;
-        z-index: 999;
-        pointer-events: none;
-    }
-    .pill-navbar-inner {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 1.5rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.75rem;
-        pointer-events: auto;
-    }
+        /* ── Top Bar ── */
+        .corp-topbar {
+            background: #111111;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.78rem;
+        }
 
-    /* Shared pill container */
-    .nav-pill-box {
-        background: rgba(255, 255, 255, 0.95);
-        border-radius: 999px;
-        box-shadow: 0 4px 24px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
-        display: flex;
-        align-items: center;
-        border: 1px solid rgba(0,0,0,0.05);
-        transition: all 0.3s ease;
-    }
+        .corp-topbar-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0.55rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
 
-    /* Scrolled State for Navbar Inner */
-    .pill-navbar-inner.navbar-scrolled {
-        background: #ffffff;
-        border-radius: 999px;
-        padding: 0.25rem 0.75rem;
-        box-shadow: 0 10px 40px rgba(14, 165, 233, 0.12), 0 2px 10px rgba(0,0,0,0.05);
-        border: 1px solid rgba(14, 165, 233, 0.1);
-        gap: 0.5rem;
-    }
-    .pill-navbar-inner.navbar-scrolled .nav-pill-box {
-        box-shadow: none;
-        border: none;
-        background: transparent;
-    }
+        .corp-topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
 
-    /* ── Logo Pill ── */
-    .nav-pill-logo {
-        padding: 0.25rem 1rem 0.25rem 0.25rem;
-        height: 50px;
-        text-decoration: none;
-        gap: 0.75rem;
-        /* Entry: first */
-        animation: navDropIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 0.05s;
-    }
-    .nav-logo-img-wrap {
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        overflow: hidden;
-        background: #f1f5f9;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-    }
-    .nav-logo-img-wrap img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        padding: 4px;
-    }
-    .nav-logo-text {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 0.72rem;
-        font-weight: 700;
-        color: #1e293b;
-        line-height: 1.25;
-        letter-spacing: 0.01em;
-    }
-    .nav-logo-sub {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 0.58rem;
-        font-weight: 400;
-        color: #94a3b8;
-        letter-spacing: 0.02em;
-    }
+        .corp-topbar-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
 
-    /* ── Menu Links Pill ── */
-    .nav-pill-menu {
-        padding: 0.3rem;
-        gap: 0.1rem;
-        /* Entry: second */
-        animation: navFadeIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 0.2s;
-    }
-    .pill-link {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 0.8rem;
-        font-weight: 500;
-        color: #475569;
-        text-decoration: none;
-        padding: 0.45rem 0.9rem;
-        border-radius: 999px;
-        transition: color 0.2s, background 0.2s;
-        white-space: nowrap;
-    }
-    .pill-link:hover {
-        color: #0A1930;
-        background: rgba(10,25,48,0.07);
-    }
-    .pill-link.active {
-        background: #0A1930;
-        color: #fff;
-        font-weight: 600;
-    }
+        .corp-topbar-item:hover {
+            color: #ffffff;
+        }
 
-    /* ── Action Buttons Pill ── */
-    .nav-pill-actions {
-        padding: 0.3rem;
-        gap: 0.3rem;
-        /* Entry: third */
-        animation: navFadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 0.35s;
-    }
-    .pill-btn {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 0.8rem;
-        font-weight: 600;
-        text-decoration: none;
-        padding: 0.45rem 1.1rem;
-        border-radius: 999px;
-        transition: all 0.2s ease;
-        white-space: nowrap;
-    }
-    .pill-btn-outline {
-        color: #475569;
-        background: transparent;
-    }
-    .pill-btn-outline:hover { background: rgba(0,0,0,0.04); }
-    .pill-btn-solid {
-        background: {{ $headerAccent }} !important;
-        color: #fff !important;
-        box-shadow: 0 2px 10px {{ $headerAccent }}48 !important;
-    }
-    .pill-btn-solid:hover {
-        background: {{ $headerHover }} !important;
-        transform: translateY(-1px);
-        box-shadow: 0 4px 16px {{ $headerHover }}60 !important;
-    }
+        .corp-topbar-divider {
+            color: rgba(255, 255, 255, 0.25);
+            font-weight: 300;
+        }
 
-    /* ── Mobile ── */
-    .mobile-menu-btn {
-        display: none;
-        background: #fff;
-        border: none;
-        border-radius: 999px;
-        width: 46px; height: 46px;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-        color: #0A1930;
-        pointer-events: auto;
-        animation: navDropIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-        animation-delay: 0.05s;
-    }
-    #mobile-drawer.open { transform: translateX(0) !important; }
+        .corp-topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
 
-    @media (max-width: 991px) {
-        .nav-pill-menu, .nav-pill-actions { display: none; }
-        .mobile-menu-btn { display: flex; }
-    }
-</style>
+        .corp-topbar-social-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
 
-<div class="pill-navbar-wrapper" id="mainNavbar">
-    <div class="pill-navbar-inner">
+        .corp-social-list {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
 
-        {{-- ── Logo Pill ── --}}
-        <a href="{{ route('home') }}" class="nav-pill-box nav-pill-logo">
-            <div class="nav-logo-img-wrap">
-                @if($logo)
-                    <img src="{{ asset('storage/'.$logo) }}" alt="{{ $companyName }}">
+        .corp-social-circle {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .corp-social-circle:hover {
+            border-color: #DC2626;
+            background: #DC2626;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        /* ── Main Nav Bar ── */
+        .corp-main-nav {
+            background: #ffffff;
+            border-bottom: 1px solid #E2E8F0;
+            position: sticky;
+            top: 0;
+            z-index: 990;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        .corp-main-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 74px;
+        }
+
+        .corp-nav-left {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .corp-logo-wrap {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .corp-logo-img {
+            height: 42px;
+            max-width: 160px;
+            object-fit: contain;
+        }
+
+        .corp-logo-text {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: #0F172A;
+            letter-spacing: -0.02em;
+        }
+
+        .corp-logo-divider {
+            width: 1.5px;
+            height: 34px;
+            background: #E2E8F0;
+            margin: 0 1.5rem;
+        }
+
+        .corp-nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+            height: 100%;
+        }
+
+        .corp-nav-link {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            text-decoration: none;
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding: 0 0.2rem;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .corp-nav-link:hover {
+            color: #DC2626;
+        }
+
+        .corp-nav-link.active {
+            color: #DC2626;
+            font-weight: 700;
+        }
+
+        .corp-nav-link.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3.5px;
+            background: #DC2626;
+        }
+
+        .corp-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .corp-search-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .corp-search-btn:hover {
+            background: #F1F5F9;
+            color: #0F172A;
+            border-color: #CBD5E1;
+        }
+
+        .corp-cta-btn {
+            background: #DC2626;
+            color: #ffffff !important;
+            padding: 0.65rem 1.4rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            text-decoration: none !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.28);
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .corp-cta-btn:hover {
+            background: #B91C1C;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(220, 38, 38, 0.42);
+        }
+
+        .corp-hamburger-btn {
+            display: none;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            color: #0F172A;
+            cursor: pointer;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── Search Popup Bar ── */
+        .corp-search-bar-wrap {
+            display: none;
+            background: #F8FAFC;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 0.75rem 1.5rem;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        .corp-search-bar-wrap.open {
+            display: block;
+        }
+        .corp-search-inner {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .corp-search-input {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+        }
+        .corp-search-input:focus {
+            border-color: #DC2626;
+        }
+        .corp-search-submit {
+            background: #DC2626;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.6rem 1.25rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        /* ── Mobile Responsive ── */
+        @media (max-width: 991px) {
+            .corp-topbar-left {
+                font-size: 0.74rem;
+                gap: 0.75rem;
+            }
+            .corp-topbar-divider,
+            .corp-topbar-left .corp-topbar-item:nth-child(n+3) {
+                display: none; /* Sembunyikan alamat di mobile agar tidak sesak */
+            }
+            .corp-topbar-social-label {
+                display: none;
+            }
+            .corp-logo-divider,
+            .corp-nav-menu {
+                display: none;
+            }
+            .corp-hamburger-btn {
+                display: inline-flex;
+            }
+            .corp-cta-btn {
+                display: none; /* CTA dipindah ke dalam mobile drawer */
+            }
+            .corp-main-inner {
+                height: 64px;
+            }
+        }
+    </style>
+
+    <header class="corp-header-wrapper" id="mainNavbar">
+        {{-- ── 1. Top Bar (Dark) ── --}}
+        <div class="corp-topbar">
+            <div class="corp-topbar-inner">
+                {{-- Left: Email & Address --}}
+                <div class="corp-topbar-left">
+                    @if($topbarEmail)
+                        <a href="mailto:{{ $topbarEmail }}" class="corp-topbar-item">
+                            <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <span>{{ $topbarEmail }}</span>
+                        </a>
+                    @endif
+                    @if($topbarEmail && $topbarAddress)
+                        <span class="corp-topbar-divider">|</span>
+                    @endif
+                    @if($topbarAddress)
+                        <div class="corp-topbar-item">
+                            <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <span>{{ $topbarAddress }}</span>
+                        </div>
+                    @endif
+                </div>
+
+                {{-- Right: Social Links --}}
+                <div class="corp-topbar-right">
+                    @if($topbarSocial)
+                        <span class="corp-topbar-social-label">{{ $topbarSocial }}</span>
+                    @endif
+                    <div class="corp-social-list">
+                        @if($socialWa)
+                            @php
+                                $cWa = preg_replace('/[^0-9]/', '', $socialWa);
+                                if(str_starts_with($cWa, '0')) { $cWa = '62' . substr($cWa, 1); }
+                            @endphp
+                            <a href="https://wa.me/{{ $cWa }}" target="_blank" rel="noopener" class="corp-social-circle" title="WhatsApp">
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                            </a>
+                        @endif
+                        @if($socialIg)
+                            <a href="{{ $socialIg }}" target="_blank" rel="noopener" class="corp-social-circle" title="Instagram">
+                                <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </a>
+                        @endif
+                        @if($socialTiktok)
+                            <a href="{{ $socialTiktok }}" target="_blank" rel="noopener" class="corp-social-circle" title="TikTok">
+                                <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.29 0 .58.04.85.12V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 003 15.66a6.34 6.34 0 0010.82 4.48 6.34 6.34 0 001.88-4.48V8.78a8.18 8.18 0 004.89 1.62v-3.71z"/></svg>
+                            </a>
+                        @endif
+                        @if($socialFb)
+                            <a href="{{ $socialFb }}" target="_blank" rel="noopener" class="corp-social-circle" title="Facebook">
+                                <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                            </a>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- ── 2. Main Navbar (White) ── --}}
+        <div class="corp-main-nav">
+            <div class="corp-main-inner">
+                {{-- Left: Logo + Menu --}}
+                <div class="corp-nav-left">
+                    <a href="{{ route('home') }}" class="corp-logo-wrap">
+                        @if($logo)
+                            <img src="{{ asset('storage/'.$logo) }}" alt="{{ $companyName }}" class="corp-logo-img">
+                        @else
+                            <span class="corp-logo-text">{{ $companyName }}</span>
+                        @endif
+                    </a>
+
+                    <div class="corp-logo-divider"></div>
+
+                    {{-- Desktop Menu --}}
+                    <nav class="corp-nav-menu">
+                        @foreach($headerMenus as $link)
+                            @if(($link['show'] ?? '1') == '1' || ($link['show'] ?? true) === true || ($link['show'] ?? '1') === 'on')
+                                @php
+                                    $targetUrl = $link['url'] ?? '#';
+                                    if (!str_starts_with($targetUrl, 'http') && !str_starts_with($targetUrl, '/')) {
+                                        if (\Illuminate\Support\Facades\Route::has($targetUrl)) {
+                                            $targetUrl = route($targetUrl);
+                                        } else {
+                                            $targetUrl = '/' . ltrim($targetUrl, '/');
+                                        }
+                                    }
+                                    $isActive = ($currentUrl == $targetUrl || $currentUrl == url($targetUrl));
+                                @endphp
+                                <a href="{{ $targetUrl }}" class="corp-nav-link {{ $isActive ? 'active' : '' }}">
+                                    {{ $link['label'] ?? 'Menu' }}
+                                </a>
+                            @endif
+                        @endforeach
+                    </nav>
+                </div>
+
+                {{-- Right: Search & CTA Button --}}
+                <div class="corp-nav-right">
+                    @if(($model2SearchShow ?? '1') === '1')
+                        <button type="button" class="corp-search-btn" onclick="toggleCorpSearchBar()" aria-label="Cari">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                        </button>
+                    @endif
+
+                    @if(($headerCtaShow ?? '1') == '1' || ($headerCtaShow ?? '1') === 'on')
+                        @php
+                            $ctaHref = $headerCtaUrl;
+                            if($headerCtaType === 'wa') {
+                                $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '081805890181');
+                                $cWa = preg_replace('/[^0-9]/', '', $waVal);
+                                if(str_starts_with($cWa, '0')) { $cWa = '62' . substr($cWa, 1); }
+                                $ctaHref = "https://wa.me/{$cWa}";
+                            }
+                        @endphp
+                        <a href="{{ $ctaHref }}" class="corp-cta-btn" {{ $headerCtaType === 'wa' ? 'target="_blank" rel="noopener"' : '' }}>
+                            <span>{{ $headerCtaText ?? 'Request Quote' }}</span>
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+                        </a>
+                    @endif
+
+                    {{-- Mobile Hamburger --}}
+                    <button type="button" class="corp-hamburger-btn" onclick="document.getElementById('corp-mobile-drawer').classList.add('open')" aria-label="Menu Mobile">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        {{-- Dropdown Search Bar --}}
+        <div id="corp-search-bar" class="corp-search-bar-wrap">
+            <form action="{{ route('products') }}" method="GET" class="corp-search-inner">
+                <input type="text" name="q" placeholder="Ketik kata kunci pencarian trafo, oli, layanan..." class="corp-search-input">
+                <button type="submit" class="corp-search-submit">Cari</button>
+            </form>
+        </div>
+    </header>
+
+    {{-- ── Mobile Drawer untuk Model 2 ── --}}
+    <div id="corp-mobile-drawer" style="position:fixed;inset:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(16px);z-index:9999;display:flex;flex-direction:column;padding:2rem;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);box-sizing:border-box;">
+        <button aria-label="Tutup Menu" onclick="document.getElementById('corp-mobile-drawer').classList.remove('open')" style="position:absolute;top:1.25rem;right:1.25rem;background:#F1F5F9;border:none;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:#475569;cursor:pointer;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;">
+            @if($logo)
+                <img src="{{ asset('storage/'.$logo) }}" alt="{{ $companyName }}" style="height:36px;object-fit:contain;">
+            @else
+                <span style="font-weight:900;color:#0F172A;font-size:1.3rem;">{{ $companyName }}</span>
+            @endif
+        </div>
+
+        <nav style="display:flex;flex-direction:column;gap:1.15rem;margin-bottom:2rem;">
+            @foreach($headerMenus as $link)
+                @if(($link['show'] ?? '1') == '1' || ($link['show'] ?? true) === true || ($link['show'] ?? '1') === 'on')
+                    @php
+                        $targetUrl = $link['url'] ?? '#';
+                        if (!str_starts_with($targetUrl, 'http') && !str_starts_with($targetUrl, '/')) {
+                            if (\Illuminate\Support\Facades\Route::has($targetUrl)) {
+                                $targetUrl = route($targetUrl);
+                            } else {
+                                $targetUrl = '/' . ltrim($targetUrl, '/');
+                            }
+                        }
+                        $isActive = ($currentUrl == $targetUrl || $currentUrl == url($targetUrl));
+                    @endphp
+                    <a href="{{ $targetUrl }}" style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:700;color:{{ $isActive ? '#DC2626' : '#1e293b' }};text-decoration:none;display:flex;align-items:center;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid #F1F5F9;">
+                        <span>{{ $link['label'] ?? 'Menu' }}</span>
+                        @if($isActive)
+                            <span style="width:8px;height:8px;background:#DC2626;border-radius:50%;"></span>
+                        @endif
+                    </a>
+                @endif
+            @endforeach
+        </nav>
+
+        {{-- Mobile Info Footer --}}
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:1rem;">
+            @if($topbarEmail)
+                <div style="font-size:0.82rem;color:#475569;display:flex;align-items:center;gap:0.5rem;">
+                    <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <span>{{ $topbarEmail }}</span>
+                </div>
+            @endif
+
+            @if($topbarAddress)
+                <div style="font-size:0.82rem;color:#475569;display:flex;align-items:center;gap:0.5rem;">
+                    <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>{{ $topbarAddress }}</span>
+                </div>
+            @endif
+
+            @if(($headerCtaShow ?? '1') == '1' || ($headerCtaShow ?? '1') === 'on')
+                <a href="{{ $ctaHref }}" class="corp-cta-btn" style="justify-content:center;padding:0.85rem;" {{ $headerCtaType === 'wa' ? 'target="_blank" rel="noopener"' : '' }}>
+                    <span>{{ $headerCtaText ?? 'Request Quote' }}</span>
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+                </a>
+            @endif
+        </div>
+    </div>
+
+    <script>
+        function toggleCorpSearchBar() {
+            const bar = document.getElementById('corp-search-bar');
+            if (bar) {
+                bar.classList.toggle('open');
+                if (bar.classList.contains('open')) {
+                    const input = bar.querySelector('input');
+                    if (input) input.focus();
+                }
+            }
+        }
+    </script>
+@else
+    {{-- ══════════════════════════════════════════════════
+         HEADER MODEL 1: FLOATING PILL NAVBAR (ORIGINAL)
+         ══════════════════════════════════════════════════ --}}
+    <style>
+        /* ═══════════════════════════════════
+           NAVBAR ENTRY ANIMATIONS (Premium)
+        ═══════════════════════════════════ */
+        @keyframes navDropIn {
+            0%   { opacity: 0; transform: translateY(-24px) scale(0.97); filter: blur(4px); }
+            100% { opacity: 1; transform: translateY(0)     scale(1);    filter: blur(0); }
+        }
+        @keyframes navFadeIn {
+            0%   { opacity: 0; transform: translateY(-18px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0)     scale(1); }
+        }
+
+        /* ═══════════════════════════════════
+           NAVBAR LAYOUT
+        ═══════════════════════════════════ */
+        .pill-navbar-wrapper {
+            position: fixed;
+            top: 1rem;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            pointer-events: none;
+        }
+        .pill-navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            pointer-events: auto;
+        }
+
+        /* Shared pill container */
+        .nav-pill-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 999px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+            display: flex;
+            align-items: center;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        /* Scrolled State for Navbar Inner */
+        .pill-navbar-inner.navbar-scrolled {
+            background: #ffffff;
+            border-radius: 999px;
+            padding: 0.25rem 0.75rem;
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.12), 0 2px 10px rgba(0,0,0,0.05);
+            border: 1px solid rgba(14, 165, 233, 0.1);
+            gap: 0.5rem;
+        }
+        .pill-navbar-inner.navbar-scrolled .nav-pill-box {
+            box-shadow: none;
+            border: none;
+            background: transparent;
+        }
+
+        /* ── Logo Pill ── */
+        .nav-pill-logo {
+            padding: 0.25rem 1rem 0.25rem 0.25rem;
+            height: 50px;
+            text-decoration: none;
+            gap: 0.75rem;
+            animation: navDropIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: 0.05s;
+        }
+        .nav-logo-img-wrap {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .nav-logo-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 4px;
+        }
+        .nav-logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.25;
+            letter-spacing: 0.01em;
+        }
+        .nav-logo-sub {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.58rem;
+            font-weight: 400;
+            color: #94a3b8;
+            letter-spacing: 0.02em;
+        }
+
+        /* ── Menu Links Pill ── */
+        .nav-pill-menu {
+            padding: 0.3rem;
+            gap: 0.1rem;
+            animation: navFadeIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: 0.2s;
+        }
+        .pill-link {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #475569;
+            text-decoration: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: 999px;
+            transition: color 0.2s, background 0.2s;
+            white-space: nowrap;
+        }
+        .pill-link:hover {
+            color: #0A1930;
+            background: rgba(10,25,48,0.07);
+        }
+        .pill-link.active {
+            background: #0A1930;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* ── Action Buttons Pill ── */
+        .nav-pill-actions {
+            padding: 0.3rem;
+            gap: 0.3rem;
+            animation: navFadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: 0.35s;
+        }
+        .pill-btn {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 0.45rem 1.1rem;
+            border-radius: 999px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .pill-btn-outline {
+            color: #475569;
+            background: transparent;
+        }
+        .pill-btn-outline:hover { background: rgba(0,0,0,0.04); }
+        .pill-btn-solid {
+            background: {{ $headerAccent }} !important;
+            color: #fff !important;
+            box-shadow: 0 2px 10px {{ $headerAccent }}48 !important;
+        }
+        .pill-btn-solid:hover {
+            background: {{ $headerHover }} !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px {{ $headerHover }}60 !important;
+        }
+
+        /* ── Mobile ── */
+        .mobile-menu-btn {
+            display: none;
+            background: #fff;
+            border: none;
+            border-radius: 999px;
+            width: 46px; height: 46px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            color: #0A1930;
+            pointer-events: auto;
+            animation: navDropIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation-delay: 0.05s;
+        }
+        #mobile-drawer.open { transform: translateX(0) !important; }
+
+        @media (max-width: 991px) {
+            .nav-pill-menu, .nav-pill-actions { display: none; }
+            .mobile-menu-btn { display: flex; }
+        }
+    </style>
+
+    <div class="pill-navbar-wrapper" id="mainNavbar">
+        <div class="pill-navbar-inner">
+
+            {{-- ── Logo Pill ── --}}
+            <a href="{{ route('home') }}" class="nav-pill-box nav-pill-logo">
+                <div class="nav-logo-img-wrap">
+                    @if($logo)
+                        <img src="{{ asset('storage/'.$logo) }}" alt="{{ $companyName }}">
+                    @else
+                        <span style="font-weight:900;color:{{ $headerAccent }};font-size:1rem;">{{ $companyName }}</span>
+                    @endif
+                </div>
+                <div>
+                    <div class="nav-logo-text">{{ $companyName }}</div>
+                    @if($companyTagline)
+                    <div class="nav-logo-sub">{{ $companyTagline }}</div>
+                    @endif
+                </div>
+            </a>
+
+            {{-- ── Navigation Links ── --}}
+            <nav class="nav-pill-box nav-pill-menu">
+                @foreach($headerMenus as $link)
+                    @if(($link['show'] ?? '1') == '1' || ($link['show'] ?? true) === true || ($link['show'] ?? '1') === 'on')
+                        @php
+                            $targetUrl = $link['url'] ?? '#';
+                            if (!str_starts_with($targetUrl, 'http') && !str_starts_with($targetUrl, '/')) {
+                                if (\Illuminate\Support\Facades\Route::has($targetUrl)) {
+                                    $targetUrl = route($targetUrl);
+                                } else {
+                                    $targetUrl = '/' . ltrim($targetUrl, '/');
+                                }
+                            }
+                        @endphp
+                        <a href="{{ $targetUrl }}" class="pill-link {{ ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)) ? 'active' : '' }}">
+                            {{ $link['label'] ?? 'Menu' }}
+                        </a>
+                    @endif
+                @endforeach
+            </nav>
+
+            {{-- ── CTA Actions ── --}}
+            @if(($headerCtaShow ?? '1') == '1' || ($headerCtaShow ?? '1') === 'on')
+            <div class="nav-pill-box nav-pill-actions">
+                @if($headerCtaType === 'wa')
+                    @php
+                        $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '081805890181');
+                        $waNumber = preg_replace('/[^0-9]/', '', $waVal);
+                        if(str_starts_with($waNumber, '0')) {
+                            $waNumber = '62' . substr($waNumber, 1);
+                        }
+                    @endphp
+                    <a href="https://wa.me/{{ $waNumber }}" target="_blank" class="pill-btn pill-btn-solid" style="display:flex;align-items:center;gap:0.4rem;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        {{ $headerCtaText }}
+                    </a>
                 @else
-                    <span style="font-weight:900;color:{{ $headerAccent }};font-size:1rem;">{{ $companyName }}</span>
+                    <a href="{{ $headerCtaUrl }}" class="pill-btn pill-btn-solid">{{ $headerCtaText }}</a>
                 @endif
             </div>
-            <div>
-                <div class="nav-logo-text">{{ $companyName }}</div>
-                @if($companyTagline)
-                <div class="nav-logo-sub">{{ $companyTagline }}</div>
-                @endif
-            </div>
-        </a>
+            @endif
 
-        {{-- ── Navigation Links ── --}}
-        <nav class="nav-pill-box nav-pill-menu">
+            {{-- ── Mobile Toggle ── --}}
+            <button class="mobile-menu-btn" onclick="document.getElementById('mobile-drawer').classList.add('open')" aria-label="Menu">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+
+    {{-- ── Mobile Drawer ── --}}
+    <div id="mobile-drawer" style="position:fixed;inset:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(16px);z-index:9999;display:flex;flex-direction:column;padding:2rem;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);">
+        <button aria-label="Tutup Menu" onclick="document.getElementById('mobile-drawer').classList.remove('open')" style="position:absolute;top:1.25rem;right:1.25rem;background:transparent;border:none;color:#475569;cursor:pointer;">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:2.5rem;">
+            @if($logo)
+                <img src="{{ asset('storage/'.$logo) }}" alt="{{ $companyName }}" style="height:38px;object-fit:contain;">
+            @else
+                <span style="font-weight:900;color:{{ $headerAccent }};font-size:1.4rem;">{{ $companyName }}</span>
+            @endif
+        </div>
+        <nav style="display:flex;flex-direction:column;gap:1.25rem;">
             @foreach($headerMenus as $link)
                 @if(($link['show'] ?? '1') == '1' || ($link['show'] ?? true) === true || ($link['show'] ?? '1') === 'on')
                     @php
@@ -257,106 +864,46 @@
                             }
                         }
                     @endphp
-                    <a href="{{ $targetUrl }}" class="pill-link {{ ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)) ? 'active' : '' }}">
+                    <a href="{{ $targetUrl }}" style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:600;color:{{ ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)) ? '#0A1930' : '#1e293b' }};text-decoration:none;transition:color .2s;">
                         {{ $link['label'] ?? 'Menu' }}
                     </a>
                 @endif
             @endforeach
         </nav>
-
-        {{-- ── CTA Actions ── --}}
-        @if(($headerCtaShow ?? '1') == '1' || ($headerCtaShow ?? '1') === 'on')
-        <div class="nav-pill-box nav-pill-actions">
-            @if($headerCtaType === 'wa')
-                @php
-                    $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '081805890181');
-                    $waNumber = preg_replace('/[^0-9]/', '', $waVal);
-                    if(str_starts_with($waNumber, '0')) {
-                        $waNumber = '62' . substr($waNumber, 1);
-                    }
-                @endphp
-                <a href="https://wa.me/{{ $waNumber }}" target="_blank" class="pill-btn pill-btn-solid" style="display:flex;align-items:center;gap:0.4rem;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                    {{ $headerCtaText }}
-                </a>
-            @else
-                <a href="{{ $headerCtaUrl }}" class="pill-btn pill-btn-solid">{{ $headerCtaText }}</a>
+        <div style="margin-top:auto;">
+            @if(($headerCtaShow ?? '1') == '1' || ($headerCtaShow ?? '1') === 'on')
+                @if($headerCtaType === 'wa')
+                    @php
+                        $waValMobile = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? \App\Models\Setting::get('phone') ?? '081805890181');
+                        $waNumberMobile = preg_replace('/[^0-9]/', '', $waValMobile);
+                        if(str_starts_with($waNumberMobile, '0')) {
+                            $waNumberMobile = '62' . substr($waNumberMobile, 1);
+                        }
+                    @endphp
+                    <a href="https://wa.me/{{ $waNumberMobile }}" target="_blank" style="display:block;background:{{ $headerAccent }};color:#fff;text-align:center;padding:.875rem;border-radius:999px;font-family:'Montserrat',sans-serif;font-weight:600;text-decoration:none;box-shadow:0 4px 14px {{ $headerAccent }}48;">
+                        {{ $headerCtaText }}
+                    </a>
+                @else
+                    <a href="{{ $headerCtaUrl }}" style="display:block;background:{{ $headerAccent }};color:#fff;text-align:center;padding:.875rem;border-radius:999px;font-family:'Montserrat',sans-serif;font-weight:600;text-decoration:none;box-shadow:0 4px 14px {{ $headerAccent }}48;">
+                        {{ $headerCtaText }}
+                    </a>
+                @endif
             @endif
         </div>
-        @endif
-
-        {{-- ── Mobile Toggle ── --}}
-        <button class="mobile-menu-btn" onclick="document.getElementById('mobile-drawer').classList.add('open')" aria-label="Menu">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
     </div>
-</div>
 
-{{-- ── Mobile Drawer ── --}}
-<div id="mobile-drawer" style="position:fixed;inset:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(16px);z-index:9999;display:flex;flex-direction:column;padding:2rem;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);">
-    <button aria-label="Tutup Menu" onclick="document.getElementById('mobile-drawer').classList.remove('open')" style="position:absolute;top:1.25rem;right:1.25rem;background:transparent;border:none;color:#475569;cursor:pointer;">
-        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
-    </button>
-    <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:2.5rem;">
-        @if($logo)
-            <img src="{{ asset('storage/'.$logo) }}" alt="{{ $companyName }}" style="height:38px;object-fit:contain;">
-        @else
-            <span style="font-weight:900;color:{{ $headerAccent }};font-size:1.4rem;">{{ $companyName }}</span>
-        @endif
-    </div>
-    <nav style="display:flex;flex-direction:column;gap:1.25rem;">
-        @foreach($headerMenus as $link)
-            @if(($link['show'] ?? '1') == '1' || ($link['show'] ?? true) === true || ($link['show'] ?? '1') === 'on')
-                @php
-                    $targetUrl = $link['url'] ?? '#';
-                    if (!str_starts_with($targetUrl, 'http') && !str_starts_with($targetUrl, '/')) {
-                        if (\Illuminate\Support\Facades\Route::has($targetUrl)) {
-                            $targetUrl = route($targetUrl);
-                        } else {
-                            $targetUrl = '/' . ltrim($targetUrl, '/');
-                        }
-                    }
-                @endphp
-                <a href="{{ $targetUrl }}" style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:600;color:{{ ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)) ? '#0A1930' : '#1e293b' }};text-decoration:none;transition:color .2s;">
-                    {{ $link['label'] ?? 'Menu' }}
-                </a>
-            @endif
-        @endforeach
-    </nav>
-    <div style="margin-top:auto;">
-        @if(($headerCtaShow ?? '1') == '1' || ($headerCtaShow ?? '1') === 'on')
-            @if($headerCtaType === 'wa')
-                @php
-                    $waValMobile = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? \App\Models\Setting::get('phone') ?? '081805890181');
-                    $waNumberMobile = preg_replace('/[^0-9]/', '', $waValMobile);
-                    if(str_starts_with($waNumberMobile, '0')) {
-                        $waNumberMobile = '62' . substr($waNumberMobile, 1);
-                    }
-                @endphp
-                <a href="https://wa.me/{{ $waNumberMobile }}" target="_blank" style="display:block;background:{{ $headerAccent }};color:#fff;text-align:center;padding:.875rem;border-radius:999px;font-family:'Montserrat',sans-serif;font-weight:600;text-decoration:none;box-shadow:0 4px 14px {{ $headerAccent }}48;">
-                    {{ $headerCtaText }}
-                </a>
-            @else
-                <a href="{{ $headerCtaUrl }}" style="display:block;background:{{ $headerAccent }};color:#fff;text-align:center;padding:.875rem;border-radius:999px;font-family:'Montserrat',sans-serif;font-weight:600;text-decoration:none;box-shadow:0 4px 14px {{ $headerAccent }}48;">
-                    {{ $headerCtaText }}
-                </a>
-            @endif
-        @endif
-    </div>
-</div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const navbar = document.querySelector('.pill-navbar-inner');
-    if (navbar) {
-        window.addEventListener('scroll', function() {
-            if (window.scrollY > 50) {
-                navbar.classList.add('navbar-scrolled');
-            } else {
-                navbar.classList.remove('navbar-scrolled');
-            }
-        });
-    }
-});
-</script>
-
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const navbar = document.querySelector('.pill-navbar-inner');
+        if (navbar) {
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            });
+        }
+    });
+    </script>
+@endif
