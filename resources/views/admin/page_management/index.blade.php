@@ -2903,7 +2903,7 @@
             <div>
               <label class="pm-label">Tinggi Peta (px)</label>
               <input type="number" name="footer_maps_height" class="pm-input"
-                value="{{ $settings['footer_maps_height'] ?? '380' }}" placeholder="380">
+                value="{{ $settings['footer_maps_height'] ?? '480' }}" placeholder="480">
             </div>
 
             <div>

@@ -8,7 +8,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // 1. Google Maps Embed URL
     $mapsEmbed = !empty($s['maps_embed']) ? $s['maps_embed'] : 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.3941443666324!2d112.7540263750005!3d-7.318428892689698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd7fb10486c99c7%3A0xc39ba7ee06574a47!2sJl.%20Tenggilis%20Lama%20IV%20No.54%2C%20Tenggilis%20Mejoyo%2C%20Kec.%20Tenggilis%20Mejoyo%2C%20Surabaya%2C%20Jawa%20Timur%2060292!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid';
-    $mapsHeight = $s['footer_maps_height'] ?? '380';
+    $mapsHeight = !empty($s['footer_maps_height']) ? (int) $s['footer_maps_height'] : 480;
     $mapsFilter = $s['footer_maps_filter'] ?? 'grayscale';
 
     // 2. Red Floating CTA Banner
@@ -168,9 +168,8 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     /* ── 1. GOOGLE MAPS EMBED ───────────────────────── */
     .mse-footer-map-wrap {
         width: 100%;
-        height:
-            {{ (int) $mapsHeight }}
-            px;
+        height: {{ max(480, (int) $mapsHeight) }}px;
+        min-height: 450px;
         position: relative;
         background: #1E293B;
         overflow: hidden;
@@ -192,8 +191,8 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
         position: relative;
         width: 100%;
         z-index: 20;
-        margin-top: -105px;
-        /* Floats top ~65% of red banner directly over Google Maps */
+        margin-top: -85px;
+        /* Floats bottom of banner smoothly over Google Maps with ample visible map above */
     }
 
     /* Industrial Angled Wings Cutout rising from the black footer behind the lower half of banner */
@@ -204,9 +203,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
         bottom: 0;
         left: 0;
         right: 0;
-        background:
-            {{ $footerBgColor }}
-        ;
+        background: {{ $footerBgColor }};
         -webkit-clip-path: polygon(0 38px, 6% 0, 94% 0, 100% 38px, 100% 100%, 0 100%);
         clip-path: polygon(0 38px, 6% 0, 94% 0, 100% 38px, 100% 100%, 0 100%);
         z-index: 1;
@@ -223,9 +220,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     /* Red Floating CTA Box (100% SUDUT LANCIP SESUAI REFERENSI) */
     .mse-footer-cta-banner {
-        background:
-            {{ $ctaBg }}
-        ;
+        background: {{ $ctaBg }};
         border-radius: 0;
         /* 100% SUDUT LANCIP INDUSTRIAL */
         padding: 2.25rem 3.25rem;
@@ -352,18 +347,14 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     .mse-footer-btn-email:hover {
         background: #ffffff;
-        color:
-            {{ $ctaBg }}
-        ;
+        color: {{ $ctaBg }};
         transform: translateY(-2px);
         box-shadow: 0 6px 18px rgba(255, 255, 255, 0.25);
     }
 
     /* ── 3. FOOTER MAIN BODY (4 COLUMNS) ────────────── */
     .mse-footer-body {
-        background:
-            {{ $footerBgColor }}
-        ;
+        background: {{ $footerBgColor }};
         color: #94A3B8;
         padding: 2.5rem 1.25rem 5rem;
         position: relative;
@@ -530,9 +521,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     /* ── 4. FOOTER BOTTOM RED BAR ───────────────────── */
     .mse-footer-bottom-bar {
-        background:
-            {{ $bottomBgColor }}
-        ;
+        background: {{ $bottomBgColor }};
         color: #ffffff;
         padding: 1.15rem 1.25rem;
         position: relative;
@@ -626,7 +615,8 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     @media (max-width: 860px) {
         .mse-footer-map-wrap {
-            height: 280px;
+            height: 380px !important;
+            min-height: 350px !important;
         }
 
         .mse-footer-transition-wrap {
