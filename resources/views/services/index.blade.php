@@ -1264,7 +1264,14 @@
 
     {{-- ═══ PAGE HERO (Breadcrumb) ═══ --}}
     @php
-        $pageHeroTitle = $currentCat ? $currentCat->name : ($settings['page_product_hero_label'] ?? 'Layanan Kami');
+        $rawHeroLabel = $currentCat ? $currentCat->name : ($settings['page_product_hero_label'] ?? 'Layanan Kami');
+        $lowerLabel = strtolower(trim($rawHeroLabel));
+        if (str_contains($lowerLabel, 'produk') || str_contains($lowerLabel, 'katalog') || $lowerLabel === 'layanan kami' || $lowerLabel === 'layanan & produk' || empty($lowerLabel)) {
+            $pageHeroTitle = 'Layanan Kami';
+        } else {
+            $pageHeroTitle = (ctype_upper(str_replace([' ', '&', '-', '_', '/'], '', $rawHeroLabel))) ? ucwords(strtolower($rawHeroLabel)) : $rawHeroLabel;
+        }
+
         $crumbs = [
             ['label' => 'Beranda', 'url' => route('home')],
         ];
