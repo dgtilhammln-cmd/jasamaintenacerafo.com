@@ -1509,28 +1509,28 @@
                         'large' => 'clamp(1.95rem, 3.8vw, 3.25rem)',
                         default => 'clamp(1.65rem, 3.1vw, 2.65rem)',
                     } }};
-                    font-weight: 700;
-                    line-height: 1.22;
-                    letter-spacing: -0.025em;
-                    color: #111827;
+                    font-weight: 400;
+                    line-height: 1.18;
+                    letter-spacing: -0.02em;
+                    color: #0f172a;
                 }
 
                 .mse-h2-line1 {
                     display: block;
                     margin-bottom: 0.35rem;
-                    color: #111827;
+                    color: #0f172a;
                 }
 
                 .mse-h2-line1.is-bold,
                 .mse-h2-prefix.is-bold,
                 .mse-h2-highlight-box.is-bold {
-                    font-weight: 800;
+                    font-weight: 700;
                 }
 
                 .mse-h2-line1.is-normal,
                 .mse-h2-prefix.is-normal,
                 .mse-h2-highlight-box.is-normal {
-                    font-weight: 500;
+                    font-weight: 400;
                 }
 
                 .mse-h2-line2 {
@@ -1538,7 +1538,7 @@
                     align-items: center;
                     flex-wrap: nowrap;
                     gap: 0.45rem 0.65rem;
-                    color: #111827;
+                    color: #0f172a;
                     white-space: nowrap;
                 }
 
@@ -1568,7 +1568,7 @@
 
                 .mse-h2-prefix {
                     display: inline-block;
-                    color: #111827;
+                    color: #0f172a;
                 }
 
                 /* ── Shape Kotak Highlight (Default Merah / Custom) ── */
@@ -1590,7 +1590,7 @@
 
                 .mse-h2-highlight-box.mse-h2-shape-none {
                     background: transparent;
-                    color: #111827;
+                    color: #0f172a;
                     padding: 0;
                     box-shadow: none;
                 }
