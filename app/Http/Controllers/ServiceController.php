@@ -45,8 +45,8 @@ class ServiceController extends Controller
                 'nextPageUrl'  => $services->nextPageUrl(),
                 'total'        => $services->total(),
                 'countText'    => $services->total() > 0 
-                    ? "Menampilkan <strong>" . ($services->firstItem() ?? 0) . "–" . ($services->lastItem() ?? 0) . "</strong> dari <strong>{$services->total()}</strong> produk"
-                    : "Tidak ada produk ditemukan",
+                    ? "Menampilkan <strong>" . ($services->firstItem() ?? 0) . "–" . ($services->lastItem() ?? 0) . "</strong> dari <strong>{$services->total()}</strong> layanan"
+                    : "Tidak ada layanan ditemukan",
             ]);
         }
 
@@ -56,8 +56,8 @@ class ServiceController extends Controller
         $tagline = Setting::get('company_tagline', '');
 
         $seo = [
-            'title'       => $settings['meta_title_services'] ?? ('Daftar Produk | ' . $comp),
-            'description' => $settings['meta_desc_services'] ?? ($tagline ?: ('Produk dan Layanan ' . $comp)),
+            'title'       => $settings['meta_title_services'] ?? ('Layanan Kami | ' . $comp),
+            'description' => $settings['meta_desc_services'] ?? ($tagline ?: ('Layanan Maintenance & Rekayasa Trafo ' . $comp)),
             'keywords'    => $settings['meta_keywords_services'] ?? '',
             'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : (!empty($settings['logo']) ? asset('storage/'.$settings['logo']) : asset('images/og-default.jpg')),
             'canonical'   => route('products'),
@@ -66,7 +66,7 @@ class ServiceController extends Controller
         $schema = json_encode([
             '@context' => 'https://schema.org',
             '@type'    => 'ItemList',
-            'name'     => 'Produk & Layanan ' . $comp,
+            'name'     => 'Layanan ' . $comp,
             'url'      => route('products'),
             'itemListElement' => $services->map(function($s, $i) {
                 return [
@@ -110,8 +110,8 @@ class ServiceController extends Controller
                 'nextPageUrl'  => $services->nextPageUrl(),
                 'total'        => $services->total(),
                 'countText'    => $services->total() > 0 
-                    ? "Menampilkan <strong>" . ($services->firstItem() ?? 0) . "–" . ($services->lastItem() ?? 0) . "</strong> dari <strong>{$services->total()}</strong> produk"
-                    : "Tidak ada produk ditemukan",
+                    ? "Menampilkan <strong>" . ($services->firstItem() ?? 0) . "–" . ($services->lastItem() ?? 0) . "</strong> dari <strong>{$services->total()}</strong> layanan"
+                    : "Tidak ada layanan ditemukan",
             ]);
         }
 
@@ -120,7 +120,7 @@ class ServiceController extends Controller
 
         $seo = [
             'title'       => (!empty($activeCategory->meta_title) ? $activeCategory->meta_title : ($activeCategory->name . ' | ' . $comp)),
-            'description' => (!empty($activeCategory->meta_desc) ? $activeCategory->meta_desc : ($activeCategory->description ?: ('Temukan berbagai pilihan produk ' . $activeCategory->name . ' berkualitas tinggi dari ' . $comp))),
+            'description' => (!empty($activeCategory->meta_desc) ? $activeCategory->meta_desc : ($activeCategory->description ?: ('Temukan layanan ' . $activeCategory->name . ' profesional dari ' . $comp))),
             'keywords'    => $activeCategory->meta_keywords ?? ($activeCategory->name . ', ' . $comp),
             'og_image'    => !empty($activeCategory->image) ? asset('storage/'.$activeCategory->image) : (!empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : asset('images/og-default.jpg')),
             'canonical'   => route('products.category', $slug),
@@ -222,7 +222,7 @@ class ServiceController extends Controller
 
         $breadcrumbs = [
             ['name' => 'Beranda', 'url' => route('home')],
-            ['name' => 'Produk & Layanan', 'url' => route('products')],
+            ['name' => 'Layanan', 'url' => route('products')],
             ['name' => $service->name, 'url' => route('products.show', $slug)],
         ];
 

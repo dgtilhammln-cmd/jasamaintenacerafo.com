@@ -52,7 +52,7 @@
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M5.5 7A1.5 1.5 0 014 5.5 1.5 1.5 0 015.5 4 1.5 1.5 0 017 5.5 1.5 1.5 0 015.5 7m15.91 4.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.11 0-2 .89-2 2v7c0 .55.22 1.05.59 1.41l9 9c.36.37.86.59 1.41.59.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41.01-.56-.22-1.06-.59-1.42z"/>
                 </svg>
-                {{ $service->category?->name ?? 'Produk Unggulan' }}
+                {{ $service->category?->name ?? 'Layanan Unggulan' }}
             </div>
             <h2 class="sv-card-name">{{ $service->name }}</h2>
             <p class="sv-card-desc">{{ Str::limit($service->short_desc, 90) }}</p>
@@ -69,8 +69,8 @@
         <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
         </svg>
-        <h3>Produk tidak ditemukan</h3>
-        <p>Tidak ada produk yang cocok dengan pencarian atau filter yang Anda pilih.</p>
+        <h3>Layanan tidak ditemukan</h3>
+        <p>Tidak ada layanan yang cocok dengan pencarian atau filter yang Anda pilih.</p>
     </div>
 @endforelse
 

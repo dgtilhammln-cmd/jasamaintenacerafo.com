@@ -491,7 +491,7 @@
                             </div>
                             <select name="category" id="category-select" class="form-select">
                                 <option value="">-- Pilih Kategori --</option>
-                                @foreach($categories ?? ['Tips & Panduan', 'Berita & Edukasi', 'Katalog & Produk'] as $cat)
+                                @foreach($categories ?? ['Tips & Panduan', 'Berita & Edukasi', 'Layanan & Solusi'] as $cat)
                                     <option value="{{ $cat }}" {{ old('category', $a?->category) == $cat ? 'selected' : '' }}>
                                         {{ $cat }}
                                     </option>

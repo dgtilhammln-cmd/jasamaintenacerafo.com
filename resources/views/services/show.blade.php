@@ -1688,7 +1688,7 @@
                     </div>
 
                     <div>
-                        <a href="javascript:void(0)" onclick="openOrderModal('Produk: {{ addslashes($service->name) }}')"
+                        <a href="javascript:void(0)" onclick="openOrderModal('Layanan: {{ addslashes($service->name) }}')"
                             class="sh-btn-primary">
                             <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
                                 <path
@@ -1748,10 +1748,10 @@
         {{-- BOTTOM CONTENT: Deskripsi & Spesifikasi Full Width --}}
         <div style="min-width:0;overflow:hidden;width:100%;max-width:960px;margin:0 auto;">
             <div class="sh-content">
-                {!! $service->description ?? '<p>Belum ada deskripsi untuk produk ini.</p>' !!}
+                {!! $service->description ?? '<p>Belum ada deskripsi untuk layanan ini.</p>' !!}
             </div>
 
-            {{-- Spesifikasi Table --}}
+            {{-- Spesifikasi Teknis --}}
             @if(is_array($service->specifications) && count($service->specifications) > 0)
                 <div style="margin-top:3rem;">
                     <h2
@@ -1779,8 +1779,8 @@
             {{-- FAQ Accordion (matches FAQ Schema) --}}
             @php
                 $faqs = is_array($service->faqs) && !empty($service->faqs) ? $service->faqs : [
-                    ['q' => 'Apakah melayani pengiriman & pengerjaan ke seluruh Indonesia?', 'a' => 'Ya, kami melayani pengiriman produk dan jasa perawatan/maintenance trafo ke seluruh wilayah Indonesia.'],
-                    ['q' => 'Apakah produk dan layanan bersertifikasi resmi?', 'a' => 'Tentu saja. Semua pekerjaan dilakukan oleh tenaga ahli tersertifikasi dan berstandar SNI & IEC.'],
+                    ['q' => 'Apakah melayani pengerjaan ke seluruh Indonesia?', 'a' => 'Ya, kami melayani jasa perawatan, pengujian, dan maintenance trafo ke seluruh wilayah Indonesia.'],
+                    ['q' => 'Apakah seluruh layanan bersertifikasi resmi?', 'a' => 'Tentu saja. Semua pekerjaan dilakukan oleh tenaga ahli tersertifikasi dan berstandar SNI & IEC.'],
                     ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Anda dapat langsung menghubungi tim kami melalui tombol WhatsApp atau kontak yang tersedia untuk konsultasi gratis dan penawaran resmi.']
                 ];
             @endphp
@@ -1886,7 +1886,7 @@
                 <polyline points="15 18 9 12 15 6" />
             </svg>
         </button>
-        <img id="sh-lightbox-img" src="" alt="Zoom gambar produk">
+        <img id="sh-lightbox-img" src="" alt="Zoom gambar layanan">
         <button id="sh-lightbox-next" aria-label="Selanjutnya">
             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <polyline points="9 18 15 12 9 6" />

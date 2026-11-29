@@ -1245,15 +1245,15 @@
 
     {{-- ═══ PAGE HERO (Breadcrumb) ═══ --}}
     @php
-        $pageHeroTitle = $currentCat ? $currentCat->name : ($settings['page_product_hero_label'] ?? 'Katalog Produk');
+        $pageHeroTitle = $currentCat ? $currentCat->name : ($settings['page_product_hero_label'] ?? 'Layanan Kami');
         $crumbs = [
             ['label' => 'Beranda', 'url' => route('home')],
         ];
         if ($currentCat) {
-            $crumbs[] = ['label' => 'Katalog Produk', 'url' => route('products')];
+            $crumbs[] = ['label' => 'Layanan', 'url' => route('products')];
             $crumbs[] = ['label' => $currentCat->name];
         } else {
-            $crumbs[] = ['label' => 'Katalog Produk'];
+            $crumbs[] = ['label' => 'Layanan'];
         }
     @endphp
     @include('components.page-hero', [
@@ -1342,7 +1342,7 @@
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
                     <input type="text" id="productSearchInput" class="sv-unified-search-input"
-                        placeholder="Cari produk, layanan trafo, pengujian kelistrikan..." value="{{ request('q') }}"
+                        placeholder="Cari layanan trafo, pengujian kelistrikan, filtrasi oli..." value="{{ request('q') }}"
                         autocomplete="off">
                     <button type="button" id="productSearchClear" class="sv-search-clear" title="Hapus pencarian">
                         <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -1365,7 +1365,7 @@
         <div class="sv-grid-header">
             <p class="sv-grid-count">
                 Menampilkan <strong>{{ $services->firstItem() ?? 0 }}-{{ $services->lastItem() ?? 0 }}</strong>
-                dari <strong>{{ $services->total() }}</strong> produk
+                dari <strong>{{ $services->total() }}</strong> layanan
             </p>
         </div>
 
@@ -1397,7 +1397,7 @@
 
         <div id="infiniteEnd" class="sv-infinite-end"
             style="{{ !$services->hasMorePages() && $services->total() > 0 ? 'display:flex;' : 'display:none;' }}">
-            <span>Semua produk telah ditampilkan</span>
+            <span>Semua layanan telah ditampilkan</span>
         </div>
     </section>
 

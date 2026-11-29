@@ -370,7 +370,7 @@
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
         </svg>
-        Produk
+        Layanan
       </button>
       <button type="button" class="pm-main-tab-btn {{ $isArtikelTab ? 'active' : '' }}" onclick="switchMainTab('artikel')"
         id="main-tab-artikel">
@@ -811,7 +811,7 @@
           $defaultNavs = [
             ['label' => 'Beranda', 'url' => route('home'), 'show' => '1'],
             ['label' => 'Tentang', 'url' => route('about'), 'show' => '1'],
-            ['label' => 'Produk', 'url' => route('products'), 'show' => '1'],
+            ['label' => 'Layanan', 'url' => route('products'), 'show' => '1'],
             ['label' => 'Galeri', 'url' => route('gallery'), 'show' => '1'],
             ['label' => 'Artikel', 'url' => route('articles'), 'show' => '1'],
             ['label' => 'Kontak', 'url' => route('contact'), 'show' => '1'],
@@ -2092,8 +2092,8 @@
         @php $productShow = ($settings['section_show_product'] ?? '1') === '1'; @endphp
         <div class="pm-section-toggle-bar {{ $productShow ? '' : 'is-hidden' }}" id="toggle-bar-product">
           <div class="pm-toggle-label">
-            Tampilkan Section Katalog Produk di Halaman Utama
-            <span>Jika dimatikan, section produk tidak akan muncul di website.</span>
+            Tampilkan Section Layanan di Halaman Utama
+            <span>Jika dimatikan, section layanan tidak akan muncul di website.</span>
           </div>
           <label class="pm-toggle-switch">
             <input type="hidden" name="section_show_product" value="0">
@@ -2110,7 +2110,7 @@
             <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
               <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
             </svg>
-            <div class="pm-card-title">Kustomisasi Section Katalog Produk</div>
+            <div class="pm-card-title">Kustomisasi Section Layanan</div>
           </div>
 
           @include('admin.page_management.partials.product_settings')
@@ -2125,7 +2125,7 @@
                 <input type="text" name="page_home_product_bg" id="c_prod_bg" class="pm-input"
                   value="{{ $settings['page_home_product_bg'] ?? '#0F172A' }}">
               </div>
-              <div class="pm-help">Warna background section produk.</div>
+              <div class="pm-help">Warna background section layanan.</div>
             </div>
             <div style="grid-column: span 2;">
               <label class="pm-label">Background Section — Upload Gambar (Auto WebP)</label>
@@ -2153,7 +2153,7 @@
               <div class="pm-help">Misal: 0.15 = gambar samar, 0.5 = setengah transparan, 1.0 = penuh. Default 0.25.</div>
             </div>
             <div>
-              <label class="pm-label">Background Card Produk</label>
+              <label class="pm-label">Background Card Layanan</label>
               <div class="pm-color-picker-wrap">
                 <input type="color" value="{{ $settings['page_home_product_card_bg'] ?? '#1E293B' }}"
                   onchange="document.getElementById('c_prod_card_bg').value=this.value">
@@ -2192,9 +2192,9 @@
 
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
             <div>
-              <label class="pm-label">Judul Section Produk</label>
+              <label class="pm-label">Judul Section Layanan</label>
               <input type="text" name="product_section_title" class="pm-input"
-                value="{{ $settings['product_section_title'] ?? 'Katalog Produk Kami' }}">
+                value="{{ $settings['product_section_title'] ?? 'Layanan Kami' }}">
             </div>
             <div>
               <label class="pm-label">Catatan Kecil Kanan</label>
@@ -2202,7 +2202,7 @@
                 value="{{ $settings['product_section_note'] ?? 'Tersedia berbagai varian dan spesifikasi' }}">
             </div>
             <div style="grid-column: span 2;">
-              <label class="pm-label">Deskripsi / Subtitle Section Produk</label>
+              <label class="pm-label">Deskripsi / Subtitle Section Layanan</label>
               <textarea name="product_section_desc" class="pm-input"
                 rows="2">{{ $settings['product_section_desc'] ?? 'Solusi komprehensif pemeliharaan transformator, filtrasi minyak trafo, dan pengadaan perlengkapan trafo industri.' }}</textarea>
             </div>
@@ -2211,18 +2211,18 @@
           {{-- Single CTA Button Settings --}}
           <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:12px; padding:1rem; margin-top:1rem;">
             <div style="font-size:.8rem; font-weight:700; color:#0F172A; margin-bottom:.85rem;">&#128279; Tombol CTA
-              Section Produk</div>
+              Section Layanan</div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
               <div>
                 <label class="pm-label">Teks Tombol</label>
                 <input type="text" name="product_cta1_text" class="pm-input"
-                  value="{{ $settings['product_cta1_text'] ?? 'Ke Katalog Produk' }}">
+                  value="{{ $settings['product_cta1_text'] ?? 'Lihat Semua Layanan' }}">
               </div>
               <div>
                 <label class="pm-label">URL Tujuan Tombol</label>
                 <input type="text" name="product_cta1_url" class="pm-input"
                   value="{{ $settings['product_cta1_url'] ?? '' }}" placeholder="/product atau URL lengkap">
-                <div class="pm-help">Kosongkan = otomatis ke halaman katalog produk.</div>
+                <div class="pm-help">Kosongkan = otomatis ke halaman layanan.</div>
               </div>
               <div>
                 <label class="pm-label">Warna Teks Tombol</label>
@@ -3272,7 +3272,7 @@
 
               <label class="pm-label">Daftar Link Kolom 2 (Useful Links)</label>
               <textarea name="footer_col_1_links" class="pm-input"
-                rows="6">{{ $settings['footer_col_1_links'] ?? "About Us | /tentang-kami\nOur Projects | /galeri\nOur Services | /produk\nOur Blogs | /artikel\nContact Us | /kontak" }}</textarea>
+                rows="6">{{ $settings['footer_col_1_links'] ?? "About Us | /tentang-kami\nOur Projects | /galeri\nLayanan | /product\nOur Blogs | /artikel\nContact Us | /kontak" }}</textarea>
               <p style="font-size:0.75rem; color:#64748B; margin-top:0.35rem;">Satu baris per link. Contoh:
                 <code>About Us | /tentang-kami</code></p>
             </div>
@@ -3845,7 +3845,7 @@
       </div>
     </div>
 
-    {{-- PRODUK PAGE CONTAINER --}}
+    {{-- LAYANAN PAGE CONTAINER --}}
     <div id="page-produk" style="{{ $isProdukTab ? 'display:block;' : 'display:none;' }}">
       <div class="pm-card">
         <div class="pm-card-header">
@@ -3853,26 +3853,26 @@
             <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
           </svg>
           <div>
-            <div class="pm-card-title">Halaman Katalog Produk</div>
-            <div class="pm-help">Kustomisasi judul, badge label, dan deskripsi hero section pada halaman /product (katalog
-              produk).</div>
+            <div class="pm-card-title">Halaman Layanan</div>
+            <div class="pm-help">Kustomisasi judul, badge label, dan deskripsi hero section pada halaman /product (layanan
+              kami).</div>
           </div>
         </div>
         <div style="display:grid; grid-template-columns: 1fr; gap:1.25rem;">
           <div>
             <label class="pm-label">Label / Badge Hero (Di atas Judul)</label>
             <input type="text" name="page_product_hero_label" class="pm-input"
-              value="{{ $settings['page_product_hero_label'] ?? 'LAYANAN & PRODUK' }}" placeholder="Contoh: LAYANAN & PRODUK">
+              value="{{ $settings['page_product_hero_label'] ?? 'LAYANAN KAMI' }}" placeholder="Contoh: LAYANAN KAMI">
           </div>
           <div>
             <label class="pm-label">Judul Utama Hero (Gunakan Enter untuk Baris Baru)</label>
             <textarea name="page_product_hero_title" class="pm-input" rows="2"
-              placeholder="Judul katalog produk">{{ $settings['page_product_hero_title'] ?? "Layanan Maintenance Trafo & Komponen" }}</textarea>
+              placeholder="Judul layanan">{{ $settings['page_product_hero_title'] ?? "Layanan Maintenance Trafo & Rekayasa Kelistrikan" }}</textarea>
           </div>
           <div>
             <label class="pm-label">Deskripsi / Subtitle Hero</label>
             <textarea name="page_product_hero_desc" class="pm-input" rows="3"
-              placeholder="Deskripsi katalog produk">{{ $settings['page_product_hero_desc'] ?? 'Solusi pemeliharaan transformator komprehensif, filtrasi minyak trafo online, overhaul, dan pengadaan perlengkapan trafo berstandar internasional.' }}</textarea>
+              placeholder="Deskripsi layanan">{{ $settings['page_product_hero_desc'] ?? 'Solusi pemeliharaan transformator komprehensif, filtrasi minyak trafo online, overhaul, dan pengujian gardu induk berstandar internasional.' }}</textarea>
           </div>
         </div>
       </div>
