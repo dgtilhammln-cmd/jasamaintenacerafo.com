@@ -26,6 +26,7 @@ use App\Http\Controllers\Admin\AdminServiceCategoryController;
 use App\Http\Controllers\Admin\AdminHeroSlideController;
 use App\Http\Controllers\Admin\AdminPageManagementController;
 use App\Http\Controllers\Admin\AdminRoleController;
+use App\Http\Controllers\Admin\AdminEquipmentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -106,6 +107,46 @@ Route::get('/seed-products', function () {
         $log[] = "Total Kategori Trafo: {$totalCat}";
         $log[] = "Total Semua Produk Trafo: {$totalAll}";
     } catch (\Exception $e) {
+        $log[] = 'ERROR: ' . $e->getMessage();
+        $log[] = $e->getTraceAsString();
+    }
+
+    return '<pre style="font-family:monospace;background:#111;color:#0f0;padding:2rem;margin:0;min-height:100vh">'
+        . implode("\n", $log)
+        . '</pre>';
+});
+
+// Route /seed-equipment untuk eksekusi migrasi & seeder equipment via browser jika diperlukan
+Route::get('/seed-equipment', function () {
+    $log = [];
+    if (function_exists('opcache_reset')) {
+        opcache_reset();
+        $log[] = '✓ OPcache reset';
+    }
+    $log[] = '=== MULAI SEEDING PERALATAN (EQUIPMENT) ===';
+    $log[] = date('Y-m-d H:i:s');
+
+    try {
+        // Run migration if table does not exist
+        \Illuminate\Support\Facades\Artisan::call('migrate', ['--force' => true]);
+        $migOutput = \Illuminate\Support\Facades\Artisan::output();
+        $log[] = $migOutput ?: '✓ Migration executed';
+
+        // Run seeder
+        \Illuminate\Support\Facades\Artisan::call('db:seed', [
+            '--class' => 'Database\\Seeders\\EquipmentSeeder',
+            '--force' => true,
+        ]);
+        $seedOutput = \Illuminate\Support\Facades\Artisan::output();
+        $log[] = $seedOutput ?: '✓ EquipmentSeeder executed';
+
+        \Illuminate\Support\Facades\Cache::forget('equipment_all');
+        $log[] = '✓ Cache cleared';
+
+        $totalEq = \App\Models\Equipment::count();
+        $log[] = '=== SELESAI SUKSES ===';
+        $log[] = "Total Peralatan Terdaftar di DB: {$totalEq}";
+    } catch (\Throwable $e) {
         $log[] = 'ERROR: ' . $e->getMessage();
         $log[] = $e->getTraceAsString();
     }
@@ -338,5 +379,15 @@ Route::prefix('admin')->group(function () {
         Route::put('/roles/{user}', [AdminRoleController::class, 'update'])->name('admin.roles.update');
         Route::post('/roles/{user}/change-password', [AdminRoleController::class, 'changePassword'])->name('admin.roles.change_password');
         Route::delete('/roles/{user}', [AdminRoleController::class, 'destroy'])->name('admin.roles.destroy');
+
+        // Equipment CRUD
+        Route::resource('equipment', AdminEquipmentController::class)->names([
+            'index'   => 'admin.equipment.index',
+            'create'  => 'admin.equipment.create',
+            'store'   => 'admin.equipment.store',
+            'edit'    => 'admin.equipment.edit',
+            'update'  => 'admin.equipment.update',
+            'destroy' => 'admin.equipment.destroy',
+        ])->except(['show']);
     });
 });

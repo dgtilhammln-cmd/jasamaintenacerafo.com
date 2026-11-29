@@ -6,14 +6,25 @@ use App\Models\Equipment;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Str;
 
 class EquipmentController extends Controller
 {
     public function index(Request $request)
     {
-        // 1. Fetch equipments safely with fallback
+        // 1. Fetch equipments safely with auto-seed & fallback
         try {
             if (Schema::hasTable('equipments')) {
+                // Auto seed if table is completely empty
+                if (Equipment::count() === 0) {
+                    try {
+                        $seeder = new \Database\Seeders\EquipmentSeeder();
+                        $seeder->run();
+                    } catch (\Throwable $seederErr) {
+                        // ignore seeder failure and proceed
+                    }
+                }
+
                 $query = Equipment::where('is_active', true)->orderBy('order', 'asc');
 
                 $search = trim($request->get('q', ''));
@@ -77,20 +88,65 @@ class EquipmentController extends Controller
         }
 
         // 2. Extract unique categories & brands for filter pills
-        $allEquipments = Equipment::getStaticFallbackList();
-        $categories = $allEquipments->pluck('category')->unique()->filter()->values();
-        $brands = $allEquipments->pluck('brand')->unique()->filter()->values();
+        try {
+            if (Schema::hasTable('equipments') && Equipment::count() > 0) {
+                $categories = Equipment::where('is_active', true)->whereNotNull('category')->pluck('category')->unique()->filter()->values();
+                $brands = Equipment::where('is_active', true)->whereNotNull('brand')->pluck('brand')->unique()->filter()->values();
+            } else {
+                $allEquipments = Equipment::getStaticFallbackList();
+                $categories = $allEquipments->pluck('category')->unique()->filter()->values();
+                $brands = $allEquipments->pluck('brand')->unique()->filter()->values();
+            }
+        } catch (\Throwable $e) {
+            $allEquipments = Equipment::getStaticFallbackList();
+            $categories = $allEquipments->pluck('category')->unique()->filter()->values();
+            $brands = $allEquipments->pluck('brand')->unique()->filter()->values();
+        }
 
         // 3. Settings & Meta
-        $settings = Setting::getAllAsKeyValue();
-        $pageTitle = 'Peralatan Modern & Terkalibrasi - PT. Mardika Sarana Engineering';
-        $pageDesc = 'Kami memiliki perangkat pengujian & purifikasi transformator milik sendiri yang terkalibrasi secara berkala untuk kecepatan, efisiensi biaya, dan hasil sangat akurat tanpa sewa.';
+        $settings = Setting::getAllAsArray();
+        $comp = Setting::get('company_name', config('app.name', 'PT. Mardika Sarana Engineering'));
+        $pageTitle = 'Peralatan Modern & Terkalibrasi - ' . $comp;
+        $pageDesc = 'Kami memiliki perangkat pengujian transformator milik sendiri yang terkalibrasi secara berkala untuk kecepatan, efisiensi biaya, dan hasil yang sangat akurat tanpa perlu menyewa alat.';
+
+        $ogImg = asset('images/equipment/machine-12a_Eart_Tester_-_Constant_25ER.webp');
+        if (!empty($settings['og_image_default'])) {
+            $ogImg = asset('storage/' . $settings['og_image_default']);
+        }
+
+        $seo = [
+            'title'       => $pageTitle,
+            'description' => $pageDesc,
+            'keywords'    => 'peralatan pengujian trafo, alat uji transformator, omicron, fluke, kyoritsu, megger, hioki, tettex, jasa maintenance trafo surabaya',
+            'og_image'    => $ogImg,
+            'canonical'   => route('equipment'),
+        ];
+
+        // Schema JSON-LD ItemList
+        $schema = json_encode([
+            '@context'        => 'https://schema.org',
+            '@type'           => 'ItemList',
+            'name'            => 'Peralatan Pengujian Transformator ' . $comp,
+            'description'     => $pageDesc,
+            'url'             => route('equipment'),
+            'numberOfItems'   => $equipments->count(),
+            'itemListElement' => $equipments->values()->map(function ($item, $idx) {
+                return [
+                    '@type'    => 'ListItem',
+                    'position' => $idx + 1,
+                    'name'     => ($item->brand ?? '') . ' - ' . ($item->name ?? '') . ' ' . ($item->model_type ?? ''),
+                    'description' => Str::limit($item->description ?? $item->specs ?? 'Perangkat pengujian transformator terkalibrasi berkala', 150),
+                ];
+            })->toArray(),
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
         return view('equipment.index', compact(
             'equipments',
             'categories',
             'brands',
             'settings',
+            'seo',
+            'schema',
             'pageTitle',
             'pageDesc'
         ));

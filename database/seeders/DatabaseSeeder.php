@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             HeroSlideSeeder::class,
             SeoSeeder::class,
             TrafoProductSeeder::class,
+            EquipmentSeeder::class,
         ]);
 
         // ── Admin user ──────────────────────────────────────────────
