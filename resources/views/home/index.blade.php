@@ -1411,6 +1411,11 @@
                 $h2Highlight = !empty($settings['hero_model2_highlight']) ? $settings['hero_model2_highlight'] : 'business.';
                 $h2HighlightColor = $settings['hero_model2_highlight_color'] ?? '#DC2626';
                 $h2HighlightTextColor = $settings['hero_model2_highlight_text_color'] ?? '#FFFFFF';
+                $h2Line1Bold = ($settings['hero_model2_line1_bold'] ?? '0') === '1';
+                $h2PrefixBold = ($settings['hero_model2_prefix_bold'] ?? '1') === '1';
+                $h2HighlightBold = ($settings['hero_model2_highlight_bold'] ?? '1') === '1';
+                $h2HasShape = $settings['hero_model2_has_shape'] ?? 'highlight';
+                $h2FontSize = $settings['hero_model2_font_size'] ?? 'medium';
 
                 $h2IconType = $settings['hero_model2_icon_type'] ?? 'sparkle';
                 $h2IconBg = $settings['hero_model2_icon_bg'] ?? '#DC2626';
@@ -1499,10 +1504,14 @@
                 .mse-h2-title {
                     margin: 0;
                     font-family: 'Montserrat', sans-serif;
-                    font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+                    font-size: {{ match($h2FontSize) {
+                        'small' => 'clamp(1.4rem, 2.5vw, 2.15rem)',
+                        'large' => 'clamp(1.95rem, 3.8vw, 3.25rem)',
+                        default => 'clamp(1.65rem, 3.1vw, 2.65rem)',
+                    } }};
                     font-weight: 700;
-                    line-height: 1.15;
-                    letter-spacing: -0.035em;
+                    line-height: 1.22;
+                    letter-spacing: -0.025em;
                     color: #111827;
                 }
 
@@ -1512,12 +1521,25 @@
                     color: #111827;
                 }
 
+                .mse-h2-line1.is-bold,
+                .mse-h2-prefix.is-bold,
+                .mse-h2-highlight-box.is-bold {
+                    font-weight: 800;
+                }
+
+                .mse-h2-line1.is-normal,
+                .mse-h2-prefix.is-normal,
+                .mse-h2-highlight-box.is-normal {
+                    font-weight: 500;
+                }
+
                 .mse-h2-line2 {
                     display: inline-flex;
                     align-items: center;
-                    flex-wrap: wrap;
+                    flex-wrap: nowrap;
                     gap: 0.45rem 0.65rem;
                     color: #111827;
+                    white-space: nowrap;
                 }
 
                 /* ── Icon Badge Bulat ── */
@@ -1525,15 +1547,11 @@
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
-                    width: clamp(38px, 4vw, 50px);
-                    height: clamp(38px, 4vw, 50px);
+                    width: clamp(34px, 3.6vw, 46px);
+                    height: clamp(34px, 3.6vw, 46px);
                     border-radius: 50%;
-                    background:
-                        {{ $h2IconBg }}
-                    ;
-                    color:
-                        {{ $h2IconColor }}
-                    ;
+                    background: {{ $h2IconBg }};
+                    color: {{ $h2IconColor }};
                     flex-shrink: 0;
                     box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
                     transition: transform 0.3s ease;
@@ -1556,18 +1574,25 @@
                 /* ── Shape Kotak Highlight (Default Merah / Custom) ── */
                 .mse-h2-highlight-box {
                     display: inline-block;
-                    background:
-                        {{ $h2HighlightColor }}
-                    ;
-                    color:
-                        {{ $h2HighlightTextColor }}
-                    ;
-                    padding: 0.12em 0.42em;
-                    border-radius: 4px;
-                    font-weight: 700;
                     line-height: 1.1;
                     letter-spacing: -0.02em;
+                    transition: all 0.2s ease;
+                }
+
+                .mse-h2-highlight-box.mse-h2-shape-active,
+                .mse-h2-line1.mse-h2-shape-active {
+                    background: {{ $h2HighlightColor }};
+                    color: {{ $h2HighlightTextColor }} !important;
+                    padding: 0.12em 0.42em;
+                    border-radius: 4px;
                     box-shadow: 0 4px 14px rgba(220, 38, 38, 0.2);
+                }
+
+                .mse-h2-highlight-box.mse-h2-shape-none {
+                    background: transparent;
+                    color: #111827;
+                    padding: 0;
+                    box-shadow: none;
                 }
 
                 /* ── Kolom Kanan: Deskripsi & Link ── */
@@ -1721,13 +1746,18 @@
                     }
 
                     .mse-h2-title {
-                        font-size: 2rem;
-                        line-height: 1.2;
+                        font-size: 1.65rem;
+                        line-height: 1.25;
+                    }
+
+                    .mse-h2-line2 {
+                        white-space: normal;
+                        flex-wrap: wrap;
                     }
 
                     .mse-h2-icon-badge {
-                        width: 36px;
-                        height: 36px;
+                        width: 32px;
+                        height: 32px;
                     }
 
                     .mse-h2-swiper {
@@ -1746,14 +1776,14 @@
                     <div class="mse-h2-top-row">
                         <div class="mse-h2-headline-col" data-aos="fade-up">
                             <h1 class="mse-h2-title">
-                                <span class="mse-h2-line1">{{ $h2Line1 }}</span>
+                                <span class="mse-h2-line1 {{ $h2HasShape === 'line1' || $h2HasShape === 'both' ? 'mse-h2-shape-active' : '' }} {{ $h2Line1Bold ? 'is-bold' : 'is-normal' }}">{{ $h2Line1 }}</span>
                                 <span class="mse-h2-line2">
                                     <span class="mse-h2-icon-badge" title="Icon Badge">
                                         {!! $h2IconSvg !!}
                                     </span>
-                                    <span class="mse-h2-prefix">{{ $h2Prefix }}</span>
+                                    <span class="mse-h2-prefix {{ $h2PrefixBold ? 'is-bold' : 'is-normal' }}">{{ $h2Prefix }}</span>
                                     @if(!empty($h2Highlight))
-                                        <span class="mse-h2-highlight-box">{{ $h2Highlight }}</span>
+                                        <span class="mse-h2-highlight-box {{ $h2HasShape === 'highlight' || $h2HasShape === 'both' ? 'mse-h2-shape-active' : 'mse-h2-shape-none' }} {{ $h2HighlightBold ? 'is-bold' : 'is-normal' }}">{{ $h2Highlight }}</span>
                                     @endif
                                 </span>
                             </h1>

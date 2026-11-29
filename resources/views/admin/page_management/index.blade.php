@@ -1056,6 +1056,62 @@
               </div>
             </div>
             <div class="pm-card-body">
+              {{-- UKURAN FONT & POSISI SHAPE KOTAK --}}
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem; margin-bottom:1.25rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.25rem;">
+                <div>
+                  <label class="pm-label">Ukuran Font Headline <small class="text-muted">(Pilih 'Sedang' agar pas 2 baris)</small></label>
+                  @php $h2Fs = $settings['hero_model2_font_size'] ?? 'medium'; @endphp
+                  <select name="hero_model2_font_size" class="pm-input">
+                    <option value="medium" {{ $h2Fs === 'medium' ? 'selected' : '' }}>Sedang (Rekomendasi 2 Baris Proporsional)</option>
+                    <option value="small" {{ $h2Fs === 'small' ? 'selected' : '' }}>Ringkas / Kecil</option>
+                    <option value="large" {{ $h2Fs === 'large' ? 'selected' : '' }}>Besar</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="pm-label">Posisi & Penggunaan Shape Kotak Merah</label>
+                  @php $h2Shape = $settings['hero_model2_has_shape'] ?? 'highlight'; @endphp
+                  <select name="hero_model2_has_shape" class="pm-input">
+                    <option value="highlight" {{ $h2Shape === 'highlight' ? 'selected' : '' }}>Hanya pada Teks Highlight (Kata Akhir)</option>
+                    <option value="line1" {{ $h2Shape === 'line1' ? 'selected' : '' }}>Hanya pada Baris 1</option>
+                    <option value="both" {{ $h2Shape === 'both' ? 'selected' : '' }}>Pada Baris 1 & Teks Highlight</option>
+                    <option value="none" {{ $h2Shape === 'none' ? 'selected' : '' }}>Nonaktifkan Shape Kotak (Teks Tanpa Kotak)</option>
+                  </select>
+                </div>
+              </div>
+
+              {{-- KUSTOMISASI KETEBALAN TEKS (BOLD vs NORMAL) --}}
+              <div style="background:#F1F5F9; border:1px solid #CBD5E1; border-radius:12px; padding:1.25rem; margin-bottom:1.25rem;">
+                <div style="font-weight:700; font-size:0.85rem; color:#1E293B; margin-bottom:0.75rem;">
+                  Format Ketebalan Teks (Pilih mana yang Tebal / Bold dan mana yang Reguler / Normal):
+                </div>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
+                  <div>
+                    <label class="pm-label">Baris 1</label>
+                    @php $l1b = $settings['hero_model2_line1_bold'] ?? '0'; @endphp
+                    <select name="hero_model2_line1_bold" class="pm-input">
+                      <option value="0" {{ $l1b === '0' ? 'selected' : '' }}>Normal / Reguler (Seperti Referensi)</option>
+                      <option value="1" {{ $l1b === '1' ? 'selected' : '' }}>Tebal / Bold</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="pm-label">Baris 2 (Sebelum Kotak)</label>
+                    @php $pfxb = $settings['hero_model2_prefix_bold'] ?? '1'; @endphp
+                    <select name="hero_model2_prefix_bold" class="pm-input">
+                      <option value="1" {{ $pfxb === '1' ? 'selected' : '' }}>Tebal / Bold (Seperti Referensi)</option>
+                      <option value="0" {{ $pfxb === '0' ? 'selected' : '' }}>Normal / Reguler</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="pm-label">Teks Kotak Highlight</label>
+                    @php $hlb = $settings['hero_model2_highlight_bold'] ?? '1'; @endphp
+                    <select name="hero_model2_highlight_bold" class="pm-input">
+                      <option value="1" {{ $hlb === '1' ? 'selected' : '' }}>Tebal / Bold (Seperti Referensi)</option>
+                      <option value="0" {{ $hlb === '0' ? 'selected' : '' }}>Normal / Reguler</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
               <div class="pm-row" style="margin-bottom:1rem;">
                 <div class="pm-col">
                   <label class="pm-label">Headline Baris 1 <small class="text-muted">(Contoh: We design solutions atau Solusi Rekayasa Trafo)</small></label>
