@@ -3610,15 +3610,29 @@
             flex: 1 1 320px;
         }
 
+        .cv-catalog-badge {
+            margin-bottom: 0.65rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #94A3B8;
+        }
+
         .cv-catalog-title {
-            font-size: clamp(1.75rem, 3.5vw, 3rem);
-            font-weight: 500;
+            font-family: var(--font);
+            font-size: clamp(1.75rem, 3.2vw, 2.8rem);
+            font-weight: 400;
             color:
                 {{ $settings['page_home_product_title_color'] ?? '#ffffff' }}
             ;
             line-height: 1.15;
             letter-spacing: -0.02em;
             margin: 0;
+        }
+
+        .cv-catalog-title strong {
+            font-weight: 700;
         }
 
         .cv-catalog-header-right {
@@ -3874,28 +3888,28 @@
             transform: translateY(-8px);
         }
 
-        /* Number Badge Top Center (e.g. 01, 02, 03) */
+        /* Number Badge Top Center (e.g. 01, 02, 03) - SHARP INDUSTRIAL */
         .cv-card2-badge {
             position: absolute;
-            top: 0;
+            top: -10px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 10;
             background: #DC2626;
             color: #ffffff;
-            font-size: 0.95rem;
+            font-size: 0.85rem;
             font-weight: 800;
             letter-spacing: 0.05em;
-            padding: 5px 18px;
-            border-radius: 999px;
-            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.45);
+            padding: 4px 14px;
+            border-radius: 0 !important;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border: 2px solid #ffffff;
+            border: 1.5px solid #ffffff;
         }
 
-        /* Chamfered Octagonal/Roof White Card Shape */
+        /* Solid Rectangular White Card Shape - SHARP NOT CURVED */
         .cv-card2-inner {
             background: #ffffff;
             width: 100%;
@@ -3904,11 +3918,12 @@
             flex-direction: column;
             justify-content: space-between;
             position: relative;
-            /* Angled top corners 48px */
-            clip-path: polygon(48px 0%, calc(100% - 48px) 0%, 100% 48px, 100% 100%, 0% 100%, 0% 48px);
-            padding: 2.75rem 1.75rem 2.5rem;
+            clip-path: none !important;
+            border-radius: 0 !important;
+            border: 1.5px solid #E2E8F0;
+            padding: 2.25rem 1.5rem 2rem;
             box-sizing: border-box;
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
         }
 
         .cv-card2-content {
@@ -3916,7 +3931,7 @@
             flex-direction: column;
             align-items: center;
             text-align: center;
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.5rem;
         }
 
         .cv-card2-title {
@@ -3925,7 +3940,7 @@
             color: #701A1A;
             line-height: 1.3;
             letter-spacing: -0.01em;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.75rem;
             text-align: center;
             transition: color 0.25s ease;
         }
@@ -3960,6 +3975,8 @@
             overflow: hidden;
             background: #0F172A;
             position: relative;
+            border-radius: 0 !important;
+            border: 1px solid #E2E8F0;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
         }
 
@@ -3970,6 +3987,7 @@
             object-fit: cover;
             object-position: center;
             display: block;
+            border-radius: 0 !important;
             transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
             image-rendering: -webkit-optimize-contrast;
             image-rendering: crisp-edges;
@@ -3979,21 +3997,23 @@
             transform: scale(1.08);
         }
 
-        /* Black floating icon badge (top center of image with cut corner) */
+        /* Black floating icon badge - SHARP NOT CURVED */
         .cv-card2-icon-badge {
             position: absolute;
             top: 0;
             left: 50%;
             transform: translate(-50%, -50%);
             z-index: 5;
-            width: 56px;
-            height: 56px;
+            width: 48px;
+            height: 48px;
             background: #0F172A;
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            clip-path: polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%);
+            clip-path: none !important;
+            border-radius: 0 !important;
+            border: 2px solid #ffffff;
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
             transition: background 0.25s, transform 0.25s;
         }
@@ -4003,15 +4023,15 @@
             transform: translate(-50%, -55%);
         }
 
-        /* Red floating arrow button ↗ (bottom center of image) */
+        /* Red floating arrow button ↗ - SHARP NOT CURVED */
         .cv-card2-arrow-btn {
             position: absolute;
-            bottom: -23px;
+            bottom: -20px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 5;
-            width: 46px;
-            height: 46px;
+            width: 42px;
+            height: 42px;
             background: #DC2626;
             color: #ffffff;
             display: flex;
@@ -4138,7 +4158,7 @@
             .cv-cat-mob-arrow {
                 width: 36px;
                 height: 36px;
-                border-radius: 50%;
+                border-radius: 0 !important;
                 background: #1E293B;
                 border: 1px solid #334155;
                 color: #ffffff;
@@ -4165,7 +4185,7 @@
             .cv-cat-mob-dot {
                 width: 8px;
                 height: 8px;
-                border-radius: 50%;
+                border-radius: 0 !important;
                 background: rgba(255, 255, 255, 0.3);
                 transition: all 0.25s;
                 cursor: pointer;
@@ -4173,7 +4193,7 @@
 
             .cv-cat-mob-dot.active {
                 width: 22px;
-                border-radius: 4px;
+                border-radius: 0 !important;
                 background: #DC2626;
             }
         }
@@ -4263,48 +4283,88 @@
 
         @media (max-width: 860px) {
             .cv-catalog-section {
-                padding: 2.75rem 0 2rem !important;
+                padding: 2.25rem 0 1.5rem !important;
             }
 
             .cv-catalog-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.75rem !important;
-                margin-bottom: 1.25rem !important;
+                display: grid !important;
+                grid-template-columns: 1fr auto !important;
+                grid-template-areas:
+                    "title action"
+                    "info info" !important;
+                row-gap: 0.5rem !important;
+                column-gap: 0.75rem !important;
+                align-items: center !important;
+                margin-bottom: 0.75rem !important;
                 padding: 0 1.25rem !important;
             }
 
-            .cv-catalog-title {
-                font-size: 1.65rem !important;
-                line-height: 1.2 !important;
+            .cv-catalog-header-left {
+                grid-area: title !important;
+                flex: none !important;
             }
 
             .cv-catalog-header-right {
-                flex-direction: column;
-                align-items: flex-start;
-                text-align: left;
-                width: 100%;
-                gap: 0.85rem !important;
-            }
-
-            .cv-catalog-right-info {
-                text-align: left;
-                max-width: 100%;
-            }
-
-            .cv-catalog-right-info p {
-                font-size: 0.825rem !important;
-                line-height: 1.5 !important;
-                margin-bottom: 0.25rem !important;
+                display: contents !important;
             }
 
             .cv-catalog-header-action {
-                width: auto;
+                grid-area: action !important;
+                align-self: center !important;
             }
 
+            .cv-catalog-right-info {
+                grid-area: info !important;
+                text-align: left !important;
+                max-width: 100% !important;
+            }
+
+            .cv-catalog-badge {
+                margin-bottom: 0.35rem !important;
+                font-size: 0.68rem !important;
+            }
+
+            .cv-catalog-title {
+                font-size: clamp(1.4rem, 5.2vw, 1.85rem) !important;
+                line-height: 1.2 !important;
+            }
+
+            .cv-catalog-right-info p {
+                font-size: 0.8125rem !important;
+                line-height: 1.45 !important;
+                color: #94A3B8 !important;
+                margin-bottom: 0 !important;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .cv-catalog-right-info small {
+                display: none !important;
+            }
+
+            /* Hapus text lihat semua layanan di mobile, cukup icon saja */
             .cv-catalog-btn-single {
-                padding: 0.6rem 1.25rem !important;
-                font-size: 0.75rem !important;
+                padding: 0 !important;
+                width: 42px !important;
+                height: 42px !important;
+                border-radius: 0 !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35) !important;
+                flex-shrink: 0 !important;
+            }
+
+            .cv-catalog-btn-single .cv-catalog-btn-text {
+                display: none !important;
+            }
+
+            .cv-catalog-btn-single svg {
+                margin: 0 !important;
+                width: 18px !important;
+                height: 18px !important;
             }
 
             .cv-catalog-scroll {
@@ -4313,6 +4373,16 @@
 
             .cv-cat-card {
                 min-height: 260px;
+            }
+
+            .cv-catalog-grid.is-style2 {
+                padding: 0.5rem 1.25rem 2rem !important;
+                gap: 1rem !important;
+            }
+
+            .cv-catalog-mobile-nav {
+                margin-top: -0.75rem !important;
+                margin-bottom: 1rem !important;
             }
         }
     </style>
@@ -4323,8 +4393,12 @@
             {{-- Header: Title left, description and CTA button right --}}
             <div class="cv-catalog-header">
                 <div class="cv-catalog-header-left">
+                    <div class="mse-badge cv-catalog-badge">
+                        <span class="mse-badge-dot"></span>
+                        {{ $settings['product_badge_text'] ?? 'Layanan Unggulan' }}
+                    </div>
                     <h2 class="cv-catalog-title">
-                        {!! nl2br(e($settings['product_section_title'] ?? "Katalog Produk\nKami")) !!}
+                        {!! nl2br(e($settings['product_section_title'] ?? "Solusi Maintenance\nTransformator")) !!}
                     </h2>
                 </div>
                 <div class="cv-catalog-header-right">
@@ -4341,9 +4415,9 @@
                         $catalogBtnText = !empty(trim($settings['product_cta1_text'] ?? '')) ? trim($settings['product_cta1_text']) : 'Lihat Semua Layanan';
                     @endphp
                     <div class="cv-catalog-header-action">
-                        <a href="{{ $catalogBtnUrl }}" class="cv-catalog-btn-single" aria-label="{{ $catalogBtnText }}">
-                            <span>{{ $catalogBtnText }}</span>
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
+                        <a href="{{ $catalogBtnUrl }}" class="cv-catalog-btn-single" aria-label="{{ $catalogBtnText }}" title="{{ $catalogBtnText }}">
+                            <span class="cv-catalog-btn-text">{{ $catalogBtnText }}</span>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"
                                 viewBox="0 0 24 24" aria-hidden="true">
                                 <polyline points="9 18 15 12 9 6" />
                             </svg>
