@@ -78,6 +78,12 @@ class AdminPageManagementController extends Controller
             Setting::set('site_description', $fDescVal, 'text', 'page_management');
         }
 
+        // Handle deletion of breadcrumb background image
+        if ($request->has('delete_page_hero_global_bg_image') && $request->input('delete_page_hero_global_bg_image') == '1') {
+            Setting::set('page_hero_global_bg_image', '', 'image', 'page_management');
+            Setting::set('breadcrumb_bg', '', 'image', 'page_management');
+        }
+
         // Save image file uploads
         foreach ($request->allFiles() as $key => $file) {
             if (!$file->isValid()) continue;

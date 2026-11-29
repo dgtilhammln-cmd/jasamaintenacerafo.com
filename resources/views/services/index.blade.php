@@ -26,46 +26,8 @@
             background-color: var(--c-bg);
         }
 
-        /* PAGE HERO */
-        .sv-hero-premium {
-            position: relative;
-            padding: 9rem 1.5rem 5rem;
-            background: var(--c-surface);
-            overflow: hidden;
-            border-bottom: 1px solid var(--c-border);
-        }
+        /* PAGE HERO (digantikan oleh komponen page-hero) */
 
-        .sv-hero-premium::before {
-            content: '';
-            position: absolute;
-            top: -150px;
-            right: -100px;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(14, 165, 233, 0.06) 0%, transparent 70%);
-            pointer-events: none;
-            border-radius: 50%;
-        }
-
-        .sv-hero-premium::after {
-            content: '';
-            position: absolute;
-            bottom: -150px;
-            left: -100px;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(14, 165, 233, 0.04) 0%, transparent 70%);
-            pointer-events: none;
-            border-radius: 50%;
-        }
-
-        .sv-hero-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-            text-align: center;
-        }
 
         .sv-breadcrumb {
             display: flex;
@@ -1001,9 +963,7 @@
                 padding: 1.5rem 0.75rem 4rem;
             }
 
-            .sv-hero-premium {
-                padding: 7rem 1rem 3.5rem;
-            }
+
 
             .sv-card {
                 border-radius: 0 !important;
@@ -1283,39 +1243,24 @@
         $currentCat = $activeCategory ?? ($categories->firstWhere('slug', request('category')));
     @endphp
 
-    {{-- ═══ HERO ═══ --}}
-    <section class="sv-hero-premium">
-        <div class="sv-hero-inner" data-aos="fade-up">
-            <nav class="sv-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Beranda</a>
-                <span class="sv-breadcrumb-sep">/</span>
-                @if($currentCat)
-                    <a href="{{ route('products') }}">Layanan</a>
-                    <span class="sv-breadcrumb-sep">/</span>
-                    <span class="sv-breadcrumb-current">{{ $currentCat->name }}</span>
-                @else
-                    <span class="sv-breadcrumb-current">Layanan</span>
-                @endif
-            </nav>
-
-            <div class="sv-label">{{ $settings['page_product_hero_label'] ?? 'Katalog Produk' }}</div>
-            <h1 class="sv-title">
-                @if($currentCat)
-                    {{ $currentCat->name }}
-                @else
-                    {!! nl2br(e($settings['page_product_hero_title'] ?? 'Katalog Produk & Layanan Trafo')) !!}
-                @endif
-            </h1>
-
-            <p class="sv-intro">
-                @if($currentCat)
-                    {{ $currentCat->description ?? 'Temukan berbagai pilihan layanan dan produk ' . $currentCat->name . ' berkualitas tinggi dan bergaransi resmi.' }}
-                @else
-                    {{ $settings['page_product_hero_desc'] ?? 'Jelajahi solusi perawatan transformator, purifikasi minyak trafo, pengujian kelistrikan, dan suku cadang industri dari PT. Mardika Sarana Engineering.' }}
-                @endif
-            </p>
-        </div>
-    </section>
+    {{-- ═══ PAGE HERO (Breadcrumb) ═══ --}}
+    @php
+        $pageHeroTitle = $currentCat ? $currentCat->name : ($settings['page_product_hero_label'] ?? 'Katalog Produk');
+        $crumbs = [
+            ['label' => 'Beranda', 'url' => route('home')],
+        ];
+        if ($currentCat) {
+            $crumbs[] = ['label' => 'Katalog Produk', 'url' => route('products')];
+            $crumbs[] = ['label' => $currentCat->name];
+        } else {
+            $crumbs[] = ['label' => 'Katalog Produk'];
+        }
+    @endphp
+    @include('components.page-hero', [
+        'pageTitle'          => $pageHeroTitle,
+        'heroSettingPrefix'  => 'services',
+        'crumbs'             => $crumbs,
+    ])
 
     {{-- ═══ PRODUCTS GRID WITH UNIFIED 1-ROW INDUSTRIAL SEARCH & FILTER BAR ═══ --}}
     <section class="sv-section">

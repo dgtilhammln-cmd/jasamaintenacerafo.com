@@ -633,22 +633,14 @@
     </style>
 
     {{-- ════ HERO ════ --}}
-    <section class="sv-hero-premium">
-        <div class="sv-hero-inner" data-aos="fade-up">
-            <nav class="sv-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Beranda</a>
-                <span class="sv-breadcrumb-sep">/</span>
-                <span class="sv-breadcrumb-current">Artikel &amp; Tips</span>
-            </nav>
-            <div class="sv-label">{{ $settings['page_article_hero_label'] ?? 'Informasi & Wawasan' }}</div>
-            <h1 class="sv-title">
-                {!! nl2br(e($settings['page_article_hero_title'] ?? 'Artikel, Tips & Wawasan Tableware Keramik')) !!}
-            </h1>
-            <p class="sv-intro">
-                {{ $settings['page_article_hero_desc'] ?? 'Temukan berbagai artikel menarik, panduan memilih piring keramik, serta tips perawatan tableware dari UD. Sukses Makmur.' }}
-            </p>
-        </div>
-    </section>
+    @include('components.page-hero', [
+        'pageTitle'         => $settings['page_article_hero_title'] ?? 'Artikel & Tips',
+        'heroSettingPrefix' => 'artikel',
+        'crumbs'            => [
+            ['label' => 'Beranda', 'url' => route('home')],
+            ['label' => 'Artikel & Tips'],
+        ],
+    ])
 
     {{-- ════ MAIN ════ --}}
     <div class="ar-section">

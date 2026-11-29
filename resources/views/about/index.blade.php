@@ -15,25 +15,7 @@
         --border: #E2E8F0;
     }
 
-    /* ── HERO ── */
-    .ab-hero {
-        position: relative;
-        padding: 9rem 1.5rem 5rem;
-        background: #F8FAFC;
-        overflow: hidden;
-        border-bottom: 1px solid #E2E8F0;
-        text-align: center;
-    }
-    .ab-hero::before {
-        content: '';
-        position: absolute;
-        top: -150px; right: -100px;
-        width: 500px; height: 500px;
-        background: radial-gradient(circle, rgba(14,165,233,0.06) 0%, transparent 70%);
-        border-radius: 50%;
-        pointer-events: none;
-    }
-    .ab-hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+    /* ── HERO ── (digantikan oleh komponen page-hero) */
 
     .sv-label {
         display: inline-flex; align-items: center; justify-content: center;
@@ -345,22 +327,14 @@
 </style>
 
 {{-- ════ 1. HERO ════ --}}
-<section class="ab-hero">
-    <div class="ab-hero-inner" data-aos="fade-up">
-        <nav class="sv-breadcrumb" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}">Beranda</a>
-            <span class="sv-breadcrumb-sep">/</span>
-            <span>Tentang Kami</span>
-        </nav>
-        <div class="sv-label">{{ $settings['page_about_hero_label'] ?? 'Profil Perusahaan' }}</div>
-        <h1 class="sv-title">
-            {!! nl2br(e($settings['page_about_hero_title'] ?? 'Mitra Solusi Terpercaya untuk Kebutuhan Tableware & Keramik')) !!}
-        </h1>
-        <p class="sv-intro">
-            {{ $settings['page_about_hero_desc'] ?? 'Hadir untuk menjawab kebutuhan produk berkualitas di seluruh wilayah Indonesia.' }}
-        </p>
-    </div>
-</section>
+@include('components.page-hero', [
+    'pageTitle'         => $settings['page_about_hero_title'] ?? 'Tentang Kami',
+    'heroSettingPrefix' => 'about',
+    'crumbs'            => [
+        ['label' => 'Beranda', 'url' => route('home')],
+        ['label' => 'Tentang Kami'],
+    ],
+])
 
 
 {{-- ════ 3. VISI & MISI (dari settings DB) ════ --}}

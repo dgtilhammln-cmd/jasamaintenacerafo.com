@@ -88,9 +88,93 @@
         * { scrollbar-width: thin; scrollbar-color: {{ $scrollbarThumb }} {{ $scrollbarTrack }}; }
     </style>
 
-    {{-- Breadcrumb / Page Hero Background --}}
-    @if($breadcrumbBg)
+    {{-- Page Hero Component — Global CSS --}}
     <style>
+        /* ═══ PAGE HERO (ph-*) Component ═══════════════════════════════════
+           Dipakai di: equipment, services, about, gallery, contact, artikel
+           padding-top di-override via inline style dari component blade
+        ═══════════════════════════════════════════════════════════════════ */
+        .ph-hero {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            min-height: 150px;
+            padding-bottom: 2rem;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            overflow: hidden;
+            /* default fallback bg jika tidak ada image/overlay */
+            background: #0F172A;
+        }
+        .ph-bg-img {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+            transition: opacity 0.3s;
+        }
+        .ph-bg-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .ph-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .ph-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.4rem, 3.5vw, 2.25rem);
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin: 0 0 0.5rem;
+        }
+        .ph-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+        .ph-crumb-link {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .ph-crumb-link:hover {
+            color: #fff;
+        }
+        .ph-crumb-sep {
+            color: rgba(255,255,255,0.3);
+            font-size: 0.65rem;
+            user-select: none;
+        }
+        .ph-crumb-current {
+            color: rgba(255,255,255,0.88);
+            font-weight: 600;
+        }
+        @media (max-width: 768px) {
+            .ph-hero {
+                min-height: 110px;
+                padding-left: 1rem;
+                padding-right: 1rem;
+                padding-bottom: 1.5rem;
+            }
+            .ph-title { font-size: clamp(1.1rem, 5vw, 1.5rem); }
+            .ph-breadcrumb { font-size: 0.7rem; }
+        }
+
+        /* Legacy .page-hero (breadcrumb bg setting) */
+        @if($breadcrumbBg)
         .page-hero {
             background-image: url('{{ asset('storage/'.$breadcrumbBg) }}') !important;
             background-size: cover !important;
@@ -104,23 +188,12 @@
             background: rgba(12,26,58, 0.75);
             z-index: 0;
         }
-        .page-hero::after {
-            content: "";
-            position: absolute;
-            bottom: 0; left: 0; right: 0;
-            height: 100px;
-            background: linear-gradient(to bottom, transparent, var(--bg-base));
-            z-index: 1;
-            pointer-events: none;
-        }
-        .page-hero > div,
-        .page-hero .sv-hero-inner,
-        .page-hero .article-hero-inner {
+        .page-hero > div, .page-hero .sv-hero-inner, .page-hero .article-hero-inner {
             position: relative;
             z-index: 2;
         }
+        @endif
     </style>
-    @endif
 
     @stack('styles')
 

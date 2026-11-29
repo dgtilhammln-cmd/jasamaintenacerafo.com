@@ -283,22 +283,14 @@ body { background: var(--c-bg); font-family: var(--font); color: var(--c-text); 
 </style>
 
 {{-- ════ HERO ════ --}}
-<section class="sv-hero-premium">
-    <div class="sv-hero-inner" data-aos="fade-up">
-        <nav class="sv-breadcrumb" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}">Beranda</a>
-            <span class="sv-breadcrumb-sep">/</span>
-            <span class="sv-breadcrumb-current">Hubungi Kami</span>
-        </nav>
-        <div class="sv-label">{{ $settings['page_contact_hero_label'] ?? 'Kontak Kami' }}</div>
-        <h1 class="sv-title">
-            {!! nl2br(e($settings['page_contact_hero_title'] ?? 'Hubungi UD. Sukses Makmur / Pusat Piring Keramik')) !!}
-        </h1>
-        <p class="sv-intro">
-            {{ $settings['page_contact_hero_desc'] ?? 'Tim UD. Sukses Makmur siap membantu menemukan produk piring dan keramik terbaik untuk kebutuhan Anda. Hubungi kami sekarang - respon cepat!' }}
-        </p>
-    </div>
-</section>
+@include('components.page-hero', [
+    'pageTitle'         => $settings['page_contact_hero_title'] ?? 'Hubungi Kami',
+    'heroSettingPrefix' => 'contact',
+    'crumbs'            => [
+        ['label' => 'Beranda', 'url' => route('home')],
+        ['label' => 'Hubungi Kami'],
+    ],
+])
 
 {{-- ════ CONTACT FORM + INFO ════ --}}
 <section class="ct-section">

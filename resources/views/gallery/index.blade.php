@@ -502,26 +502,15 @@
         }
     </style>
 
-    {{-- ════ HERO — identik dengan /about & /products ════ --}}
-    <section class="sv-hero-premium">
-        <div class="sv-hero-inner" data-aos="fade-up">
-
-            {{-- Breadcrumb --}}
-            <nav class="sv-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Beranda</a>
-                <span class="sv-breadcrumb-sep">/</span>
-                <span class="sv-breadcrumb-current">Galeri</span>
-            </nav>
-
-            <div class="sv-label">{{ \App\Models\Setting::get('gallery_section_label') ?? 'GALERI' }}</div>
-            <h1 class="sv-title">
-                {!! nl2br(e(\App\Models\Setting::get('gallery_section_title') ?? "Bukti Nyata\ndi Lapangan")) !!}
-            </h1>
-            <p class="sv-intro">
-                {{ \App\Models\Setting::get('gallery_section_desc') ?? "Dokumentasi proyek pemasangan & instalasi {$companyName} di berbagai sektor industri dan komersial di seluruh Indonesia." }}
-            </p>
-        </div>
-    </section>
+    {{-- ════ HERO ════ --}}
+    @include('components.page-hero', [
+        'pageTitle'         => \App\Models\Setting::get('gallery_section_title') ?? 'Galeri',
+        'heroSettingPrefix' => 'gallery',
+        'crumbs'            => [
+            ['label' => 'Beranda', 'url' => route('home')],
+            ['label' => 'Galeri'],
+        ],
+    ])
 
     {{-- ════ GALLERY GRID ════ --}}
     <section class="gl-section">

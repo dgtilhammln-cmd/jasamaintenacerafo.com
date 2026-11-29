@@ -575,6 +575,149 @@
         </div>
       </div>
 
+      {{-- CARD: Banner Breadcrumb / Header Halaman (Page Hero) --}}
+      <div class="pm-card">
+        <div class="pm-card-header">
+          <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <line x1="3" y1="9" x2="21" y2="9"/>
+            <line x1="9" y1="21" x2="9" y2="9"/>
+          </svg>
+          <div>
+            <div class="pm-card-title">Banner Breadcrumb / Header Halaman (Page Hero)</div>
+            <div class="pm-help">Atur gambar background, warna dasar / overlay, serta kepekatan (opacity) gambar untuk banner judul & alur breadcrumb di semua halaman (Equipment, Layanan, Tentang Kami, Artikel, Galeri, Kontak).</div>
+          </div>
+        </div>
+
+        @php
+          $bgImgHero = $settings['page_hero_global_bg_image'] ?? ($settings['breadcrumb_bg'] ?? null);
+          $heroBgColor = $settings['page_hero_global_bg_color'] ?? '#0F172A';
+          $heroImgOp = $settings['page_hero_global_img_opacity'] ?? 85;
+          $heroOverlayOp = $settings['page_hero_global_overlay_opacity'] ?? 65;
+        @endphp
+
+        {{-- Live Preview Box --}}
+        <div style="margin-bottom:1.5rem;">
+          <label class="pm-label" style="margin-bottom:0.4rem;">Pratinjau Tampilan Banner Breadcrumb (Live Real-Time Preview)</label>
+          <div id="ph_preview_box" style="position:relative; border-radius:10px; overflow:hidden; min-height:120px; display:flex; align-items:center; padding:1.75rem 2rem; background:#0F172A; border:1px solid #CBD5E1;">
+            <div id="ph_preview_img" style="position:absolute; inset:0; background-size:cover; background-position:center; {{ $bgImgHero ? 'background-image:url(\''.asset('storage/'.$bgImgHero).'\');' : '' }} opacity:{{ $heroImgOp / 100 }}; z-index:0; transition:all 0.2s;"></div>
+            <div id="ph_preview_overlay" style="position:absolute; inset:0; background:{{ $heroBgColor }}; opacity:{{ $heroOverlayOp / 100 }}; z-index:1; transition:all 0.2s;"></div>
+            <div style="position:relative; z-index:2; text-align:left;">
+              <div style="font-family:'Montserrat',sans-serif; font-size:1.6rem; font-weight:700; color:#FFFFFF; margin-bottom:0.35rem; line-height:1.2; text-shadow:0 2px 8px rgba(0,0,0,0.3);">Equipment</div>
+              <div style="font-family:'Montserrat',sans-serif; font-size:0.85rem; font-weight:500; color:rgba(255,255,255,0.75); display:flex; align-items:center; gap:0.4rem;">
+                <span style="color:rgba(255,255,255,0.65);">Beranda</span>
+                <span style="color:rgba(255,255,255,0.4); font-size:0.7rem;">/</span>
+                <span style="color:#FFFFFF; font-weight:700;">Equipment</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem;">
+          {{-- 1. Upload Gambar Background --}}
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:1.25rem;">
+            <label class="pm-label">Foto / Gambar Background Banner</label>
+            @if($bgImgHero)
+              <div style="margin-bottom:0.75rem; display:flex; align-items:center; gap:0.75rem;">
+                <img src="{{ asset('storage/'.$bgImgHero) }}" alt="Preview" style="height:60px; width:100px; object-fit:cover; border-radius:6px; border:1px solid #CBD5E1;">
+                <div>
+                  <div style="font-size:0.75rem; color:#475569; margin-bottom:0.25rem;">Gambar aktif tersimpan</div>
+                  <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.75rem; color:#DC2626; cursor:pointer;">
+                    <input type="checkbox" name="delete_page_hero_global_bg_image" value="1" onchange="togglePreviewImg(this.checked)"> Hapus gambar (gunakan warna saja)
+                  </label>
+                </div>
+              </div>
+            @endif
+            <input type="file" name="page_hero_global_bg_image" accept="image/*" class="pm-input" style="padding:0.4rem;" onchange="previewHeroFile(this)">
+            <div class="pm-help">Format: WebP/JPG/PNG. Disarankan rasio lebar (1920x600 atau 1600x500px). Otomatis dioptimasi ke WebP.</div>
+          </div>
+
+          {{-- 2. Warna Background / Lapisan Overlay --}}
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:1.25rem;">
+            <label class="pm-label">Warna Dasar / Lapisan Overlay Banner</label>
+            <div class="pm-color-picker-wrap" style="margin-bottom:0.6rem;">
+              <input type="color" id="hero_bg_color_picker" value="{{ $heroBgColor }}"
+                oninput="updateHeroBgColor(this.value)">
+              <input type="text" name="page_hero_global_bg_color" id="c_hero_bg_color" class="pm-input"
+                value="{{ $heroBgColor }}" oninput="updateHeroBgColor(this.value)">
+            </div>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button type="button" onclick="setHeroColor('#0F172A')" style="font-size:0.7rem; padding:0.2rem 0.5rem; background:#0F172A; color:#fff; border:none; border-radius:4px; cursor:pointer;">Dark Navy</button>
+              <button type="button" onclick="setHeroColor('#1E293B')" style="font-size:0.7rem; padding:0.2rem 0.5rem; background:#1E293B; color:#fff; border:none; border-radius:4px; cursor:pointer;">Slate</button>
+              <button type="button" onclick="setHeroColor('#7F1D1D')" style="font-size:0.7rem; padding:0.2rem 0.5rem; background:#7F1D1D; color:#fff; border:none; border-radius:4px; cursor:pointer;">Deep Red</button>
+              <button type="button" onclick="setHeroColor('#000000')" style="font-size:0.7rem; padding:0.2rem 0.5rem; background:#000000; color:#fff; border:none; border-radius:4px; cursor:pointer;">Black</button>
+            </div>
+            <div class="pm-help" style="margin-top:0.4rem;">Warna dasar atau lapisan warna di atas foto agar teks putih selalu kontras terbaca.</div>
+          </div>
+        </div>
+
+        {{-- 3. Slider Opacity Gambar & Opacity Overlay --}}
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-top:1.25rem;">
+          {{-- Slider Opacity Gambar --}}
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:1.25rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+              <label class="pm-label" style="margin:0;">Kepekatan Gambar (Image Opacity)</label>
+              <span id="badge_hero_img_op" style="font-weight:800; font-size:0.85rem; color:#DC2626; background:#FEF2F2; padding:2px 8px; border-radius:6px; border:1px solid #FECACA;">{{ $heroImgOp }}%</span>
+            </div>
+            <input type="range" name="page_hero_global_img_opacity" min="0" max="100" value="{{ $heroImgOp }}" class="pm-input" style="padding:0; height:8px; accent-color:#DC2626; cursor:pointer;" oninput="updateHeroImgOp(this.value)">
+            <div class="pm-help">Atur seberapa dominan foto background terlihat (0% = tersembunyi, 100% = gambar sangat dominan & jelas).</div>
+          </div>
+
+          {{-- Slider Opacity Overlay --}}
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:10px; padding:1.25rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+              <label class="pm-label" style="margin:0;">Kepekatan Lapisan Warna (Overlay Opacity)</label>
+              <span id="badge_hero_overlay_op" style="font-weight:800; font-size:0.85rem; color:#2563EB; background:#EFF6FF; padding:2px 8px; border-radius:6px; border:1px solid #BFDBFE;">{{ $heroOverlayOp }}%</span>
+            </div>
+            <input type="range" name="page_hero_global_overlay_opacity" min="0" max="100" value="{{ $heroOverlayOp }}" class="pm-input" style="padding:0; height:8px; accent-color:#2563EB; cursor:pointer;" oninput="updateHeroOverlayOp(this.value)">
+            <div class="pm-help">Lapisan warna gelap di atas foto agar teks putih tidak silau dan terbaca sempurna.</div>
+          </div>
+        </div>
+
+        <script>
+          function updateHeroImgOp(val) {
+            const b = document.getElementById('badge_hero_img_op');
+            if (b) b.innerText = val + '%';
+            const img = document.getElementById('ph_preview_img');
+            if (img) img.style.opacity = (val / 100);
+          }
+          function updateHeroOverlayOp(val) {
+            const b = document.getElementById('badge_hero_overlay_op');
+            if (b) b.innerText = val + '%';
+            const overlay = document.getElementById('ph_preview_overlay');
+            if (overlay) overlay.style.opacity = (val / 100);
+          }
+          function updateHeroBgColor(val) {
+            const p = document.getElementById('hero_bg_color_picker');
+            if (p) p.value = val;
+            const c = document.getElementById('c_hero_bg_color');
+            if (c) c.value = val;
+            const overlay = document.getElementById('ph_preview_overlay');
+            if (overlay) overlay.style.backgroundColor = val;
+          }
+          function setHeroColor(col) {
+            updateHeroBgColor(col);
+          }
+          function togglePreviewImg(isDeleted) {
+            const img = document.getElementById('ph_preview_img');
+            if (img) img.style.display = isDeleted ? 'none' : 'block';
+          }
+          function previewHeroFile(input) {
+            if (input.files && input.files[0]) {
+              const reader = new FileReader();
+              reader.onload = function(e) {
+                const img = document.getElementById('ph_preview_img');
+                if (img) {
+                  img.style.backgroundImage = 'url(' + e.target.result + ')';
+                  img.style.display = 'block';
+                }
+              }
+              reader.readAsDataURL(input.files[0]);
+            }
+          }
+        </script>
+      </div>
+
       {{-- CARD 4: Pengaturan Navigasi Header (Tambah, Sembunyikan, Edit Menu & Tujuan) --}}
       <div class="pm-card">
         <div class="pm-card-header" style="justify-content:space-between;">

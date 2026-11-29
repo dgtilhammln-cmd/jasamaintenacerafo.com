@@ -22,68 +22,6 @@
         --ease:      cubic-bezier(0.22, 1, 0.36, 1);
     }
     body { background-color: var(--c-bg); }
-
-    /* PAGE HERO */
-    .sv-hero-premium {
-        position: relative;
-        padding: 9rem 1.5rem 5rem;
-        background: var(--c-surface);
-        overflow: hidden;
-        border-bottom: 1px solid var(--c-border);
-    }
-    .sv-hero-premium::before {
-        content: '';
-        position: absolute;
-        top: -150px; right: -100px;
-        width: 500px; height: 500px;
-        background: radial-gradient(circle, rgba(220,38,38,0.05) 0%, transparent 70%);
-        pointer-events: none; border-radius: 50%;
-    }
-    .sv-hero-premium::after {
-        content: '';
-        position: absolute;
-        bottom: -150px; left: -100px;
-        width: 600px; height: 600px;
-        background: radial-gradient(circle, rgba(220,38,38,0.03) 0%, transparent 70%);
-        pointer-events: none; border-radius: 50%;
-    }
-    .sv-hero-inner {
-        max-width: 1200px; margin: 0 auto;
-        position: relative; z-index: 2; text-align: center;
-    }
-    .sv-breadcrumb {
-        display: flex; align-items: center; justify-content: center;
-        gap: 0.5rem; font-size: 0.75rem; font-weight: 500;
-        color: var(--c-muted); margin-bottom: 2.5rem; font-family: var(--font);
-    }
-    .sv-breadcrumb a { color: var(--c-muted); text-decoration: none; transition: color 0.2s; }
-    .sv-breadcrumb a:hover { color: var(--c-accent); }
-    .sv-breadcrumb-sep { font-size: 0.6rem; color: var(--c-muted); opacity: 0.5; }
-    .sv-breadcrumb-current { color: var(--c-text); font-weight: 600; }
-    .sv-label {
-        display: inline-flex; align-items: center; justify-content: center;
-        gap: 0.5rem; font-size: 0.75rem; font-weight: 700;
-        letter-spacing: 0.15em; text-transform: uppercase;
-        color: var(--c-muted); margin-bottom: 1.25rem; font-family: var(--font);
-    }
-    .sv-label::before {
-        content: ''; display: block;
-        width: 5px; height: 5px;
-        background: #DC2626; border-radius: 50%;
-    }
-    .sv-title {
-        font-size: clamp(2rem, 4vw, 3.5rem);
-        font-weight: 500; color: var(--c-text);
-        line-height: 1.15; letter-spacing: -0.03em;
-        font-family: var(--font); margin-bottom: 1.5rem;
-        max-width: 800px; margin-left: auto; margin-right: auto;
-    }
-    .sv-intro {
-        margin: 0 auto; max-width: 650px;
-        font-size: 1rem; font-weight: 400;
-        color: var(--c-muted); line-height: 1.7; font-family: var(--font);
-    }
-
     /* ══════════════════════════════════════════════════
        UNIFIED 1-ROW GEOMETRIC INDUSTRIAL SEARCH & FILTER BAR
        ══════════════════════════════════════════════════ */
@@ -441,7 +379,6 @@
     @media (max-width: 640px) {
         .sv-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
         .sv-section { padding: 1.5rem 0.75rem 4rem; }
-        .sv-hero-premium { padding: 7rem 1rem 3.5rem; }
         .sv-card-body { padding: 0.875rem; }
         .sv-card-name { font-size: 0.875rem; margin-bottom: 0.25rem; line-height: 1.3; }
         .sv-card-model { font-size: 0.72rem; }
@@ -455,23 +392,15 @@
     }
 </style>
 
-{{-- ═══ HERO ═══ --}}
-<section class="sv-hero-premium">
-    <div class="sv-hero-inner" data-aos="fade-up">
-        <nav class="sv-breadcrumb" aria-label="Breadcrumb">
-            <a href="{{ route('home') }}">Beranda</a>
-            <span class="sv-breadcrumb-sep">/</span>
-            <span class="sv-breadcrumb-current">Peralatan</span>
-        </nav>
-
-        <div class="sv-label">Peralatan Modern & Terkalibrasi</div>
-        <h1 class="sv-title">Perangkat Pengujian<br>Milik Sendiri</h1>
-
-        <p class="sv-intro">
-            Kami memiliki perangkat pengujian transformator sendiri yang terkalibrasi secara berkala. Kepemilikan ini memastikan kecepatan, efisiensi biaya, dan hasil yang sangat akurat tanpa perlu menyewa alat.
-        </p>
-    </div>
-</section>
+{{-- ═══ PAGE HERO ═══ --}}
+@include('components.page-hero', [
+    'pageTitle'          => 'Equipment',
+    'heroSettingPrefix'  => 'equipment',
+    'crumbs'             => [
+        ['label' => 'Beranda', 'url' => route('home')],
+        ['label' => 'Equipment'],
+    ],
+])
 
 {{-- ═══ EQUIPMENT GRID WITH UNIFIED SEARCH & FILTER BAR ═══ --}}
 <section class="sv-section">
