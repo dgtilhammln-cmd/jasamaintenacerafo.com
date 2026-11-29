@@ -1395,19 +1395,434 @@
         }
     </style>
 
-    {{-- ════ NEW MODERN HERO (REDESIGN - 100% SESUAI REFERENSI) ════ --}}
+    {{-- ════ HERO SECTION: MODEL 1 vs MODEL 2 ════ --}}
     @if(($settings['section_show_hero'] ?? '1') === '1')
     @php
-        // 1. Data Teks Hero
-        $heroTitle = !empty($settings['page_home_hero_title']) 
-            ? $settings['page_home_hero_title'] 
-            : "Solusi Rekayasa & Perawatan\nTransformator Andal di Indonesia";
-        
-        $heroDesc = !empty($settings['page_home_hero_desc'])
-            ? $settings['page_home_hero_desc']
-            : "PT. Mardika Sarana Engineering menyediakan layanan profesional uji lab oli trafo, purifikasi, overhaul, dan instalasi gardu listrik berstandar keselamatan tinggi untuk efisiensi sistem industri Anda.";
+        $heroModel = $settings['hero_model'] ?? 'model_1';
+    @endphp
 
-        $heroBadgeText = $settings['page_home_hero_badge_text'] ?? 'Konsultasi Cepat';
+    @if($heroModel === 'model_2')
+        {{-- ══════════════════════════════════════════════════
+             HERO MODEL 2: MODERN EDITORIAL HEADLINE & BIG SLIDER (100% PERSIS REFERENSI)
+             ══════════════════════════════════════════════════ --}}
+        @php
+            $h2Line1 = !empty($settings['hero_model2_line1']) ? $settings['hero_model2_line1'] : 'We design solutions';
+            $h2Prefix = !empty($settings['hero_model2_prefix']) ? $settings['hero_model2_prefix'] : 'that drive';
+            $h2Highlight = !empty($settings['hero_model2_highlight']) ? $settings['hero_model2_highlight'] : 'business.';
+            $h2HighlightColor = $settings['hero_model2_highlight_color'] ?? '#DC2626';
+            $h2HighlightTextColor = $settings['hero_model2_highlight_text_color'] ?? '#FFFFFF';
+
+            $h2IconType = $settings['hero_model2_icon_type'] ?? 'sparkle';
+            $h2IconBg = $settings['hero_model2_icon_bg'] ?? '#DC2626';
+            $h2IconColor = $settings['hero_model2_icon_color'] ?? '#FFFFFF';
+            $h2IconCustomSvg = $settings['hero_model2_icon_svg'] ?? '';
+
+            $h2Desc = !empty($settings['hero_model2_desc']) ? $settings['hero_model2_desc'] : 'At Opus, we help companies build stronger brands, better products, and websites that actually perform.';
+            $h2LinkText = !empty($settings['hero_model2_link_text']) ? $settings['hero_model2_link_text'] : 'Browse our services';
+            $h2LinkUrl = !empty($settings['hero_model2_link_url']) ? $settings['hero_model2_link_url'] : route('products');
+            $h2Bg = !empty($settings['hero_model2_bg']) ? $settings['hero_model2_bg'] : '#FAF9F6';
+            $h2SliderRadius = $settings['hero_model2_slider_radius'] ?? '16px';
+            $h2AutoplaySec = (int)($settings['hero_model2_slider_autoplay'] ?? 5);
+            $h2AutoplayMs = $h2AutoplaySec > 0 ? $h2AutoplaySec * 1000 : 5000;
+
+            // Collect Slider Images
+            $h2SliderImages = [];
+            for ($si = 1; $si <= 4; $si++) {
+                $k = 'hero_model2_slide_' . $si;
+                if (!empty($settings[$k])) {
+                    $h2SliderImages[] = asset('storage/' . $settings[$k]);
+                }
+            }
+            $includeHeroSlides = ($settings['hero_model2_include_hero_slides'] ?? '1') === '1';
+            if (($includeHeroSlides || count($h2SliderImages) === 0) && isset($heroSlides) && $heroSlides->count() > 0) {
+                foreach ($heroSlides as $hs) {
+                    if (!empty($hs->image)) {
+                        $h2SliderImages[] = asset('storage/' . $hs->image);
+                    }
+                }
+            }
+            if (count($h2SliderImages) === 0) {
+                if (!empty($settings['hero_featured_image'])) {
+                    $h2SliderImages[] = asset('storage/' . $settings['hero_featured_image']);
+                }
+                foreach (['hero_bg_image_1', 'hero_bg_image_2', 'hero_bg_image_3', 'hero_bg_image_4'] as $bgk) {
+                    if (!empty($settings[$bgk])) {
+                        $h2SliderImages[] = asset('storage/' . $settings[$bgk]);
+                    }
+                }
+            }
+            if (count($h2SliderImages) === 0) {
+                $h2SliderImages[] = asset('images/about-featured-default.jpg');
+            }
+
+            $h2IconSvg = match($h2IconType) {
+                'bolt' => '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+                'shield' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+                'check' => '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>',
+                'gear' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+                'custom' => !empty($h2IconCustomSvg) ? $h2IconCustomSvg : '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>',
+                default => '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>',
+            };
+        @endphp
+
+        <style>
+            .mse-h2-hero {
+                background-color: {{ $h2Bg }};
+                padding: 3.5rem 0 4.5rem;
+                position: relative;
+                font-family: 'Montserrat', sans-serif;
+                overflow: hidden;
+            }
+
+            .mse-h2-container {
+                max-width: 1240px;
+                margin: 0 auto;
+                padding: 0 1.5rem;
+            }
+
+            /* ── Top Row: Headline Kiri + Deskripsi Kanan ── */
+            .mse-h2-top-row {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 2.5rem;
+                margin-bottom: 2.75rem;
+            }
+
+            .mse-h2-headline-col {
+                flex: 1 1 60%;
+                min-width: 0;
+            }
+
+            .mse-h2-title {
+                margin: 0;
+                font-family: 'Montserrat', sans-serif;
+                font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+                font-weight: 700;
+                line-height: 1.15;
+                letter-spacing: -0.035em;
+                color: #111827;
+            }
+
+            .mse-h2-line1 {
+                display: block;
+                margin-bottom: 0.35rem;
+                color: #111827;
+            }
+
+            .mse-h2-line2 {
+                display: inline-flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 0.45rem 0.65rem;
+                color: #111827;
+            }
+
+            /* ── Icon Badge Bulat ── */
+            .mse-h2-icon-badge {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: clamp(38px, 4vw, 50px);
+                height: clamp(38px, 4vw, 50px);
+                border-radius: 50%;
+                background: {{ $h2IconBg }};
+                color: {{ $h2IconColor }};
+                flex-shrink: 0;
+                box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
+                transition: transform 0.3s ease;
+            }
+
+            .mse-h2-icon-badge svg {
+                width: 55%;
+                height: 55%;
+            }
+
+            .mse-h2-title:hover .mse-h2-icon-badge {
+                transform: rotate(15deg) scale(1.05);
+            }
+
+            .mse-h2-prefix {
+                display: inline-block;
+                color: #111827;
+            }
+
+            /* ── Shape Kotak Highlight (Default Merah / Custom) ── */
+            .mse-h2-highlight-box {
+                display: inline-block;
+                background: {{ $h2HighlightColor }};
+                color: {{ $h2HighlightTextColor }};
+                padding: 0.12em 0.42em;
+                border-radius: 4px;
+                font-weight: 700;
+                line-height: 1.1;
+                letter-spacing: -0.02em;
+                box-shadow: 0 4px 14px rgba(220, 38, 38, 0.2);
+            }
+
+            /* ── Kolom Kanan: Deskripsi & Link ── */
+            .mse-h2-desc-col {
+                flex: 0 0 380px;
+                max-width: 380px;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                align-items: flex-start;
+                padding-top: 0.5rem;
+            }
+
+            .mse-h2-desc-text {
+                font-family: 'Montserrat', sans-serif;
+                font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+                color: #4B5563;
+                line-height: 1.65;
+                margin: 0 0 1.5rem;
+                font-weight: 400;
+            }
+
+            .mse-h2-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                font-family: 'Montserrat', sans-serif;
+                font-size: 0.95rem;
+                font-weight: 600;
+                color: #111827;
+                text-decoration: underline;
+                text-underline-offset: 5px;
+                text-decoration-thickness: 1.5px;
+                transition: all 0.25s ease;
+            }
+
+            .mse-h2-link:hover {
+                color: #DC2626;
+                text-decoration-color: #DC2626;
+            }
+
+            .mse-h2-link svg {
+                transition: transform 0.25s ease;
+            }
+
+            .mse-h2-link:hover svg {
+                transform: translate(3px, -3px);
+                color: #DC2626;
+            }
+
+            /* ── Big Slider Banner (100% Mobile Friendly) ── */
+            .mse-h2-slider-card {
+                width: 100%;
+                border-radius: {{ $h2SliderRadius }};
+                overflow: hidden;
+                position: relative;
+                background: #E5E7EB;
+                box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+            }
+
+            .mse-h2-swiper {
+                width: 100%;
+                height: clamp(320px, 46vw, 560px);
+                position: relative;
+            }
+
+            .mse-h2-swiper .swiper-slide {
+                width: 100%;
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .mse-h2-slide-img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                display: block;
+                transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            }
+
+            .mse-h2-slider-card:hover .mse-h2-slide-img {
+                transform: scale(1.02);
+            }
+
+            /* Slider Controls */
+            .mse-h2-swiper .swiper-pagination-bullet {
+                width: 10px;
+                height: 10px;
+                background: #ffffff;
+                opacity: 0.65;
+                transition: all 0.3s ease;
+            }
+
+            .mse-h2-swiper .swiper-pagination-bullet-active {
+                opacity: 1;
+                width: 28px;
+                border-radius: 8px;
+                background: #DC2626;
+            }
+
+            .mse-h2-swiper-btn {
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.85);
+                backdrop-filter: blur(8px);
+                color: #0F172A;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.25s ease;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            }
+
+            .mse-h2-swiper-btn::after {
+                font-size: 16px;
+                font-weight: 900;
+            }
+
+            .mse-h2-swiper-btn:hover {
+                background: #DC2626;
+                color: #ffffff;
+                transform: scale(1.08);
+            }
+
+            /* Responsive Breakpoints */
+            @media (max-width: 991px) {
+                .mse-h2-top-row {
+                    flex-direction: column;
+                    gap: 1.75rem;
+                    margin-bottom: 2rem;
+                }
+
+                .mse-h2-desc-col {
+                    flex: 1 1 100%;
+                    max-width: 100%;
+                    padding-top: 0;
+                }
+
+                .mse-h2-swiper {
+                    height: 380px;
+                }
+            }
+
+            @media (max-width: 640px) {
+                .mse-h2-hero {
+                    padding: 2.25rem 0 3rem;
+                }
+
+                .mse-h2-title {
+                    font-size: 2rem;
+                    line-height: 1.2;
+                }
+
+                .mse-h2-icon-badge {
+                    width: 36px;
+                    height: 36px;
+                }
+
+                .mse-h2-swiper {
+                    height: 260px;
+                }
+
+                .mse-h2-swiper-btn {
+                    display: none;
+                }
+            }
+        </style>
+
+        <section class="mse-h2-hero" id="home">
+            <div class="mse-h2-container">
+                {{-- Top Row: Headline Kiri + Deskripsi Kanan --}}
+                <div class="mse-h2-top-row">
+                    <div class="mse-h2-headline-col" data-aos="fade-up">
+                        <h1 class="mse-h2-title">
+                            <span class="mse-h2-line1">{{ $h2Line1 }}</span>
+                            <span class="mse-h2-line2">
+                                <span class="mse-h2-icon-badge" title="Icon Badge">
+                                    {!! $h2IconSvg !!}
+                                </span>
+                                <span class="mse-h2-prefix">{{ $h2Prefix }}</span>
+                                @if(!empty($h2Highlight))
+                                    <span class="mse-h2-highlight-box">{{ $h2Highlight }}</span>
+                                @endif
+                            </span>
+                        </h1>
+                    </div>
+
+                    <div class="mse-h2-desc-col" data-aos="fade-up" data-aos-delay="100">
+                        <p class="mse-h2-desc-text">
+                            {{ $h2Desc }}
+                        </p>
+                        @if(!empty($h2LinkText))
+                            <a href="{{ $h2LinkUrl }}" class="mse-h2-link">
+                                <span>{{ $h2LinkText }}</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </a>
+                        @endif
+                    </div>
+                </div>
+
+                {{-- Slider Banner Row --}}
+                <div class="mse-h2-slider-card" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="swiper mse-h2-swiper">
+                        <div class="swiper-wrapper">
+                            @foreach($h2SliderImages as $sImg)
+                                <div class="swiper-slide">
+                                    <img src="{{ $sImg }}" alt="{{ $h2Line1 }}" class="mse-h2-slide-img" loading="eager">
+                                </div>
+                            @endforeach
+                        </div>
+                        @if(count($h2SliderImages) > 1)
+                            <div class="swiper-pagination mse-h2-swiper-pagination"></div>
+                            <div class="swiper-button-prev mse-h2-swiper-btn mse-h2-swiper-prev"></div>
+                            <div class="swiper-button-next mse-h2-swiper-btn mse-h2-swiper-next"></div>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        @if(count($h2SliderImages) > 1)
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                if (typeof Swiper !== 'undefined') {
+                    new Swiper('.mse-h2-swiper', {
+                        loop: true,
+                        speed: 800,
+                        grabCursor: true,
+                        autoplay: {
+                            delay: {{ $h2AutoplayMs }},
+                            disableOnInteraction: false,
+                            pauseOnMouseEnter: true
+                        },
+                        pagination: {
+                            el: '.mse-h2-swiper-pagination',
+                            clickable: true
+                        },
+                        navigation: {
+                            nextEl: '.mse-h2-swiper-next',
+                            prevEl: '.mse-h2-swiper-prev'
+                        }
+                    });
+                }
+            });
+        </script>
+        @endif
+
+    @else
+        {{-- ════ MODEL 1: SPLIT FORM & BANNER (ORIGINAL) ════ --}}
+        @php
+            // 1. Data Teks Hero
+            $heroTitle = !empty($settings['page_home_hero_title']) 
+                ? $settings['page_home_hero_title'] 
+                : "Solusi Rekayasa & Perawatan\nTransformator Andal di Indonesia";
+            
+            $heroDesc = !empty($settings['page_home_hero_desc'])
+                ? $settings['page_home_hero_desc']
+                : "PT. Mardika Sarana Engineering menyediakan layanan profesional uji lab oli trafo, purifikasi, overhaul, dan instalasi gardu listrik berstandar keselamatan tinggi untuk efisiensi sistem industri Anda.";
+
+            $heroBadgeText = $settings['page_home_hero_badge_text'] ?? 'Konsultasi Cepat';
 
         // 2. Background Images (Bisa Lebih dari 1)
         $heroBgImages = array_values(array_filter([
@@ -1985,7 +2400,8 @@
             });
         });
     </script>
-    @endif
+    @endif {{-- END MODEL 1 vs MODEL 2 --}}
+    @endif {{-- END section_show_hero --}}
 
     {{-- ════ PREMIUM CLIENTS BAR (MINIMALIST & ELEGANT SLOW MARQUEE) ════ --}}
     @php

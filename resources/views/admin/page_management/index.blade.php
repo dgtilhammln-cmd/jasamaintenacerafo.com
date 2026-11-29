@@ -755,6 +755,60 @@
           <span class="pm-toggle-status {{ $heroShow ? 'on' : 'off' }}" id="status-hero">{{ $heroShow ? 'TAMPIL' : 'HIDDEN' }}</span>
         </div>
 
+        {{-- ═ PILIHAN MODEL TAMPILAN HERO SECTION ═ --}}
+        @php
+          $heroModel = $settings['hero_model'] ?? 'model_1';
+        @endphp
+        <div class="pm-card mb-4" style="border: 2px solid #3B82F6;">
+          <div class="pm-card-header" style="background:#EFF6FF;">
+            <svg width="22" height="22" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="9" y1="21" x2="9" y2="9"/>
+            </svg>
+            <div>
+              <div class="pm-card-title" style="color:#1E40AF;">Pilihan Model Tampilan Hero Section</div>
+              <div class="pm-help" style="color:#3B82F6;">Pilih salah satu dari 2 opsi model Hero Section di halaman utama website Anda.</div>
+            </div>
+          </div>
+          <div class="pm-card-body">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:1.25rem;">
+              {{-- Opsi 1: Model 1 --}}
+              <label id="hero-model-card-1" style="border: 2px solid {{ $heroModel === 'model_1' ? '#2563EB' : '#E2E8F0' }}; background: {{ $heroModel === 'model_1' ? '#F0F7FF' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
+                <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+                  <input type="radio" name="hero_model" value="model_1" {{ $heroModel === 'model_1' ? 'checked' : '' }} onchange="switchHeroModelSettings(this.value)">
+                  <div>
+                    <div style="font-weight:800; font-size:0.95rem; color:#0F172A;">Model 1: Split Form & Foto Banner</div>
+                    <span style="font-size:0.72rem; font-weight:700; color:#2563EB; background:#DBEAFE; padding:2px 8px; border-radius:4px;">Hero Biru / Form Penawaran</span>
+                  </div>
+                </div>
+                <div style="font-size:0.8rem; color:#64748B; line-height:1.5;">
+                  Model hero dengan background biru/gradient, headline di atas, foto di kiri, dan formulir request penawaran resmi di sebelah kanan.
+                </div>
+              </label>
+
+              {{-- Opsi 2: Model 2 --}}
+              <label id="hero-model-card-2" style="border: 2px solid {{ $heroModel === 'model_2' ? '#DC2626' : '#E2E8F0' }}; background: {{ $heroModel === 'model_2' ? '#FEF2F2' : '#FFFFFF' }}; border-radius:12px; padding:1.25rem; cursor:pointer; display:block; transition:all 0.2s;">
+                <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem;">
+                  <input type="radio" name="hero_model" value="model_2" {{ $heroModel === 'model_2' ? 'checked' : '' }} onchange="switchHeroModelSettings(this.value)">
+                  <div>
+                    <div style="font-weight:800; font-size:0.95rem; color:#0F172A;">Model 2: Modern Editorial & Big Slider</div>
+                    <span style="font-size:0.72rem; font-weight:700; color:#DC2626; background:#FEE2E2; padding:2px 8px; border-radius:4px;">Sesuai Referensi Gambar Baru</span>
+                  </div>
+                </div>
+                <div style="font-size:0.8rem; color:#64748B; line-height:1.5;">
+                  Model editorial modern: Headline besar dengan icon badge dan kotak highlight (default merah), deskripsi & link di kanan, serta banner slider touch-friendly di bawahnya.
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        {{-- ══════════════════════════════════════════════════════
+             KONTROL PENGATURAN HERO MODEL 1 (SPLIT FORM & FOTO)
+             ══════════════════════════════════════════════════════ --}}
+        <div id="hero-model-1-section" style="{{ $heroModel === 'model_1' ? '' : 'display:none;' }}">
+
         {{-- ═ CARD 1: TEKS & HEADLINE HERO ═ --}}
         <div class="pm-card mb-4">
           <div class="pm-card-header">
@@ -981,6 +1035,294 @@
             </div>
           </div>
         </div>
+
+        </div> {{-- END #hero-model-1-section --}}
+
+        {{-- ══════════════════════════════════════════════════════
+             KONTROL PENGATURAN HERO MODEL 2 (MODERN EDITORIAL & BIG SLIDER)
+             ══════════════════════════════════════════════════════ --}}
+        <div id="hero-model-2-section" style="{{ $heroModel === 'model_2' ? '' : 'display:none;' }}">
+
+          {{-- CARD 1: HEADLINE, KOTAK SHAPE HIGHLIGHT & ICON BADGE --}}
+          <div class="pm-card mb-4" style="border-top: 3px solid #DC2626;">
+            <div class="pm-card-header">
+              <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+              </svg>
+              <div>
+                <div class="pm-card-title">Headline Utama, Icon Badge & Shape Kotak (Model 2)</div>
+                <div class="pm-help">Atur kalimat headline baris 1, prefix baris 2, serta kata yang diberi kotak shape (default warna merah).</div>
+              </div>
+            </div>
+            <div class="pm-card-body">
+              <div class="pm-row" style="margin-bottom:1rem;">
+                <div class="pm-col">
+                  <label class="pm-label">Headline Baris 1 <small class="text-muted">(Contoh: We design solutions atau Solusi Rekayasa Trafo)</small></label>
+                  <input type="text" name="hero_model2_line1" class="pm-input"
+                    value="{{ $settings['hero_model2_line1'] ?? 'We design solutions' }}"
+                    placeholder="We design solutions">
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem; margin-bottom:1.25rem;">
+                <div>
+                  <label class="pm-label">Teks Baris 2 - Sebelum Kotak <small class="text-muted">(Contoh: that drive atau untuk Keandalan)</small></label>
+                  <input type="text" name="hero_model2_prefix" class="pm-input"
+                    value="{{ $settings['hero_model2_prefix'] ?? 'that drive' }}"
+                    placeholder="that drive">
+                </div>
+                <div>
+                  <label class="pm-label">Kata / Teks dengan Shape Kotak <small class="text-muted">(Contoh: business. atau Industri Anda.)</small></label>
+                  <input type="text" name="hero_model2_highlight" class="pm-input"
+                    value="{{ $settings['hero_model2_highlight'] ?? 'business.' }}"
+                    placeholder="business.">
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:1.25rem; margin-bottom:1.25rem;">
+                <div>
+                  <label class="pm-label">Warna Background Shape Kotak <small class="text-muted">(Default: Merah #DC2626)</small></label>
+                  <div style="display:flex; gap:0.5rem; align-items:center;">
+                    <input type="color" id="h2_hl_color_picker"
+                      value="{{ $settings['hero_model2_highlight_color'] ?? '#DC2626' }}"
+                      onchange="document.getElementById('hero_model2_highlight_color_input').value=this.value"
+                      style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
+                    <input type="text" name="hero_model2_highlight_color" id="hero_model2_highlight_color_input" class="pm-input"
+                      value="{{ $settings['hero_model2_highlight_color'] ?? '#DC2626' }}" placeholder="#DC2626">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="pm-label">Warna Teks di Dalam Kotak <small class="text-muted">(Default: Putih #FFFFFF)</small></label>
+                  <div style="display:flex; gap:0.5rem; align-items:center;">
+                    <input type="color" id="h2_hl_text_picker"
+                      value="{{ $settings['hero_model2_highlight_text_color'] ?? '#FFFFFF' }}"
+                      onchange="document.getElementById('hero_model2_highlight_text_color_input').value=this.value"
+                      style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
+                    <input type="text" name="hero_model2_highlight_text_color" id="hero_model2_highlight_text_color_input" class="pm-input"
+                      value="{{ $settings['hero_model2_highlight_text_color'] ?? '#FFFFFF' }}" placeholder="#FFFFFF">
+                  </div>
+                </div>
+              </div>
+
+              {{-- PENGATURAN ICON BADGE BULAT --}}
+              <div style="background:#FFF5F5; border:1.5px solid #FCA5A5; border-radius:12px; padding:1.25rem;">
+                <div style="font-weight:800; font-size:0.9rem; color:#991B1B; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                  <svg width="20" height="20" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="#DC2626"/>
+                  </svg>
+                  Pengaturan Icon Badge Bulat (Samping Teks Baris 2)
+                </div>
+
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem; margin-bottom:1rem;">
+                  <div>
+                    <label class="pm-label">Pilihan Icon</label>
+                    @php $iconT = $settings['hero_model2_icon_type'] ?? 'sparkle'; @endphp
+                    <select name="hero_model2_icon_type" id="hero_model2_icon_type_select" class="pm-input" onchange="toggleCustomSvgField(this.value)">
+                      <option value="sparkle" {{ $iconT === 'sparkle' ? 'selected' : '' }}>Sparkle / Bintang 4 Sisi (Default Referensi)</option>
+                      <option value="bolt" {{ $iconT === 'bolt' ? 'selected' : '' }}>Petir Trafo Listrik (High Voltage)</option>
+                      <option value="shield" {{ $iconT === 'shield' ? 'selected' : '' }}>Perisai Keamanan (Safety Standard)</option>
+                      <option value="check" {{ $iconT === 'check' ? 'selected' : '' }}>Centang Garansi (Verified)</option>
+                      <option value="gear" {{ $iconT === 'gear' ? 'selected' : '' }}>Roda Gigi (Engineering)</option>
+                      <option value="custom" {{ $iconT === 'custom' ? 'selected' : '' }}>Custom Kode SVG</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label class="pm-label">Warna Background Icon Bulat</label>
+                    <div style="display:flex; gap:0.5rem; align-items:center;">
+                      <input type="color" id="h2_ic_bg_picker"
+                        value="{{ $settings['hero_model2_icon_bg'] ?? '#DC2626' }}"
+                        onchange="document.getElementById('hero_model2_icon_bg_input').value=this.value"
+                        style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
+                      <input type="text" name="hero_model2_icon_bg" id="hero_model2_icon_bg_input" class="pm-input"
+                        value="{{ $settings['hero_model2_icon_bg'] ?? '#DC2626' }}" placeholder="#DC2626">
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="pm-label">Warna Icon Dalam Bulatan</label>
+                    <div style="display:flex; gap:0.5rem; align-items:center;">
+                      <input type="color" id="h2_ic_color_picker"
+                        value="{{ $settings['hero_model2_icon_color'] ?? '#FFFFFF' }}"
+                        onchange="document.getElementById('hero_model2_icon_color_input').value=this.value"
+                        style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
+                      <input type="text" name="hero_model2_icon_color" id="hero_model2_icon_color_input" class="pm-input"
+                        value="{{ $settings['hero_model2_icon_color'] ?? '#FFFFFF' }}" placeholder="#FFFFFF">
+                    </div>
+                  </div>
+                </div>
+
+                <div id="h2-custom-svg-wrap" style="{{ $iconT === 'custom' ? 'display:block;' : 'display:none;' }}">
+                  <label class="pm-label">Paste Kode SVG Custom Anda <small class="text-muted">(Contoh: &lt;svg viewBox="0 0 24 24" ...&gt;...&lt;/svg&gt;)</small></label>
+                  <textarea name="hero_model2_icon_svg" class="pm-input" rows="2" placeholder='<svg viewBox="0 0 24 24" fill="currentColor">...</svg>'>{{ $settings['hero_model2_icon_svg'] ?? '' }}</textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {{-- CARD 2: DESKRIPSI KANAN & LINK AKSI --}}
+          <div class="pm-card mb-4">
+            <div class="pm-card-header">
+              <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M4 6h16M4 12h16M4 18h7" />
+              </svg>
+              <div class="pm-card-title">Deskripsi Kanan & Link Aksi (Model 2)</div>
+            </div>
+            <div class="pm-card-body">
+              <div class="pm-row" style="margin-bottom:1rem;">
+                <div class="pm-col">
+                  <label class="pm-label">Deskripsi Paragraf Kanan</label>
+                  <textarea name="hero_model2_desc" class="pm-input" rows="3">{{ $settings['hero_model2_desc'] ?? 'At Opus, we help companies build stronger brands, better products, and websites that actually perform.' }}</textarea>
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem;">
+                <div>
+                  <label class="pm-label">Teks Link Aksi <small class="text-muted">(Dengan icon panah ↗)</small></label>
+                  <input type="text" name="hero_model2_link_text" class="pm-input"
+                    value="{{ $settings['hero_model2_link_text'] ?? 'Browse our services' }}"
+                    placeholder="Browse our services">
+                </div>
+                <div>
+                  <label class="pm-label">URL Tujuan Link Aksi</label>
+                  <input type="text" name="hero_model2_link_url" class="pm-input"
+                    value="{{ $settings['hero_model2_link_url'] ?? route('products') }}"
+                    placeholder="{{ route('products') }}">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {{-- CARD 3: BACKGROUND SECTION & SETTING SLIDER --}}
+          <div class="pm-card mb-4">
+            <div class="pm-card-header">
+              <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                <line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/>
+                <line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/>
+                <line x1="17" y1="7" x2="22" y2="7"/>
+              </svg>
+              <div class="pm-card-title">Background Section & Pengaturan Slider (Model 2)</div>
+            </div>
+            <div class="pm-card-body">
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem;">
+                <div>
+                  <label class="pm-label">Warna Background Section Hero</label>
+                  <div style="display:flex; gap:0.5rem; align-items:center;">
+                    <input type="color" id="h2_bg_picker"
+                      value="{{ $settings['hero_model2_bg'] ?? '#FAF9F6' }}"
+                      onchange="document.getElementById('hero_model2_bg_input').value=this.value"
+                      style="width:48px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:8px; cursor:pointer; flex-shrink:0;">
+                    <input type="text" name="hero_model2_bg" id="hero_model2_bg_input" class="pm-input"
+                      value="{{ $settings['hero_model2_bg'] ?? '#FAF9F6' }}" placeholder="#FAF9F6">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="pm-label">Radius Sudut Bingkai Slider</label>
+                  <select name="hero_model2_slider_radius" class="pm-input">
+                    @php $rad = $settings['hero_model2_slider_radius'] ?? '16px'; @endphp
+                    <option value="16px" {{ $rad === '16px' ? 'selected' : '' }}>Melengkung Halus (16px - Sesuai Referensi)</option>
+                    <option value="12px" {{ $rad === '12px' ? 'selected' : '' }}>Melengkung Sedang (12px)</option>
+                    <option value="8px" {{ $rad === '8px' ? 'selected' : '' }}>Melengkung Minimalis (8px)</option>
+                    <option value="0px" {{ $rad === '0px' ? 'selected' : '' }}>Sudut Tajam Presisi (0px - Industrial)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="pm-label">Kecepatan Autoplay Slider</label>
+                  <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <input type="number" name="hero_model2_slider_autoplay" min="1" max="30" value="{{ $settings['hero_model2_slider_autoplay'] ?? 5 }}" class="pm-input" style="max-width:110px;">
+                    <span style="font-size:0.85rem; font-weight:700; color:#64748B;">Detik (Default: 5)</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="pm-label">Sertakan Foto dari Hero Slide Database</label>
+                  <select name="hero_model2_include_hero_slides" class="pm-input">
+                    @php $incHS = $settings['hero_model2_include_hero_slides'] ?? '1'; @endphp
+                    <option value="1" {{ $incHS === '1' ? 'selected' : '' }}>Ya, Sertakan Foto Aktif dari Hero Slides</option>
+                    <option value="0" {{ $incHS === '0' ? 'selected' : '' }}>Hanya Foto Khusus Model 2 di Bawah</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {{-- CARD 4: UPLOAD FOTO SLIDER BANNER KHUSUS MODEL 2 --}}
+          <div class="pm-card mb-4">
+            <div class="pm-card-header">
+              <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <div>
+                <div class="pm-card-title">Upload Foto Slider Banner Utama (Model 2)</div>
+                <div class="pm-help">Upload foto banner besar beresolusi tinggi (rasio 16:9 / landscape). Otomatis dikonversi ke WebP dan 100% mobile touch-swipe friendly.</div>
+              </div>
+            </div>
+            <div class="pm-card-body">
+              <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:1.25rem;">
+                @for($s = 1; $s <= 4; $s++)
+                  @php
+                    $sKey = 'hero_model2_slide_' . $s;
+                    $sVal = $settings[$sKey] ?? null;
+                  @endphp
+                  <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
+                    <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Slider Banner #{{ $s }}</div>
+                    <div style="height:120px; border-radius:8px; border:2px solid #CBD5E1; margin:0 auto 0.75rem; overflow:hidden; background:#F1F5F9; display:flex; align-items:center; justify-content:center;">
+                      @if(!empty($sVal))
+                        <img src="{{ Str::startsWith($sVal, ['http', 'images/', 'storage/']) ? asset($sVal) : asset('storage/' . $sVal) }}" alt="Slider {{ $s }}" style="width:100%; height:100%; object-fit:cover;">
+                      @else
+                        <div style="text-align:center; padding:0.5rem;">
+                          <svg width="26" height="26" fill="none" stroke="#94A3B8" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 0.25rem;">
+                            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                          </svg>
+                          <span style="font-size:0.72rem; color:#94A3B8; font-weight:600;">(Belum Ada Gambar)</span>
+                        </div>
+                      @endif
+                    </div>
+                    <label class="pm-label" style="font-size:0.75rem; margin-bottom:0.35rem;">Pilih File (Auto WebP)</label>
+                    <input type="file" name="{{ $sKey }}" class="pm-input" accept="image/*" style="font-size:0.75rem; padding:0.4rem;">
+                  </div>
+                @endfor
+              </div>
+            </div>
+          </div>
+
+        </div> {{-- END #hero-model-2-section --}}
+
+        <script>
+          function switchHeroModelSettings(val) {
+            const m1Sec = document.getElementById('hero-model-1-section');
+            const m2Sec = document.getElementById('hero-model-2-section');
+            const c1 = document.getElementById('hero-model-card-1');
+            const c2 = document.getElementById('hero-model-card-2');
+            if (val === 'model_2') {
+              if (m1Sec) m1Sec.style.display = 'none';
+              if (m2Sec) m2Sec.style.display = 'block';
+              if (c1) { c1.style.borderColor = '#E2E8F0'; c1.style.background = '#FFFFFF'; }
+              if (c2) { c2.style.borderColor = '#DC2626'; c2.style.background = '#FEF2F2'; }
+            } else {
+              if (m1Sec) m1Sec.style.display = 'block';
+              if (m2Sec) m2Sec.style.display = 'none';
+              if (c1) { c1.style.borderColor = '#2563EB'; c1.style.background = '#F0F7FF'; }
+              if (c2) { c2.style.borderColor = '#E2E8F0'; c2.style.background = '#FFFFFF'; }
+            }
+          }
+
+          function toggleCustomSvgField(val) {
+            const wrap = document.getElementById('h2-custom-svg-wrap');
+            if (wrap) {
+              wrap.style.display = val === 'custom' ? 'block' : 'none';
+            }
+          }
+        </script>
 
       </div>
 
