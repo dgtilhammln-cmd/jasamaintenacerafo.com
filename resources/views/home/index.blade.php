@@ -12,7 +12,8 @@
     HOME PAGE — {{ $companyName }}
     ════════════════════════════════════════════════ --}}
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="preload" as="style" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}"></noscript>
     <style>
         .cv-hero-modern {
             background-color:
@@ -1812,7 +1813,7 @@
                             <div class="swiper-wrapper">
                                 @foreach($h2SliderImages as $sImg)
                                     <div class="swiper-slide">
-                                        <img src="{{ $sImg }}" alt="{{ $h2Line1 }}" class="mse-h2-slide-img" loading="eager">
+                                        <img src="{{ $sImg }}" alt="{{ $h2Line1 }}" class="mse-h2-slide-img" @if($loop->first) fetchpriority="high" loading="eager" @else loading="lazy" @endif>
                                     </div>
                                 @endforeach
                             </div>
@@ -4337,12 +4338,13 @@
                         if (empty($catalogBtnUrl) || $catalogBtnUrl === '/produk' || $catalogBtnUrl === '#') {
                             $catalogBtnUrl = route('products');
                         }
+                        $catalogBtnText = !empty(trim($settings['product_cta1_text'] ?? '')) ? trim($settings['product_cta1_text']) : 'Lihat Semua Layanan';
                     @endphp
                     <div class="cv-catalog-header-action">
-                        <a href="{{ $catalogBtnUrl }}" class="cv-catalog-btn-single">
-                            {{ $settings['product_cta1_text'] ?? '' }}
+                        <a href="{{ $catalogBtnUrl }}" class="cv-catalog-btn-single" aria-label="{{ $catalogBtnText }}">
+                            <span>{{ $catalogBtnText }}</span>
                             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
-                                viewBox="0 0 24 24">
+                                viewBox="0 0 24 24" aria-hidden="true">
                                 <polyline points="9 18 15 12 9 6" />
                             </svg>
                         </a>
@@ -5647,7 +5649,7 @@
         $heroAutoplayMs = $heroAutoplaySec * 1000;
     @endphp
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script defer src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             if (!document.querySelector('.hero-banner-swiper')) return;

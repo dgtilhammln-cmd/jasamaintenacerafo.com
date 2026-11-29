@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pusatpiringkeramik.com/sitemap.xml
+Sitemap: https://jasamaintenancetrafo.hvmdigital.id/sitemap.xml

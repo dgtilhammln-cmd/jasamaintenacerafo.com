@@ -50,9 +50,11 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800&display=swap" onload="this.rel='stylesheet'" crossorigin>
     <noscript><link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800&display=swap" rel="stylesheet"></noscript>
 
-    {{-- AOS Animate on Scroll — Non-blocking (deferred via media trick) --}}
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"></noscript>
+    {{-- AOS Animate on Scroll — Non-blocking (deferred via media trick, self-hosted) --}}
+    <link href="{{ asset('vendor/aos/aos.css') }}" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="{{ asset('vendor/aos/aos.css') }}" rel="stylesheet"></noscript>
+
+    @stack('head')
 
     {{-- App CSS (Inlined for 99+ Lighthouse Score) --}}
     @if(file_exists(public_path('build/assets')) && count(glob(public_path('build/assets/*.css'))) > 0)
@@ -307,7 +309,7 @@
         document.head.appendChild(style);
     })();
     </script>
-    <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js" onload="
+    <script defer src="{{ asset('vendor/aos/aos.js') }}" onload="
         var fb = document.getElementById('aos-fallback');
         if(fb) fb.remove();
         AOS.init({ duration: 600, once: true, offset: 60, easing: 'ease-out-cubic', disable: function(){ return window.innerWidth < 768; } });
@@ -320,7 +322,7 @@
     } else {
         // Fallback: dynamically load lozad.js for older browsers
         var s = document.createElement('script');
-        s.src = 'https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js';
+        s.src = "{{ asset('vendor/lozad/lozad.min.js') }}";
         s.onload = function() {
             var observer = lozad('[data-src]', {
                 loaded: function(el) { el.classList.add('loaded'); }
@@ -347,6 +349,17 @@
             }
         }
     });
+    </script>
+
+    {{-- Service Worker: Offline & Fast Cache for User Devices --}}
+    <script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('/sw.js').catch(function(err) {
+                console.debug('SW registration skipped:', err);
+            });
+        });
+    }
     </script>
 
     @stack('scripts')

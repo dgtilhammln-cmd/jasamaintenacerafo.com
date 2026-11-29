@@ -407,15 +407,39 @@ body { background: var(--c-bg); font-family: var(--font); color: var(--c-text); 
         </div>
     </div>
 
-    {{-- Map --}}
-    <div class="ct-map" data-aos="fade-up">
+    {{-- Map (Lazy Loaded) --}}
+    <div class="ct-map" id="ct-map-container" data-aos="fade-up">
         <div class="ct-map-inner">
-            <iframe src="{{ $settings['maps_embed'] ?? 'https://maps.google.com/maps?q=-7.1583,112.6515&output=embed' }}"
+            <iframe data-src="{{ $settings['maps_embed'] ?? 'https://maps.google.com/maps?q=-7.1583,112.6515&output=embed' }}"
                     allowfullscreen="" loading="lazy"
                     referrerpolicy="no-referrer-when-downgrade"
                     title="Lokasi {{ $companyName }}"></iframe>
         </div>
     </div>
+    <script>
+    (function(){
+        const mapWrap = document.getElementById('ct-map-container');
+        if (!mapWrap) return;
+        const iframe = mapWrap.querySelector('iframe');
+        if (!iframe) return;
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (iframe.dataset.src) {
+                            iframe.src = iframe.dataset.src;
+                            iframe.removeAttribute('data-src');
+                        }
+                        obs.unobserve(mapWrap);
+                    }
+                });
+            }, { rootMargin: '300px' });
+            observer.observe(mapWrap);
+        } else {
+            iframe.src = iframe.dataset.src;
+        }
+    })();
+    </script>
 </section>
 
 {{-- ════ FAQ ════ --}}

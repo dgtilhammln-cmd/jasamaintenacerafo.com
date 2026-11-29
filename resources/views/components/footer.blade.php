@@ -704,11 +704,35 @@ HTML MARKUP — INDUSTRIAL FOOTER
 ══════════════════════════════════════════════════ --}}
 <footer class="mse-footer-wrapper" role="contentinfo">
 
-    {{-- 1. Full-Width Google Maps Embed --}}
-    <div class="mse-footer-map-wrap">
-        <iframe src="{{ $mapsEmbed }}" class="mse-footer-map-iframe" loading="lazy" allowfullscreen
+    {{-- 1. Full-Width Google Maps Embed (Lazy Loaded on Scroll) --}}
+    <div class="mse-footer-map-wrap" id="mse-footer-map-container">
+        <iframe data-src="{{ $mapsEmbed }}" class="mse-footer-map-iframe" loading="lazy" allowfullscreen
             referrerpolicy="no-referrer-when-downgrade" title="Lokasi Kantor {{ $companyName }}"></iframe>
     </div>
+    <script>
+    (function(){
+        const mapWrap = document.getElementById('mse-footer-map-container');
+        if (!mapWrap) return;
+        const iframe = mapWrap.querySelector('iframe');
+        if (!iframe) return;
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (iframe.dataset.src) {
+                            iframe.src = iframe.dataset.src;
+                            iframe.removeAttribute('data-src');
+                        }
+                        obs.unobserve(mapWrap);
+                    }
+                });
+            }, { rootMargin: '300px' });
+            observer.observe(mapWrap);
+        } else {
+            iframe.src = iframe.dataset.src;
+        }
+    })();
+    </script>
 
     {{-- 2. Transition Bridge & Red Industrial Floating CTA Banner (Identik 100% Image 2) --}}
     @if(($s['section_show_footer_cta'] ?? '1') === '1')
