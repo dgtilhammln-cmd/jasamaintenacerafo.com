@@ -669,6 +669,164 @@
           <span class="pm-toggle-status {{ $heroShow ? 'on' : 'off' }}" id="status-hero">{{ $heroShow ? 'TAMPIL' : 'HIDDEN' }}</span>
         </div>
 
+        {{-- ═ CARD 1: TEKS & HEADLINE HERO ═ --}}
+        <div class="pm-card mb-4">
+          <div class="pm-card-header">
+            <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+              <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+            </svg>
+            <div class="pm-card-title">📝 Teks Utama & Headline Hero Section</div>
+          </div>
+          <div class="pm-card-body">
+            <div class="pm-row" style="margin-bottom:1rem;">
+              <div class="pm-col">
+                <label class="pm-label">Judul Utama Hero (Headline) <small class="text-muted">(Gunakan baris baru untuk pemisah teks)</small></label>
+                <textarea name="page_home_hero_title" class="pm-input" rows="2">{{ $settings['page_home_hero_title'] ?? "Solusi Rekayasa & Perawatan\nTransformator Andal di Indonesia" }}</textarea>
+              </div>
+            </div>
+            <div class="pm-row" style="margin-bottom:1rem;">
+              <div class="pm-col">
+                <label class="pm-label">Deskripsi Singkat Hero</label>
+                <textarea name="page_home_hero_desc" class="pm-input" rows="3">{{ $settings['page_home_hero_desc'] ?? "PT. Mardika Sarana Engineering menyediakan layanan profesional uji lab oli trafo, purifikasi, overhaul, dan instalasi gardu listrik berstandar keselamatan tinggi untuk efisiensi sistem industri Anda." }}</textarea>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem;">
+              <div>
+                <label class="pm-label">Teks Badge Bulat Kanan Atas <small class="text-muted">(Tombol panah melingkar)</small></label>
+                <input type="text" name="page_home_hero_badge_text" class="pm-input"
+                  value="{{ $settings['page_home_hero_badge_text'] ?? 'Konsultasi Cepat' }}">
+              </div>
+              <div>
+                <label class="pm-label">Background Section Biru (Gradient / Hex)</label>
+                <div class="pm-color-picker-wrap">
+                  <input type="color" value="#072B61"
+                    onchange="document.getElementById('c_hero_bg').value=this.value">
+                  <input type="text" name="page_home_hero_bg" id="c_hero_bg" class="pm-input"
+                    value="{{ $settings['page_home_hero_bg'] ?? 'linear-gradient(135deg, #072B61 0%, #0B4592 50%, #083474 100%)' }}">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{-- ═ CARD 2: MULTIPLE BACKGROUND IMAGE UPLOADER (AUTO WEBP & FADEOUT) ═ --}}
+        <div class="pm-card mb-4">
+          <div class="pm-card-header" style="justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:0.75rem;">
+              <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <div>
+                <div class="pm-card-title">🌌 Background Hero (Bisa Upload > 1 Gambar, Auto WebP & Fadeout ke Bawah)</div>
+                <div class="pm-help">Upload foto background bernuansa biru/industri. Jika lebih dari 1 gambar diupload, background akan berganti / crossfade otomatis. Bagian bawah secara otomatis memiliki efek fadeout ke warna putih.</div>
+              </div>
+            </div>
+          </div>
+          <div class="pm-card-body">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1.25rem;">
+              @for($b = 1; $b <= 4; $b++)
+                @php 
+                  $bgKey = 'hero_bg_image_' . $b; 
+                  $bgVal = $settings[$bgKey] ?? null;
+                @endphp
+                <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.25rem; text-align:center;">
+                  <div style="font-weight:700; font-size:0.85rem; color:#0F172A; margin-bottom:0.75rem;">Background Image #{{ $b }}</div>
+                  <div style="height:110px; border-radius:8px; border:2px solid #CBD5E1; margin:0 auto 0.75rem; overflow:hidden; background:#072B61; display:flex; align-items:center; justify-content:center;">
+                    @if(!empty($bgVal))
+                      <img src="{{ Str::startsWith($bgVal, ['http', 'images/', 'storage/']) ? asset($bgVal) : asset('storage/' . $bgVal) }}" alt="BG {{ $b }}" style="width:100%; height:100%; object-fit:cover;">
+                    @else
+                      <div style="text-align:center; padding:0.5rem;">
+                        <svg width="24" height="24" fill="none" stroke="#94A3B8" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 0.25rem;">
+                          <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span style="font-size:0.72rem; color:#94A3B8; font-weight:600;">(Belum Ada Gambar)</span>
+                      </div>
+                    @endif
+                  </div>
+                  <label class="pm-label" style="font-size:0.75rem; margin-bottom:0.35rem;">Pilih File (Auto WebP)</label>
+                  <input type="file" name="{{ $bgKey }}" class="pm-input" accept="image/*" style="font-size:0.75rem; padding:0.4rem;">
+                </div>
+              @endfor
+            </div>
+          </div>
+        </div>
+
+        {{-- ═ CARD 3: FOTO UTAMA / VBANNER (KOLOM KIRI HERO) ═ --}}
+        <div class="pm-card mb-4">
+          <div class="pm-card-header">
+            <svg width="22" height="22" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <div class="pm-card-title">🖼️ Foto Utama / vBanner (Kolom Kiri Hero)</div>
+          </div>
+          <div class="pm-card-body">
+            @php
+              $featHero = !empty($settings['hero_featured_image']) 
+                ? asset('storage/' . $settings['hero_featured_image']) 
+                : (isset($heroSlides) && $heroSlides->count() > 0 && !empty($heroSlides->first()->image) 
+                    ? asset('storage/' . $heroSlides->first()->image) 
+                    : asset('images/about-featured-default.jpg'));
+            @endphp
+            <div style="display:grid; grid-template-columns: 280px 1fr; gap:1.5rem; align-items:flex-start;">
+              <div>
+                <div style="font-size:0.8rem; font-weight:700; color:#475569; margin-bottom:0.5rem;">Preview Banner Utama:</div>
+                <img src="{{ $featHero }}" alt="Hero Featured" style="width:100%; height:180px; object-fit:cover; border:2px solid #E2E8F0; border-radius:12px; box-shadow:0 4px 12px rgba(0,0,0,0.06);">
+              </div>
+              <div>
+                <div class="pm-row">
+                  <div class="pm-col">
+                    <label class="pm-label">Upload & Ganti Foto Utama / vBanner <small class="text-muted">(disarankan rasio 16:10 / 4:3, otomatis WebP)</small></label>
+                    <input type="file" name="hero_featured_image" class="pm-input" accept="image/*">
+                    <div class="pm-help" style="margin-top:0.75rem; line-height:1.5;">
+                      Foto ini adalah banner representatif utama yang tampil di sebelah kiri formulir request penawaran harga. Foto ini memiliki sudut melengkung modern dan badge identitas perusahaan.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{-- ═ CARD 4: FORM REQUEST PENAWARAN (KOLOM KANAN HERO) ═ --}}
+        <div class="pm-card mb-4">
+          <div class="pm-card-header">
+            <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            <div class="pm-card-title">📋 Pengaturan Formulir Request Penawaran (Kolom Kanan Hero)</div>
+          </div>
+          <div class="pm-card-body">
+            <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem; margin-bottom:1rem;">
+              <div>
+                <label class="pm-label">Judul Formulir Penawaran</label>
+                <input type="text" name="hero_form_title" class="pm-input"
+                  value="{{ $settings['hero_form_title'] ?? 'Request Penawaran Harga' }}">
+              </div>
+              <div>
+                <label class="pm-label">Teks Tombol Submit (Warna Merah)</label>
+                <input type="text" name="hero_form_btn_text" class="pm-input"
+                  value="{{ $settings['hero_form_btn_text'] ?? 'KIRIM REQUEST PENAWARAN' }}">
+              </div>
+            </div>
+            <div class="pm-row" style="margin-bottom:1rem;">
+              <div class="pm-col">
+                <label class="pm-label">Subjudul / Deskripsi Formulir</label>
+                <input type="text" name="hero_form_desc" class="pm-input"
+                  value="{{ $settings['hero_form_desc'] ?? 'Isi data proyek Anda untuk mendapatkan estimasi biaya dan proposal resmi dari teknisi kami.' }}">
+              </div>
+            </div>
+            <div style="background:#EFF6FF; border:1px solid #BFDBFE; border-radius:10px; padding:0.875rem 1rem; font-size:0.82rem; color:#1E40AF; line-height:1.6;">
+              <strong>ℹ️ Struktur Data Form Penawaran:</strong>
+              <br>Formulir secara otomatis memuat 5 input wajib diisi:
+              <strong>1. Nama Lengkap</strong>, <strong>2. Perusahaan / Pabrik</strong>, <strong>3. Lokasi / Kota</strong>, <strong>4. No. WhatsApp</strong>, dan <strong>5. Kebutuhan Layanan Trafo</strong>.
+              <br>Ketika pengunjung mengklik tombol submit merah, data tersimpan otomatis ke database Lead Manajemen dan browser langsung membuka WhatsApp teknisi/admin dengan template pesan terformat rapi.
+            </div>
+          </div>
+        </div>
+
         {{-- Color & Styling Settings --}}
         <div class="pm-card">
           <div class="pm-card-header">

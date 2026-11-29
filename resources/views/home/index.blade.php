@@ -1395,258 +1395,686 @@
         }
     </style>
 
-    {{-- ════ NEW MODERN HERO (REDESIGN - IMAGE 2 STYLE) ════ --}}
+    {{-- ════ NEW MODERN HERO (REDESIGN - 100% SESUAI REFERENSI) ════ --}}
     @if(($settings['section_show_hero'] ?? '1') === '1')
-    <section class="cv-hero-modern" id="home">
+    @php
+        // 1. Data Teks Hero
+        $heroTitle = !empty($settings['page_home_hero_title']) 
+            ? $settings['page_home_hero_title'] 
+            : "Solusi Rekayasa & Perawatan\nTransformator Andal di Indonesia";
+        
+        $heroDesc = !empty($settings['page_home_hero_desc'])
+            ? $settings['page_home_hero_desc']
+            : "PT. Mardika Sarana Engineering menyediakan layanan profesional uji lab oli trafo, purifikasi, overhaul, dan instalasi gardu listrik berstandar keselamatan tinggi untuk efisiensi sistem industri Anda.";
 
-        {{-- MOBILE: Full-bleed background image + gradient overlay --}}
-        @php
-            $firstSlide = isset($heroSlides) && $heroSlides->count() > 0 ? $heroSlides->first() : null;
-            $mobBgUrl = '';
-            if ($firstSlide) {
-                $mobBgUrl = $firstSlide->image_mobile
-                    ? asset('storage/' . $firstSlide->image_mobile)
-                    : ($firstSlide->image ? asset('storage/' . $firstSlide->image) : '');
-            }
-            $rawHeroPhone = !empty($settings['phone_number']) ? $settings['phone_number'] : (!empty($settings['company_phone']) ? $settings['company_phone'] : (\App\Models\Setting::get('company_whatsapp') ?? '081805890181'));
-            $cleanHeroWa = preg_replace('/[^0-9]/', '', $rawHeroPhone);
-            if (str_starts_with($cleanHeroWa, '0')) {
-                $cleanHeroWa = '62' . substr($cleanHeroWa, 1);
-            }
-            $waPhone = $cleanHeroWa;
-        @endphp
+        $heroBadgeText = $settings['page_home_hero_badge_text'] ?? 'Konsultasi Cepat';
 
-        {{-- Mobile background image element (hidden on desktop) --}}
-        @if($mobBgUrl)
-            <img id="cv-hero-mob-bg-img" class="cv-hero-mob-bg" src="{{ $mobBgUrl }}" alt="Banner" aria-hidden="true"
-                loading="eager" fetchpriority="high" decoding="auto">
-        @else
-            <div id="cv-hero-mob-bg-img" class="cv-hero-mob-bg"
-                style="background: linear-gradient(135deg, #005F41 0%, #00875A 50%, #004D34 100%);"></div>
+        // 2. Background Images (Bisa Lebih dari 1)
+        $heroBgImages = array_values(array_filter([
+            !empty($settings['hero_bg_image_1']) ? asset('storage/' . $settings['hero_bg_image_1']) : null,
+            !empty($settings['hero_bg_image_2']) ? asset('storage/' . $settings['hero_bg_image_2']) : null,
+            !empty($settings['hero_bg_image_3']) ? asset('storage/' . $settings['hero_bg_image_3']) : null,
+            !empty($settings['hero_bg_image_4']) ? asset('storage/' . $settings['hero_bg_image_4']) : null,
+        ]));
+
+        if (count($heroBgImages) === 0 && isset($heroSlides) && $heroSlides->count() > 0) {
+            foreach ($heroSlides as $hs) {
+                if (!empty($hs->image)) {
+                    $heroBgImages[] = asset('storage/' . $hs->image);
+                }
+            }
+        }
+
+        // 3. Foto Utama / vBanner (Kolom Kiri)
+        $heroFeatImg = !empty($settings['hero_featured_image'])
+            ? asset('storage/' . $settings['hero_featured_image'])
+            : (isset($heroSlides) && $heroSlides->count() > 0 && !empty($heroSlides->first()->image)
+                ? asset('storage/' . $heroSlides->first()->image)
+                : asset('images/about-featured-default.jpg'));
+
+        // 4. WhatsApp Setting untuk Form Lead
+        $waSetting = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
+        $waNumber = $waSetting?->nomor_wa ?? ($settings['company_whatsapp'] ?? ($settings['phone_number'] ?? ($settings['phone'] ?? '082241162788')));
+        $cleanWa = preg_replace('/[^0-9]/', '', $waNumber);
+        if (str_starts_with($cleanWa, '0')) {
+            $cleanWa = '62' . substr($cleanWa, 1);
+        }
+
+        $heroBgColor = $settings['page_home_hero_bg'] ?? 'linear-gradient(135deg, #072B61 0%, #0B4592 50%, #083474 100%)';
+    @endphp
+
+    <style>
+        /* ══════════════════════════════════════════════════
+           MSE HERO SECTION (100% PERSIS REFERENSI)
+           ══════════════════════════════════════════════════ */
+        .mse-hero-section {
+            position: relative;
+            background: {{ $heroBgColor }};
+            padding: 5.5rem 0 7rem;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+        }
+
+        /* ── BACKGROUND LAYER & MULTIPLE IMAGES CROSSFADE ── */
+        .mse-hero-bg-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .mse-hero-bg-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.28;
+            mix-blend-mode: overlay;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        @if(count($heroBgImages) > 1)
+        .mse-hero-bg-slide {
+            animation: mseHeroBgFade {{ count($heroBgImages) * 5 }}s infinite;
+        }
+        @keyframes mseHeroBgFade {
+            0% { opacity: 0; }
+            15% { opacity: 0.35; }
+            45% { opacity: 0.35; }
+            60% { opacity: 0; }
+            100% { opacity: 0; }
+        }
         @endif
-        <div class="cv-hero-mob-grad" aria-hidden="true"></div>
 
-        <div class="cv-hero-grid">
-            {{-- Mobile-only content block --}}
-            <div class="cv-hero-mob-content" id="cv-hero-mob-content" style="display:none;">
-                <div class="cv-hero-mob-badge" id="cv-hero-mob-badge">
-                    {{ $firstSlide->subtitle ?? 'Distributor Resmi Keramik Premium' }}
-                </div>
-                <h1 class="cv-hero-mob-title" id="cv-hero-mob-title">
-                    {{ $firstSlide ? $firstSlide->title : "Peralatan Makan\nBerkualitas Premium" }}
-                </h1>
-                <p class="cv-hero-mob-desc" id="cv-hero-mob-desc">
-                    {{ $firstSlide->description ?? 'Distributor resmi peralatan makan keramik & stainless untuk usaha, bisnis, dan rumah tangga.' }}
-                </p>
-                <div class="cv-hero-mob-ctas">
-                    <a href="{{ route('products') }}" class="cv-hero-mob-btn cv-hero-mob-btn-primary">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
-                            viewBox="0 0 24 24">
-                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                            <line x1="3" y1="6" x2="21" y2="6" />
-                            <path d="M16 10a4 4 0 01-8 0" />
-                        </svg>
-                        Lihat Katalog
-                    </a>
-                    @if($waPhone)
-                        <a href="https://wa.me/{{ $waPhone }}" target="_blank" rel="noopener"
-                            class="cv-hero-mob-btn cv-hero-mob-btn-outline">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
-                                viewBox="0 0 24 24">
-                                <path
-                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
-                            </svg>
-                            Hubungi Kami
-                        </a>
-                    @else
-                        <a href="{{ url('/kontak') }}" class="cv-hero-mob-btn cv-hero-mob-btn-outline">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
-                                viewBox="0 0 24 24">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                                <polyline points="22,6 12,13 2,6" />
-                            </svg>
-                            Hubungi Kami
-                        </a>
-                    @endif
-                </div>
-                {{-- Slide indicator dots --}}
-                @if(isset($heroSlides) && $heroSlides->count() > 1)
-                    <div class="cv-hero-mob-dots" id="cv-hero-mob-dots">
-                        @foreach($heroSlides as $i => $s)
-                            <span class="{{ $i === 0 ? 'active' : '' }}"></span>
-                        @endforeach
-                    </div>
-                @endif
-            </div>
+        .mse-hero-blue-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 75% 20%, rgba(30, 95, 190, 0.4) 0%, rgba(7, 43, 97, 0.85) 75%);
+            z-index: 2;
+            pointer-events: none;
+        }
 
-            {{-- Desktop: Top Section --}}
-            <div class="cv-hero-top">
-                <div class="cv-hero-top-left">
-                    <div class="cv-hero-badge" id="hero-badge">
-                        {{ $firstSlide->subtitle ?? 'Trusted Tableware Distributor' }}
-                    </div>
-                    <h1 class="cv-hero-title" id="hero-title">
-                        {{ $firstSlide ? $firstSlide->title : "Peralatan Makan Berkualitas\nuntuk Rumah & Bisnis Anda" }}
-                    </h1>
-                </div>
+        /* ── FADEOUT TO BOTTOM (Seamless Fade into Next Section) ── */
+        .mse-hero-fadeout {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 240px;
+            background: linear-gradient(to bottom, rgba(7, 43, 97, 0) 0%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 255, 255, 0.88) 85%, #ffffff 100%);
+            z-index: 3;
+            pointer-events: none;
+        }
 
-                <div class="cv-static-logo-badge d-none d-sm-inline-flex">
-                    @if(!empty($settings['logo']))
-                        <img src="{{ asset('storage/' . $settings['logo']) }}"
-                            alt="{{ $settings['company_name'] ?? config('app.name') }}">
-                    @endif
-                </div>
-            </div>
+        .mse-hero-container {
+            position: relative;
+            z-index: 5;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
 
-            {{-- Desktop: Middle Section --}}
-            <div class="cv-hero-mid">
-                <div class="cv-hero-tags" id="hero-tags">
-                    @if($firstSlide && $firstSlide->tags)
-                        @foreach(explode(',', $firstSlide->tags) as $tag)
-                            <span>{{ trim($tag) }}</span>
-                        @endforeach
-                    @else
-                        <span>Piring Keramik</span>
-                        <span>Tableware</span>
-                        <span>Porselen</span>
-                        <span>High Quality</span>
-                        <span>Food Safe</span>
-                    @endif
-                </div>
+        /* ── TOP HEADER ROW: TITLE LEFT, CIRCLE BADGE RIGHT ── */
+        .mse-hero-top-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 2.5rem;
+            margin-bottom: 3.25rem;
+        }
 
-                <div class="cv-hero-desc" id="hero-desc">
-                    {{ $firstSlide->description ?? 'Distributor resmi peralatan makan keramik dan stainless terpercaya untuk kebutuhan usaha, bisnis, & rumah tangga.' }}
-                </div>
-            </div>
+        .mse-hero-header-left {
+            max-width: 820px;
+        }
+
+        .mse-hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+            font-weight: 500;
+            color: #ffffff;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            margin: 0 0 1.25rem;
+        }
+
+        .mse-hero-title strong {
+            font-weight: 800;
+        }
+
+        .mse-hero-desc {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.7;
+            max-width: 660px;
+            margin: 0;
+        }
+
+        /* ── CIRCLE BADGE (Identik Referensi) ── */
+        .mse-hero-circle-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            text-decoration: none !important;
+            flex-shrink: 0;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .mse-hero-circle-badge:hover {
+            transform: scale(1.08) translateY(-4px);
+            background: rgba(255, 255, 255, 0.16);
+            border-color: #ffffff;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .mse-hero-circle-icon {
+            width: 38px;
+            height: 38px;
+            background: #ffffff;
+            color: #0B4592;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px;
+            transition: all 0.25s ease;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .mse-hero-circle-badge:hover .mse-hero-circle-icon {
+            background: #DC2626;
+            color: #ffffff;
+            transform: rotate(45deg);
+        }
+
+        .mse-hero-circle-text {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.2;
+            padding: 0 6px;
+        }
+
+        /* ── 2 COLUMN CARDS ROW (FLOATING OVER BACKGROUND) ── */
+        .mse-hero-cards-row {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 2.25rem;
+            align-items: stretch;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* ── KOLOM KIRI: FOTO UTAMA / vBANNER ── */
+        .mse-hero-banner-card {
+            background: #0B254E;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.24);
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            display: flex;
+            flex-direction: column;
+            min-height: 480px;
+        }
+
+        .mse-hero-banner-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .mse-hero-banner-card:hover .mse-hero-banner-img {
+            transform: scale(1.03);
+        }
+
+        .mse-hero-banner-tag {
+            position: absolute;
+            bottom: 1.25rem;
+            left: 1.25rem;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mse-hero-banner-tag::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background: #22C55E;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* ── KOLOM KANAN: FORM REQUEST PENAWARAN (WHITE CARD) ── */
+        .mse-hero-form-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.25rem 2.25rem;
+            box-shadow: 0 25px 60px rgba(7, 43, 97, 0.2);
+            border: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .mse-hero-form-tag {
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #DC2626;
+            margin-bottom: 0.35rem;
+        }
+
+        .mse-hero-form-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #0F172A;
+            line-height: 1.25;
+            margin: 0 0 0.4rem;
+            letter-spacing: -0.01em;
+        }
+
+        .mse-hero-form-desc {
+            font-size: 0.825rem;
+            color: #64748B;
+            line-height: 1.5;
+            margin: 0 0 1.35rem;
+        }
+
+        .mse-hero-form-body {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .mse-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .mse-form-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #1E293B;
+            letter-spacing: 0.01em;
+        }
+
+        .mse-req {
+            color: #DC2626;
+            font-weight: 800;
+        }
+
+        .mse-input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .mse-input-wrap svg {
+            position: absolute;
+            left: 0.85rem;
+            color: #94A3B8;
+            pointer-events: none;
+            flex-shrink: 0;
+            transition: color 0.2s;
+        }
+
+        .mse-input-wrap.is-textarea svg {
+            top: 0.75rem;
+        }
+
+        .mse-hero-input {
+            width: 100%;
+            background: #F8FAFC;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 0.65rem 0.85rem 0.65rem 2.45rem;
+            font-size: 0.85rem;
+            font-family: 'Montserrat', sans-serif;
+            color: #0F172A;
+            outline: none;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .mse-hero-input:focus {
+            background: #ffffff;
+            border-color: #0B4592;
+            box-shadow: 0 0 0 3px rgba(11, 69, 146, 0.12);
+        }
+
+        .mse-hero-input:focus + svg,
+        .mse-input-wrap:focus-within svg {
+            color: #0B4592;
+        }
+
+        .mse-form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        /* Red CTA Submit Button */
+        .mse-hero-submit-btn {
+            background: #DC2626;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 0.85rem 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 0.5rem;
+            transition: all 0.25s ease;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+            font-family: 'Montserrat', sans-serif;
+            width: 100%;
+        }
+
+        .mse-hero-submit-btn:hover {
+            background: #B91C1C;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(220, 38, 38, 0.5);
+        }
+
+        .mse-hero-submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .mse-form-alert {
+            display: none;
+            background: #DCFCE7;
+            border: 1px solid #86EFAC;
+            color: #15803D;
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        /* ── RESPONSIVE MOBILE FRIENDLY ── */
+        @media (max-width: 960px) {
+            .mse-hero-section {
+                padding: 4.5rem 0 5rem;
+            }
+
+            .mse-hero-top-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+                margin-bottom: 2.25rem;
+            }
+
+            .mse-hero-circle-badge {
+                display: none; /* Hide circle on tablet/mobile to keep header punchy */
+            }
+
+            .mse-hero-cards-row {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .mse-hero-banner-card {
+                min-height: 280px;
+                max-height: 380px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .mse-hero-section {
+                padding: 3.5rem 0 4rem;
+            }
+
+            .mse-hero-title {
+                font-size: 1.85rem;
+            }
+
+            .mse-hero-desc {
+                font-size: 0.875rem;
+            }
+
+            .mse-hero-form-card {
+                padding: 1.5rem 1.25rem;
+            }
+
+            .mse-form-row-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .mse-hero-banner-card {
+                min-height: 220px;
+            }
+        }
+    </style>
+
+    <section class="mse-hero-section" id="home">
+        {{-- Background Layer & Fadeout --}}
+        <div class="mse-hero-bg-layer">
+            @if(count($heroBgImages) > 0)
+                @foreach($heroBgImages as $idx => $bgImg)
+                    <div class="mse-hero-bg-slide" style="background-image: url('{{ $bgImg }}'); animation-delay: {{ $idx * 5 }}s;"></div>
+                @endforeach
+            @endif
+            <div class="mse-hero-blue-overlay"></div>
+            <div class="mse-hero-fadeout"></div>
         </div>
 
-        {{-- Banner Carousel with Side-Peeking & Left/Right Edge Fade Gradients --}}
-        <div class="cv-hero-banner-wrap">
-            <div class="swiper hero-banner-swiper">
-                <div class="swiper-wrapper">
-                    @if(isset($heroSlides) && $heroSlides->count() > 0)
-                        @foreach($heroSlides as $slide)
-                            <div class="swiper-slide" data-title="{{ $slide->title }}" data-subtitle="{{ $slide->subtitle }}"
-                                data-desc="{{ $slide->description }}" data-tags="{{ $slide->tags }}"
-                                data-img="{{ $slide->image ? asset('storage/' . $slide->image) : '' }}"
-                                data-img-mobile="{{ $slide->image_mobile ? asset('storage/' . $slide->image_mobile) : '' }}">
-                                <div class="cv-banner-card {{ ($slide->image || $slide->image_mobile) ? 'has-image' : '' }}">
-                                    @if($slide->image || $slide->image_mobile)
-                                        <picture style="width:100%; height:100%; display:block;">
-                                            @if($slide->image_mobile)
-                                                <source media="(max-width: 768px)" srcset="{{ asset('storage/' . $slide->image_mobile) }}">
-                                            @endif
-                                            <img src="{{ asset('storage/' . ($slide->image ?? $slide->image_mobile)) }}"
-                                                class="cv-banner-uploaded-img" alt="{{ $slide->title }}" @if($loop->first)
-                                                loading="eager" fetchpriority="high" decoding="auto" @else loading="lazy"
-                                                decoding="async" @endif>
-                                        </picture>
-                                    @else
-                                        <div class="cv-banner-bg"
-                                            style="background: linear-gradient(135deg, #005F41 0%, #00875A 50%, #004D34 100%);"></div>
-                                        <div class="cv-banner-overlay"></div>
+        <div class="mse-hero-container">
+            {{-- Top Header Row: Headline left, Circle Badge right --}}
+            <div class="mse-hero-top-row">
+                <div class="mse-hero-header-left">
+                    <h1 class="mse-hero-title">
+                        {!! nl2br(e($heroTitle)) !!}
+                    </h1>
+                    <p class="mse-hero-desc">
+                        {{ $heroDesc }}
+                    </p>
+                </div>
 
-                                        <div class="cv-banner-content">
-                                            <div class="cv-banner-header">
-                                                <div class="cv-banner-brand-logo">
-                                                    @if(!empty($settings['logo']))
-                                                        <img src="{{ asset('storage/' . $settings['logo']) }}" alt="Logo">
-                                                    @else
-                                                        <svg width="14" height="14" fill="none" stroke="var(--brand, #00A664)"
-                                                            stroke-width="2" viewBox="0 0 24 24">
-                                                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                                                        </svg>
-                                                    @endif
-                                                </div>
-                                                <span
-                                                    class="cv-banner-brand-name">{{ $settings['company_name'] ?? 'UD. Sukses Makmur' }}</span>
-                                            </div>
+                {{-- Floating Circle Badge (Identik Referensi) --}}
+                <a href="#request-penawaran" class="mse-hero-circle-badge" title="{{ $heroBadgeText }}">
+                    <div class="mse-hero-circle-icon">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path d="M7 17L17 7M17 7H7M17 7V17" />
+                        </svg>
+                    </div>
+                    <span class="mse-hero-circle-text">{{ $heroBadgeText }}</span>
+                </a>
+            </div>
 
-                                            <h3 class="cv-banner-headline">
-                                                Distributor Peralatan makan keramik dan stainless kualitas terbaik
-                                            </h3>
+            {{-- 2 Columns Floating Cards: Kiri Foto Utama, Kanan Form Penawaran --}}
+            <div class="mse-hero-cards-row">
+                {{-- Kolom Kiri: Foto Utama / vBanner --}}
+                <div class="mse-hero-banner-card">
+                    <img src="{{ $heroFeatImg }}" alt="{{ strip_tags($heroTitle) }}" class="mse-hero-banner-img" loading="eager" fetchpriority="high">
+                    <div class="mse-hero-banner-tag">
+                        <span>{{ $settings['company_name'] ?? 'PT. MARDIKA SARANA ENGINEERING' }}</span>
+                    </div>
+                </div>
 
-                                            <div class="cv-banner-pills">
-                                                <a href="{{ url('/') }}" class="cv-banner-pill">
-                                                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"
-                                                        viewBox="0 0 24 24">
-                                                        <circle cx="12" cy="12" r="10" />
-                                                        <path
-                                                            d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
-                                                    </svg>
-                                                    <span>{{ request()->getHost() ?? 'pusatpiringkeramik.com' }}</span>
-                                                </a>
+                {{-- Kolom Kanan: Form Request Penawaran --}}
+                <div class="mse-hero-form-card" id="request-penawaran">
+                    <div>
+                        <div class="mse-hero-form-tag">LAYANAN & ESTIMASI RESMI</div>
+                        <h3 class="mse-hero-form-title">{{ $settings['hero_form_title'] ?? 'Request Penawaran Harga' }}</h3>
+                        <p class="mse-hero-form-desc">{{ $settings['hero_form_desc'] ?? 'Isi data proyek Anda untuk mendapatkan estimasi biaya dan proposal resmi dari teknisi kami.' }}</p>
+                    </div>
 
-                                                @php
-                                                    $pillPhoneRaw = !empty($settings['phone_number']) ? $settings['phone_number'] : (!empty($settings['company_phone']) ? $settings['company_phone'] : '081805890181');
-                                                    $pillPhoneClean = preg_replace('/[^0-9]/', '', $pillPhoneRaw);
-                                                    if (str_starts_with($pillPhoneClean, '0')) {
-                                                        $pillPhoneClean = '62' . substr($pillPhoneClean, 1);
-                                                    }
-                                                    $pillPhoneDisplay = !empty($settings['phone_number']) ? $settings['phone_number'] : (!empty($settings['company_phone']) ? $settings['company_phone'] : '0818-0589-0181');
-                                                @endphp
-                                                <a href="https://wa.me/{{ $pillPhoneClean }}" target="_blank" class="cv-banner-pill">
-                                                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"
-                                                        viewBox="0 0 24 24">
-                                                        <path
-                                                            d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
-                                                    </svg>
-                                                    <span>{{ $pillPhoneDisplay }}</span>
-                                                </a>
-                                            </div>
-                                        </div>
-                                    @endif
+                    <form id="hero-penawaran-form" class="mse-hero-form-body">
+                        {{-- 1. Nama Lengkap (Wajib) --}}
+                        <div class="mse-form-group">
+                            <label class="mse-form-label">Nama Lengkap <span class="mse-req">*</span></label>
+                            <div class="mse-input-wrap">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                <input type="text" name="nama" id="hero_f_nama" required placeholder="Nama Lengkap Anda" class="mse-hero-input">
+                            </div>
+                        </div>
+
+                        {{-- 2. Perusahaan / Instansi (Wajib) --}}
+                        <div class="mse-form-group">
+                            <label class="mse-form-label">Perusahaan / Pabrik <span class="mse-req">*</span></label>
+                            <div class="mse-input-wrap">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>
+                                </svg>
+                                <input type="text" name="perusahaan" id="hero_f_perusahaan" required placeholder="PT / CV / Pabrik Anda" class="mse-hero-input">
+                            </div>
+                        </div>
+
+                        {{-- 3 & 4. Lokasi & No WhatsApp (Wajib) --}}
+                        <div class="mse-form-row-2">
+                            <div class="mse-form-group">
+                                <label class="mse-form-label">Lokasi Proyek / Kota <span class="mse-req">*</span></label>
+                                <div class="mse-input-wrap">
+                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    <input type="text" name="lokasi" id="hero_f_lokasi" required placeholder="Kota Trafo (mis. Surabaya)" class="mse-hero-input">
                                 </div>
                             </div>
-                        @endforeach
-                    @else
-                        {{-- Fallback slide --}}
-                        <div class="swiper-slide">
-                            <div class="cv-banner-card">
-                                <div class="cv-banner-bg"
-                                    style="background: linear-gradient(135deg, #005F41 0%, #00875A 50%, #004D34 100%);"></div>
-                                <div class="cv-banner-overlay"></div>
-                                <div class="cv-banner-content">
-                                    <div class="cv-banner-header">
-                                        <div class="cv-banner-brand-logo">
-                                            @if(!empty($settings['logo']))
-                                                <img src="{{ asset('storage/' . $settings['logo']) }}" alt="Logo">
-                                            @endif
-                                        </div>
-                                        <span
-                                            class="cv-banner-brand-name">{{ $settings['company_name'] ?? 'UD. Sukses Makmur' }}</span>
-                                    </div>
-                                    <h3 class="cv-banner-headline">
-                                        Distributor Peralatan makan keramik dan stainless kualitas terbaik
-                                    </h3>
-                                    <div class="cv-banner-pills">
-                                        <a href="{{ url('/') }}" class="cv-banner-pill">
-                                            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"
-                                                viewBox="0 0 24 24">
-                                                <circle cx="12" cy="12" r="10" />
-                                                <path
-                                                    d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
-                                            </svg>
-                                            <span>{{ request()->getHost() ?? 'pusatpiringkeramik.com' }}</span>
-                                        </a>
-                                        <a href="https://wa.me/{{ $pillPhoneClean }}" target="_blank" class="cv-banner-pill">
-                                            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"
-                                                viewBox="0 0 24 24">
-                                                <path
-                                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
-                                            </svg>
-                                            <span>{{ $pillPhoneDisplay }}</span>
-                                        </a>
-                                    </div>
+                            <div class="mse-form-group">
+                                <label class="mse-form-label">No. WhatsApp <span class="mse-req">*</span></label>
+                                <div class="mse-input-wrap">
+                                    <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                                    </svg>
+                                    <input type="tel" name="no_wa" id="hero_f_no_wa" required placeholder="08xxxxxxxxxx" class="mse-hero-input">
                                 </div>
                             </div>
                         </div>
-                    @endif
+
+                        {{-- 5. Kebutuhan Layanan (Wajib) --}}
+                        <div class="mse-form-group">
+                            <label class="mse-form-label">Kebutuhan Layanan Trafo <span class="mse-req">*</span></label>
+                            <div class="mse-input-wrap is-textarea">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                                </svg>
+                                <textarea name="kebutuhan" id="hero_f_kebutuhan" required rows="2" placeholder="Uraikan kebutuhan Anda (misal: Uji DGA & Purifikasi Trafo 1000 kVA)..." class="mse-hero-input"></textarea>
+                            </div>
+                        </div>
+
+                        {{-- Tombol Submit Merah --}}
+                        <button type="submit" id="hero-submit-btn" class="mse-hero-submit-btn">
+                            <span>{{ $settings['hero_form_btn_text'] ?? 'KIRIM REQUEST PENAWARAN' }}</span>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+
+                        <div id="hero-form-alert" class="mse-form-alert"></div>
+                    </form>
                 </div>
-                <div class="swiper-pagination hero-banner-swiper-pagination"></div>
             </div>
         </div>
     </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var form = document.getElementById('hero-penawaran-form');
+            if (!form) return;
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var btn = document.getElementById('hero-submit-btn');
+                var nama = document.getElementById('hero_f_nama').value.trim();
+                var perusahaan = document.getElementById('hero_f_perusahaan').value.trim();
+                var lokasi = document.getElementById('hero_f_lokasi').value.trim();
+                var noWa = document.getElementById('hero_f_no_wa').value.trim();
+                var kebutuhan = document.getElementById('hero_f_kebutuhan').value.trim();
+                var alertBox = document.getElementById('hero-form-alert');
+
+                if (!nama || !perusahaan || !lokasi || !noWa || !kebutuhan) {
+                    alert('Mohon lengkapi semua field yang tersedia (semua field wajib diisi).');
+                    return;
+                }
+
+                btn.disabled = true;
+                btn.innerHTML = '<span>Mengirim Permintaan...</span>';
+
+                var waText = "Halo PT. Mardika Sarana Engineering, saya ingin mengajukan Request Penawaran:\n\n" +
+                             "• *Nama:* " + nama + "\n" +
+                             "• *Perusahaan:* " + perusahaan + "\n" +
+                             "• *Lokasi Proyek:* " + lokasi + "\n" +
+                             "• *No. WhatsApp:* " + noWa + "\n" +
+                             "• *Kebutuhan Trafo:* " + kebutuhan + "\n\n" +
+                             "Mohon informasi estimasi biaya dan penawaran resminya. Terima kasih.";
+
+                var waTargetUrl = "https://wa.me/{{ $cleanWa }}?text=" + encodeURIComponent(waText);
+
+                // Kirim data lead ke server (menyimpan leads ke database)
+                fetch("{{ route('lead.store') }}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: nama,
+                        company: perusahaan,
+                        phone: noWa,
+                        product: "Request Penawaran Trafo (" + lokasi + ")",
+                        message: kebutuhan + " | Lokasi: " + lokasi,
+                        source: "Hero Section Form Penawaran"
+                    })
+                }).then(function() {
+                    alertBox.style.display = 'block';
+                    alertBox.textContent = '✓ Permintaan berhasil dikirim! Menghubungkan ke WhatsApp...';
+                    setTimeout(function() {
+                        window.open(waTargetUrl, '_blank');
+                        btn.disabled = false;
+                        btn.innerHTML = '<span>KIRIM REQUEST PENAWARAN</span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
+                    }, 500);
+                }).catch(function() {
+                    window.open(waTargetUrl, '_blank');
+                    btn.disabled = false;
+                    btn.innerHTML = '<span>KIRIM REQUEST PENAWARAN</span><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>';
+                });
+            });
+        });
+    </script>
     @endif
 
     {{-- ════ PREMIUM CLIENTS BAR (MINIMALIST & ELEGANT SLOW MARQUEE) ════ --}}
