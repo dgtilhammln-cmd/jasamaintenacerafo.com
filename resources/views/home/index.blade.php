@@ -5765,43 +5765,491 @@
         }
     @endphp
 
-    <section class="mse-aeo-section" id="faq" style="background: #F8FAFC; padding: 5rem 0; border-top: 1px solid #E2E8F0;">
+    {{-- ═════════════════════════════════════════════════════════════════════ --}}
+    {{-- SECTION: EDUKASI & STANDAR TEKNIS (100% SAMA REF IMAGE 5-CARD GRID)   --}}
+    {{-- Sudut Lancip (border-radius:0), Aksen Merah (#DC2626), Mobile-Friendly--}}
+    {{-- Typography & Warna matching Section About Us                          --}}
+    {{-- ═════════════════════════════════════════════════════════════════════ --}}
+    @if(($settings['section_show_edukasi'] ?? '1') === '1')
+        @php
+            $eduSectionBg = $settings['edukasi_section_bg'] ?? '#F8FAFC';
+            $eduBadge     = $settings['edukasi_badge'] ?? 'Edukasi & Standar Teknis';
+            $eduTitle     = $settings['edukasi_title'] ?? 'Standar Keandalan & Edukasi Teknis Transformator';
+            $eduDesc      = $settings['edukasi_desc'] ?? 'Penerapan standar internasional IEC 60422, IEEE, dan SPLN PLN oleh teknisi bersertifikasi menjamin trafo daya Anda beroperasi aman tanpa resiko pemadaman tak terduga.';
+
+            // Center Hero Card
+            $rawCenterImg = $settings['edukasi_center_image'] ?? '';
+            $centerImg    = !empty($rawCenterImg)
+                ? (str_starts_with($rawCenterImg, 'images/') ? asset($rawCenterImg) : asset('storage/' . $rawCenterImg))
+                : asset('images/about-featured-default.jpg');
+            $centerBadge  = $settings['edukasi_center_badge'] ?? 'IEC 60422 & SPLN';
+            $centerQuote  = $settings['edukasi_center_quote'] ?? 'Purifikasi minyak trafo secara online menjaga kontinuitas listrik pabrik 24/7 dengan tegangan tembus minyak kembali optimal >60 kV.';
+            $centerName   = $settings['edukasi_center_name'] ?? 'Drs. Eko Prasetyo';
+            $centerRole   = $settings['edukasi_center_role'] ?? 'Field Engineering Director';
+            $centerAvatar = !empty($settings['edukasi_center_avatar']) ? asset('storage/' . $settings['edukasi_center_avatar']) : null;
+
+            // Card 1
+            $c1Quote  = $settings['edukasi_c1_quote'] ?? 'Uji dielektrik minyak trafo wajib dilakukan berkala untuk mendeteksi kontaminasi kelembapan dan partikel sebelum terjadi breakdown isolasi listrik.';
+            $c1Name   = $settings['edukasi_c1_name'] ?? 'Ir. Hendra Kusuma';
+            $c1Role   = $settings['edukasi_c1_role'] ?? 'Lead High Voltage Specialist';
+            $c1Avatar = !empty($settings['edukasi_c1_avatar']) ? asset('storage/' . $settings['edukasi_c1_avatar']) : null;
+
+            // Card 2
+            $c2Quote  = $settings['edukasi_c2_quote'] ?? 'Analisis Dissolved Gas Analysis (DGA) metode Duval Triangle membaca fenomena thermal fault dan partial discharge secara presisi tanpa memadamkan operasi.';
+            $c2Name   = $settings['edukasi_c2_name'] ?? 'Bambang Sutrisno';
+            $c2Role   = $settings['edukasi_c2_role'] ?? 'DGA Diagnostic Engineer';
+            $c2Avatar = !empty($settings['edukasi_c2_avatar']) ? asset('storage/' . $settings['edukasi_c2_avatar']) : null;
+
+            // Card 3
+            $c3Quote  = $settings['edukasi_c3_quote'] ?? 'Standar IEC 60422 menetapkan batas kritis kelembapan oli <15 ppm. Filtrasi vakum ganda kami mampu memurnikan kelembapan hingga level prima <10 ppm.';
+            $c3Name   = $settings['edukasi_c3_name'] ?? 'Faisal Rahman';
+            $c3Role   = $settings['edukasi_c3_role'] ?? 'Quality Assurance Tech';
+            $c3Avatar = !empty($settings['edukasi_c3_avatar']) ? asset('storage/' . $settings['edukasi_c3_avatar']) : null;
+
+            // Card 4
+            $c4Quote  = $settings['edukasi_c4_quote'] ?? 'Penggantian packing & gasket NBR anti-bocor berkualitas tinggi mencegah rembesan oli dan degradasi oksidasi udara luar secara permanen.';
+            $c4Name   = $settings['edukasi_c4_name'] ?? 'Andi Wijaya, S.T.';
+            $c4Role   = $settings['edukasi_c4_role'] ?? 'Transformer Overhaul Lead';
+            $c4Avatar = !empty($settings['edukasi_c4_avatar']) ? asset('storage/' . $settings['edukasi_c4_avatar']) : null;
+        @endphp
+
+        <section class="mse-edukasi-section" id="edukasi" style="background: {{ $eduSectionBg }}; padding: 5.5rem 0; border-top: 1px solid #E2E8F0;">
+            <div class="container" style="max-width: 1240px; margin: 0 auto; padding: 0 1.5rem;">
+                
+                {{-- Header matching About Us style: badge + H2 + description --}}
+                <div class="mse-edukasi-header" data-aos="fade-up">
+                    <div class="mse-edukasi-header-left">
+                        <div class="mse-badge">
+                            <span class="mse-badge-dot"></span>
+                            {{ $eduBadge }}
+                        </div>
+                        <h2 class="mse-edukasi-heading">
+                            {{ $eduTitle }}
+                        </h2>
+                    </div>
+                    <div class="mse-edukasi-header-right">
+                        <p class="mse-edukasi-desc">
+                            {{ $eduDesc }}
+                        </p>
+                    </div>
+                </div>
+
+                {{-- 5-Card Grid: Left (2 cards), Center (Tall hero image card), Right (2 cards) --}}
+                <div class="mse-edukasi-grid" data-aos="fade-up" data-aos-delay="100">
+                    
+                    {{-- ── COLUMN 1: LEFT STACK ── --}}
+                    <div class="mse-edu-stack">
+                        {{-- Card 1 --}}
+                        <div class="mse-edu-card">
+                            <div class="mse-edu-card-top">
+                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#DC2626">
+                                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                                </svg>
+                            </div>
+                            <p class="mse-edu-quote-text">“{{ $c1Quote }}”</p>
+                            <div class="mse-edu-footer">
+                                <div class="mse-edu-avatar-box">
+                                    @if($c1Avatar)
+                                        <img src="{{ $c1Avatar }}" alt="{{ $c1Name }}" class="mse-edu-avatar-img">
+                                    @else
+                                        <div class="mse-edu-avatar-fallback">{{ substr($c1Name, 0, 2) }}</div>
+                                    @endif
+                                </div>
+                                <div class="mse-edu-author-info">
+                                    <h4 class="mse-edu-author-name">{{ $c1Name }}</h4>
+                                    <span class="mse-edu-author-role">{{ $c1Role }}</span>
+                                </div>
+                                <div class="mse-edu-corner-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Card 2 --}}
+                        <div class="mse-edu-card">
+                            <div class="mse-edu-card-top">
+                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#DC2626">
+                                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                                </svg>
+                            </div>
+                            <p class="mse-edu-quote-text">“{{ $c2Quote }}”</p>
+                            <div class="mse-edu-footer">
+                                <div class="mse-edu-avatar-box">
+                                    @if($c2Avatar)
+                                        <img src="{{ $c2Avatar }}" alt="{{ $c2Name }}" class="mse-edu-avatar-img">
+                                    @else
+                                        <div class="mse-edu-avatar-fallback">{{ substr($c2Name, 0, 2) }}</div>
+                                    @endif
+                                </div>
+                                <div class="mse-edu-author-info">
+                                    <h4 class="mse-edu-author-name">{{ $c2Name }}</h4>
+                                    <span class="mse-edu-author-role">{{ $c2Role }}</span>
+                                </div>
+                                <div class="mse-edu-corner-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- ── COLUMN 2: CENTER FEATURED HERO CARD (TALL) ── --}}
+                    <div class="mse-edu-center-stack">
+                        <div class="mse-edu-hero-card">
+                            <div class="mse-edu-hero-bg" style="background-image: url('{{ $centerImg }}');"></div>
+                            <div class="mse-edu-hero-gradient"></div>
+                            
+                            {{-- Top Certification Badge --}}
+                            <div class="mse-edu-hero-top">
+                                <span class="mse-edu-hero-tag">{{ $centerBadge }}</span>
+                            </div>
+
+                            {{-- Bottom Floating Content --}}
+                            <div class="mse-edu-hero-bottom">
+                                <div class="mse-edu-hero-quote-icon">
+                                    <svg width="34" height="28" viewBox="0 0 24 24" fill="#DC2626">
+                                        <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                                    </svg>
+                                </div>
+                                <p class="mse-edu-hero-quote">“{{ $centerQuote }}”</p>
+                                
+                                <div class="mse-edu-hero-footer">
+                                    <div class="mse-edu-hero-author">
+                                        <div class="mse-edu-avatar-box">
+                                            @if($centerAvatar)
+                                                <img src="{{ $centerAvatar }}" alt="{{ $centerName }}" class="mse-edu-avatar-img">
+                                            @else
+                                                <div class="mse-edu-avatar-fallback hero">{{ substr($centerName, 0, 2) }}</div>
+                                            @endif
+                                        </div>
+                                        <div>
+                                            <h4 class="mse-edu-author-name text-white" style="color: #FFFFFF;">{{ $centerName }}</h4>
+                                            <span class="mse-edu-author-role text-slate-300" style="color: #CBD5E1;">{{ $centerRole }}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    {{-- Geometric Nav Controls --}}
+                                    <div class="mse-edu-hero-nav">
+                                        <button type="button" class="mse-edu-nav-arrow" aria-label="Previous">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                        </button>
+                                        <button type="button" class="mse-edu-nav-arrow active" aria-label="Next">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- ── COLUMN 3: RIGHT STACK ── --}}
+                    <div class="mse-edu-stack">
+                        {{-- Card 3 --}}
+                        <div class="mse-edu-card">
+                            <div class="mse-edu-card-top">
+                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#DC2626">
+                                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                                </svg>
+                            </div>
+                            <p class="mse-edu-quote-text">“{{ $c3Quote }}”</p>
+                            <div class="mse-edu-footer">
+                                <div class="mse-edu-avatar-box">
+                                    @if($c3Avatar)
+                                        <img src="{{ $c3Avatar }}" alt="{{ $c3Name }}" class="mse-edu-avatar-img">
+                                    @else
+                                        <div class="mse-edu-avatar-fallback">{{ substr($c3Name, 0, 2) }}</div>
+                                    @endif
+                                </div>
+                                <div class="mse-edu-author-info">
+                                    <h4 class="mse-edu-author-name">{{ $c3Name }}</h4>
+                                    <span class="mse-edu-author-role">{{ $c3Role }}</span>
+                                </div>
+                                <div class="mse-edu-corner-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        {{-- Card 4 --}}
+                        <div class="mse-edu-card">
+                            <div class="mse-edu-card-top">
+                                <svg class="mse-edu-quote-svg" width="30" height="24" viewBox="0 0 24 24" fill="#DC2626">
+                                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                                </svg>
+                            </div>
+                            <p class="mse-edu-quote-text">“{{ $c4Quote }}”</p>
+                            <div class="mse-edu-footer">
+                                <div class="mse-edu-avatar-box">
+                                    @if($c4Avatar)
+                                        <img src="{{ $c4Avatar }}" alt="{{ $c4Name }}" class="mse-edu-avatar-img">
+                                    @else
+                                        <div class="mse-edu-avatar-fallback">{{ substr($c4Name, 0, 2) }}</div>
+                                    @endif
+                                </div>
+                                <div class="mse-edu-author-info">
+                                    <h4 class="mse-edu-author-name">{{ $c4Name }}</h4>
+                                    <span class="mse-edu-author-role">{{ $c4Role }}</span>
+                                </div>
+                                <div class="mse-edu-corner-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <style>
+            /* ════ EDUKASI & STANDAR TEKNIS STYLES (SHARP CORNERS + RED ACCENT) ════ */
+            .mse-edukasi-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                gap: 2.5rem;
+                margin-bottom: 3.5rem;
+                flex-wrap: wrap;
+            }
+            .mse-edukasi-header-left {
+                flex: 1 1 540px;
+                max-width: 660px;
+            }
+            .mse-edukasi-header-right {
+                flex: 1 1 360px;
+                max-width: 480px;
+            }
+            .mse-edukasi-heading {
+                font-size: clamp(1.75rem, 3.2vw, 2.7rem);
+                font-weight: 700;
+                color: #0F172A;
+                line-height: 1.18;
+                letter-spacing: -0.02em;
+                margin: 0;
+            }
+            .mse-edukasi-desc {
+                font-size: 0.97rem;
+                line-height: 1.7;
+                color: #475569;
+                margin: 0;
+            }
+            .mse-edukasi-grid {
+                display: grid;
+                grid-template-columns: 1fr 1.18fr 1fr;
+                gap: 1.5rem;
+                align-items: stretch;
+            }
+            .mse-edu-stack {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .mse-edu-center-stack {
+                display: flex;
+                flex-direction: column;
+            }
+            /* Sharp Edge Card */
+            .mse-edu-card {
+                background: #FFFFFF;
+                border: 1.5px solid #E2E8F0;
+                border-top: 3.5px solid #DC2626;
+                border-radius: 0 !important;
+                padding: 2rem 1.75rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                height: 100%;
+                box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+                transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            }
+            .mse-edu-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+                border-color: #CBD5E1;
+                border-top-color: #DC2626;
+            }
+            .mse-edu-quote-text {
+                font-size: 0.95rem;
+                line-height: 1.7;
+                color: #334155;
+                margin: 1.1rem 0 1.5rem;
+                flex-grow: 1;
+            }
+            .mse-edu-footer {
+                display: flex;
+                align-items: center;
+                gap: 0.85rem;
+                padding-top: 1.15rem;
+                border-top: 1px solid #F1F5F9;
+            }
+            .mse-edu-avatar-box {
+                flex-shrink: 0;
+            }
+            .mse-edu-avatar-img {
+                width: 44px;
+                height: 44px;
+                border-radius: 0 !important;
+                object-fit: cover;
+                border: 1px solid #E2E8F0;
+                display: block;
+            }
+            .mse-edu-avatar-fallback {
+                width: 44px;
+                height: 44px;
+                border-radius: 0 !important;
+                background: #0F172A;
+                color: #FFFFFF;
+                font-weight: 700;
+                font-size: 0.85rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+            .mse-edu-avatar-fallback.hero {
+                background: #DC2626;
+            }
+            .mse-edu-author-name {
+                font-size: 0.92rem;
+                font-weight: 700;
+                color: #0F172A;
+                margin: 0;
+                line-height: 1.25;
+            }
+            .mse-edu-author-role {
+                font-size: 0.78rem;
+                color: #64748B;
+                display: block;
+                margin-top: 2px;
+            }
+            .mse-edu-corner-icon {
+                margin-left: auto;
+                opacity: 0.75;
+                flex-shrink: 0;
+            }
+
+            /* Center Hero Card */
+            .mse-edu-hero-card {
+                position: relative;
+                border-radius: 0 !important;
+                overflow: hidden;
+                border: 2px solid #DC2626;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                min-height: 540px;
+                height: 100%;
+                box-shadow: 0 10px 32px rgba(220, 38, 38, 0.12);
+            }
+            .mse-edu-hero-bg {
+                position: absolute;
+                inset: 0;
+                background-size: cover;
+                background-position: center;
+                transition: transform 0.6s ease;
+                z-index: 1;
+            }
+            .mse-edu-hero-card:hover .mse-edu-hero-bg {
+                transform: scale(1.04);
+            }
+            .mse-edu-hero-gradient {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(180deg, rgba(15,23,42,0.3) 0%, rgba(15,23,42,0.68) 52%, rgba(15,23,42,0.97) 100%);
+                z-index: 2;
+            }
+            .mse-edu-hero-top {
+                position: relative;
+                z-index: 3;
+                padding: 1.75rem;
+            }
+            .mse-edu-hero-tag {
+                display: inline-block;
+                background: #DC2626;
+                color: #FFFFFF;
+                font-size: 0.72rem;
+                font-weight: 800;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                padding: 5px 12px;
+                border-radius: 0 !important;
+                box-shadow: 0 2px 8px rgba(220,38,38,0.3);
+            }
+            .mse-edu-hero-bottom {
+                position: relative;
+                z-index: 3;
+                padding: 2rem 2rem 1.75rem;
+            }
+            .mse-edu-hero-quote {
+                font-size: 1.05rem;
+                font-weight: 500;
+                line-height: 1.65;
+                color: #F8FAFC;
+                margin: 0.85rem 0 1.5rem;
+            }
+            .mse-edu-hero-footer {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                padding-top: 1.25rem;
+                border-top: 1px solid rgba(255,255,255,0.15);
+            }
+            .mse-edu-hero-author {
+                display: flex;
+                align-items: center;
+                gap: 0.85rem;
+            }
+            .mse-edu-hero-nav {
+                display: flex;
+                gap: 0.5rem;
+            }
+            .mse-edu-nav-arrow {
+                width: 34px;
+                height: 34px;
+                border-radius: 0 !important;
+                border: 1px solid rgba(255,255,255,0.25);
+                background: rgba(15, 23, 42, 0.7);
+                color: #FFFFFF;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                transition: all 0.2s ease;
+            }
+            .mse-edu-nav-arrow.active,
+            .mse-edu-nav-arrow:hover {
+                background: #DC2626;
+                border-color: #DC2626;
+            }
+
+            /* Responsive */
+            @media (max-width: 991px) {
+                .mse-edukasi-grid {
+                    grid-template-columns: 1fr;
+                    gap: 1.5rem;
+                }
+                .mse-edu-center-stack {
+                    order: -1; /* Display featured hero card at the top on tablet/mobile */
+                }
+                .mse-edu-hero-card {
+                    min-height: 440px;
+                }
+                .mse-edukasi-header {
+                    gap: 1.25rem;
+                    margin-bottom: 2.5rem;
+                }
+            }
+        </style>
+    @endif
+
+    {{-- ═════════════════════════════════════════════════════════════════════ --}}
+    {{-- SECTION: FAQ (PERTANYAAN UMUM & SCHEMA FAQPAGE)                       --}}
+    {{-- ═════════════════════════════════════════════════════════════════════ --}}
+    <section class="mse-faq-section" id="faq" style="background: #FFFFFF; padding: 5rem 0; border-top: 1px solid #E2E8F0;">
         <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;">
             
-            {{-- 1. AEO Definition Box --}}
-            <div class="mse-aeo-def-card" data-aos="fade-up" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-left: 5px solid #DC2626; padding: 2.25rem 2.5rem; margin-bottom: 3.5rem; box-shadow: 0 4px 20px rgba(15,23,42,0.04);">
-                <div style="display: inline-block; font-size: 0.75rem; font-weight: 800; color: #DC2626; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem;">
-                    Edukasi & Standar Teknis
-                </div>
-                <h2 style="font-size: clamp(1.4rem, 2.2vw, 1.85rem); font-weight: 700; color: #0F172A; margin: 0 0 1rem; line-height: 1.3;">
-                    Apa Itu Purifikasi Minyak Trafo & Kapan Harus Dilakukan?
-                </h2>
-                <p style="font-size: 1.05rem; line-height: 1.75; color: #334155; margin: 0 0 1.5rem;">
-                    <strong>Purifikasi minyak trafo</strong> adalah proses pemurnian minyak isolasi transformator melalui metode dehidrasi termal dan filtrasi vakum tinggi untuk memisahkan kandungan air terlarut, gas berbahaya, dan partikel lumpur (sludge) sehingga nilai tegangan tembus (<em>breakdown voltage</em>) kembali optimal di atas standar keselamatan operasi (>50–70 kV) sesuai SPLN dan IEC 60422.
-                </p>
-
-                {{-- 4 Step Maintenance Flow --}}
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; padding-top: 1.5rem; border-top: 1px solid #F1F5F9;">
-                    <div style="background: #F8FAFC; padding: 1rem 1.25rem; border-radius: 4px; border: 1px solid #E2E8F0;">
-                        <span style="font-size: 0.78rem; font-weight: 800; color: #DC2626;">01. UJI DIELEKTRIK & DGA</span>
-                        <p style="font-size: 0.88rem; color: #475569; margin: 0.35rem 0 0; line-height: 1.4;">Analisis kromatografi gas terlarut & tegangan tembus oli.</p>
-                    </div>
-                    <div style="background: #F8FAFC; padding: 1rem 1.25rem; border-radius: 4px; border: 1px solid #E2E8F0;">
-                        <span style="font-size: 0.78rem; font-weight: 800; color: #DC2626;">02. PURIFIKASI ONLINE</span>
-                        <p style="font-size: 0.88rem; color: #475569; margin: 0.35rem 0 0; line-height: 1.4;">Sirkulasi vakum tinggi tanpa memadamkan listrik operasional.</p>
-                    </div>
-                    <div style="background: #F8FAFC; padding: 1rem 1.25rem; border-radius: 4px; border: 1px solid #E2E8F0;">
-                        <span style="font-size: 0.78rem; font-weight: 800; color: #DC2626;">03. OVERHAUL & GASKET</span>
-                        <p style="font-size: 0.88rem; color: #475569; margin: 0.35rem 0 0; line-height: 1.4;">Pergantian packing anti-bocor, bushing, & pembersihan inti.</p>
-                    </div>
-                    <div style="background: #F8FAFC; padding: 1rem 1.25rem; border-radius: 4px; border: 1px solid #E2E8F0;">
-                        <span style="font-size: 0.78rem; font-weight: 800; color: #DC2626;">04. COMMISSIONING RESMI</span>
-                        <p style="font-size: 0.88rem; color: #475569; margin: 0.35rem 0 0; line-height: 1.4;">Pengujian akhir kelayakan dan sertifikasi laporan teknis.</p>
-                    </div>
-                </div>
-            </div>
-
-            {{-- 2. Interactive FAQ Accordion --}}
             <div class="mse-faq-container" data-aos="fade-up">
                 <div style="text-align: center; max-width: 760px; margin: 0 auto 3rem;">
                     <div style="display: inline-block; font-size: 0.75rem; font-weight: 800; color: #DC2626; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem;">
@@ -5822,7 +6270,7 @@
                             $aText = $faq['answer'] ?? ($faq['a'] ?? '');
                         @endphp
                         @if(!empty($qText) && !empty($aText))
-                            <details class="mse-faq-item" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 6px; overflow: hidden; transition: all 0.25s ease;" {{ $fIndex === 0 ? 'open' : '' }}>
+                            <details class="mse-faq-item" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 0; overflow: hidden; transition: all 0.25s ease;" {{ $fIndex === 0 ? 'open' : '' }}>
                                 <summary style="padding: 1.25rem 1.75rem; font-size: 1.05rem; font-weight: 700; color: #0F172A; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;">
                                     <span>{{ $qText }}</span>
                                     <svg class="mse-faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.5" style="transition: transform 0.25s ease; flex-shrink: 0; margin-left: 1rem;">

@@ -1,19 +1,19 @@
 @php
-    $logo           = \App\Models\Setting::get('logo');
-    $companyName    = \App\Models\Setting::get('company_name', config('app.name'));
+    $logo = \App\Models\Setting::get('logo');
+    $companyName = \App\Models\Setting::get('company_name', config('app.name'));
     $companyTagline = \App\Models\Setting::get('company_tagline', '');
-    $headerAccent   = \App\Models\Setting::get('header_accent_color', '#0F172A');
-    $headerHover    = \App\Models\Setting::get('header_cta_hover_color', '#1E293B');
-    $headerCtaText  = \App\Models\Setting::get('header_cta_text', 'Hubungi Kami');
-    $headerCtaUrl   = \App\Models\Setting::get('header_cta_url', route('contact'));
-    $headerCtaShow  = \App\Models\Setting::get('header_cta_show', '1');
-    $headerCtaType  = \App\Models\Setting::get('header_cta_type', 'wa');
-    $waNav          = \App\Models\WaSetting::primary();
+    $headerAccent = \App\Models\Setting::get('header_accent_color', '#0F172A');
+    $headerHover = \App\Models\Setting::get('header_cta_hover_color', '#1E293B');
+    $headerCtaText = \App\Models\Setting::get('header_cta_text', 'Hubungi Kami');
+    $headerCtaUrl = \App\Models\Setting::get('header_cta_url', route('contact'));
+    $headerCtaShow = \App\Models\Setting::get('header_cta_show', '1');
+    $headerCtaType = \App\Models\Setting::get('header_cta_type', 'wa');
+    $waNav = \App\Models\WaSetting::primary();
 
-    $headerModel    = \App\Models\Setting::get('header_model', 'model_1');
-    $topbarEmail    = \App\Models\Setting::get('header_topbar_email') ?: (\App\Models\Setting::get('company_email') ?: 'office@mse.co.id');
-    $topbarAddress  = \App\Models\Setting::get('header_topbar_address') ?: (\App\Models\Setting::get('company_address') ?: 'Jl. Tenggilis Lama IV No 54, Surabaya.');
-    $topbarSocial   = \App\Models\Setting::get('header_topbar_social_text', 'Follow us:');
+    $headerModel = \App\Models\Setting::get('header_model', 'model_1');
+    $topbarEmail = \App\Models\Setting::get('header_topbar_email') ?: (\App\Models\Setting::get('company_email') ?: 'office@mse.co.id');
+    $topbarAddress = \App\Models\Setting::get('header_topbar_address') ?: (\App\Models\Setting::get('company_address') ?: 'Jl. Tenggilis Lama IV No 54, Surabaya.');
+    $topbarSocial = \App\Models\Setting::get('header_topbar_social_text', 'Follow us:');
     $model2SearchShow = \App\Models\Setting::get('header_model2_search_show', '1');
 
     // Centralized Active Social Media (Max 4 items from admin/settings)
@@ -76,7 +76,9 @@
             if ($soc['type'] === 'wa') {
                 if (!str_starts_with($formattedUrl, 'http')) {
                     $cWa = preg_replace('/[^0-9]/', '', $formattedUrl);
-                    if (str_starts_with($cWa, '0')) { $cWa = '62' . substr($cWa, 1); }
+                    if (str_starts_with($cWa, '0')) {
+                        $cWa = '62' . substr($cWa, 1);
+                    }
                     $formattedUrl = 'https://wa.me/' . $cWa;
                 }
             }
@@ -90,13 +92,13 @@
 
     $rawHeaderMenus = \App\Models\Setting::get('header_menus');
     $defaultNavs = [
-        ['label' => 'Beranda',    'url' => route('home'),      'show' => '1'],
-        ['label' => 'Tentang',    'url' => route('about'),     'show' => '1'],
-        ['label' => 'Layanan',    'url' => route('products'),  'show' => '1'],
-        ['label' => 'Galeri',     'url' => route('gallery'),   'show' => '1'],
-        ['label' => 'Equipment',  'url' => route('equipment'), 'show' => '1'],
-        ['label' => 'Artikel',    'url' => route('articles'),  'show' => '1'],
-        ['label' => 'Kontak',     'url' => route('contact'),   'show' => '1'],
+        ['label' => 'Beranda', 'url' => route('home'), 'show' => '1'],
+        ['label' => 'Tentang', 'url' => route('about'), 'show' => '1'],
+        ['label' => 'Layanan', 'url' => route('products'), 'show' => '1'],
+        ['label' => 'Galeri', 'url' => route('gallery'), 'show' => '1'],
+        ['label' => 'Equipment', 'url' => route('equipment'), 'show' => '1'],
+        ['label' => 'Artikel', 'url' => route('articles'), 'show' => '1'],
+        ['label' => 'Kontak', 'url' => route('contact'), 'show' => '1'],
     ];
 
     if (!empty($rawHeaderMenus)) {
@@ -170,8 +172,8 @@
 
 @if($headerModel === 'model_2')
     {{-- ══════════════════════════════════════════════════
-         HEADER MODEL 2: CORPORATE TOPBAR + NAVBAR (IMAGE 1)
-         ══════════════════════════════════════════════════ --}}
+    HEADER MODEL 2: CORPORATE TOPBAR + NAVBAR (IMAGE 1)
+    ══════════════════════════════════════════════════ --}}
     <style>
         .corp-header-wrapper {
             width: 100%;
@@ -285,8 +287,13 @@
         }
 
         @keyframes corpNavSlideDown {
-            from { transform: translateY(-100%); }
-            to { transform: translateY(0); }
+            from {
+                transform: translateY(-100%);
+            }
+
+            to {
+                transform: translateY(0);
+            }
         }
 
         .corp-main-inner {
@@ -441,6 +448,7 @@
             -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
+
         .corp-hamburger-btn:active {
             background: #E2E8F0;
         }
@@ -448,7 +456,7 @@
         #corp-mobile-drawer {
             position: fixed;
             inset: 0;
-            background: rgba(255,255,255,0.98);
+            background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             z-index: 999999 !important;
@@ -462,11 +470,13 @@
             pointer-events: none;
             visibility: hidden;
         }
+
         #corp-mobile-drawer.open {
             transform: translateX(0) !important;
             pointer-events: auto !important;
             visibility: visible !important;
         }
+
         #corp-mobile-drawer .corp-cta-btn {
             display: inline-flex !important;
         }
@@ -477,11 +487,13 @@
             background: #F8FAFC;
             border-bottom: 1px solid #E2E8F0;
             padding: 0.75rem 1.5rem;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
         }
+
         .corp-search-bar-wrap.open {
             display: block;
         }
+
         .corp-search-inner {
             max-width: 600px;
             margin: 0 auto;
@@ -489,6 +501,7 @@
             align-items: center;
             gap: 0.5rem;
         }
+
         .corp-search-input {
             flex: 1;
             padding: 0.6rem 1rem;
@@ -498,9 +511,11 @@
             font-family: 'Montserrat', sans-serif;
             outline: none;
         }
+
         .corp-search-input:focus {
             border-color: #DC2626;
         }
+
         .corp-search-submit {
             background: #DC2626;
             color: #fff;
@@ -518,23 +533,31 @@
                 font-size: 0.74rem;
                 gap: 0.75rem;
             }
+
             .corp-topbar-divider,
             .corp-topbar-left .corp-topbar-item:nth-child(n+3) {
-                display: none; /* Sembunyikan alamat di mobile agar tidak sesak */
+                display: none;
+                /* Sembunyikan alamat di mobile agar tidak sesak */
             }
+
             .corp-topbar-social-label {
                 display: none;
             }
+
             .corp-logo-divider,
             .corp-nav-menu {
                 display: none;
             }
+
             .corp-hamburger-btn {
                 display: inline-flex;
             }
+
             .corp-cta-btn {
-                display: none; /* CTA dipindah ke dalam mobile drawer */
+                display: none;
+                /* CTA dipindah ke dalam mobile drawer */
             }
+
             .corp-main-inner {
                 height: 64px;
             }
@@ -549,7 +572,10 @@
                 <div class="corp-topbar-left">
                     @if($topbarEmail)
                         <a href="mailto:{{ $topbarEmail }}" class="corp-topbar-item">
-                            <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                                <path
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
                             <span>{{ $topbarEmail }}</span>
                         </a>
                     @endif
@@ -558,7 +584,10 @@
                     @endif
                     @if($topbarAddress)
                         <div class="corp-topbar-item">
-                            <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                                <circle cx="12" cy="10" r="3" />
+                            </svg>
                             <span>{{ $topbarAddress }}</span>
                         </div>
                     @endif
@@ -571,21 +600,43 @@
                     @endif
                     <div class="corp-social-list">
                         @foreach($activeSosmedList as $soc)
-                            <a href="{{ $soc['href'] }}" target="_blank" rel="noopener" class="corp-social-circle" title="{{ $soc['title'] }}">
+                            <a href="{{ $soc['href'] }}" target="_blank" rel="noopener" class="corp-social-circle"
+                                title="{{ $soc['title'] }}">
                                 @if($soc['type'] === 'wa')
-                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                                    <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                                    </svg>
                                 @elseif($soc['type'] === 'instagram')
-                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                    </svg>
                                 @elseif($soc['type'] === 'tiktok')
-                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.29 0 .58.04.85.12V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 003 15.66a6.34 6.34 0 0010.82 4.48 6.34 6.34 0 001.88-4.48V8.78a8.18 8.18 0 004.89 1.62v-3.71z"/></svg>
+                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.29 0 .58.04.85.12V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 003 15.66a6.34 6.34 0 0010.82 4.48 6.34 6.34 0 001.88-4.48V8.78a8.18 8.18 0 004.89 1.62v-3.71z" />
+                                    </svg>
                                 @elseif($soc['type'] === 'facebook')
-                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                    </svg>
                                 @elseif($soc['type'] === 'linkedin')
-                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                    </svg>
                                 @elseif($soc['type'] === 'youtube')
-                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                                    <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                                    </svg>
                                 @elseif($soc['type'] === 'twitter')
-                                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                    </svg>
                                 @endif
                             </a>
                         @endforeach
@@ -601,7 +652,7 @@
                 <div class="corp-nav-left">
                     <a href="{{ route('home') }}" class="corp-logo-wrap">
                         @if($logo)
-                            <img src="{{ asset('storage/'.$logo) }}" alt="{{ $companyName }}" class="corp-logo-img">
+                            <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" class="corp-logo-img">
                         @else
                             <span class="corp-logo-text">{{ $companyName }}</span>
                         @endif
@@ -636,29 +687,42 @@
                 <div class="corp-nav-right">
                     @if(($model2SearchShow ?? '1') === '1')
                         <button type="button" class="corp-search-btn" onclick="toggleCorpSearchBar()" aria-label="Cari">
-                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+                                viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="M21 21l-4.35-4.35" />
+                            </svg>
                         </button>
                     @endif
 
                     @if(($headerCtaShow ?? '1') == '1' || ($headerCtaShow ?? '1') === 'on')
                         @php
                             $ctaHref = $headerCtaUrl;
-                            if($headerCtaType === 'wa') {
+                            if ($headerCtaType === 'wa') {
                                 $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '081805890181');
                                 $cWa = preg_replace('/[^0-9]/', '', $waVal);
-                                if(str_starts_with($cWa, '0')) { $cWa = '62' . substr($cWa, 1); }
+                                if (str_starts_with($cWa, '0')) {
+                                    $cWa = '62' . substr($cWa, 1);
+                                }
                                 $ctaHref = "https://wa.me/{$cWa}";
                             }
                         @endphp
                         <a href="{{ $ctaHref }}" class="corp-cta-btn" {!! $headerCtaType === 'wa' ? 'target="_blank" rel="noopener"' : '' !!}>
                             <span>{{ $headerCtaText ?? 'Request Quote' }}</span>
-                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"
+                                viewBox="0 0 24 24">
+                                <path d="M15 19l-7-7 7-7" />
+                            </svg>
                         </a>
                     @endif
 
                     {{-- Mobile Hamburger --}}
-                    <button type="button" class="corp-hamburger-btn" onclick="openCorpMobileDrawer()" aria-label="Menu Mobile">
-                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <button type="button" class="corp-hamburger-btn" onclick="openCorpMobileDrawer()"
+                        aria-label="Menu Mobile">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"
+                            viewBox="0 0 24 24">
+                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -667,7 +731,8 @@
         {{-- Dropdown Search Bar --}}
         <div id="corp-search-bar" class="corp-search-bar-wrap">
             <form action="{{ route('products') }}" method="GET" class="corp-search-inner">
-                <input type="text" name="q" placeholder="Ketik kata kunci pencarian trafo, oli, layanan..." class="corp-search-input">
+                <input type="text" name="q" placeholder="Ketik kata kunci pencarian trafo, oli, layanan..."
+                    class="corp-search-input">
                 <button type="submit" class="corp-search-submit">Cari</button>
             </form>
         </div>
@@ -675,13 +740,16 @@
 
     {{-- ── Mobile Drawer untuk Model 2 ── --}}
     <div id="corp-mobile-drawer">
-        <button type="button" aria-label="Tutup Menu" onclick="closeCorpMobileDrawer()" style="position:absolute;top:1.25rem;right:1.25rem;background:#F1F5F9;border:none;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:#475569;cursor:pointer;">
-            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <button type="button" aria-label="Tutup Menu" onclick="closeCorpMobileDrawer()"
+            style="position:absolute;top:1.25rem;right:1.25rem;background:#F1F5F9;border:none;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:#475569;cursor:pointer;">
+            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
         </button>
 
         <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;">
             @if($logo)
-                <img src="{{ asset('storage/'.$logo) }}" alt="{{ $companyName }}" style="height:36px;object-fit:contain;">
+                <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" style="height:36px;object-fit:contain;">
             @else
                 <span style="font-weight:900;color:#0F172A;font-size:1.3rem;">{{ $companyName }}</span>
             @endif
@@ -701,7 +769,8 @@
                         }
                         $isActive = ($currentUrl == $targetUrl || $currentUrl == url($targetUrl));
                     @endphp
-                    <a href="{{ $targetUrl }}" onclick="closeCorpMobileDrawer()" style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:700;color:{{ $isActive ? '#DC2626' : '#1e293b' }};text-decoration:none;display:flex;align-items:center;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid #F1F5F9;">
+                    <a href="{{ $targetUrl }}" onclick="closeCorpMobileDrawer()"
+                        style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:700;color:{{ $isActive ? '#DC2626' : '#1e293b' }};text-decoration:none;display:flex;align-items:center;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid #F1F5F9;">
                         <span>{{ $link['label'] ?? 'Menu' }}</span>
                         @if($isActive)
                             <span style="width:8px;height:8px;background:#DC2626;border-radius:50%;"></span>
@@ -715,22 +784,31 @@
         <div style="margin-top:auto;display:flex;flex-direction:column;gap:1rem;">
             @if($topbarEmail)
                 <div style="font-size:0.82rem;color:#475569;display:flex;align-items:center;gap:0.5rem;">
-                    <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                        <path
+                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
                     <span>{{ $topbarEmail }}</span>
                 </div>
             @endif
 
             @if($topbarAddress)
                 <div style="font-size:0.82rem;color:#475569;display:flex;align-items:center;gap:0.5rem;">
-                    <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <svg width="15" height="15" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
+                        <circle cx="12" cy="10" r="3" />
+                    </svg>
                     <span>{{ $topbarAddress }}</span>
                 </div>
             @endif
 
             @if(($headerCtaShow ?? '1') == '1' || ($headerCtaShow ?? '1') === 'on')
-                <a href="{{ $ctaHref }}" class="corp-cta-btn" onclick="closeCorpMobileDrawer()" style="justify-content:center;padding:0.85rem;" {!! $headerCtaType === 'wa' ? 'target="_blank" rel="noopener"' : '' !!}>
+                <a href="{{ $ctaHref }}" class="corp-cta-btn" onclick="closeCorpMobileDrawer()"
+                    style="justify-content:center;padding:0.85rem;" {!! $headerCtaType === 'wa' ? 'target="_blank" rel="noopener"' : '' !!}>
                     <span>{{ $headerCtaText ?? 'Request Quote' }}</span>
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path d="M15 19l-7-7 7-7" />
+                    </svg>
                 </a>
             @endif
         </div>
@@ -765,7 +843,7 @@
         }
 
         // Sticky Navbar when scrolling past topbar
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             const mainNav = document.querySelector('.corp-main-nav');
             const topBar = document.querySelector('.corp-topbar');
             if (!mainNav) return;
@@ -799,24 +877,41 @@
     </script>
 @else
     {{-- ══════════════════════════════════════════════════
-         HEADER MODEL 1: FLOATING PILL NAVBAR (ORIGINAL)
-         ══════════════════════════════════════════════════ --}}
+    HEADER MODEL 1: FLOATING PILL NAVBAR (ORIGINAL)
+    ══════════════════════════════════════════════════ --}}
     <style>
         /* ═══════════════════════════════════
-           NAVBAR ENTRY ANIMATIONS (Premium)
-        ═══════════════════════════════════ */
+               NAVBAR ENTRY ANIMATIONS (Premium)
+            ═══════════════════════════════════ */
         @keyframes navDropIn {
-            0%   { opacity: 0; transform: translateY(-24px) scale(0.97); filter: blur(4px); }
-            100% { opacity: 1; transform: translateY(0)     scale(1);    filter: blur(0); }
+            0% {
+                opacity: 0;
+                transform: translateY(-24px) scale(0.97);
+                filter: blur(4px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
         }
+
         @keyframes navFadeIn {
-            0%   { opacity: 0; transform: translateY(-18px) scale(0.98); }
-            100% { opacity: 1; transform: translateY(0)     scale(1); }
+            0% {
+                opacity: 0;
+                transform: translateY(-18px) scale(0.98);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         /* ═══════════════════════════════════
-           NAVBAR LAYOUT
-        ═══════════════════════════════════ */
+               NAVBAR LAYOUT
+            ═══════════════════════════════════ */
         .pill-navbar-wrapper {
             position: fixed;
             top: 1rem;
@@ -825,6 +920,7 @@
             z-index: 999;
             pointer-events: none;
         }
+
         .pill-navbar-inner {
             max-width: 1200px;
             margin: 0 auto;
@@ -840,10 +936,10 @@
         .nav-pill-box {
             background: rgba(255, 255, 255, 0.95);
             border-radius: 999px;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.04);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04);
             display: flex;
             align-items: center;
-            border: 1px solid rgba(0,0,0,0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
             transition: all 0.3s ease;
         }
 
@@ -852,10 +948,11 @@
             background: #ffffff;
             border-radius: 999px;
             padding: 0.25rem 0.75rem;
-            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.12), 0 2px 10px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.12), 0 2px 10px rgba(0, 0, 0, 0.05);
             border: 1px solid rgba(14, 165, 233, 0.1);
             gap: 0.5rem;
         }
+
         .pill-navbar-inner.navbar-scrolled .nav-pill-box {
             box-shadow: none;
             border: none;
@@ -871,6 +968,7 @@
             animation: navDropIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
             animation-delay: 0.05s;
         }
+
         .nav-logo-img-wrap {
             width: 42px;
             height: 42px;
@@ -882,12 +980,14 @@
             justify-content: center;
             flex-shrink: 0;
         }
+
         .nav-logo-img-wrap img {
             width: 100%;
             height: 100%;
             object-fit: contain;
             padding: 4px;
         }
+
         .nav-logo-text {
             font-family: 'Montserrat', sans-serif;
             font-size: 0.72rem;
@@ -896,6 +996,7 @@
             line-height: 1.25;
             letter-spacing: 0.01em;
         }
+
         .nav-logo-sub {
             font-family: 'Montserrat', sans-serif;
             font-size: 0.58rem;
@@ -911,6 +1012,7 @@
             animation: navFadeIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
             animation-delay: 0.2s;
         }
+
         .pill-link {
             font-family: 'Montserrat', sans-serif;
             font-size: 0.8rem;
@@ -922,10 +1024,12 @@
             transition: color 0.2s, background 0.2s;
             white-space: nowrap;
         }
+
         .pill-link:hover {
             color: #0A1930;
-            background: rgba(10,25,48,0.07);
+            background: rgba(10, 25, 48, 0.07);
         }
+
         .pill-link.active {
             background: #0A1930;
             color: #fff;
@@ -939,6 +1043,7 @@
             animation: navFadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
             animation-delay: 0.35s;
         }
+
         .pill-btn {
             font-family: 'Montserrat', sans-serif;
             font-size: 0.8rem;
@@ -949,20 +1054,34 @@
             transition: all 0.2s ease;
             white-space: nowrap;
         }
+
         .pill-btn-outline {
             color: #475569;
             background: transparent;
         }
-        .pill-btn-outline:hover { background: rgba(0,0,0,0.04); }
-        .pill-btn-solid {
-            background: {{ $headerAccent }} !important;
-            color: #fff !important;
-            box-shadow: 0 2px 10px {{ $headerAccent }}48 !important;
+
+        .pill-btn-outline:hover {
+            background: rgba(0, 0, 0, 0.04);
         }
+
+        .pill-btn-solid {
+            background:
+                {{ $headerAccent }}
+                !important;
+            color: #fff !important;
+            box-shadow: 0 2px 10px
+                {{ $headerAccent }}
+                48 !important;
+        }
+
         .pill-btn-solid:hover {
-            background: {{ $headerHover }} !important;
+            background:
+                {{ $headerHover }}
+                !important;
             transform: translateY(-1px);
-            box-shadow: 0 4px 16px {{ $headerHover }}60 !important;
+            box-shadow: 0 4px 16px
+                {{ $headerHover }}
+                60 !important;
         }
 
         /* ── Mobile ── */
@@ -971,21 +1090,32 @@
             background: #fff;
             border: none;
             border-radius: 999px;
-            width: 46px; height: 46px;
+            width: 46px;
+            height: 46px;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
             color: #0A1930;
             pointer-events: auto;
             animation: navDropIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
             animation-delay: 0.05s;
         }
-        #mobile-drawer.open { transform: translateX(0) !important; }
+
+        #mobile-drawer.open {
+            transform: translateX(0) !important;
+        }
 
         @media (max-width: 991px) {
-            .nav-pill-menu, .nav-pill-actions { display: none; }
-            .mobile-menu-btn { display: flex; }
+
+            .nav-pill-menu,
+            .nav-pill-actions {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
         }
     </style>
 
@@ -996,7 +1126,7 @@
             <a href="{{ route('home') }}" class="nav-pill-box nav-pill-logo">
                 <div class="nav-logo-img-wrap">
                     @if($logo)
-                        <img src="{{ asset('storage/'.$logo) }}" alt="{{ $companyName }}">
+                        <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}">
                     @else
                         <span style="font-weight:900;color:{{ $headerAccent }};font-size:1rem;">{{ $companyName }}</span>
                     @endif
@@ -1004,7 +1134,7 @@
                 <div>
                     <div class="nav-logo-text">{{ $companyName }}</div>
                     @if($companyTagline)
-                    <div class="nav-logo-sub">{{ $companyTagline }}</div>
+                        <div class="nav-logo-sub">{{ $companyTagline }}</div>
                     @endif
                 </div>
             </a>
@@ -1023,7 +1153,8 @@
                                 }
                             }
                         @endphp
-                        <a href="{{ $targetUrl }}" class="pill-link {{ ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)) ? 'active' : '' }}">
+                        <a href="{{ $targetUrl }}"
+                            class="pill-link {{ ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)) ? 'active' : '' }}">
                             {{ $link['label'] ?? 'Menu' }}
                         </a>
                     @endif
@@ -1032,40 +1163,51 @@
 
             {{-- ── CTA Actions ── --}}
             @if(($headerCtaShow ?? '1') == '1' || ($headerCtaShow ?? '1') === 'on')
-            <div class="nav-pill-box nav-pill-actions">
-                @if($headerCtaType === 'wa')
-                    @php
-                        $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '081805890181');
-                        $waNumber = preg_replace('/[^0-9]/', '', $waVal);
-                        if(str_starts_with($waNumber, '0')) {
-                            $waNumber = '62' . substr($waNumber, 1);
-                        }
-                    @endphp
-                    <a href="https://wa.me/{{ $waNumber }}" target="_blank" class="pill-btn pill-btn-solid" style="display:flex;align-items:center;gap:0.4rem;">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                        {{ $headerCtaText }}
-                    </a>
-                @else
-                    <a href="{{ $headerCtaUrl }}" class="pill-btn pill-btn-solid">{{ $headerCtaText }}</a>
-                @endif
-            </div>
+                <div class="nav-pill-box nav-pill-actions">
+                    @if($headerCtaType === 'wa')
+                        @php
+                            $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '081805890181');
+                            $waNumber = preg_replace('/[^0-9]/', '', $waVal);
+                            if (str_starts_with($waNumber, '0')) {
+                                $waNumber = '62' . substr($waNumber, 1);
+                            }
+                        @endphp
+                        <a href="https://wa.me/{{ $waNumber }}" target="_blank" class="pill-btn pill-btn-solid"
+                            style="display:flex;align-items:center;gap:0.4rem;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                            </svg>
+                            {{ $headerCtaText }}
+                        </a>
+                    @else
+                        <a href="{{ $headerCtaUrl }}" class="pill-btn pill-btn-solid">{{ $headerCtaText }}</a>
+                    @endif
+                </div>
             @endif
 
             {{-- ── Mobile Toggle ── --}}
-            <button class="mobile-menu-btn" onclick="document.getElementById('mobile-drawer').classList.add('open')" aria-label="Menu">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <button class="mobile-menu-btn" onclick="document.getElementById('mobile-drawer').classList.add('open')"
+                aria-label="Menu">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
             </button>
         </div>
     </div>
 
     {{-- ── Mobile Drawer ── --}}
-    <div id="mobile-drawer" style="position:fixed;inset:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(16px);z-index:9999;display:flex;flex-direction:column;padding:2rem;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);">
-        <button aria-label="Tutup Menu" onclick="document.getElementById('mobile-drawer').classList.remove('open')" style="position:absolute;top:1.25rem;right:1.25rem;background:transparent;border:none;color:#475569;cursor:pointer;">
-            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    <div id="mobile-drawer"
+        style="position:fixed;inset:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(16px);z-index:9999;display:flex;flex-direction:column;padding:2rem;transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);">
+        <button aria-label="Tutup Menu" onclick="document.getElementById('mobile-drawer').classList.remove('open')"
+            style="position:absolute;top:1.25rem;right:1.25rem;background:transparent;border:none;color:#475569;cursor:pointer;">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
         </button>
         <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:2.5rem;">
             @if($logo)
-                <img src="{{ asset('storage/'.$logo) }}" alt="{{ $companyName }}" style="height:38px;object-fit:contain;">
+                <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" style="height:38px;object-fit:contain;">
             @else
                 <span style="font-weight:900;color:{{ $headerAccent }};font-size:1.4rem;">{{ $companyName }}</span>
             @endif
@@ -1083,7 +1225,8 @@
                             }
                         }
                     @endphp
-                    <a href="{{ $targetUrl }}" style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:600;color:{{ ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)) ? '#0A1930' : '#1e293b' }};text-decoration:none;transition:color .2s;">
+                    <a href="{{ $targetUrl }}"
+                        style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:600;color:{{ ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)) ? '#0A1930' : '#1e293b' }};text-decoration:none;transition:color .2s;">
                         {{ $link['label'] ?? 'Menu' }}
                     </a>
                 @endif
@@ -1095,15 +1238,17 @@
                     @php
                         $waValMobile = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? \App\Models\Setting::get('phone') ?? '081805890181');
                         $waNumberMobile = preg_replace('/[^0-9]/', '', $waValMobile);
-                        if(str_starts_with($waNumberMobile, '0')) {
+                        if (str_starts_with($waNumberMobile, '0')) {
                             $waNumberMobile = '62' . substr($waNumberMobile, 1);
                         }
                     @endphp
-                    <a href="https://wa.me/{{ $waNumberMobile }}" target="_blank" style="display:block;background:{{ $headerAccent }};color:#fff;text-align:center;padding:.875rem;border-radius:999px;font-family:'Montserrat',sans-serif;font-weight:600;text-decoration:none;box-shadow:0 4px 14px {{ $headerAccent }}48;">
+                    <a href="https://wa.me/{{ $waNumberMobile }}" target="_blank"
+                        style="display:block;background:{{ $headerAccent }};color:#fff;text-align:center;padding:.875rem;border-radius:999px;font-family:'Montserrat',sans-serif;font-weight:600;text-decoration:none;box-shadow:0 4px 14px {{ $headerAccent }}48;">
                         {{ $headerCtaText }}
                     </a>
                 @else
-                    <a href="{{ $headerCtaUrl }}" style="display:block;background:{{ $headerAccent }};color:#fff;text-align:center;padding:.875rem;border-radius:999px;font-family:'Montserrat',sans-serif;font-weight:600;text-decoration:none;box-shadow:0 4px 14px {{ $headerAccent }}48;">
+                    <a href="{{ $headerCtaUrl }}"
+                        style="display:block;background:{{ $headerAccent }};color:#fff;text-align:center;padding:.875rem;border-radius:999px;font-family:'Montserrat',sans-serif;font-weight:600;text-decoration:none;box-shadow:0 4px 14px {{ $headerAccent }}48;">
                         {{ $headerCtaText }}
                     </a>
                 @endif
@@ -1112,17 +1257,17 @@
     </div>
 
     <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const navbar = document.querySelector('.pill-navbar-inner');
-        if (navbar) {
-            window.addEventListener('scroll', function() {
-                if (window.scrollY > 50) {
-                    navbar.classList.add('navbar-scrolled');
-                } else {
-                    navbar.classList.remove('navbar-scrolled');
-                }
-            });
-        }
-    });
+        document.addEventListener('DOMContentLoaded', function () {
+            const navbar = document.querySelector('.pill-navbar-inner');
+            if (navbar) {
+                window.addEventListener('scroll', function () {
+                    if (window.scrollY > 50) {
+                        navbar.classList.add('navbar-scrolled');
+                    } else {
+                        navbar.classList.remove('navbar-scrolled');
+                    }
+                });
+            }
+        });
     </script>
 @endif

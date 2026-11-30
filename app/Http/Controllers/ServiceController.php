@@ -264,6 +264,8 @@ class ServiceController extends Controller
             ['name' => $service->name, 'url' => route('products.show', $slug)],
         ];
 
+        $faq = $faqsRaw; // alias for view compatibility
+
         return view('services.show', compact('service', 'settings', 'related', 'wa', 'seo', 'schema', 'faq', 'breadcrumbs', 'testimonials'));
     }
 }

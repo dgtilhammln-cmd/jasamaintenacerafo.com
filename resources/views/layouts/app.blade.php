@@ -206,74 +206,184 @@
 </head>
 <body>
     {{-- Preloader --}}
+    {{-- Preloader Options --}}
     <style>
         #cv-preloader {
-            position: fixed; inset: 0; background: #ffffff; z-index: 99999;
+            position: fixed; inset: 0; z-index: 99999;
             display: flex; align-items: center; justify-content: center;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
-        }
-        
-        .cv-preloader-logo {
-            max-width: 160px;
-            max-height: 80px;
-            filter: grayscale(100%) opacity(0.6);
-            animation: wind-sway 2s ease-in-out infinite;
-            position: relative;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
         }
 
-        /* Wind lines effect container */
-        .cv-wind-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 250px;
-            height: 150px;
-            overflow: hidden;
-        }
-
-        /* The wind lines */
-        .cv-wind-line {
-            position: absolute;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, {{ $preloaderAccent }}, transparent) !important;
-            border-radius: 50%;
-            opacity: 0;
-            animation: wind-blow 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
-
-        .cv-wind-line-1 { top: 20%; width: 120px; animation-delay: 0s; }
-        .cv-wind-line-2 { top: 50%; width: 180px; animation-delay: 0.3s; }
-        .cv-wind-line-3 { top: 80%; width: 140px; animation-delay: 0.6s; }
-
-        @keyframes wind-sway {
-            0%, 100% { transform: skewX(0deg) translateX(0); }
-            50% { transform: skewX(-6deg) translateX(8px); }
-        }
-
-        @keyframes wind-blow {
-            0% { transform: translateX(-150px); opacity: 0; }
-            50% { opacity: 0.8; }
-            100% { transform: translateX(150px); opacity: 0; }
-        }
-
-        body.loaded #cv-preloader { opacity: 0; visibility: hidden; }
+        body.loaded #cv-preloader { opacity: 0; visibility: hidden; pointer-events: none; }
         @if(($preloaderEnable ?? '1') == '0')
         #cv-preloader { display: none !important; }
         @endif
+
+        /* ── OPSI 1: KLASIK MINIMALIS ── */
+        .cv-preloader-op1 {
+            background: #ffffff;
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .cv-op1-logo-wrap {
+            position: relative; margin-bottom: 1.5rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .cv-op1-logo {
+            max-width: 170px; max-height: 85px; object-fit: contain;
+            animation: op1-pulse 1.8s ease-in-out infinite;
+        }
+        .cv-op1-bar {
+            width: 180px; height: 3px; background: #F1F5F9;
+            position: relative; overflow: hidden; border-radius: 0;
+        }
+        .cv-op1-bar-fill {
+            position: absolute; left: 0; top: 0; height: 100%; width: 50%;
+            background: {{ $preloaderAccent }};
+            animation: op1-slide 1.4s ease-in-out infinite;
+        }
+        @keyframes op1-pulse {
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+        @keyframes op1-slide {
+            0% { left: -50%; }
+            100% { left: 100%; }
+        }
+
+        /* ── OPSI 2: ENGINEERING / TEKNIK TELEMETRY GRID ── */
+        .cv-preloader-op2 {
+            background: #090E17;
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; font-family: 'Montserrat', monospace, sans-serif;
+        }
+        /* Blueprint grid background */
+        .cv-op2-grid {
+            position: absolute; inset: 0;
+            background-size: 36px 36px;
+            background-image: 
+                linear-gradient(to right, rgba(220, 38, 38, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(220, 38, 38, 0.05) 1px, transparent 1px);
+            pointer-events: none;
+        }
+        /* HUD Circuit Box (Sharp corners) */
+        .cv-op2-box {
+            position: relative; z-index: 2;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1.5px solid rgba(220, 38, 38, 0.35);
+            border-radius: 0 !important;
+            padding: 2.25rem 2.5rem;
+            width: 90%; max-width: 440px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.6), 0 0 30px rgba(220, 38, 38, 0.12);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        /* 4 Crosshairs on corners */
+        .cv-op2-corner {
+            position: absolute; width: 10px; height: 10px;
+            border-color: #DC2626; border-style: solid;
+        }
+        .cv-op2-corner-tl { top: -1px; left: -1px; border-width: 2.5px 0 0 2.5px; }
+        .cv-op2-corner-tr { top: -1px; right: -1px; border-width: 2.5px 2.5px 0 0; }
+        .cv-op2-corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2.5px 2.5px; }
+        .cv-op2-corner-br { bottom: -1px; right: -1px; border-width: 0 2.5px 2.5px 0; }
+
+        .cv-op2-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            font-size: 0.7rem; font-weight: 800; color: #DC2626;
+            letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .cv-op2-badge-dot {
+            width: 7px; height: 7px; background: #DC2626; border-radius: 0;
+            animation: op2-blink 1s infinite alternate;
+        }
+        .cv-op2-logo {
+            max-width: 170px; max-height: 70px; object-fit: contain; margin: 0 auto 1.25rem;
+            display: block; filter: brightness(1.1);
+        }
+        /* Wave / Circuit Signal */
+        .cv-op2-wave {
+            width: 100%; height: 26px; margin: 0.75rem auto 1.25rem;
+            stroke: #DC2626; fill: none; stroke-width: 2;
+            stroke-dasharray: 200; stroke-dashoffset: 200;
+            animation: op2-dash 2s linear infinite;
+        }
+        /* Telemetry Status text */
+        .cv-op2-telemetry {
+            font-size: 0.72rem; font-family: monospace, 'Courier New', sans-serif;
+            color: #94A3B8; letter-spacing: 0.05em; line-height: 1.5; margin-bottom: 1.25rem;
+        }
+        .cv-op2-telemetry strong { color: #F8FAFC; }
+        /* Technical Progress Bar */
+        .cv-op2-track {
+            width: 100%; height: 4px; background: rgba(255, 255, 255, 0.08);
+            position: relative; overflow: hidden; border-radius: 0;
+        }
+        .cv-op2-fill {
+            position: absolute; left: 0; top: 0; height: 100%; width: 40%;
+            background: linear-gradient(90deg, transparent, #DC2626, #F87171);
+            animation: op2-scan 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        @keyframes op2-blink { 0% { opacity: 0.2; } 100% { opacity: 1; } }
+        @keyframes op2-dash { 0% { stroke-dashoffset: 200; } 100% { stroke-dashoffset: 0; } }
+        @keyframes op2-scan { 0% { left: -40%; } 100% { left: 100%; } }
     </style>
+
     <div id="cv-preloader">
-        <div class="cv-wind-container">
-            <div class="cv-wind-line cv-wind-line-1"></div>
-            <div class="cv-wind-line cv-wind-line-2"></div>
-            <div class="cv-wind-line cv-wind-line-3"></div>
-            
-            @if($preloaderLogo)
-                <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="Loading..." class="cv-preloader-logo">
-            @else
-                <div class="cv-preloader-logo" style="font-family:'Montserrat', sans-serif; font-size:1.5rem; font-weight:800; color:#333;">{{ strtoupper($companyName) }}</div>
-            @endif
-        </div>
+        @if($preloaderStyle === 'option_1')
+            {{-- OPSI 1: KLASIK MINIMALIS --}}
+            <div class="cv-preloader-op1">
+                <div class="cv-op1-logo-wrap">
+                    @if($preloaderLogo)
+                        <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="Loading..." class="cv-op1-logo">
+                    @else
+                        <div style="font-family:'Montserrat',sans-serif;font-size:1.4rem;font-weight:800;color:#0F172A;">{{ strtoupper($companyName) }}</div>
+                    @endif
+                </div>
+                <div class="cv-op1-bar">
+                    <div class="cv-op1-bar-fill"></div>
+                </div>
+            </div>
+        @else
+            {{-- OPSI 2: ENGINEERING / TEKNIK TELEMETRY --}}
+            <div class="cv-preloader-op2">
+                <div class="cv-op2-grid"></div>
+                <div class="cv-op2-box">
+                    <div class="cv-op2-corner cv-op2-corner-tl"></div>
+                    <div class="cv-op2-corner cv-op2-corner-tr"></div>
+                    <div class="cv-op2-corner cv-op2-corner-bl"></div>
+                    <div class="cv-op2-corner cv-op2-corner-br"></div>
+
+                    <div class="cv-op2-badge">
+                        <span class="cv-op2-badge-dot"></span>
+                        HIGH-VOLTAGE ENGINEERING TELEMETRY
+                    </div>
+
+                    @if($preloaderLogo)
+                        <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="PT. Mardika Sarana Engineering" class="cv-op2-logo">
+                    @else
+                        <div style="font-size:1.25rem;font-weight:800;color:#FFFFFF;letter-spacing:-0.02em;margin-bottom:1rem;">
+                            {{ strtoupper($companyName) }}
+                        </div>
+                    @endif
+
+                    <svg class="cv-op2-wave" viewBox="0 0 200 24">
+                        <path d="M0,12 L50,12 L65,2 L80,22 L95,8 L105,16 L115,12 L200,12" />
+                    </svg>
+
+                    <div class="cv-op2-telemetry">
+                        <div>FREQUENCY: <strong>50.0 Hz AC</strong> &bull; STATUS: <strong style="color:#22C55E;">ACTIVE</strong></div>
+                        <div>CALIBRATION: <strong>IEC 60422 / SPLN</strong></div>
+                    </div>
+
+                    <div class="cv-op2-track">
+                        <div class="cv-op2-fill"></div>
+                    </div>
+                </div>
+            </div>
+        @endif
     </div>
 
     <script>

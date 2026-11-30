@@ -547,6 +547,19 @@
 
         <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1.25rem;">
           <div>
+            <label class="pm-label">Pilihan Gaya Animasi (Model Loading)</label>
+            <select name="preloader_style" class="pm-input">
+              <option value="option_2" {{ ($settings['preloader_style'] ?? 'option_2') === 'option_2' ? 'selected' : '' }}>
+                Opsi 2: Engineering & Technical Telemetry (Circuit Grid, AC 50Hz Wave & High-Voltage HUD)
+              </option>
+              <option value="option_1" {{ ($settings['preloader_style'] ?? 'option_2') === 'option_1' ? 'selected' : '' }}>
+                Opsi 1: Klasik Minimalis (Logo & Clean Bar)
+              </option>
+            </select>
+            <div class="pm-help">Pilih animasi loading bergaya teknik tinggi (Opsi 2) atau simpel klasik (Opsi 1).</div>
+          </div>
+
+          <div>
             <label class="pm-label">Status Preloader Loading</label>
             <select name="preloader_enable" class="pm-input">
               <option value="1" {{ ($settings['preloader_enable'] ?? '1') == '1' ? 'selected' : '' }}>Aktif (Tampilkan
@@ -554,18 +567,18 @@
               <option value="0" {{ ($settings['preloader_enable'] ?? '1') == '0' ? 'selected' : '' }}>Nonaktifkan Preloader
               </option>
             </select>
-            <div class="pm-help">Aktifkan efek wind sway & garis animasi loading</div>
+            <div class="pm-help">Aktifkan efek animasi loading awal website</div>
           </div>
 
           <div>
             <label class="pm-label">Warna Aksen Animasi Loading</label>
             <div class="pm-color-picker-wrap">
-              <input type="color" value="{{ $settings['preloader_accent_color'] ?? '#0F172A' }}"
+              <input type="color" value="{{ $settings['preloader_accent_color'] ?? '#DC2626' }}"
                 onchange="document.getElementById('c_preloader_accent').value=this.value">
               <input type="text" name="preloader_accent_color" id="c_preloader_accent" class="pm-input"
-                value="{{ $settings['preloader_accent_color'] ?? '#0F172A' }}">
+                value="{{ $settings['preloader_accent_color'] ?? '#DC2626' }}">
             </div>
-            <div class="pm-help">Default: #0F172A (Aksen merah garis animasi wind loading)</div>
+            <div class="pm-help">Default: #DC2626 (Aksen merah khas teknik MSE)</div>
           </div>
         </div>
       </div>
@@ -927,6 +940,7 @@
             'sect-value' => ['Value & Keunggulan', 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z'],
             'sect-aplikasi' => ['Aplikasi & Use Case', 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10'],
             'sect-kota' => ['Coverage Kota', 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z'],
+            'sect-edukasi' => ['Edukasi & Standar', 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.747 0-3.332.477-4.5 1.253'],
             'sect-footer' => ['Footer Section', 'M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5z M4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6z M16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z'],
             'sect-seo' => ['SEO, AEO & GEO Schema', 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z'],
           ];
@@ -3039,6 +3053,239 @@
               </div>
             @endif
             <input type="file" name="coverage_map" class="pm-input" accept="image/*">
+          </div>
+        </div>
+
+      </div>
+
+      {{-- SUB TAB: SECT EDUKASI & STANDAR TEKNIS (100% INDUSTRIAL REF IMAGE) --}}
+      <div id="sub-sect-edukasi" class="sub-tab-content"
+        style="{{ ($activeTab ?? '') === 'sect-edukasi' ? '' : 'display:none;' }}">
+
+        {{-- ═ SECTION VISIBILITY TOGGLE ═ --}}
+        @php $edukasiShow = ($settings['section_show_edukasi'] ?? '1') === '1'; @endphp
+        <div class="pm-section-toggle-bar {{ $edukasiShow ? '' : 'is-hidden' }}" id="toggle-bar-edukasi">
+          <div class="pm-toggle-label">
+            Tampilkan Section Edukasi & Standar Teknis di Halaman Utama
+            <span>Jika dimatikan, section showcase edukasi & standar teknik ini tidak akan muncul di beranda.</span>
+          </div>
+          <label class="pm-toggle-switch">
+            <input type="hidden" name="section_show_edukasi" value="0">
+            <input type="checkbox" name="section_show_edukasi" value="1" {{ $edukasiShow ? 'checked' : '' }}
+              onchange="updateToggleBar('toggle-bar-edukasi','status-edukasi',this.checked)">
+            <span class="pm-toggle-track"><span class="pm-toggle-thumb"></span></span>
+          </label>
+          <span class="pm-toggle-status {{ $edukasiShow ? 'on' : 'off' }}"
+            id="status-edukasi">{{ $edukasiShow ? 'TAMPIL' : 'HIDDEN' }}</span>
+        </div>
+
+        {{-- CARD 1: Judul & Skema Warna Section --}}
+        <div class="pm-card" style="margin-bottom:1.5rem;">
+          <div class="pm-card-header">
+            <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.747 0-3.332.477-4.5 1.253" />
+            </svg>
+            <div>
+              <div class="pm-card-title">1. Judul & Skema Warna Section</div>
+              <div class="pm-help">Atur warna latar belakang, badge teks, judul utama, dan deskripsi pengantar section.</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:1.25rem;">
+            <div>
+              <label class="pm-label">Warna Background Section</label>
+              <div style="display:flex; gap:0.5rem; align-items:center;">
+                <input type="color" name="edukasi_section_bg" value="{{ $settings['edukasi_section_bg'] ?? '#F8FAFC' }}"
+                  style="width:44px; height:40px; padding:2px; border:1px solid #CBD5E1; border-radius:6px; cursor:pointer;"
+                  onchange="this.nextElementSibling.value = this.value">
+                <input type="text" class="pm-input" value="{{ $settings['edukasi_section_bg'] ?? '#F8FAFC' }}"
+                  onchange="this.previousElementSibling.value = this.value" placeholder="#F8FAFC">
+              </div>
+            </div>
+            <div>
+              <label class="pm-label">Badge Label Teks</label>
+              <input type="text" name="edukasi_badge" class="pm-input" value="{{ $settings['edukasi_badge'] ?? 'Edukasi & Standar Teknis' }}" placeholder="Edukasi & Standar Teknis">
+            </div>
+          </div>
+          <div style="margin-bottom:1.25rem;">
+            <label class="pm-label">Judul Utama H2</label>
+            <input type="text" name="edukasi_title" class="pm-input" value="{{ $settings['edukasi_title'] ?? 'Standar Keandalan & Edukasi Teknis Transformator' }}" placeholder="Standar Keandalan & Edukasi Teknis Transformator">
+          </div>
+          <div>
+            <label class="pm-label">Deskripsi Pengantar (Sebelah Kanan Judul)</label>
+            <textarea name="edukasi_desc" class="pm-input" rows="3" placeholder="Deskripsi pengantar">{{ $settings['edukasi_desc'] ?? 'Penerapan standar internasional IEC 60422, IEEE, dan SPLN PLN oleh teknisi bersertifikasi menjamin trafo daya Anda beroperasi aman tanpa resiko pemadaman tak terduga.' }}</textarea>
+          </div>
+        </div>
+
+        {{-- CARD 2: Kartu Unggulan Utama / Tengah (Featured Hero Card) --}}
+        <div class="pm-card" style="margin-bottom:1.5rem; border-left: 4px solid #DC2626;">
+          <div class="pm-card-header">
+            <svg width="22" height="22" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <div>
+              <div class="pm-card-title">2. Kartu Unggulan Tengah (Featured Hero Card)</div>
+              <div class="pm-help">Kartu vertikal tinggi dengan foto latar, dark gradient, badge sertifikasi, dan kutipan teknis.</div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:1.25rem;">
+            <div>
+              <label class="pm-label">Foto Utama Kartu Tengah (Transformer / Engineer)</label>
+              @if(!empty($settings['edukasi_center_image']))
+                <div style="margin-bottom:0.75rem;">
+                  <img src="{{ asset('storage/' . $settings['edukasi_center_image']) }}"
+                    style="max-height:160px; width:auto; border-radius:6px; border:1px solid #E2E8F0; object-fit:cover;">
+                </div>
+              @endif
+              <input type="file" name="edukasi_center_image" class="pm-input" accept="image/*">
+              <span class="pm-help">Format: JPG, PNG, WebP (Rekomendasi rasio vertikal 3:4 atau 4:5).</span>
+            </div>
+            <div>
+              <label class="pm-label">Badge Label Kartu Tengah</label>
+              <input type="text" name="edukasi_center_badge" class="pm-input" value="{{ $settings['edukasi_center_badge'] ?? 'IEC 60422 & SPLN' }}" placeholder="IEC 60422 & SPLN">
+              <div style="margin-top:1rem;">
+                <label class="pm-label">Avatar / Foto Profil Engineer</label>
+                @if(!empty($settings['edukasi_center_avatar']))
+                  <div style="margin-bottom:0.5rem;">
+                    <img src="{{ asset('storage/' . $settings['edukasi_center_avatar']) }}" style="width:48px; height:48px; border-radius:4px; object-fit:cover;">
+                  </div>
+                @endif
+                <input type="file" name="edukasi_center_avatar" class="pm-input" accept="image/*">
+              </div>
+            </div>
+          </div>
+          <div style="margin-bottom:1.25rem;">
+            <label class="pm-label">Pernyataan / Kutipan Teknis Utama</label>
+            <textarea name="edukasi_center_quote" class="pm-input" rows="3">{{ $settings['edukasi_center_quote'] ?? 'Purifikasi minyak trafo secara online menjaga kontinuitas listrik pabrik 24/7 dengan tegangan tembus minyak kembali optimal >60 kV.' }}</textarea>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem;">
+            <div>
+              <label class="pm-label">Nama Personel / Pakar</label>
+              <input type="text" name="edukasi_center_name" class="pm-input" value="{{ $settings['edukasi_center_name'] ?? 'Drs. Eko Prasetyo' }}">
+            </div>
+            <div>
+              <label class="pm-label">Jabatan / Spesialisasi</label>
+              <input type="text" name="edukasi_center_role" class="pm-input" value="{{ $settings['edukasi_center_role'] ?? 'Field Engineering Director' }}">
+            </div>
+          </div>
+        </div>
+
+        {{-- CARD 3: Kartu Sisi Kiri (Card 1 & Card 2) --}}
+        <div class="pm-card" style="margin-bottom:1.5rem;">
+          <div class="pm-card-header">
+            <svg width="22" height="22" fill="none" stroke="#2563EB" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 6h16M4 12h16M4 18h7"/>
+            </svg>
+            <div>
+              <div class="pm-card-title">3. Kartu Sisi Kiri (Card 1 Atas & Card 2 Bawah)</div>
+              <div class="pm-help">Dua kartu informasi teknis di kolom sebelah kiri. Sudut lancip dengan aksen merah.</div>
+            </div>
+          </div>
+          
+          {{-- Item 1 --}}
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.25rem; border-left:3px solid #DC2626; margin-bottom:1.25rem;">
+            <div style="font-weight:700; color:#0F172A; margin-bottom:0.75rem; font-size:0.95rem;">• Card 1 (Kiri Atas - Uji Dielektrik)</div>
+            <div style="margin-bottom:0.75rem;">
+              <label class="pm-label">Teks Kutipan / Edukasi</label>
+              <textarea name="edukasi_c1_quote" class="pm-input" rows="2">{{ $settings['edukasi_c1_quote'] ?? 'Uji dielektrik minyak trafo wajib dilakukan berkala untuk mendeteksi kontaminasi kelembapan dan partikel sebelum terjadi breakdown isolasi listrik.' }}</textarea>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem;">
+              <div>
+                <label class="pm-label">Nama</label>
+                <input type="text" name="edukasi_c1_name" class="pm-input" value="{{ $settings['edukasi_c1_name'] ?? 'Ir. Hendra Kusuma' }}">
+              </div>
+              <div>
+                <label class="pm-label">Jabatan</label>
+                <input type="text" name="edukasi_c1_role" class="pm-input" value="{{ $settings['edukasi_c1_role'] ?? 'Lead High Voltage Specialist' }}">
+              </div>
+              <div>
+                <label class="pm-label">Foto Avatar (Opsional)</label>
+                <input type="file" name="edukasi_c1_avatar" class="pm-input" accept="image/*">
+              </div>
+            </div>
+          </div>
+
+          {{-- Item 2 --}}
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.25rem; border-left:3px solid #DC2626;">
+            <div style="font-weight:700; color:#0F172A; margin-bottom:0.75rem; font-size:0.95rem;">• Card 2 (Kiri Bawah - DGA Analysis)</div>
+            <div style="margin-bottom:0.75rem;">
+              <label class="pm-label">Teks Kutipan / Edukasi</label>
+              <textarea name="edukasi_c2_quote" class="pm-input" rows="2">{{ $settings['edukasi_c2_quote'] ?? 'Analisis Dissolved Gas Analysis (DGA) metode Duval Triangle membaca fenomena thermal fault dan partial discharge secara presisi tanpa memadamkan operasi.' }}</textarea>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem;">
+              <div>
+                <label class="pm-label">Nama</label>
+                <input type="text" name="edukasi_c2_name" class="pm-input" value="{{ $settings['edukasi_c2_name'] ?? 'Bambang Sutrisno' }}">
+              </div>
+              <div>
+                <label class="pm-label">Jabatan</label>
+                <input type="text" name="edukasi_c2_role" class="pm-input" value="{{ $settings['edukasi_c2_role'] ?? 'DGA Diagnostic Engineer' }}">
+              </div>
+              <div>
+                <label class="pm-label">Foto Avatar (Opsional)</label>
+                <input type="file" name="edukasi_c2_avatar" class="pm-input" accept="image/*">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{-- CARD 4: Kartu Sisi Kanan (Card 3 & Card 4) --}}
+        <div class="pm-card" style="margin-bottom:1.5rem;">
+          <div class="pm-card-header">
+            <svg width="22" height="22" fill="none" stroke="#10B981" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 6h16M4 12h16M4 18h7"/>
+            </svg>
+            <div>
+              <div class="pm-card-title">4. Kartu Sisi Kanan (Card 3 Atas & Card 4 Bawah)</div>
+              <div class="pm-help">Dua kartu informasi teknis di kolom sebelah kanan. Sudut lancip dengan aksen merah.</div>
+            </div>
+          </div>
+          
+          {{-- Item 3 --}}
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.25rem; border-left:3px solid #DC2626; margin-bottom:1.25rem;">
+            <div style="font-weight:700; color:#0F172A; margin-bottom:0.75rem; font-size:0.95rem;">• Card 3 (Kanan Atas - Standar IEC Kelembapan)</div>
+            <div style="margin-bottom:0.75rem;">
+              <label class="pm-label">Teks Kutipan / Edukasi</label>
+              <textarea name="edukasi_c3_quote" class="pm-input" rows="2">{{ $settings['edukasi_c3_quote'] ?? 'Standar IEC 60422 menetapkan batas kritis kelembapan oli <15 ppm. Filtrasi vakum ganda kami mampu memurnikan kelembapan hingga level prima <10 ppm.' }}</textarea>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem;">
+              <div>
+                <label class="pm-label">Nama</label>
+                <input type="text" name="edukasi_c3_name" class="pm-input" value="{{ $settings['edukasi_c3_name'] ?? 'Faisal Rahman' }}">
+              </div>
+              <div>
+                <label class="pm-label">Jabatan</label>
+                <input type="text" name="edukasi_c3_role" class="pm-input" value="{{ $settings['edukasi_c3_role'] ?? 'Quality Assurance Tech' }}">
+              </div>
+              <div>
+                <label class="pm-label">Foto Avatar (Opsional)</label>
+                <input type="file" name="edukasi_c3_avatar" class="pm-input" accept="image/*">
+              </div>
+            </div>
+          </div>
+
+          {{-- Item 4 --}}
+          <div style="background:#F8FAFC; border:1px solid #E2E8F0; padding:1.25rem; border-left:3px solid #DC2626;">
+            <div style="font-weight:700; color:#0F172A; margin-bottom:0.75rem; font-size:0.95rem;">• Card 4 (Kanan Bawah - Gasket Overhaul)</div>
+            <div style="margin-bottom:0.75rem;">
+              <label class="pm-label">Teks Kutipan / Edukasi</label>
+              <textarea name="edukasi_c4_quote" class="pm-input" rows="2">{{ $settings['edukasi_c4_quote'] ?? 'Penggantian packing & gasket NBR anti-bocor berkualitas tinggi mencegah rembesan oli dan degradasi oksidasi udara luar secara permanen.' }}</textarea>
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem;">
+              <div>
+                <label class="pm-label">Nama</label>
+                <input type="text" name="edukasi_c4_name" class="pm-input" value="{{ $settings['edukasi_c4_name'] ?? 'Andi Wijaya, S.T.' }}">
+              </div>
+              <div>
+                <label class="pm-label">Jabatan</label>
+                <input type="text" name="edukasi_c4_role" class="pm-input" value="{{ $settings['edukasi_c4_role'] ?? 'Transformer Overhaul Lead' }}">
+              </div>
+              <div>
+                <label class="pm-label">Foto Avatar (Opsional)</label>
+                <input type="file" name="edukasi_c4_avatar" class="pm-input" accept="image/*">
+              </div>
+            </div>
           </div>
         </div>
 
