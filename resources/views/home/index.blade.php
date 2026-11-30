@@ -5228,105 +5228,314 @@
     @endphp
     @if(($settings['section_show_kota'] ?? '1') === '1')
         <section class="cv-coverage-premium" id="jangkauan"
-            style="{{ $effectiveKotaBgStyle }} padding: 6rem 0 2rem 0; color: #fff; overflow: hidden; position: relative;">
+            style="{{ $effectiveKotaBgStyle }} padding: 5rem 0 3.5rem 0; color: #fff; overflow: hidden; position: relative;">
             <div class="cv-coverage-inner"
-                style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 2;">
+                style="max-width: 1400px; margin: 0 auto; padding: 0 1.5rem; position: relative; z-index: 2;">
 
-                <div style="display: flex; flex-wrap: wrap; gap: 4rem; justify-content: space-between; margin-bottom: 2rem;">
-                    {{-- Left: Heading --}}
-                    <div style="flex: 1; min-width: 300px;" data-aos="fade-right">
-                        <h2
-                            style="font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; margin: 0; color: {{ $kotaTitleColor }};">
-                            {!! nl2br(e($settings['kota_section_title'] ?? 'Melayani seluruh Indonesia dengan jangkauan 50+ Kota.')) !!}
-                        </h2>
+                {{-- Header & Intro (constrained for great readability) --}}
+                <div style="max-width: 1200px; margin: 0 auto;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 3rem; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem;">
+                        {{-- Left: Heading --}}
+                        <div style="flex: 1; min-width: 300px;" data-aos="fade-right">
+                            <div style="display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; color: #DC2626; text-transform: uppercase; margin-bottom: 0.75rem;">
+                                <span style="display: inline-block; width: 10px; height: 10px; background: #DC2626; border-radius: 0;"></span>
+                                Jangkauan Layanan Nasional
+                            </div>
+                            <h2
+                                style="font-size: clamp(2.2rem, 3.8vw, 3.2rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; margin: 0; color: {{ $kotaTitleColor }}; font-family: 'Space Grotesk', sans-serif;">
+                                {!! nl2br(e($settings['kota_section_title'] ?? 'Melayani seluruh Indonesia dengan jangkauan 50+ Kota.')) !!}
+                            </h2>
+                        </div>
+
+                        {{-- Right: Description --}}
+                        <div style="flex: 1; min-width: 300px; max-width: 520px;" data-aos="fade-left">
+                            <p style="color: {{ $kotaDescColor }}; font-size: 1.05rem; line-height: 1.6; margin: 0;">
+                                {{ $settings['kota_section_desc'] ?? $companyName . ' siap memobilisasi tim engineer, peralatan uji, dan unit oil purifier ke lokasi gardu induk dan fasilitas industri Anda di seluruh Nusantara.' }}
+                            </p>
+                        </div>
                     </div>
 
-                    {{-- Right: Description --}}
-                    <div style="flex: 1; min-width: 300px; max-width: 500px; display: flex; align-items: center;"
-                        data-aos="fade-left">
-                        <p style="color: {{ $kotaDescColor }}; font-size: 1.1rem; line-height: 1.6; margin: 0;">
-                            {{ $settings['kota_section_desc'] ?? $companyName . ' siap memobilisasi tim engineer, peralatan uji, dan unit oil purifier ke lokasi gardu induk dan fasilitas industri Anda di seluruh Nusantara.' }}
-                        </p>
+                    {{-- Stats Grid --}}
+                    <div
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; margin-bottom: 2rem; padding-top: 1.75rem; border-top: 1px solid rgba(255,255,255,0.12);">
+                        {{-- Stat 1 --}}
+                        <div data-aos="fade-up" data-aos-delay="0">
+                            <div
+                                style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; color: {{ $kotaStatIconColor }};">
+                                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                    <rect x="3" y="4" width="18" height="18" rx="0" ry="0" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
+                                <span style="font-weight: 700; font-size: 1.15rem; color: {{ $kotaStatTitleColor }}; font-family: 'Space Grotesk', sans-serif;">
+                                    {{ $settings['kota_stat_1_title'] ?? 'Berdiri Sejak ' . $foundingYear }}
+                                </span>
+                            </div>
+                            <p style="color: {{ $kotaStatSubColor }}; font-size: 0.95rem; line-height: 1.5; margin: 0;">
+                                {{ $settings['kota_stat_1_sub'] ?? ('Berpengalaman lebih dari ' . ((date('Y') - 1982) . '+') . ' tahun menjadi andalan perusahaan BUMN dan swasta.') }}
+                            </p>
+                        </div>
+
+                        {{-- Stat 2 --}}
+                        <div data-aos="fade-up" data-aos-delay="100">
+                            <div
+                                style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; color: {{ $kotaStatIconColor }};">
+                                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path
+                                        d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+                                </svg>
+                                <span style="font-weight: 700; font-size: 1.15rem; color: {{ $kotaStatTitleColor }}; font-family: 'Space Grotesk', sans-serif;">
+                                    {{ $settings['kota_stat_2_title'] ?? '459+ Klien Aktif' }}
+                                </span>
+                            </div>
+                            <p style="color: {{ $kotaStatSubColor }}; font-size: 0.95rem; line-height: 1.5; margin: 0;">
+                                {{ $settings['kota_stat_2_sub'] ?? 'Dipercaya oleh ratusan perusahaan utilitas, pembangkit listrik, dan industri berat di seluruh Indonesia.' }}
+                            </p>
+                        </div>
+
+                        {{-- Stat 3 --}}
+                        <div data-aos="fade-up" data-aos-delay="200">
+                            <div
+                                style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; color: {{ $kotaStatIconColor }};">
+                                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="8" r="7" />
+                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                                </svg>
+                                <span style="font-weight: 700; font-size: 1.15rem; color: {{ $kotaStatTitleColor }}; font-family: 'Space Grotesk', sans-serif;">
+                                    {{ $settings['kota_stat_3_title'] ?? 'Standar Mutu ISO & PLN' }}
+                                </span>
+                            </div>
+                            <p style="color: {{ $kotaStatSubColor }}; font-size: 0.95rem; line-height: 1.5; margin: 0;">
+                                {{ $settings['kota_stat_3_sub'] ?? 'Seluruh pekerjaan maintenance mengacu pada standar keselamatan kerja, ISO 9001, serta standar PLN dan IEC 60422.' }}
+                            </p>
+                        </div>
                     </div>
                 </div>
 
-                {{-- Stats Grid --}}
-                <div
-                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 3rem; margin-bottom: 1rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
-                    {{-- Stat 1 --}}
-                    <div data-aos="fade-up" data-aos-delay="0">
-                        <div
-                            style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; color: {{ $kotaStatIconColor }};">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-                                <line x1="16" y1="2" x2="16" y2="6" />
-                                <line x1="8" y1="2" x2="8" y2="6" />
-                                <line x1="3" y1="10" x2="21" y2="10" />
-                            </svg>
-                            <span style="font-weight: 600; font-size: 1.1rem; color: {{ $kotaStatTitleColor }};">
-                                {{ $settings['kota_stat_1_title'] ?? 'Berdiri Sejak ' . $foundingYear }}
-                            </span>
-                        </div>
-                        <p style="color: {{ $kotaStatSubColor }}; font-size: 0.95rem; line-height: 1.5; margin: 0;">
-                            {{ $settings['kota_stat_1_sub'] ?? ('Berpengalaman lebih dari ' . ((date('Y') - 1982) . '+') . ' tahun menjadi andalan perusahaan BUMN dan swasta.') }}
-                        </p>
+                {{-- Panoramic High-Tech Coverage Map --}}
+                <div class="mse-coverage-map-wrapper"
+                    style="position: relative; width: 100%; margin: 1.5rem auto 0; padding: 2.5rem 1.5rem 1.5rem 1.5rem; background: radial-gradient(ellipse at center, rgba(30, 41, 59, 0.45) 0%, rgba(15, 23, 42, 0.95) 75%); border: 1px solid rgba(220, 38, 38, 0.25); border-radius: 0; box-shadow: 0 20px 45px rgba(0,0,0,0.4);"
+                    data-aos="zoom-in">
+
+                    {{-- Corner Tech HUD Marks --}}
+                    <div style="position: absolute; top: 0.75rem; left: 1rem; font-family: monospace; font-size: 0.75rem; letter-spacing: 0.1em; color: #64748B; text-transform: uppercase;">
+                        [MSE-RADAR://INDONESIA-GRID-FLEET]
+                    </div>
+                    <div style="position: absolute; top: 0.75rem; right: 1rem; font-family: monospace; font-size: 0.75rem; letter-spacing: 0.1em; color: #DC2626; text-transform: uppercase; display: flex; align-items: center; gap: 0.5rem;">
+                        <span class="mse-live-dot" style="width: 8px; height: 8px; background: #DC2626; border-radius: 50%; display: inline-block;"></span>
+                        24/7 NATIONWIDE MOBILIZATION READY
                     </div>
 
-                    {{-- Stat 2 --}}
-                    <div data-aos="fade-up" data-aos-delay="100">
-                        <div
-                            style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; color: {{ $kotaStatIconColor }};">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path
-                                    d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
-                            </svg>
-                            <span style="font-weight: 600; font-size: 1.1rem; color: {{ $kotaStatTitleColor }};">
-                                {{ $settings['kota_stat_2_title'] ?? '459+ Klien Aktif' }}
-                            </span>
+                    {{-- Map Container with Radar Markers --}}
+                    <div class="mse-map-canvas" style="position: relative; width: 100%; max-width: 1280px; margin: 1rem auto 0; aspect-ratio: 800/320;">
+                        @php $coverageMap = \App\Models\Setting::get('coverage_map'); @endphp
+                        @if($coverageMap)
+                            <img src="{{ asset('storage/' . $coverageMap) }}" alt="Peta Jangkauan Indonesia"
+                                style="width: 100%; height: auto; display: block; filter: drop-shadow(0 0 25px rgba(220, 38, 38, 0.25));"
+                                loading="lazy">
+                        @else
+                            <img src="{{ asset('images/indonesiaLow.svg') }}"
+                                alt="Peta Jangkauan Layanan Seluruh Indonesia PT Mardika Sarana Engineering"
+                                width="1280" height="512" loading="lazy"
+                                style="width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 0 30px rgba(220, 38, 38, 0.28));">
+                        @endif
+
+                        {{-- Interactive Operational Hub Radar Pins --}}
+                        {{-- Hub 1: Surabaya (MSE Headquarters & Central Workshop) --}}
+                        <div class="mse-radar-pin mse-pin-hq" style="top: 78.6%; left: 39.3%;">
+                            <div class="radar-wave wave-hq"></div>
+                            <div class="radar-dot dot-hq"></div>
+                            <div class="radar-tag tag-hq">
+                                <strong>SURABAYA</strong> (HQ & WORKSHOP)
+                            </div>
                         </div>
-                        <p style="color: {{ $kotaStatSubColor }}; font-size: 0.95rem; line-height: 1.5; margin: 0;">
-                            {{ $settings['kota_stat_2_sub'] ?? 'Dipercaya oleh ratusan perusahaan utilitas, pembangkit listrik, dan industri berat di seluruh Indonesia.' }}
-                        </p>
+
+                        {{-- Hub 2: Jakarta / Cilegon --}}
+                        <div class="mse-radar-pin" style="top: 74.0%; left: 23.4%;">
+                            <div class="radar-wave"></div>
+                            <div class="radar-dot"></div>
+                            <div class="radar-tag">JAKARTA / BANTEN</div>
+                        </div>
+
+                        {{-- Hub 3: Balikpapan / IKN --}}
+                        <div class="mse-radar-pin" style="top: 39.0%; left: 45.8%;">
+                            <div class="radar-wave"></div>
+                            <div class="radar-dot"></div>
+                            <div class="radar-tag">BALIKPAPAN / IKN</div>
+                        </div>
+
+                        {{-- Hub 4: Medan --}}
+                        <div class="mse-radar-pin" style="top: 29.6%; left: 6.2%;">
+                            <div class="radar-wave"></div>
+                            <div class="radar-dot"></div>
+                            <div class="radar-tag">MEDAN</div>
+                        </div>
+
+                        {{-- Hub 5: Palembang --}}
+                        <div class="mse-radar-pin" style="top: 57.3%; left: 19.1%;">
+                            <div class="radar-wave"></div>
+                            <div class="radar-dot"></div>
+                            <div class="radar-tag">PALEMBANG</div>
+                        </div>
+
+                        {{-- Hub 6: Makassar --}}
+                        <div class="mse-radar-pin" style="top: 64.4%; left: 54.8%;">
+                            <div class="radar-wave"></div>
+                            <div class="radar-dot"></div>
+                            <div class="radar-tag">MAKASSAR</div>
+                        </div>
+
+                        {{-- Hub 7: Jayapura --}}
+                        <div class="mse-radar-pin" style="top: 65.9%; left: 91.6%;">
+                            <div class="radar-wave"></div>
+                            <div class="radar-dot"></div>
+                            <div class="radar-tag">JAYAPURA</div>
+                        </div>
                     </div>
 
-                    {{-- Stat 3 --}}
-                    <div data-aos="fade-up" data-aos-delay="200">
-                        <div
-                            style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; color: {{ $kotaStatIconColor }};">
-                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <circle cx="12" cy="8" r="7" />
-                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-                            </svg>
-                            <span style="font-weight: 600; font-size: 1.1rem; color: {{ $kotaStatTitleColor }};">
-                                {{ $settings['kota_stat_3_title'] ?? 'Standar Mutu ISO & PLN' }}
-                            </span>
+                    {{-- Technical Status Telemetry Bar --}}
+                    <div style="margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.85rem; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.08); padding: 0.85rem 1rem; border-radius: 0;">
+                            <span style="display: inline-flex; width: 34px; height: 34px; background: rgba(220, 38, 38, 0.15); border: 1px solid rgba(220,38,38,0.4); align-items: center; justify-content: center; color: #DC2626; font-size: 1.1rem; flex-shrink: 0;">📍</span>
+                            <div>
+                                <div style="font-size: 0.72rem; text-transform: uppercase; color: #94A3B8; letter-spacing: 0.08em; font-weight: 600;">Jangkauan Layanan</div>
+                                <div style="font-size: 0.92rem; font-weight: 700; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif;">38 Provinsi & 50+ Kota</div>
+                            </div>
                         </div>
-                        <p style="color: {{ $kotaStatSubColor }}; font-size: 0.95rem; line-height: 1.5; margin: 0;">
-                            {{ $settings['kota_stat_3_sub'] ?? 'Seluruh pekerjaan maintenance mengacu pada standar keselamatan kerja, ISO 9001, serta standar PLN dan IEC 60422.' }}
-                        </p>
+                        <div style="display: flex; align-items: center; gap: 0.85rem; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.08); padding: 0.85rem 1rem; border-radius: 0;">
+                            <span style="display: inline-flex; width: 34px; height: 34px; background: rgba(220, 38, 38, 0.15); border: 1px solid rgba(220,38,38,0.4); align-items: center; justify-content: center; color: #DC2626; font-size: 1.1rem; flex-shrink: 0;">⚡</span>
+                            <div>
+                                <div style="font-size: 0.72rem; text-transform: uppercase; color: #94A3B8; letter-spacing: 0.08em; font-weight: 600;">Mobilisasi Unit Uji</div>
+                                <div style="font-size: 0.92rem; font-weight: 700; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif;">Armada Purifier Siap 24/7</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.85rem; background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.08); padding: 0.85rem 1rem; border-radius: 0;">
+                            <span style="display: inline-flex; width: 34px; height: 34px; background: rgba(220, 38, 38, 0.15); border: 1px solid rgba(220,38,38,0.4); align-items: center; justify-content: center; color: #DC2626; font-size: 1.1rem; flex-shrink: 0;">🏭</span>
+                            <div>
+                                <div style="font-size: 0.72rem; text-transform: uppercase; color: #94A3B8; letter-spacing: 0.08em; font-weight: 600;">Workshop & Lab Sentral</div>
+                                <div style="font-size: 0.92rem; font-weight: 700; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif;">Rungkut Megah Raya, SBY</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.85rem; background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(220, 38, 38, 0.4); padding: 0.85rem 1rem; border-radius: 0;">
+                            <span style="display: inline-flex; width: 34px; height: 34px; background: #DC2626; align-items: center; justify-content: center; color: #FFFFFF; font-size: 1.1rem; flex-shrink: 0;">📞</span>
+                            <div>
+                                <div style="font-size: 0.72rem; text-transform: uppercase; color: #FCA5A5; letter-spacing: 0.08em; font-weight: 600;">Hotline Darurat / Fast WA</div>
+                                <a href="https://wa.me/62811321606" target="_blank" rel="noopener" style="font-size: 0.92rem; font-weight: 700; color: #FFFFFF; text-decoration: none; font-family: 'Space Grotesk', sans-serif;">0811-321-606 (24 Jam)</a>
+                            </div>
+                        </div>
                     </div>
+
                 </div>
-
-                {{-- Map Graphic --}}
-                @php $coverageMap = \App\Models\Setting::get('coverage_map'); @endphp
-                @if($coverageMap)
-                    <div style="position: relative; width: 100%; text-align: center; margin-bottom: 0;" data-aos="zoom-in">
-                        <img src="{{ asset('storage/' . $coverageMap) }}" alt="Peta Jangkauan Indonesia"
-                            style="max-width: 100%; height: auto; filter: opacity(0.8) drop-shadow(0 0 20px rgba(15, 23, 42, 0.2));"
-                            loading="lazy">
-                    </div>
-                @else
-                    <div style="position: relative; width: 100%; text-align: center; margin-bottom: 0; opacity: 0.7;"
-                        data-aos="zoom-in">
-                        <img src="{{ asset('images/indonesiaLow.svg') }}" alt="Peta Jangkauan Layanan Seluruh Indonesia PT Mardika Sarana Engineering"
-                            width="1000" height="400" loading="lazy"
-                            style="width:100%; height:auto; filter: invert(1) brightness(0.8) sepia(1) hue-rotate(310deg) saturate(3) opacity(0.5);">
-                    </div>
-                @endif
 
             </div>
         </section>
+
+        {{-- Coverage Map Radar Animation CSS --}}
+        <style>
+            .mse-radar-pin {
+                position: absolute;
+                transform: translate(-50%, -50%);
+                z-index: 8;
+                pointer-events: auto;
+            }
+            .mse-radar-pin .radar-wave {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 14px;
+                height: 14px;
+                margin: -7px 0 0 -7px;
+                border-radius: 50%;
+                background: rgba(220, 38, 38, 0.5);
+                animation: mseRadarWave 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+            }
+            .mse-radar-pin .radar-dot {
+                position: relative;
+                width: 8px;
+                height: 8px;
+                background: #EF4444;
+                border: 1.5px solid #FFFFFF;
+                border-radius: 50%;
+                box-shadow: 0 0 10px #DC2626;
+                transition: transform 0.2s ease;
+            }
+            .mse-radar-pin:hover .radar-dot {
+                transform: scale(1.4);
+            }
+            .mse-radar-pin .radar-tag {
+                position: absolute;
+                bottom: calc(100% + 4px);
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(15, 23, 42, 0.92);
+                border: 1px solid rgba(220, 38, 38, 0.4);
+                color: #FFFFFF;
+                font-size: 0.65rem;
+                font-weight: 700;
+                letter-spacing: 0.04em;
+                padding: 2px 6px;
+                white-space: nowrap;
+                pointer-events: none;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+                font-family: 'Space Grotesk', sans-serif;
+            }
+            /* HQ Pin Emphasis */
+            .mse-pin-hq {
+                z-index: 12;
+            }
+            .mse-pin-hq .radar-wave.wave-hq {
+                width: 22px;
+                height: 22px;
+                margin: -11px 0 0 -11px;
+                background: rgba(220, 38, 38, 0.6);
+                animation: mseRadarWave 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+            }
+            .mse-pin-hq .radar-dot.dot-hq {
+                width: 12px;
+                height: 12px;
+                background: #DC2626;
+                border: 2px solid #FFFFFF;
+                box-shadow: 0 0 16px #DC2626;
+            }
+            .mse-pin-hq .radar-tag.tag-hq {
+                background: #DC2626;
+                border-color: #EF4444;
+                color: #FFFFFF;
+                font-size: 0.72rem;
+                box-shadow: 0 4px 14px rgba(220,38,38,0.5);
+            }
+            @keyframes mseRadarWave {
+                0% { transform: scale(0.6); opacity: 0.9; }
+                100% { transform: scale(3.5); opacity: 0; }
+            }
+            @keyframes mseLivePulse {
+                0%, 100% { opacity: 1; transform: scale(1); }
+                50% { opacity: 0.3; transform: scale(0.8); }
+            }
+            .mse-live-dot {
+                animation: mseLivePulse 1.6s ease-in-out infinite;
+            }
+            @media (max-width: 768px) {
+                .mse-radar-pin .radar-tag {
+                    display: none;
+                }
+                .mse-pin-hq .radar-tag.tag-hq {
+                    display: block;
+                    font-size: 0.6rem;
+                    padding: 1px 4px;
+                }
+                .mse-radar-pin .radar-dot {
+                    width: 6px;
+                    height: 6px;
+                }
+                .mse-pin-hq .radar-dot.dot-hq {
+                    width: 9px;
+                    height: 9px;
+                }
+            }
+        </style>
     @endif
 
     {{-- ════ PREMIUM CTA & ARTICLES CSS ════ --}}
