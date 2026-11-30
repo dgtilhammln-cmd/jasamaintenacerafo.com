@@ -5213,8 +5213,11 @@
     {{-- ════ COVERAGE (PREMIUM REDESIGN) ════ --}}
     @php
         $kotaBgType = $settings['kota_bg_type'] ?? 'solid';
-        $kotaBgSolid = $settings['page_home_kota_bg'] ?? '#0F172A';
-        $kotaBgGradient = $settings['kota_bg_gradient'] ?? 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)';
+        $kotaBgSolid = $settings['page_home_kota_bg'] ?? '#0A0A0A';
+        if (in_array(strtolower(trim($kotaBgSolid)), ['#0f172a', '#1e293b', ''])) {
+            $kotaBgSolid = '#0A0A0A';
+        }
+        $kotaBgGradient = $settings['kota_bg_gradient'] ?? 'linear-gradient(135deg, #0A0A0A 0%, #141414 100%)';
         $effectiveKotaBgStyle = ($kotaBgType === 'gradient') ? "background: {$kotaBgGradient};" : "background-color: {$kotaBgSolid};";
 
         $kotaTitleColor = $settings['page_home_kota_title_color'] ?? '#FFFFFF';
@@ -5237,17 +5240,17 @@
                     <div style="flex: 1; min-width: 300px;" data-aos="fade-right">
                         <div style="display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; color: #DC2626; text-transform: uppercase; margin-bottom: 0.9rem;">
                             <span style="display: inline-block; width: 10px; height: 10px; background: #DC2626;"></span>
-                            Jangkauan Layanan Nasional
+                            Jangkauan Layanan Asia Tenggara
                         </div>
                         <h2 style="font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; margin: 0; color: {{ $kotaTitleColor }};">
-                            {!! nl2br(e($settings['kota_section_title'] ?? 'Melayani seluruh Indonesia dengan jangkauan 50+ Kota.')) !!}
+                            {!! nl2br(e($settings['kota_section_title'] ?? 'Melayani Proyek di Seluruh Indonesia & Asia Tenggara')) !!}
                         </h2>
                     </div>
 
                     {{-- Right: Description --}}
                     <div style="flex: 1; min-width: 300px; max-width: 500px; display: flex; align-items: center;" data-aos="fade-left">
                         <p style="color: {{ $kotaDescColor }}; font-size: 1.05rem; line-height: 1.65; margin: 0;">
-                            {{ $settings['kota_section_desc'] ?? $companyName . ' siap memobilisasi tim engineer, peralatan uji, dan unit oil purifier ke lokasi gardu induk dan fasilitas industri Anda di seluruh Nusantara.' }}
+                            {{ $settings['kota_section_desc'] ?? $companyName . ' siap memobilisasi tim engineer, peralatan uji berstandar internasional, dan unit oil purifier ke lokasi gardu induk dan fasilitas industri Anda di seluruh Nusantara dan kawasan Asia Tenggara (Timor Leste, Vietnam, Malaysia, Singapura, Thailand, Filipina, dll).' }}
                         </p>
                     </div>
                 </div>
@@ -5299,21 +5302,21 @@
                     </div>
                 </div>
 
-                {{-- Dot-Matrix Indonesia Map --}}
-                <div style="position: relative; width: 100%;" data-aos="fade-up">
-                    <canvas id="mseIndonesiaMap" style="width: 100%; height: auto; display: block; max-width: 100%;"></canvas>
+                {{-- Dot-Matrix Southeast Asia Map --}}
+                <div style="position: relative; width: 100%; background: #0A0A0A; border-radius: 0;" data-aos="fade-up">
+                    <canvas id="mseIndonesiaMap" style="width: 100%; height: auto; display: block; max-width: 100%; background: #0A0A0A;"></canvas>
                 </div>
 
             </div>
         </section>
 
-        {{-- Dot-Matrix Coverage Map JS --}}
+        {{-- Dot-Matrix Southeast Asia Coverage Map JS --}}
         <script>
         (function() {
             var canvas = document.getElementById('mseIndonesiaMap');
             if (!canvas) return;
             var dpr = window.devicePixelRatio || 1;
-            var W = 1200, H = 420;
+            var W = 1200, H = 540;
             canvas.width = W * dpr;
             canvas.height = H * dpr;
             canvas.style.width = '100%';
@@ -5321,88 +5324,165 @@
             var ctx = canvas.getContext('2d');
             ctx.scale(dpr, dpr);
 
-            // Load Indonesia SVG into an offscreen canvas to sample pixels
-            var img = new Image();
-            img.crossOrigin = 'anonymous';
-            img.onload = function() {
-                // Draw SVG to offscreen canvas
-                var off = document.createElement('canvas');
-                off.width = W; off.height = H;
-                var octx = off.getContext('2d');
-                octx.drawImage(img, 0, 0, W, H);
-                var data = octx.getImageData(0, 0, W, H).data;
+            // Bounding box for Southeast Asia (Asia Tenggara: ASEAN + Timor Leste)
+            var lonMin = 92.0, lonMax = 144.0;
+            var latMin = -12.0, latMax = 24.0;
+            var padX = 40, padY = 30;
+            var usableW = W - 2 * padX;
+            var usableH = H - 2 * padY;
 
-                // Dark background
-                ctx.fillStyle = '#0F172A';
-                ctx.fillRect(0, 0, W, H);
+            function project(lon, lat) {
+                var x = padX + (lon - lonMin) / (lonMax - lonMin) * usableW;
+                var latRad = Math.max(-80, Math.min(80, lat)) * Math.PI / 180;
+                var latMinRad = latMin * Math.PI / 180;
+                var latMaxRad = latMax * Math.PI / 180;
+                var yProj = Math.log(Math.tan(Math.PI / 4 + latRad / 2));
+                var yMin  = Math.log(Math.tan(Math.PI / 4 + latMinRad / 2));
+                var yMax  = Math.log(Math.tan(Math.PI / 4 + latMaxRad / 2));
+                var y = padY + (1 - (yProj - yMin) / (yMax - yMin)) * usableH;
+                return [x, y];
+            }
 
-                // Draw dot grid: sample every 6px
-                var step = 6, r = 2;
-                for (var y = 0; y < H; y += step) {
-                    for (var x = 0; x < W; x += step) {
-                        var idx = (y * W + x) * 4;
-                        var red = data[idx], green = data[idx+1], blue = data[idx+2], alpha = data[idx+3];
-                        // Check if pixel is land (SVG land fill #1E293B ≈ r30,g41,b59 — but rendered on transparent it's dark)
-                        // land pixels have alpha > 100 and are dark-blueish or red-stroked
-                        var isLand = alpha > 80 && (red < 100 && green < 100);
-                        // Red stroke pixels: DC2626 = r220,g38,b38
-                        var isStroke = alpha > 80 && red > 150 && green < 80 && blue < 80;
+            // Black background
+            ctx.fillStyle = '#0A0A0A';
+            ctx.fillRect(0, 0, W, H);
 
-                        if (isLand || isStroke) {
-                            ctx.beginPath();
-                            ctx.arc(x, y, r, 0, Math.PI*2);
-                            ctx.fillStyle = isStroke ? 'rgba(220,38,38,0.85)' : 'rgba(220,38,38,0.55)';
-                            ctx.fill();
-                        } else if (alpha < 20) {
-                            // sea / empty: faint dot grid
-                            ctx.beginPath();
-                            ctx.arc(x, y, 0.9, 0, Math.PI*2);
-                            ctx.fillStyle = 'rgba(100,116,139,0.18)';
-                            ctx.fill();
+            fetch('{{ asset("data/seaGeo.json") }}')
+                .then(function(r) {
+                    if (!r.ok) throw new Error('Network error');
+                    return r.json();
+                })
+                .then(function(geo) {
+                    // 1. Offscreen canvas mask for pixel sampling
+                    var off = document.createElement('canvas');
+                    off.width = W;
+                    off.height = H;
+                    var octx = off.getContext('2d');
+                    octx.fillStyle = '#000000';
+                    octx.fillRect(0, 0, W, H);
+                    octx.fillStyle = '#FFFFFF';
+
+                    geo.features.forEach(function(feat) {
+                        var geom = feat.geometry;
+                        if (!geom) return;
+                        var polys = geom.type === 'Polygon' ? [geom.coordinates] : (geom.type === 'MultiPolygon' ? geom.coordinates : []);
+                        polys.forEach(function(poly) {
+                            poly.forEach(function(ring) {
+                                octx.beginPath();
+                                ring.forEach(function(pt, idx) {
+                                    var p = project(pt[0], pt[1]);
+                                    if (idx === 0) octx.moveTo(p[0], p[1]);
+                                    else octx.lineTo(p[0], p[1]);
+                                });
+                                octx.closePath();
+                                octx.fill();
+                            });
+                        });
+                    });
+
+                    // 2. Sample and draw gray dot-matrix (titik-titik abu-abu)
+                    var imgData = octx.getImageData(0, 0, W, H).data;
+                    var step = 6;
+                    var rLand = 1.9;
+                    var rSea = 0.8;
+
+                    for (var y = 0; y < H; y += step) {
+                        for (var x = 0; x < W; x += step) {
+                            var idx = (y * W + x) * 4;
+                            var isLand = imgData[idx] > 120;
+
+                            if (isLand) {
+                                // Land dot: sleek slate gray (#94A3B8)
+                                ctx.beginPath();
+                                ctx.arc(x, y, rLand, 0, Math.PI * 2);
+                                ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
+                                ctx.fill();
+                            } else {
+                                // Subtle sea grid dot
+                                ctx.beginPath();
+                                ctx.arc(x, y, rSea, 0, Math.PI * 2);
+                                ctx.fillStyle = 'rgba(51, 65, 85, 0.28)';
+                                ctx.fill();
+                            }
                         }
                     }
-                }
 
-                // City pins (% of W/H based on SVG coordinates)
-                var cities = [
-                    { name: 'SURABAYA (HQ)', x: 0.393, y: 0.786, hq: true },
-                    { name: 'JAKARTA',       x: 0.234, y: 0.740, hq: false },
-                    { name: 'BALIKPAPAN',    x: 0.458, y: 0.390, hq: false },
-                    { name: 'MEDAN',         x: 0.062, y: 0.296, hq: false },
-                    { name: 'PALEMBANG',     x: 0.191, y: 0.573, hq: false },
-                    { name: 'MAKASSAR',      x: 0.548, y: 0.644, hq: false },
-                    { name: 'JAYAPURA',      x: 0.916, y: 0.659, hq: false },
-                ];
-                cities.forEach(function(c) {
-                    var cx = c.x * W, cy = c.y * H;
-                    // Outer ring
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, c.hq ? 10 : 7, 0, Math.PI*2);
-                    ctx.strokeStyle = c.hq ? '#DC2626' : 'rgba(220,38,38,0.6)';
-                    ctx.lineWidth = c.hq ? 1.5 : 1;
-                    ctx.stroke();
-                    // Inner dot
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, c.hq ? 4 : 2.5, 0, Math.PI*2);
-                    ctx.fillStyle = c.hq ? '#DC2626' : '#EF4444';
-                    ctx.fill();
-                    // Label
-                    ctx.font = (c.hq ? 'bold 11px' : '10px') + " 'Montserrat', sans-serif";
-                    ctx.fillStyle = c.hq ? '#FFFFFF' : '#CBD5E1';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(c.name, cx, cy - (c.hq ? 15 : 12));
+                    // 3. City Hub Pins
+                    var cities = [
+                        { name: 'SURABAYA (HQ)',      lon: 112.75, lat: -7.25, hq: true },
+                        { name: 'JAKARTA',            lon: 106.85, lat: -6.21, hq: false },
+                        { name: 'MEDAN',              lon: 98.67,  lat: 3.59,  hq: false },
+                        { name: 'BALIKPAPAN',         lon: 116.83, lat: -1.27, hq: false },
+                        { name: 'MAKASSAR',           lon: 119.42, lat: -5.14, hq: false },
+                        { name: 'JAYAPURA',           lon: 140.72, lat: -2.53, hq: false },
+                        { name: 'SINGAPORE',          lon: 103.82, lat: 1.35,  hq: false },
+                        { name: 'KUALA LUMPUR',       lon: 101.69, lat: 3.14,  hq: false },
+                        { name: 'HO CHI MINH',        lon: 106.63, lat: 10.82, hq: false },
+                        { name: 'BANGKOK',            lon: 100.50, lat: 13.75, hq: false },
+                        { name: 'MANILA',             lon: 120.98, lat: 14.60, hq: false },
+                        { name: 'DILI (TIMOR LESTE)', lon: 125.58, lat: -8.56, hq: false }
+                    ];
+
+                    cities.forEach(function(c) {
+                        var p = project(c.lon, c.lat);
+                        var cx = p[0], cy = p[1];
+                        if (cx < 0 || cx > W || cy < 0 || cy > H) return;
+
+                        if (c.hq) {
+                            // Surabaya HQ: prominent red pin
+                            ctx.beginPath();
+                            ctx.arc(cx, cy, 8, 0, Math.PI * 2);
+                            ctx.strokeStyle = '#DC2626';
+                            ctx.lineWidth = 2;
+                            ctx.stroke();
+
+                            ctx.beginPath();
+                            ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+                            ctx.fillStyle = '#DC2626';
+                            ctx.fill();
+
+                            // Red label badge
+                            ctx.font = "bold 10px 'Montserrat', sans-serif";
+                            var txt = c.name;
+                            var tw = ctx.measureText(txt).width;
+                            ctx.fillStyle = '#DC2626';
+                            ctx.fillRect(cx - tw/2 - 6, cy - 24, tw + 12, 16);
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(txt, cx, cy - 16);
+                        } else {
+                            // Regional pins: clean slate ring & center
+                            ctx.beginPath();
+                            ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+                            ctx.strokeStyle = 'rgba(148, 163, 184, 0.7)';
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+
+                            ctx.beginPath();
+                            ctx.arc(cx, cy, 1.8, 0, Math.PI * 2);
+                            ctx.fillStyle = '#CBD5E1';
+                            ctx.fill();
+
+                            // Crisp text with dark stroke for legibility
+                            ctx.font = "600 9px 'Montserrat', sans-serif";
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'bottom';
+                            ctx.strokeStyle = '#0A0A0A';
+                            ctx.lineWidth = 3;
+                            ctx.strokeText(c.name, cx, cy - 7);
+                            ctx.fillStyle = '#E2E8F0';
+                            ctx.fillText(c.name, cx, cy - 7);
+                        }
+                    });
+                })
+                .catch(function(err) {
+                    var fallbackImg = new Image();
+                    fallbackImg.onload = function() {
+                        ctx.drawImage(fallbackImg, 0, 0, W, H);
+                    };
+                    fallbackImg.src = '{{ asset("images/sea_map_final_preview.png") }}';
                 });
-            };
-            img.onerror = function() {
-                // Fallback: just show dark box with text
-                ctx.fillStyle = '#0F172A';
-                ctx.fillRect(0, 0, W, H);
-                ctx.font = "16px 'Montserrat', sans-serif";
-                ctx.fillStyle = '#475569';
-                ctx.textAlign = 'center';
-                ctx.fillText('Peta Jangkauan Indonesia — 38 Provinsi', W/2, H/2);
-            };
-            img.src = '{{ asset("images/indonesiaLow.svg") }}';
         })();
         </script>
     @endif
