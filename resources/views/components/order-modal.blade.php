@@ -28,8 +28,8 @@
         width: 100%;
         max-width: 580px;
         max-height: 90vh;
-        border-radius: 24px;
-        box-shadow: 0 24px 50px rgba(14, 165, 233, 0.15);
+        border-radius: 0;
+        box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
         display: flex;
         flex-direction: column;
         position: relative;
@@ -68,7 +68,7 @@
 
     .order-modal-body::-webkit-scrollbar-thumb {
         background: #CBD5E1;
-        border-radius: 10px;
+        border-radius: 0;
     }
 
     .modal-close-btn {
@@ -77,7 +77,7 @@
         color: #64748B;
         width: 36px;
         height: 36px;
-        border-radius: 50%;
+        border-radius: 0;
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -94,10 +94,10 @@
     .light-input {
         width: 100%;
         background: #ffffff;
-        border: 1.5px solid #E2E8F0;
-        color: #1E293B;
+        border: 1.5px solid #CBD5E1;
+        color: #0F172A;
         font-size: 0.9375rem;
-        border-radius: 12px;
+        border-radius: 0;
         outline: none;
         padding: 0.875rem 1rem;
         transition: all 0.2s;
@@ -105,14 +105,14 @@
     }
 
     .light-input:focus {
-        border-color: #0F172A;
-        box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+        border-color: #DC2626;
+        box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
     }
 
     .light-label {
         font-size: 0.8125rem;
         font-weight: 600;
-        color: #475569;
+        color: #1E293B;
         margin-bottom: 0.5rem;
         display: block;
     }
@@ -125,25 +125,25 @@
         border: none;
         font-size: 0.95rem;
         font-weight: 700;
-        border-radius: 14px;
+        border-radius: 0;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 0.75rem;
         transition: all 0.3s;
-        box-shadow: 0 8px 20px rgba(14, 165, 233, 0.25);
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
     }
 
     .order-submit-btn-light:hover {
         background: #1E293B;
         transform: translateY(-2px);
-        box-shadow: 0 12px 25px rgba(14, 165, 233, 0.35);
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3);
     }
 
     @media(max-width: 600px) {
         .modal-box-light {
-            border-radius: 20px 20px 0 0;
+            border-radius: 0;
             max-height: 95vh;
             transform: translateY(100%);
         }
@@ -189,33 +189,35 @@
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:1.25rem;">
                 <div>
                     <label class="light-label" for="order-name">Nama Lengkap <span
-                            style="color:#334155;">*</span></label>
+                            style="color:#DC2626;">*</span></label>
                     <input class="light-input" type="text" id="order-name" name="name" placeholder="Nama Anda" required
                         autocomplete="name">
                 </div>
                 <div>
                     <label class="light-label" for="order-phone">Telepon / WhatsApp <span
-                            style="color:#334155;">*</span></label>
+                            style="color:#DC2626;">*</span></label>
                     <input class="light-input" type="tel" id="order-phone" name="phone" placeholder="08xxxxxxxxxx"
                         required autocomplete="tel">
                 </div>
             </div>
 
             <div>
-                <label class="light-label" for="order-company">Perusahaan (Opsional)</label>
+                <label class="light-label" for="order-company">Perusahaan / Instansi <span
+                        style="color:#DC2626;">*</span></label>
                 <input class="light-input" type="text" id="order-company" name="company"
-                    placeholder="Nama instansi/perusahaan" autocomplete="organization">
+                    placeholder="Nama instansi/perusahaan" required autocomplete="organization">
             </div>
 
             <div>
-                <label class="light-label" for="order-message">Pesan / Kebutuhan</label>
-                <textarea class="light-input" id="order-message" name="message" rows="3"
-                    placeholder="Contoh: Kami membutuhkan ...." style="resize:vertical;min-height:90px;"></textarea>
+                <label class="light-label" for="order-message">Pesan / Kebutuhan <span
+                        style="color:#DC2626;">*</span></label>
+                <textarea class="light-input" id="order-message" name="message" rows="3" required
+                    placeholder="Contoh: Kami membutuhkan maintenance trafo / purifikasi oli ...." style="resize:vertical;min-height:90px;border-radius:0;"></textarea>
             </div>
 
             {{-- Error --}}
             <div id="order-error"
-                style="display:none;background:#F8FAFC;border:1px solid #FCA5A5;color:#334155;font-size:0.875rem;padding:0.875rem 1rem;border-radius:10px;">
+                style="display:none;background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;font-size:0.875rem;padding:0.875rem 1rem;border-radius:0;">
             </div>
 
             {{-- Submit --}}
@@ -300,6 +302,23 @@
         const btn = document.getElementById('order-submit');
         const err = document.getElementById('order-error');
         err.style.display = 'none';
+
+        if (!this.checkValidity()) {
+            this.reportValidity();
+            return;
+        }
+
+        const name = (document.getElementById('order-name')?.value || '').trim();
+        const phone = (document.getElementById('order-phone')?.value || '').trim();
+        const company = (document.getElementById('order-company')?.value || '').trim();
+        const message = (document.getElementById('order-message')?.value || '').trim();
+
+        if (!name || !phone || !company || !message) {
+            err.textContent = 'Harap isi semua kolom formulir (Nama Lengkap, Telepon/WA, Perusahaan, dan Pesan).';
+            err.style.display = 'block';
+            return;
+        }
+
         btn.disabled = true;
         btn.textContent = 'Mengirim...';
 
@@ -324,7 +343,7 @@
                 // Small delay so modal closes first
                 setTimeout(() => { window.open(finalUrl, '_blank', 'noopener,noreferrer'); }, 200);
             } else {
-                throw new Error(json.message ?? 'Terjadi kesalahan.');
+                throw new Error(json.message ?? (json.errors ? Object.values(json.errors).flat().join(' ') : 'Terjadi kesalahan.'));
             }
         } catch (ex) {
             err.textContent = ex.message || 'Gagal mengirim. Coba lagi atau hubungi WA langsung.';
