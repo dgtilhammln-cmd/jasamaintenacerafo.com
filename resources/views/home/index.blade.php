@@ -4210,43 +4210,44 @@
             gap: 1rem;
         }
 
-        /* Single CTA Button - GEOMETRIC INDUSTRIAL */
+        /* Single CTA Action - MINIMALIST ICON WITHOUT BULKY BUTTON */
         .cv-catalog-btn-single {
-            background:
-                {{ !empty($settings['page_home_product_btn_bg']) ? $settings['page_home_product_btn_bg'] : 'linear-gradient(135deg, #DC2626 0%, #991B1B 100%)' }}
-                !important;
-            color:
-                {{ !empty($settings['page_home_product_btn_text']) ? $settings['page_home_product_btn_text'] : '#ffffff' }}
-                !important;
-            border: 2px solid
-                {{ !empty($settings['page_home_product_btn_border']) ? $settings['page_home_product_btn_border'] : '#DC2626' }}
-                !important;
-            padding: 0.85rem 2.2rem;
-            border-radius: 0 !important;
-            font-size: 0.875rem;
-            font-weight: 800;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: all 0.25s ease;
-            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+            background: transparent !important;
+            color: #ffffff !important;
+            border: none !important;
+            padding: 0 !important;
+            width: 44px !important;
+            height: 44px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-shadow: none !important;
+            text-decoration: none !important;
+            transition: all 0.25s ease !important;
+            flex-shrink: 0 !important;
+            cursor: pointer;
+        }
+
+        .cv-catalog-btn-single .cv-catalog-btn-text {
+            display: none !important;
+        }
+
+        .cv-catalog-btn-single svg {
+            width: 28px !important;
+            height: 28px !important;
+            stroke: #ffffff !important;
+            transition: all 0.25s ease !important;
         }
 
         .cv-catalog-btn-single:hover {
-            background:
-                {{ !empty($settings['page_home_product_btn_text']) ? $settings['page_home_product_btn_text'] : 'linear-gradient(135deg, #EF4444 0%, #B91C1C 100%)' }}
-                !important;
-            color:
-                {{ !empty($settings['page_home_product_btn_bg']) ? $settings['page_home_product_btn_bg'] : '#ffffff' }}
-                !important;
-            border-color:
-                {{ !empty($settings['page_home_product_btn_text']) ? $settings['page_home_product_btn_text'] : '#EF4444' }}
-                !important;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
+            background: rgba(220, 38, 38, 0.15) !important;
+            border-radius: 50% !important;
+            transform: translateX(4px) !important;
+            box-shadow: none !important;
+        }
+
+        .cv-catalog-btn-single:hover svg {
+            stroke: #DC2626 !important;
         }
 
         .cv-catalog-nav {
@@ -4344,16 +4345,17 @@
                 display: none !important;
             }
 
-            /* Hapus text lihat semua layanan di mobile, cukup icon saja */
+            /* Hapus text lihat semua layanan, cukup icon saja tanpa button */
             .cv-catalog-btn-single {
                 padding: 0 !important;
-                width: 42px !important;
-                height: 42px !important;
-                border-radius: 0 !important;
+                width: 38px !important;
+                height: 38px !important;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
                 display: inline-flex !important;
                 align-items: center !important;
                 justify-content: center !important;
-                box-shadow: 0 4px 12px rgba(220, 38, 38, 0.35) !important;
                 flex-shrink: 0 !important;
             }
 
@@ -4363,8 +4365,8 @@
 
             .cv-catalog-btn-single svg {
                 margin: 0 !important;
-                width: 18px !important;
-                height: 18px !important;
+                width: 24px !important;
+                height: 24px !important;
             }
 
             .cv-catalog-scroll {
@@ -4417,9 +4419,10 @@
                     <div class="cv-catalog-header-action">
                         <a href="{{ $catalogBtnUrl }}" class="cv-catalog-btn-single" aria-label="{{ $catalogBtnText }}" title="{{ $catalogBtnText }}">
                             <span class="cv-catalog-btn-text">{{ $catalogBtnText }}</span>
-                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"
+                            <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5"
                                 viewBox="0 0 24 24" aria-hidden="true">
-                                <polyline points="9 18 15 12 9 6" />
+                                <line x1="4" y1="12" x2="20" y2="12"></line>
+                                <polyline points="14 6 20 12 14 18"></polyline>
                             </svg>
                         </a>
                     </div>
