@@ -385,7 +385,30 @@
         .sv-card-desc { font-size: 0.75rem; margin-bottom: 0.6rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
         .sv-card-cat { font-size: 0.55rem; padding: 0.2rem 0.45rem; margin-bottom: 0.35rem; }
         .sv-card-link { font-size: 0.75rem; padding: 0.6rem 0.5rem; }
-        .sv-card-badge-top { top: 6px; left: 6px; right: 6px; }
+        /* Stack badges vertically on mobile so they don't collide */
+        .sv-card-badge-top {
+            top: 5px; left: 5px; right: 5px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+        }
+        .sv-card-brand-badge {
+            font-size: 0.6rem;
+            padding: 2px 5px;
+            max-width: calc(100% - 2px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .sv-card-cat-badge {
+            font-size: 0.6rem;
+            padding: 2px 5px;
+            margin-left: 0;
+            max-width: calc(100% - 2px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
         .sv-skeleton-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 0.5rem; }
         .sv-skel-img { min-height: 120px; }
         .sv-skel-body { padding: 0.875rem; }
