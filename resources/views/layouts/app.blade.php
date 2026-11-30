@@ -24,6 +24,7 @@
         $brandColor      = !empty($layoutSettings['brand_color']) ? $layoutSettings['brand_color'] : $headerAccent;
         $preloaderAccent = $layoutSettings['preloader_accent_color'] ?? $headerAccent;
         $preloaderEnable = $layoutSettings['preloader_enable'] ?? '1';
+        $preloaderStyle  = $layoutSettings['preloader_style'] ?? 'option_2';
         $scrollbarThumb  = $layoutSettings['scrollbar_thumb_color'] ?? '#00875A';
         $scrollbarTrack  = $layoutSettings['scrollbar_track_color'] ?? '#F1F5F9';
         $googleVerif     = $layoutSettings['google_verification'] ?? '';
