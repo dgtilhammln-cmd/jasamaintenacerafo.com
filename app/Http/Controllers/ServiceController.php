@@ -118,11 +118,18 @@ class ServiceController extends Controller
         $settings = Setting::getAllAsArray();
         $comp     = Setting::get('company_name', config('app.name'));
 
+        $rawCatImg = $activeCategory->image;
+        if (!empty($rawCatImg)) {
+            $catOgImage = str_starts_with($rawCatImg, 'http') ? $rawCatImg : asset('storage/' . ltrim($rawCatImg, '/'));
+        } else {
+            $catOgImage = !empty($settings['og_image_default']) ? asset('storage/' . ltrim($settings['og_image_default'], '/')) : (!empty($settings['logo']) ? asset('storage/' . ltrim($settings['logo'], '/')) : asset('images/footer-logo-mse.png'));
+        }
+
         $seo = [
             'title'       => (!empty($activeCategory->meta_title) ? $activeCategory->meta_title : ($activeCategory->name . ' | ' . $comp)),
             'description' => (!empty($activeCategory->meta_desc) ? $activeCategory->meta_desc : ($activeCategory->description ?: ('Temukan layanan ' . $activeCategory->name . ' profesional dari ' . $comp))),
             'keywords'    => $activeCategory->meta_keywords ?? ($activeCategory->name . ', ' . $comp),
-            'og_image'    => !empty($activeCategory->image) ? asset('storage/'.$activeCategory->image) : (!empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : asset('images/og-default.jpg')),
+            'og_image'    => $catOgImage,
             'canonical'   => route('products.category', $slug),
         ];
 
@@ -158,21 +165,27 @@ class ServiceController extends Controller
         $related      = Service::active()->ordered()->where('id', '!=', $service->id)->limit(4)->get();
         $testimonials = Testimonial::active()->ordered()->get()->unique('name');
 
+        $rawServiceImg = !empty($service->og_image) ? $service->og_image : $service->image;
+        if (!empty($rawServiceImg)) {
+            $productOgImage = str_starts_with($rawServiceImg, 'http')
+                ? $rawServiceImg
+                : asset('storage/' . ltrim($rawServiceImg, '/'));
+        } else {
+            $productOgImage = $service->image_url;
+        }
+
+        $comp = Setting::get('company_name', config('app.name'));
         $seo = [
-            'title'       => $service->meta_title,
-            'description' => $service->meta_desc,
-            'keywords'    => $service->meta_keywords,
-            'og_image'    => !empty($service->og_image) ? asset('storage/'.$service->og_image) : (!empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : asset('images/og-default.jpg')),
+            'title'       => !empty(trim($service->meta_title ?? '')) ? trim($service->meta_title) : ($service->name . ' | Jasa Maintenance Trafo ' . $comp),
+            'description' => !empty(trim($service->meta_desc ?? '')) ? trim($service->meta_desc) : strip_tags($service->short_desc ?: ($service->name . ' - Layanan spesialis pemeliharaan transformator dan rekayasa kelistrikan oleh ' . $comp)),
+            'keywords'    => $service->meta_keywords ?? ($service->name . ', maintenance trafo, rekayasa kelistrikan'),
+            'og_image'    => $productOgImage,
             'canonical'   => route('products.show', $slug),
         ];
 
         $faq = is_array($service->faqs) ? $service->faqs : [];
 
-        $serviceImage = !empty($service->og_image)
-            ? rtrim(config('app.url'), '/') . '/storage/' . $service->og_image
-            : (!empty($service->image)
-                ? rtrim(config('app.url'), '/') . '/storage/' . $service->image
-                : rtrim(config('app.url'), '/') . '/images/og-default.jpg');
+        $serviceImage = $productOgImage;
 
         $schema = json_encode([
             [

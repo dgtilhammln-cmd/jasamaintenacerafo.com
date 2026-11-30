@@ -6,7 +6,10 @@
     $seoData        = $seo        ?? [];
     $schemaData     = $schema     ?? null;
     $breadcrumbData = $breadcrumbs ?? [];
-    $appUrl         = rtrim(config('app.url'), '/');
+    $configuredUrl  = rtrim((string) config('app.url'), '/');
+    $appUrl         = (!empty($configuredUrl) && !str_contains($configuredUrl, 'localhost'))
+                        ? $configuredUrl
+                        : request()->getSchemeAndHttpHost();
 
     // Helper closure to decode HTML entities (&amp; -> &) and trim string content
     $cleanText = function($text) {
@@ -144,7 +147,18 @@
     $logoPath         = \App\Models\Setting::get('logo');
     $logoUrl          = $logoPath ? $appUrl . '/storage/' . ltrim($logoPath, '/') : $appUrl . '/favicon.ico';
 
-    $rawOg            = $seoData['og_image'] ?? $logoUrl;
+    $rawOg = $seoData['og_image'] ?? null;
+    if (empty($rawOg) && isset($service)) {
+        $rawOg = !empty($service->og_image)
+            ? asset('storage/' . ltrim($service->og_image, '/'))
+            : (!empty($service->image)
+                ? asset('storage/' . ltrim($service->image, '/'))
+                : $service->image_url);
+    }
+    if (empty($rawOg)) {
+        $rawOg = $logoUrl;
+    }
+
     $ogImage          = preg_match('#^https?://#', $rawOg)
                           ? preg_replace('#^https?://[^/]+#', $appUrl, $rawOg)
                           : $appUrl . '/' . ltrim($rawOg, '/');
@@ -198,19 +212,21 @@
 <meta property="og:type"         content="{{ $seoData['og_type'] ?? 'website' }}">
 <meta property="og:title"        content="{{ $siteTitle }}">
 <meta property="og:description"  content="{{ $siteDescription }}">
-<meta property="og:image"        content="{{ $ogImage }}">
-<meta property="og:image:width"  content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt"    content="{{ $companyName }}">
-<meta property="og:url"          content="{{ $canonical }}">
-<meta property="og:site_name"    content="{{ $companyName }}">
-<meta property="og:locale"       content="id_ID">
+<meta property="og:image"            content="{{ $ogImage }}">
+<meta property="og:image:secure_url" content="{{ $ogImage }}">
+<meta property="og:image:width"      content="1200">
+<meta property="og:image:height"     content="630">
+<meta property="og:image:alt"        content="{{ isset($service) ? $service->name : (isset($article) ? $article->title : $companyName) }}">
+<meta property="og:url"              content="{{ $canonical }}">
+<meta property="og:site_name"        content="{{ $companyName }}">
+<meta property="og:locale"           content="id_ID">
 
 {{-- Twitter Card --}}
-<meta name="twitter:card"        content="summary_large_image">
-<meta name="twitter:title"       content="{{ $siteTitle }}">
-<meta name="twitter:description" content="{{ $siteDescription }}">
-<meta name="twitter:image"       content="{{ $ogImage }}">
+<meta name="twitter:card"            content="summary_large_image">
+<meta name="twitter:title"           content="{{ $siteTitle }}">
+<meta name="twitter:description"     content="{{ $siteDescription }}">
+<meta name="twitter:image"           content="{{ $ogImage }}">
+<meta name="twitter:image:alt"       content="{{ isset($service) ? $service->name : (isset($article) ? $article->title : $companyName) }}">
 
 {{-- Geo Meta Tags (Local SEO) --}}
 <meta name="geo.region"    content="ID-JT">

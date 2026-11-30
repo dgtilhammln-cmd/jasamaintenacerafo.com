@@ -1895,14 +1895,6 @@
         <div id="sh-lightbox-counter"></div>
     </div>
 
-    {{-- ═══ KEUNGGULAN ═══ --}}
-    <div style="margin-top: 4rem;">
-        @include('components.keunggulan')
-    </div>
-
-
-
-
     {{-- ═══ RELATED ═══ --}}
     @if($related->count() > 0)
         <section class="sh-related">
