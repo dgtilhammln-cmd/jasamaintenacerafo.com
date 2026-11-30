@@ -2,7 +2,7 @@
 
 @section('content')
     @push('styles')
-        @if(isset($heroSlides) && $heroSlides->count() > 0)
+        @if(isset($heroSlides) && $heroSlides->count() > 0 && !empty($heroSlides->first()->image))
             <link rel="preload" as="image" href="{{ asset('storage/' . $heroSlides->first()->image) }}">
         @elseif(!empty($settings['hero_main_image']))
             <link rel="preload" as="image" href="{{ asset('storage/' . $settings['hero_main_image']) }}">
@@ -1860,7 +1860,7 @@
                 // 1. Data Teks Hero
                 $heroTitle = !empty($settings['page_home_hero_title'])
                     ? $settings['page_home_hero_title']
-                    : "Solusi Rekayasa & Perawatan\nTransformator Andal di Indonesia";
+                    : "Solusi Jasa Maintenance Trafo\n& Purifikasi Oli Surabaya";
 
                 $heroDesc = !empty($settings['page_home_hero_desc'])
                     ? $settings['page_home_hero_desc']
@@ -2405,7 +2405,7 @@
                     <div class="mse-hero-top-row">
                         <div class="mse-hero-header-left">
                             <h1 class="mse-hero-title">
-                                {!! nl2br(e($heroTitle)) !!}
+                                {!! nl2br(e(str_replace("\n", " \n", $heroTitle))) !!}
                             </h1>
                             <p class="mse-hero-desc">
                                 {{ $heroDesc }}
@@ -2427,7 +2427,7 @@
                         {{-- Kolom Kiri: Foto Utama / vBanner --}}
                         <div class="mse-hero-banner-card">
                             <img src="{{ $heroFeatImg }}" alt="{{ strip_tags($heroTitle) }}" class="mse-hero-banner-img"
-                                loading="eager" fetchpriority="high">
+                                loading="eager" fetchpriority="high" width="600" height="450">
                         </div>
 
                         {{-- Kolom Kanan: Form Request Penawaran --}}
@@ -2824,22 +2824,23 @@
 
     {{-- ════ ABOUT SECTION (INDUSTRIAL GEOMETRIC) ════ --}}
     @php
+        $yearsExp = (date('Y') - 1982) . '+';
         $aboutBadgeText = $settings['about_badge_text'] ?? 'Who We Are';
         $aboutHeadLine1 = $settings['about_heading_line1'] ?? 'Solusi Maintenance';
         $aboutHeadLine2 = $settings['about_heading_line2'] ?? 'Transformator Profesional';
-        $aboutDesc = $settings['about_desc'] ?? 'PT Mardika Sarana Engineering menyediakan layanan perawatan dan pemeliharaan transformator berkualitas tinggi, berpengalaman lebih dari 10 tahun melayani industri dan utilitas di seluruh Indonesia.';
-        $aboutClientTagline = $settings['about_client_tagline'] ?? 'Dipercaya ratusan klien industri dan utilitas di seluruh Indonesia';
+        $aboutDesc = $settings['about_desc'] ?? ('PT. Mardika Sarana Engineering menyediakan layanan perawatan dan pemeliharaan transformator berkualitas tinggi, berpengalaman lebih dari ' . $yearsExp . ' tahun melayani industri dan utilitas di seluruh Indonesia.');
+        $aboutClientTagline = $settings['about_client_tagline'] ?? 'Dipercaya 459+ klien industri dan utilitas di seluruh Indonesia';
         $aboutFeatImage = !empty($settings['about_featured_image']) ? asset('storage/' . $settings['about_featured_image']) : asset('images/about-featured-default.jpg');
-        $aboutFloatingBadge = $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 2013';
-        $stat1Val = $settings['about_stat1_val'] ?? '44+';
+        $aboutFloatingBadge = $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 1982';
+        $stat1Val = $settings['about_stat1_val'] ?? $yearsExp;
         $stat1Label = $settings['about_stat1_label'] ?? 'Years Experience';
         $stat2Val = $settings['about_stat2_val'] ?? '459+';
         $stat2Label = $settings['about_stat2_label'] ?? 'Projects Completed';
-        $stat3Val = $settings['about_stat3_val'] ?? '173+';
+        $stat3Val = $settings['about_stat3_val'] ?? '459+';
         $stat3Label = $settings['about_stat3_label'] ?? 'Total Clients';
-        $stat4Val = $settings['about_stat4_val'] ?? '0';
+        $stat4Val = $settings['about_stat4_val'] ?? '12+';
         $stat4Label = $settings['about_stat4_label'] ?? 'Projects On Going';
-        $stat5Val = $settings['about_stat5_val'] ?? '258+';
+        $stat5Val = $settings['about_stat5_val'] ?? '34+';
         $stat5Label = $settings['about_stat5_label'] ?? 'Total Locations';
         $statsHoverBg = !empty($settings['about_stats_hover_bg']) ? asset('storage/' . $settings['about_stats_hover_bg']) : asset('images/stats-hover-bg-default.jpg');
         $aboutSectionBg = $settings['page_home_about_bg'] ?? '#ffffff';
@@ -2885,7 +2886,7 @@
                                 @foreach($customAvatars as $idx => $av)
                                     <div class="mse-client-circle">
                                         <img src="{{ Str::startsWith($av, ['http', 'images/', 'storage/']) ? asset($av) : asset('storage/' . $av) }}"
-                                            alt="Client {{ $idx + 1 }}" loading="lazy">
+                                            alt="{{ !empty($settings['about_client_name_' . ($idx + 1)]) ? $settings['about_client_name_' . ($idx + 1)] : 'Klien Industri PT Mardika Sarana Engineering ' . ($idx + 1) }}" loading="lazy">
                                     </div>
                                 @endforeach
                             </div>
@@ -2953,7 +2954,7 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="mse-stat-val" data-counter="{{ $stat1Val }}">0</div>
+                                <div class="mse-stat-val" data-counter="{{ $stat1Val }}">{{ $stat1Val }}</div>
                                 <div class="mse-stat-title">{{ $stat1Label }}</div>
                             </div>
                         </div>
@@ -2981,7 +2982,7 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="mse-stat-val" data-counter="{{ $stat2Val }}">0</div>
+                                <div class="mse-stat-val" data-counter="{{ $stat2Val }}">{{ $stat2Val }}</div>
                                 <div class="mse-stat-title">{{ $stat2Label }}</div>
                             </div>
                         </div>
@@ -3016,7 +3017,7 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="mse-stat-val" data-counter="{{ $stat3Val }}">0</div>
+                                <div class="mse-stat-val" data-counter="{{ $stat3Val }}">{{ $stat3Val }}</div>
                                 <div class="mse-stat-title">{{ $stat3Label }}</div>
                             </div>
                         </div>
@@ -3043,7 +3044,7 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="mse-stat-val" data-counter="{{ $stat4Val }}">0</div>
+                                <div class="mse-stat-val" data-counter="{{ $stat4Val }}">{{ $stat4Val }}</div>
                                 <div class="mse-stat-title">{{ $stat4Label }}</div>
                             </div>
                         </div>
@@ -3065,7 +3066,7 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="mse-stat-val" data-counter="{{ $stat5Val }}">0</div>
+                                <div class="mse-stat-val" data-counter="{{ $stat5Val }}">{{ $stat5Val }}</div>
                                 <div class="mse-stat-title">{{ $stat5Label }}</div>
                             </div>
                         </div>
@@ -3511,6 +3512,7 @@
 
                         if (isNaN(target)) return;
 
+                        el.textContent = prefix + '0' + suffix;
                         var startTime = null;
 
                         function step(timestamp) {
@@ -5267,7 +5269,7 @@
                             </span>
                         </div>
                         <p style="color: {{ $kotaStatSubColor }}; font-size: 0.95rem; line-height: 1.5; margin: 0;">
-                            {{ $settings['kota_stat_1_sub'] ?? 'Berpengalaman lebih dari satu dekade menjadi andalan perusahaan BUMN dan swasta.' }}
+                            {{ $settings['kota_stat_1_sub'] ?? ('Berpengalaman lebih dari ' . ((date('Y') - 1982) . '+') . ' tahun menjadi andalan perusahaan BUMN dan swasta.') }}
                         </p>
                     </div>
 
@@ -5280,11 +5282,11 @@
                                     d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
                             </svg>
                             <span style="font-weight: 600; font-size: 1.1rem; color: {{ $kotaStatTitleColor }};">
-                                {{ $settings['kota_stat_2_title'] ?? '500+ Klien Aktif' }}
+                                {{ $settings['kota_stat_2_title'] ?? '459+ Klien Aktif' }}
                             </span>
                         </div>
                         <p style="color: {{ $kotaStatSubColor }}; font-size: 0.95rem; line-height: 1.5; margin: 0;">
-                            {{ $settings['kota_stat_2_sub'] ?? 'Dipercaya oleh ratusan perusahaan terkemuka untuk melindungi aset strategis mereka.' }}
+                            {{ $settings['kota_stat_2_sub'] ?? 'Dipercaya oleh ratusan perusahaan utilitas, pembangkit listrik, dan industri berat di seluruh Indonesia.' }}
                         </p>
                     </div>
 
@@ -5297,11 +5299,11 @@
                                 <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
                             </svg>
                             <span style="font-weight: 600; font-size: 1.1rem; color: {{ $kotaStatTitleColor }};">
-                                {{ $settings['kota_stat_3_title'] ?? 'Garansi Terbaik' }}
+                                {{ $settings['kota_stat_3_title'] ?? 'Standar Mutu ISO & PLN' }}
                             </span>
                         </div>
                         <p style="color: {{ $kotaStatSubColor }}; font-size: 0.95rem; line-height: 1.5; margin: 0;">
-                            {{ $settings['kota_stat_3_sub'] ?? 'Jaminan kualitas dan performa maksimal untuk setiap produk pelapis yang kami sediakan.' }}
+                            {{ $settings['kota_stat_3_sub'] ?? 'Seluruh pekerjaan maintenance mengacu pada standar keselamatan kerja, ISO 9001, serta standar PLN dan IEC 60422.' }}
                         </p>
                     </div>
                 </div>
@@ -5317,7 +5319,8 @@
                 @else
                     <div style="position: relative; width: 100%; text-align: center; margin-bottom: 0; opacity: 0.7;"
                         data-aos="zoom-in">
-                        <img src="https://www.amcharts.com/lib/3/maps/svg/indonesiaLow.svg" alt="Peta Indonesia"
+                        <img src="{{ asset('images/indonesiaLow.svg') }}" alt="Peta Jangkauan Layanan Seluruh Indonesia PT Mardika Sarana Engineering"
+                            width="1000" height="400" loading="lazy"
                             style="width:100%; height:auto; filter: invert(1) brightness(0.8) sepia(1) hue-rotate(310deg) saturate(3) opacity(0.5);">
                     </div>
                 @endif
@@ -5716,6 +5719,143 @@
             </div>
         </section>
     @endif
+
+    {{-- ═════════════════════════════════════════════════════════════════════════════
+         AEO (ANSWER ENGINE OPTIMIZATION) & FAQ SECTION — PT. MSE
+    ═════════════════════════════════════════════════════════════════════════════ --}}
+    @php
+        $faqRaw = \App\Models\Setting::get('seo_faq_json');
+        $homeFaqs = [];
+        if (!empty($faqRaw)) {
+            $homeFaqs = is_string($faqRaw) ? json_decode($faqRaw, true) : $faqRaw;
+        }
+        if (!is_array($homeFaqs) || count($homeFaqs) === 0) {
+            $homeFaqs = [
+                [
+                    'question' => 'Apa saja spesialisasi layanan dari PT. Mardika Sarana Engineering?',
+                    'answer'   => 'PT. Mardika Sarana Engineering (MSE) adalah spesialis konstruksi kelistrikan dan maintenance transformator berpengalaman sejak 1982. Layanan utama mencakup filtrasi dan purifikasi minyak trafo secara online (tanpa pemadaman), testing & commissioning gardu induk GIS/AIS, overhaul mekanik internal, serta pengujian laboratorium kualitas minyak isolasi.',
+                    'show'     => '1'
+                ],
+                [
+                    'question' => 'Apakah proses filtrasi minyak trafo memerlukan pemadaman listrik operasional?',
+                    'answer'   => 'Tidak. Dengan armada High Vacuum Oil Purifier modern kami, proses sirkulasi, dehidrasi termal, dan degasifikasi minyak isolasi dapat dikerjakan secara live (online treatment) tanpa harus memadamkan aliran listrik pabrik atau fasilitas industri Anda.',
+                    'show'     => '1'
+                ],
+                [
+                    'question' => 'Standar teknis apa yang digunakan dalam pengujian dan perawatan transformator?',
+                    'answer'   => 'Seluruh prosedur pengujian dan maintenance PT. MSE mengacu pada standar internasional IEC 60422 (pemeliharaan minyak isolasi), IEEE C57, serta regulasi nasional SPLN dan SNI yang didukung sertifikasi mutu ISO 9001, ISO 14001, dan ISO 45001.',
+                    'show'     => '1'
+                ],
+                [
+                    'question' => 'Kapan sebuah transformator membutuhkan uji DGA dan purifikasi oli?',
+                    'answer'   => 'Pengujian DGA (Dissolved Gas Analysis) dianjurkan secara berkala setiap 6 hingga 12 bulan. Purifikasi wajib dilakukan jika nilai breakdown voltage (tegangan tembus) turun di bawah batas aman (<30–50 kV) atau kadar air terlarut (moisture) melebihi ambang batas toleransi.',
+                    'show'     => '1'
+                ],
+                [
+                    'question' => 'Apakah PT. Mardika Sarana Engineering melayani proyek di seluruh Indonesia?',
+                    'answer'   => 'Ya. Berbasis di Surabaya, Jawa Timur, tim teknisi dan unit peralatan mobilisasi kami siap dikirim ke seluruh gardu induk dan kawasan industri di seluruh wilayah Indonesia (Sumatera, Jawa, Kalimantan, Sulawesi, hingga Papua).',
+                    'show'     => '1'
+                ],
+                [
+                    'question' => 'Bagaimana prosedur untuk mengajukan permintaan penawaran harga atau survei lokasi?',
+                    'answer'   => 'Anda dapat langsung menghubungi teknisi kami via WhatsApp resmi di 0818-0589-0181, email ke office@mse.co.id, atau mengisi form Request Penawaran pada halaman ini untuk mendapatkan konsultasi awal dan proposal teknis resmi.',
+                    'show'     => '1'
+                ]
+            ];
+        }
+    @endphp
+
+    <section class="mse-aeo-section" id="faq" style="background: #F8FAFC; padding: 5rem 0; border-top: 1px solid #E2E8F0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 1.5rem;">
+            
+            {{-- 1. AEO Definition Box --}}
+            <div class="mse-aeo-def-card" data-aos="fade-up" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-left: 5px solid #DC2626; padding: 2.25rem 2.5rem; margin-bottom: 3.5rem; box-shadow: 0 4px 20px rgba(15,23,42,0.04);">
+                <div style="display: inline-block; font-size: 0.75rem; font-weight: 800; color: #DC2626; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem;">
+                    Edukasi & Standar Teknis
+                </div>
+                <h2 style="font-size: clamp(1.4rem, 2.2vw, 1.85rem); font-weight: 700; color: #0F172A; margin: 0 0 1rem; line-height: 1.3;">
+                    Apa Itu Purifikasi Minyak Trafo & Kapan Harus Dilakukan?
+                </h2>
+                <p style="font-size: 1.05rem; line-height: 1.75; color: #334155; margin: 0 0 1.5rem;">
+                    <strong>Purifikasi minyak trafo</strong> adalah proses pemurnian minyak isolasi transformator melalui metode dehidrasi termal dan filtrasi vakum tinggi untuk memisahkan kandungan air terlarut, gas berbahaya, dan partikel lumpur (sludge) sehingga nilai tegangan tembus (<em>breakdown voltage</em>) kembali optimal di atas standar keselamatan operasi (>50–70 kV) sesuai SPLN dan IEC 60422.
+                </p>
+
+                {{-- 4 Step Maintenance Flow --}}
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; padding-top: 1.5rem; border-top: 1px solid #F1F5F9;">
+                    <div style="background: #F8FAFC; padding: 1rem 1.25rem; border-radius: 4px; border: 1px solid #E2E8F0;">
+                        <span style="font-size: 0.78rem; font-weight: 800; color: #DC2626;">01. UJI DIELEKTRIK & DGA</span>
+                        <p style="font-size: 0.88rem; color: #475569; margin: 0.35rem 0 0; line-height: 1.4;">Analisis kromatografi gas terlarut & tegangan tembus oli.</p>
+                    </div>
+                    <div style="background: #F8FAFC; padding: 1rem 1.25rem; border-radius: 4px; border: 1px solid #E2E8F0;">
+                        <span style="font-size: 0.78rem; font-weight: 800; color: #DC2626;">02. PURIFIKASI ONLINE</span>
+                        <p style="font-size: 0.88rem; color: #475569; margin: 0.35rem 0 0; line-height: 1.4;">Sirkulasi vakum tinggi tanpa memadamkan listrik operasional.</p>
+                    </div>
+                    <div style="background: #F8FAFC; padding: 1rem 1.25rem; border-radius: 4px; border: 1px solid #E2E8F0;">
+                        <span style="font-size: 0.78rem; font-weight: 800; color: #DC2626;">03. OVERHAUL & GASKET</span>
+                        <p style="font-size: 0.88rem; color: #475569; margin: 0.35rem 0 0; line-height: 1.4;">Pergantian packing anti-bocor, bushing, & pembersihan inti.</p>
+                    </div>
+                    <div style="background: #F8FAFC; padding: 1rem 1.25rem; border-radius: 4px; border: 1px solid #E2E8F0;">
+                        <span style="font-size: 0.78rem; font-weight: 800; color: #DC2626;">04. COMMISSIONING RESMI</span>
+                        <p style="font-size: 0.88rem; color: #475569; margin: 0.35rem 0 0; line-height: 1.4;">Pengujian akhir kelayakan dan sertifikasi laporan teknis.</p>
+                    </div>
+                </div>
+            </div>
+
+            {{-- 2. Interactive FAQ Accordion --}}
+            <div class="mse-faq-container" data-aos="fade-up">
+                <div style="text-align: center; max-width: 760px; margin: 0 auto 3rem;">
+                    <div style="display: inline-block; font-size: 0.75rem; font-weight: 800; color: #DC2626; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem;">
+                        Tanya Jawab Teknis
+                    </div>
+                    <h2 style="font-size: clamp(1.6rem, 2.8vw, 2.35rem); font-weight: 700; color: #0F172A; margin: 0 0 1rem; line-height: 1.25;">
+                        Pertanyaan Umum Seputar Perawatan Transformator (FAQ)
+                    </h2>
+                    <p style="font-size: 1rem; color: #64748B; line-height: 1.6; margin: 0;">
+                        Pelajari jawaban atas pertanyaan yang paling sering diajukan pelanggan mengenai metode kerja, estimasi waktu, hingga standar keselamatan kerja PT. MSE.
+                    </p>
+                </div>
+
+                <div class="mse-faq-list" style="max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;">
+                    @foreach($homeFaqs as $fIndex => $faq)
+                        @php
+                            $qText = $faq['question'] ?? ($faq['q'] ?? '');
+                            $aText = $faq['answer'] ?? ($faq['a'] ?? '');
+                        @endphp
+                        @if(!empty($qText) && !empty($aText))
+                            <details class="mse-faq-item" style="background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 6px; overflow: hidden; transition: all 0.25s ease;" {{ $fIndex === 0 ? 'open' : '' }}>
+                                <summary style="padding: 1.25rem 1.75rem; font-size: 1.05rem; font-weight: 700; color: #0F172A; cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none;">
+                                    <span>{{ $qText }}</span>
+                                    <svg class="mse-faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.5" style="transition: transform 0.25s ease; flex-shrink: 0; margin-left: 1rem;">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </summary>
+                                <div style="padding: 0 1.75rem 1.35rem; font-size: 0.98rem; line-height: 1.75; color: #475569; border-top: 1px solid #F1F5F9; padding-top: 1rem;">
+                                    {!! nl2br(e($aText)) !!}
+                                </div>
+                            </details>
+                        @endif
+                    @endforeach
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <style>
+        .mse-faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        .mse-faq-item[open] {
+            border-color: #DC2626 !important;
+            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.08);
+        }
+        .mse-faq-item[open] summary .mse-faq-icon {
+            transform: rotate(180deg);
+        }
+        .mse-faq-item summary:hover {
+            color: #DC2626;
+        }
+    </style>
 
     @include('components.lightbox-assets')
 

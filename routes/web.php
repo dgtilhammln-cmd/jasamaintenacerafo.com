@@ -49,6 +49,17 @@ Route::middleware(['track.pageview'])->group(function () {
     Route::get('/products', function () { return redirect()->route('products', [], 301); });
     Route::get('/products/{slug}', function ($slug) { return redirect()->route('products.show', $slug, 301); });
 
+    // Indonesian language route 301 redirects to eliminate 404s
+    Route::get('/tentang-kami', function () { return redirect()->route('about', [], 301); });
+    Route::get('/tentang', function () { return redirect()->route('about', [], 301); });
+    Route::get('/layanan', function () { return redirect()->route('products', [], 301); });
+    Route::get('/layanan/{slug}', function ($slug) { return redirect()->route('products.show', $slug, 301); });
+    Route::get('/galeri', function () { return redirect()->route('gallery', [], 301); });
+    Route::get('/galeri/{slug}', function ($slug) { return redirect()->route('gallery.show', $slug, 301); });
+    Route::get('/artikel', function () { return redirect()->route('articles', [], 301); });
+    Route::get('/artikel/{slug}', function ($slug) { return redirect()->route('articles.show', $slug, 301); });
+    Route::get('/kontak', function () { return redirect()->route('contact', [], 301); });
+
     Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');
     Route::get('/gallery/{slug}', [GalleryController::class, 'show'])->name('gallery.show');
     Route::get('/equipment', [EquipmentController::class, 'index'])->name('equipment');

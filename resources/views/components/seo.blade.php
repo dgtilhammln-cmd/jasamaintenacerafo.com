@@ -20,7 +20,7 @@
     // Detect Page Context
     $isHomePage       = request()->is('/');
     $isContactPage    = request()->is('kontak') || request()->is('contact');
-    $isArticleDetail  = isset($article) || ($seoData['og_type'] ?? '') === 'article';
+    $isArticleDetail  = (request()->routeIs('articles.show') || request()->is('articles/*')) && isset($article) && ($article instanceof \App\Models\Article);
 
     // Global Phone & Location Fallbacks
     $primaryWaModel   = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
@@ -46,15 +46,15 @@
     $companyTagline   = $cleanText(\App\Models\Setting::get('company_tagline', 'Jasa Konstruksi Kelistrikan & Maintenance Transformator'));
     if (empty($companyTagline)) $companyTagline = 'Jasa Konstruksi Kelistrikan & Maintenance Transformator';
 
-    // Address & City/Province
+    // Address & City/Province (Surabaya, Jawa Timur default)
     $seoCity          = \App\Models\Setting::get('address_city_name');
     $rawCity          = !empty(trim($seoCity)) ? $seoCity : $globalCity;
-    $addressCity      = $cleanText((is_numeric($rawCity) || preg_match('/^[0-9]+$/', trim($rawCity))) ? 'Semarang' : $rawCity);
+    $addressCity      = $cleanText((is_numeric($rawCity) || preg_match('/^[0-9]+$/', trim($rawCity))) ? 'Surabaya' : $rawCity);
     if (empty($addressCity)) $addressCity = 'Surabaya';
 
     $seoProv          = \App\Models\Setting::get('address_province_name');
     $rawProvince      = !empty(trim($seoProv)) ? $seoProv : $globalProv;
-    $addressProvince  = $cleanText((is_numeric($rawProvince) || preg_match('/^[0-9]+$/', trim($rawProvince))) ? 'Jawa Tengah' : $rawProvince);
+    $addressProvince  = $cleanText((is_numeric($rawProvince) || preg_match('/^[0-9]+$/', trim($rawProvince))) ? 'Jawa Timur' : $rawProvince);
     if (empty($addressProvince)) $addressProvince = 'Jawa Timur';
 
     $seoStreet        = \App\Models\Setting::get('address_street_full');
@@ -72,12 +72,12 @@
 
     $companyEmail     = $cleanText(\App\Models\Setting::get('email', 'office@mse.co.id'));
 
-    // Geo Coordinates Fix (Only output if numeric & valid!)
+    // Geo Coordinates Fix (Surabaya MSE default: -7.3184288, 112.7540263)
     $rawLat           = trim(\App\Models\Setting::get('geo_latitude', ''));
     $rawLng           = trim(\App\Models\Setting::get('geo_longitude', ''));
     $hasValidGeo      = is_numeric($rawLat) && is_numeric($rawLng) && (float)$rawLat != 0;
-    $geoLat           = $hasValidGeo ? (float)$rawLat : -7.3197;
-    $geoLng           = $hasValidGeo ? (float)$rawLng : 112.7563;
+    $geoLat           = $hasValidGeo ? (float)$rawLat : -7.3184288;
+    $geoLng           = $hasValidGeo ? (float)$rawLng : 112.7540263;
 
     // Google Maps URL (hasMap) Fix
     $hasMapUrl        = $cleanText(\App\Models\Setting::get('google_maps_url', ''));
@@ -109,9 +109,14 @@
         }
     }
 
-    // SameAs Array Fix (Exclude own website URL & Google Maps shortlinks)
+    // SameAs Array Fix (Include verified official MSE socials)
+    $officialSocials  = [
+        'https://instagram.com/ptmardikasaranaengineering',
+        'https://tiktok.com/@mardikasaranaengineering',
+        'https://www.facebook.com/profile.php?id=100065040881949'
+    ];
     $sameAsRaw        = \App\Models\Setting::get('seo_same_as_urls', '');
-    $sameAsArr        = [];
+    $sameAsArr        = $officialSocials;
     if (!empty($sameAsRaw)) {
         $lines = explode("\n", $sameAsRaw);
         foreach ($lines as $line) {
@@ -124,10 +129,10 @@
         }
     }
 
-    // Title & Description Fix
+    // Title & Description Fix (Homepage ideal: 55-60 chars)
     $rawTitle         = $cleanText($seoData['title'] ?? '');
     if (empty($rawTitle)) {
-        $rawTitle = $companyName . ($companyTagline ? ' | ' . $companyTagline : '');
+        $rawTitle = $isHomePage ? 'Jasa Maintenance & Purifikasi Oli Trafo Surabaya | PT MSE' : ($companyName . ($companyTagline ? ' | ' . $companyTagline : ''));
     }
     $siteTitle        = $rawTitle;
 
@@ -201,7 +206,6 @@
     $robotsDirective = $seoData['robots'] ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 @endphp
 <meta name="robots" content="{{ $robotsDirective }}">
-<meta name="keywords" content="{{ $seoData['keywords'] ?? implode(', ', $knowsAboutArr) }}">
 <link rel="canonical" href="{{ $canonical }}">
 
 @if(\App\Models\Setting::get('google_search_console'))
@@ -228,14 +232,11 @@
 <meta name="twitter:image"           content="{{ $ogImage }}">
 <meta name="twitter:image:alt"       content="{{ isset($service) ? $service->name : (isset($article) ? $article->title : $companyName) }}">
 
-{{-- Geo Meta Tags (Local SEO) --}}
-<meta name="geo.region"    content="ID-JT">
+{{-- Geo Meta Tags (Local SEO - Surabaya, Jawa Timur) --}}
+<meta name="geo.region"    content="ID-JI">
 <meta name="geo.placename" content="{{ $addressCity }}, {{ $addressProvince }}, Indonesia">
 <meta name="geo.position"  content="{{ $geoLat }};{{ $geoLng }}">
 <meta name="ICBM"          content="{{ $geoLat }}, {{ $geoLng }}">
-
-{{-- Font Preload --}}
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 {{-- ═════════════════════════════════════════════════════════════════════════════
      CONNECTED @GRAPH SCHEMA.ORG (SEO, AEO & GEO ENTITY GRAPH)
@@ -245,17 +246,12 @@ $graph = [];
 
 // 1. WebSite Entity
 $graph[] = [
-    '@type'           => 'WebSite',
-    '@id'             => $appUrl . '/#website',
-    'url'             => $appUrl,
-    'name'            => $companyName,
-    'description'     => $companyTagline,
-    'publisher'       => ['@id' => $appUrl . '/#organization'],
-    'potentialAction' => [
-        '@type'       => 'SearchAction',
-        'target'      => $appUrl . '/product?q={search_term_string}',
-        'query-input' => 'required name=search_term_string'
-    ]
+    '@type'       => 'WebSite',
+    '@id'         => $appUrl . '/#website',
+    'url'         => $appUrl,
+    'name'        => $companyName,
+    'description' => $companyTagline,
+    'publisher'   => ['@id' => $appUrl . '/#organization']
 ];
 
 // 2. WebPage Entity

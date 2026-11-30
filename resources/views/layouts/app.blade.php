@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     {{-- Google Search Console Verification (set via Admin > Pengaturan) --}}
     @if(!empty($googleVerif))
         {!! $googleVerif !!}
@@ -43,7 +42,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-    <link rel="dns-prefetch" href="https://www.google-analytics.com">
     <link rel="dns-prefetch" href="https://api.whatsapp.com">
 
     {{-- Google Fonts: Montserrat — Non-blocking --}}
@@ -278,11 +276,23 @@
     </div>
 
     <script>
-        window.addEventListener('load', function() {
-            setTimeout(function() {
+        (function() {
+            function removePreloader() {
                 document.body.classList.add('loaded');
-            }, 300); // Small delay to ensure smooth transition
-        });
+                var p = document.getElementById('cv-preloader');
+                if (p) {
+                    setTimeout(function() {
+                        if (p && p.parentNode) p.parentNode.removeChild(p);
+                    }, 200);
+                }
+            }
+            if (document.readyState === 'complete' || document.readyState === 'interactive') {
+                removePreloader();
+            } else {
+                window.addEventListener('DOMContentLoaded', removePreloader);
+                window.addEventListener('load', removePreloader);
+            }
+        })();
     </script>    {{-- Navbar --}}
     @include('components.navbar')
 

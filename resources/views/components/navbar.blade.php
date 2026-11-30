@@ -28,21 +28,21 @@
         [
             'key' => 'instagram',
             'show' => (\App\Models\Setting::get('social_show_instagram', '1')) === '1',
-            'url' => \App\Models\Setting::get('social_instagram') ?: (\App\Models\Setting::get('instagram') ?: \App\Models\Setting::get('footer_social_ig', 'https://instagram.com')),
+            'url' => \App\Models\Setting::get('social_instagram') ?: (\App\Models\Setting::get('instagram') ?: \App\Models\Setting::get('footer_social_ig', 'https://instagram.com/ptmardikasaranaengineering')),
             'type' => 'instagram',
             'title' => 'Instagram',
         ],
         [
             'key' => 'tiktok',
             'show' => (\App\Models\Setting::get('social_show_tiktok', '1')) === '1',
-            'url' => \App\Models\Setting::get('social_tiktok') ?: (\App\Models\Setting::get('tiktok') ?: \App\Models\Setting::get('footer_social_tiktok', 'https://tiktok.com')),
+            'url' => \App\Models\Setting::get('social_tiktok') ?: (\App\Models\Setting::get('tiktok') ?: \App\Models\Setting::get('footer_social_tiktok', 'https://tiktok.com/@mardikasaranaengineering')),
             'type' => 'tiktok',
             'title' => 'TikTok',
         ],
         [
             'key' => 'facebook',
             'show' => (\App\Models\Setting::get('social_show_facebook', '1')) === '1',
-            'url' => \App\Models\Setting::get('social_facebook') ?: (\App\Models\Setting::get('facebook') ?: \App\Models\Setting::get('footer_social_fb', 'https://facebook.com')),
+            'url' => \App\Models\Setting::get('social_facebook') ?: (\App\Models\Setting::get('facebook') ?: \App\Models\Setting::get('footer_social_fb', 'https://www.facebook.com/profile.php?id=100065040881949')),
             'type' => 'facebook',
             'title' => 'Facebook',
         ],
@@ -116,6 +116,30 @@
         }
     }
     unset($navItem);
+
+    // Ensure Tentang (About) is present in header menus
+    $hasAboutMenu = false;
+    foreach ($headerMenus as $m) {
+        if (str_contains(strtolower($m['url'] ?? ''), 'about') || str_contains(strtolower($m['label'] ?? ''), 'tentang')) {
+            $hasAboutMenu = true;
+            break;
+        }
+    }
+    if (!$hasAboutMenu) {
+        $insertedAbout = false;
+        $updatedNavList = [];
+        foreach ($headerMenus as $m) {
+            $updatedNavList[] = $m;
+            if (str_contains(strtolower($m['url'] ?? ''), 'home') || strtolower($m['label'] ?? '') === 'beranda') {
+                $updatedNavList[] = ['label' => 'Tentang', 'url' => route('about'), 'show' => '1'];
+                $insertedAbout = true;
+            }
+        }
+        if (!$insertedAbout) {
+            array_unshift($updatedNavList, ['label' => 'Tentang', 'url' => route('about'), 'show' => '1']);
+        }
+        $headerMenus = $updatedNavList;
+    }
 
     // Ensure Equipment is present in header menus
     $hasEquipmentMenu = false;

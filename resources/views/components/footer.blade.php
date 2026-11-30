@@ -103,16 +103,16 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     $engineerImg = !empty($s['footer_engineer_image']) ? $s['footer_engineer_image'] : 'images/footer-engineer-transparent.png';
     $showEngineer = ($s['footer_engineer_show'] ?? '1') === '1';
 
-    // 4. Columns: Useful Links & Quick Services
-    $col1Title = !empty($s['footer_col_1_title']) ? $s['footer_col_1_title'] : 'Useful Links';
-    $defaultCol1Raw = "About Us | /about\nOur Projects | /gallery\nOur Equipment | /equipment\nOur Services | /product\nOur Blogs | /articles\nContact Us | /contact";
+    // 4. Columns: Useful Links & Quick Services (Bahasa Indonesia & Canonical URLs)
+    $col1Title = !empty($s['footer_col_1_title']) ? $s['footer_col_1_title'] : 'Tautan Penting';
+    $defaultCol1Raw = "Tentang Kami | /about\nLayanan Spesialis | /product\nGaleri Proyek | /gallery\nPeralatan Kerja | /equipment\nArtikel & Berita | /articles\nHubungi Kami | /contact";
     $col1Raw = !empty($s['footer_col_1_links']) ? $s['footer_col_1_links'] : $defaultCol1Raw;
     if (!str_contains(strtolower($col1Raw), 'equipment')) {
-        $col1Raw .= "\nOur Equipment | /equipment";
+        $col1Raw .= "\nPeralatan Kerja | /equipment";
     }
 
-    $col2Title = !empty($s['footer_col_2_title']) ? $s['footer_col_2_title'] : 'Quick Services';
-    $defaultCol2Raw = "About Company | /tentang-kami\nOur Projects | /galeri\nLatest news | /artikel\nContact Us | /contact";
+    $col2Title = !empty($s['footer_col_2_title']) ? $s['footer_col_2_title'] : 'Layanan Utama';
+    $defaultCol2Raw = "Filtrasi Minyak Trafo Online | /product\nPurifikasi Oli Vakum Tinggi | /product\nTesting & Commissioning Gardu | /product\nOverhaul Transformator | /product\nUji Laboratorium Dielektrik | /product";
     $col2Raw = !empty($s['footer_col_2_links']) ? $s['footer_col_2_links'] : $defaultCol2Raw;
 
     // Helper parser for link lists
@@ -134,16 +134,16 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     $col2Links = $parseLinks($col2Raw);
 
     // 5. Column 4: Contact Info
-    $col3Title = !empty($s['footer_col_3_title']) ? $s['footer_col_3_title'] : 'Contact info';
-    $contactAddress = !empty($s['footer_contact_address']) ? $s['footer_contact_address'] : (!empty($s['address_full']) ? $s['address_full'] : 'Jl. Tenggilis Lama IV No 54, Surabaya.');
+    $col3Title = !empty($s['footer_col_3_title']) ? $s['footer_col_3_title'] : 'Kontak & Lokasi';
+    $contactAddress = !empty($s['footer_contact_address']) ? $s['footer_contact_address'] : (!empty($s['address_full']) ? $s['address_full'] : 'Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur 60299');
     $contactHours = !empty($s['footer_contact_hours']) ? $s['footer_contact_hours'] : "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 13:00 WIB";
 
     // 6. Footer Colors & Bottom Bar
     $footerBgColor = !empty($s['footer_bg_color']) ? $s['footer_bg_color'] : '#0A0A0C';
     $bottomBgColor = !empty($s['footer_bottom_bg']) ? $s['footer_bottom_bg'] : '#DC2626';
-    $footerCopyright = !empty($s['footer_copyright']) ? $s['footer_copyright'] : ('©' . date('Y') . ' HVM Digital ID. All rights reserved.');
+    $footerCopyright = !empty($s['footer_copyright']) ? $s['footer_copyright'] : ('© 1982-' . date('Y') . ' PT. Mardika Sarana Engineering. All rights reserved.');
 
-    $defaultBottomLinks = "Terms & Condition | /terms-and-conditions\nPrivacy Policy | /privacy-policy\nContact Us | /contact";
+    $defaultBottomLinks = "Syarat & Ketentuan | /terms-and-conditions\nKebijakan Privasi | /privacy-policy\nHubungi Kami | /contact";
     $bottomLinksRaw = !empty($s['footer_bottom_links']) ? $s['footer_bottom_links'] : $defaultBottomLinks;
     $bottomLinks = $parseLinks($bottomLinksRaw);
 
@@ -879,12 +879,12 @@ HTML MARKUP — INDUSTRIAL FOOTER
                 <h4 class="mse-footer-col-title">{{ $col3Title }}</h4>
 
                 <div class="mse-footer-contact-row">
-                    <div class="mse-footer-contact-lbl">Address</div>
+                    <div class="mse-footer-contact-lbl">Alamat</div>
                     <div class="mse-footer-contact-val">{{ $contactAddress }}</div>
                 </div>
 
                 <div class="mse-footer-contact-row">
-                    <div class="mse-footer-contact-lbl">Hours</div>
+                    <div class="mse-footer-contact-lbl">Jam Operasional</div>
                     <div class="mse-footer-contact-val">{!! nl2br(e($contactHours)) !!}</div>
                 </div>
             </div>
@@ -897,6 +897,9 @@ HTML MARKUP — INDUSTRIAL FOOTER
         <div class="mse-footer-bottom-container">
             <div class="mse-footer-copyright">
                 {{ $footerCopyright }}
+                <span class="mse-footer-hvm-credit" style="display:inline-block; margin-left: 8px; opacity: 0.95;">
+                    | <a href="https://hvm-digital.id/jasa-pembuatan-website-surabaya-murah" target="_blank" rel="noopener" style="color: #ffffff; text-decoration: underline;" title="Jasa Pembuatan Website Surabaya">HVM Digital | Jasa Pembuatan Website Surabaya</a>
+                </span>
             </div>
 
             <div class="mse-footer-bottom-right-wrap">
