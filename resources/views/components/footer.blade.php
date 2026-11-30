@@ -18,7 +18,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // WA Setting
     $wa = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
-    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '082241162788'));
+    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '081805890181'));
     $cleanWa = preg_replace('/[^0-9]/', '', $waNumber);
     if (str_starts_with($cleanWa, '0')) {
         $cleanWa = '62' . substr($cleanWa, 1);
@@ -33,7 +33,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // 3. Col 1: Brand, Bio, Socials, Engineer
     $footerLogo = !empty($s['footer_logo']) ? $s['footer_logo'] : (!empty($s['logo']) ? $s['logo'] : 'images/footer-logo-mse.png');
-    $footerBio = !empty($s['footer_brand_bio']) ? $s['footer_brand_bio'] : (!empty($s['footer_desc']) ? $s['footer_desc'] : "we're committed to elevating the construction experience for our clients. With a passion for innovation and quality craftsmanship,");
+    $footerBio = !empty($s['footer_brand_bio']) ? $s['footer_brand_bio'] : (!empty($s['footer_desc']) ? $s['footer_desc'] : "Penyedia jasa konstruksi kelistrikan terintegrasi, filtrasi & uji minyak trafo online, serta testing & commissioning gardu induk berpengalaman sejak 1982.");
 
     // Centralized Social Media (max 4, synced with Navbar)
     $candidateSocials = [
@@ -135,7 +135,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // 5. Column 4: Contact Info
     $col3Title = !empty($s['footer_col_3_title']) ? $s['footer_col_3_title'] : 'Kontak & Lokasi';
-    $contactAddress = !empty($s['footer_contact_address']) ? $s['footer_contact_address'] : (!empty($s['address_full']) ? $s['address_full'] : 'Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur 60299');
+    $contactAddress = !empty($s['footer_contact_address']) ? $s['footer_contact_address'] : (!empty($s['address_full']) ? $s['address_full'] : 'Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur 60292');
     $contactHours = !empty($s['footer_contact_hours']) ? $s['footer_contact_hours'] : "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 13:00 WIB";
 
     // 6. Footer Colors & Bottom Bar

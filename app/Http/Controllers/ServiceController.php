@@ -175,63 +175,88 @@ class ServiceController extends Controller
         }
 
         $comp = Setting::get('company_name', config('app.name'));
+        $appUrl = rtrim((string) config('app.url'), '/');
+        if (empty($appUrl) || str_contains($appUrl, 'localhost')) {
+            $appUrl = request()->getSchemeAndHttpHost();
+        }
+
+        $serviceTitle = !empty(trim($service->meta_title ?? '')) ? trim($service->meta_title) : ($service->name . ' | Jasa Maintenance Trafo ' . $comp);
+        $serviceDesc  = !empty(trim($service->meta_desc ?? ''))  ? trim($service->meta_desc)  : strip_tags($service->short_desc ?: ($service->name . ' - Layanan spesialis pemeliharaan transformator dan rekayasa kelistrikan oleh ' . $comp));
+
         $seo = [
-            'title'       => !empty(trim($service->meta_title ?? '')) ? trim($service->meta_title) : ($service->name . ' | Jasa Maintenance Trafo ' . $comp),
-            'description' => !empty(trim($service->meta_desc ?? '')) ? trim($service->meta_desc) : strip_tags($service->short_desc ?: ($service->name . ' - Layanan spesialis pemeliharaan transformator dan rekayasa kelistrikan oleh ' . $comp)),
+            'title'       => $serviceTitle,
+            'description' => $serviceDesc,
             'keywords'    => $service->meta_keywords ?? ($service->name . ', maintenance trafo, rekayasa kelistrikan'),
             'og_image'    => $productOgImage,
             'canonical'   => route('products.show', $slug),
         ];
 
-        $faq = is_array($service->faqs) ? $service->faqs : [];
+        // Clean text helper to decode &amp; -> & and trim
+        $decodeText = fn($t) => trim(html_entity_decode(strip_tags((string)$t), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 
-        $serviceImage = $productOgImage;
-
-        $schema = json_encode([
-            [
-                '@context'    => 'https://schema.org',
-                '@type'       => 'Product',
-                'name'        => $service->name,
-                'image'       => [$serviceImage],
-                'description' => strip_tags($service->short_desc ?: $service->name . ' - ' . Setting::get('company_name', config('app.name'))),
-                'sku'         => 'PRG-' . str_pad($service->id, 4, '0', STR_PAD_LEFT),
-                'mpn'         => 'PRG-' . strtoupper(substr($service->slug, 0, 8)),
-                'url'         => route('products.show', $slug),
-                'brand'       => ['@type' => 'Brand', 'name' => Setting::get('company_name', config('app.name'))],
-                'offers'      => [
-                    '@type'         => 'AggregateOffer',
-                    'priceCurrency' => 'IDR',
-                    'lowPrice'      => '1500000',
-                    'highPrice'     => '5000000',
-                    'offerCount'    => '3',
-                    'availability'  => 'https://schema.org/InStock',
-                    'url'           => route('products.show', $slug),
-                ],
-                'aggregateRating' => (function() use ($testimonials) {
-                    $count = $testimonials->count();
-                    if ($count === 0) {
-                        return ['@type' => 'AggregateRating', 'ratingValue' => '4.9', 'reviewCount' => '120', 'bestRating' => '5', 'worstRating' => '1'];
-                    }
-                    $avg = round($testimonials->avg('rating') ?? 5, 1);
-                    return ['@type' => 'AggregateRating', 'ratingValue' => (string)$avg, 'reviewCount' => (string)$count, 'bestRating' => '5', 'worstRating' => '1'];
-                })(),
-                'review' => $testimonials->take(5)->map(fn($t) => [
-                    '@type'        => 'Review',
-                    'reviewRating' => ['@type' => 'Rating', 'ratingValue' => (string)($t->rating ?? 5), 'bestRating' => '5'],
-                    'author'       => ['@type' => 'Person', 'name' => $t->name],
-                    'reviewBody'   => $t->content,
-                ])->toArray(),
+        // 1. Service Schema (B2B Transformer Engineering Service, NOT fake retail Product)
+        $serviceSchema = [
+            '@context'        => 'https://schema.org',
+            '@type'           => 'Service',
+            '@id'             => route('products.show', $slug) . '/#service',
+            'name'            => $decodeText($service->name),
+            'url'             => route('products.show', $slug),
+            'description'     => $decodeText($serviceDesc),
+            'serviceType'     => $decodeText($service->name),
+            'provider'        => [
+                '@type' => ['LocalBusiness', 'ProfessionalService'],
+                '@id'   => $appUrl . '/#organization',
+                'name'  => $decodeText($comp),
+                'url'   => $appUrl,
             ],
-            [
+            'areaServed'      => [
+                '@type' => 'Country',
+                'name'  => 'Indonesia'
+            ],
+            'hasOfferCatalog' => [
+                '@type' => 'OfferCatalog',
+                'name'  => 'Layanan Maintenance Transformator'
+            ]
+        ];
+
+        if (!empty($productOgImage)) {
+            $serviceSchema['image'] = [$productOgImage];
+        }
+
+        // 2. FAQ Schema (only if non-empty, with decoded HTML entities)
+        $faqsRaw = is_array($service->faqs) && !empty($service->faqs) ? $service->faqs : [
+            ['q' => 'Apakah melayani pengerjaan ke seluruh Indonesia?', 'a' => 'Ya, kami melayani jasa perawatan, pengujian, dan maintenance trafo ke seluruh wilayah Indonesia.'],
+            ['q' => 'Apakah seluruh layanan bersertifikasi resmi?', 'a' => 'Tentu saja. Semua pekerjaan dilakukan oleh tenaga ahli tersertifikasi dan mengacu pada standar PLN, SNI, dan IEC 60422.'],
+            ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Anda dapat langsung menghubungi tim teknisi kami melalui WhatsApp atau kontak resmi untuk konsultasi teknis dan penawaran resmi.']
+        ];
+
+        $faqEntities = [];
+        foreach ($faqsRaw as $f) {
+            $q = $decodeText($f['q'] ?? '');
+            $a = $decodeText($f['a'] ?? '');
+            if (!empty($q) && !empty($a)) {
+                $faqEntities[] = [
+                    '@type'          => 'Question',
+                    'name'           => $q,
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text'  => $a
+                    ]
+                ];
+            }
+        }
+
+        $schemas = [$serviceSchema];
+        if (count($faqEntities) > 0) {
+            $schemas[] = [
                 '@context'   => 'https://schema.org',
                 '@type'      => 'FAQPage',
-                'mainEntity' => collect($faq)->map(fn($item) => [
-                    '@type'          => 'Question',
-                    'name'           => $item['q'] ?? '',
-                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a'] ?? ''],
-                ])->toArray(),
-            ],
-        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+                '@id'        => route('products.show', $slug) . '/#faq',
+                'mainEntity' => $faqEntities
+            ];
+        }
+
+        $schema = json_encode($schemas, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
         $breadcrumbs = [
             ['name' => 'Beranda', 'url' => route('home')],

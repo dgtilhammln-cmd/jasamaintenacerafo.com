@@ -650,7 +650,7 @@
                                 $ctaHref = "https://wa.me/{$cWa}";
                             }
                         @endphp
-                        <a href="{{ $ctaHref }}" class="corp-cta-btn" {{ $headerCtaType === 'wa' ? 'target="_blank" rel="noopener"' : '' }}>
+                        <a href="{{ $ctaHref }}" class="corp-cta-btn" {!! $headerCtaType === 'wa' ? 'target="_blank" rel="noopener"' : '' !!}>
                             <span>{{ $headerCtaText ?? 'Request Quote' }}</span>
                             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
                         </a>
@@ -728,7 +728,7 @@
             @endif
 
             @if(($headerCtaShow ?? '1') == '1' || ($headerCtaShow ?? '1') === 'on')
-                <a href="{{ $ctaHref }}" class="corp-cta-btn" onclick="closeCorpMobileDrawer()" style="justify-content:center;padding:0.85rem;" {{ $headerCtaType === 'wa' ? 'target="_blank" rel="noopener"' : '' }}>
+                <a href="{{ $ctaHref }}" class="corp-cta-btn" onclick="closeCorpMobileDrawer()" style="justify-content:center;padding:0.85rem;" {!! $headerCtaType === 'wa' ? 'target="_blank" rel="noopener"' : '' !!}>
                     <span>{{ $headerCtaText ?? 'Request Quote' }}</span>
                     <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
                 </a>

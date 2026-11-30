@@ -1790,13 +1790,13 @@
                         <h2 style="font-size:1.5rem;font-weight:800;color:var(--text);margin:0;letter-spacing:-0.02em;">FAQ -
                             {{ $service->name }}</h2>
                     </div>
-                    <div class="sh-faq-list" itemscope itemtype="https://schema.org/FAQPage">
+                    <div class="sh-faq-list">
                         @foreach($faqs as $idx => $f)
-                            <div class="sh-faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question"
+                            <div class="sh-faq-item"
                                 style="border-radius:0 !important; border:1.5px solid #E2E8F0; margin-bottom:.75rem;">
                                 <div class="sh-faq-q" onclick="shToggleFaq(this.parentElement)" aria-expanded="false" role="button"
                                     style="border-radius:0 !important;">
-                                    <span class="sh-faq-q-text" itemprop="name"
+                                    <span class="sh-faq-q-text"
                                         style="font-weight:700; color:#0F172A;">{{ $f['q'] ?? '' }}</span>
                                     <div class="sh-faq-chevron" aria-hidden="true">
                                         <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -1805,72 +1805,16 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <div class="sh-faq-a" itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer">
-                                    <span itemprop="text">{{ $f['a'] ?? '' }}</span>
+                                <div class="sh-faq-a">
+                                    <span>{{ $f['a'] ?? '' }}</span>
                                 </div>
                             </div>
                         @endforeach
                     </div>
                 </div>
-
-                {{-- JSON-LD FAQ Schema --}}
-                <script type="application/ld+json">
-                        {
-                          "@@context": "https://schema.org",
-                          "@@type": "FAQPage",
-                          "mainEntity": [
-                            @foreach($faqs as $idx => $f)
-                                {
-                                  "@@type": "Question",
-                                  "name": "{{ addslashes(strip_tags($f['q'] ?? '')) }}",
-                                  "acceptedAnswer": {
-                                    "@@type": "Answer",
-                                    "text": "{{ addslashes(strip_tags($f['a'] ?? '')) }}"
-                                  }
-                                }{{ $idx < count($faqs) - 1 ? ',' : '' }}
-                            @endforeach
-                          ]
-                        }
-                        </script>
             @endif
         </div>
     </section>
-
-    {{-- JSON-LD Product Schema --}}
-    <script type="application/ld+json">
-            {
-              "@@context": "https://schema.org/",
-              "@@type": "Product",
-              "name": "{{ addslashes($service->name) }}",
-              "image": [
-                @foreach($imgs as $idx => $img)
-                      "{{ $img }}"{{ $idx < count($imgs) - 1 ? ',' : '' }}
-                @endforeach
-              ],
-              "description": "{{ addslashes(strip_tags($service->short_desc ?? $service->name)) }}",
-              "brand": {
-                "@@type": "Brand",
-                "name": "{{ addslashes($companyName ?? 'PT. Mardika Sarana Engineering') }}"
-              }
-              @if($service->price && $service->price > 0),
-                  "offers": {
-                    "@@type": "Offer",
-                    "url": "{{ url()->current() }}",
-                    "priceCurrency": "IDR",
-                    "price": "{{ (int) $service->price }}",
-                    "itemCondition": "https://schema.org/NewCondition",
-                    "availability": "https://schema.org/InStock"
-                  }
-              @endif
-              @if($service->rating && $service->rating > 0),
-                  "aggregateRating": {
-                    "@@type": "AggregateRating",
-                    "ratingValue": "{{ number_format($service->rating, 1) }}",
-                    "reviewCount": "{{ (int) preg_replace('/[^0-9]/', '', $service->sold_count) ?: 10 }}"
-                  }
-              @endif
-            }
-            </script>
 
 
     {{-- ═══ LIGHTBOX MODAL ═══ --}}

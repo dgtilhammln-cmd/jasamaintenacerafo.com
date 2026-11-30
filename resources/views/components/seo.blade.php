@@ -34,7 +34,7 @@
     $globalStreet     = \App\Models\Setting::get('address_full', \App\Models\Setting::get('address_street', 'Jl. Tenggilis Lama IV No. 54'));
     $globalCity       = \App\Models\Setting::get('address_city', 'Surabaya');
     $globalProv       = \App\Models\Setting::get('address_province', 'Jawa Timur');
-    $globalPostal     = \App\Models\Setting::get('address_postal', '60299');
+    $globalPostal     = \App\Models\Setting::get('address_postal', '60292');
 
     // Dynamic settings from DB
     $companyName      = $cleanText(\App\Models\Setting::get('company_name', 'PT. Mardika Sarana Engineering'));
@@ -63,7 +63,7 @@
 
     $seoPostal        = \App\Models\Setting::get('address_postal_code');
     $addressPostal    = $cleanText(!empty(trim($seoPostal)) ? $seoPostal : $globalPostal);
-    if (empty($addressPostal)) $addressPostal = '60299';
+    if (empty($addressPostal)) $addressPostal = '60292';
 
     // Phone International Format
     $seoPhoneIntl     = \App\Models\Setting::get('phone_international');
@@ -100,8 +100,14 @@
     $areaServedEntities = [];
     foreach ($areaServedItems as $areaItem) {
         $lowerArea = strtolower($areaItem);
-        if (in_array($lowerArea, ['indonesia', 'id', 'republik indonesia'])) {
-            $areaServedEntities[] = ['@type' => 'Country', 'name' => 'Indonesia'];
+        if (str_contains($lowerArea, 'indonesia') || in_array($lowerArea, ['id', 'nasional', 'se-indonesia', 'republik indonesia'])) {
+            $hasIndo = false;
+            foreach ($areaServedEntities as $ase) {
+                if ($ase['@type'] === 'Country') { $hasIndo = true; break; }
+            }
+            if (!$hasIndo) {
+                $areaServedEntities[] = ['@type' => 'Country', 'name' => 'Indonesia'];
+            }
         } elseif (str_contains($lowerArea, 'jawa') || str_contains($lowerArea, 'provinsi') || str_contains($lowerArea, 'region')) {
             $areaServedEntities[] = ['@type' => 'AdministrativeArea', 'name' => $areaItem];
         } else {
@@ -122,6 +128,7 @@
         foreach ($lines as $line) {
             $line = trim($line);
             if (!empty($line) && filter_var($line, FILTER_VALIDATE_URL)) {
+                if (str_contains($line, 'wa.me') || str_contains($line, 'whatsapp.com')) continue;
                 if ($line !== $appUrl && $line !== $appUrl . '/' && !str_contains($line, 'maps.app.goo.gl') && !in_array($line, $sameAsArr)) {
                     $sameAsArr[] = $line;
                 }
@@ -161,7 +168,8 @@
                 : $service->image_url);
     }
     if (empty($rawOg)) {
-        $rawOg = $logoUrl;
+        // High quality 1200x630 transformer hero banner fallback, NOT logo
+        $rawOg = $appUrl . '/images/about-featured-default.jpg';
     }
 
     $ogImage          = preg_match('#^https?://#', $rawOg)
@@ -203,7 +211,19 @@
 <title>{{ $siteTitle }}</title>
 <meta name="description" content="{{ $siteDescription }}">
 @php
-    $robotsDirective = $seoData['robots'] ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+    $currentHost = request()->getHost();
+    $isSubdomain = str_contains($currentHost, 'hvmdigital.id') || str_contains($currentHost, 'ngrok') || str_contains($currentHost, 'local');
+    $defaultRobots = $isSubdomain ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+    $robotsDirective = $seoData['robots'] ?? $defaultRobots;
+
+    $computedOgAlt = $companyName . ' - ' . $companyTagline;
+    if ($isArticleDetail && isset($article) && !empty($article->title)) {
+        $computedOgAlt = $article->title;
+    } elseif (isset($service) && !empty($service->name)) {
+        $computedOgAlt = $service->name . ' - ' . $companyName;
+    } elseif (!empty($seoData['title'])) {
+        $computedOgAlt = $seoData['title'];
+    }
 @endphp
 <meta name="robots" content="{{ $robotsDirective }}">
 <link rel="canonical" href="{{ $canonical }}">
@@ -220,7 +240,7 @@
 <meta property="og:image:secure_url" content="{{ $ogImage }}">
 <meta property="og:image:width"      content="1200">
 <meta property="og:image:height"     content="630">
-<meta property="og:image:alt"        content="{{ isset($service) ? $service->name : (isset($article) ? $article->title : $companyName) }}">
+<meta property="og:image:alt"        content="{{ $computedOgAlt }}">
 <meta property="og:url"              content="{{ $canonical }}">
 <meta property="og:site_name"        content="{{ $companyName }}">
 <meta property="og:locale"           content="id_ID">
@@ -230,7 +250,7 @@
 <meta name="twitter:title"           content="{{ $siteTitle }}">
 <meta name="twitter:description"     content="{{ $siteDescription }}">
 <meta name="twitter:image"           content="{{ $ogImage }}">
-<meta name="twitter:image:alt"       content="{{ isset($service) ? $service->name : (isset($article) ? $article->title : $companyName) }}">
+<meta name="twitter:image:alt"       content="{{ $computedOgAlt }}">
 
 {{-- Geo Meta Tags (Local SEO - Surabaya, Jawa Timur) --}}
 <meta name="geo.region"    content="ID-JI">
@@ -363,17 +383,17 @@ if ($isArticleDetail && isset($article)) {
 } else {
     // On Homepage, Contact, and General Pages: Output Full LocalBusiness / Engineering Entity
     $bizTypeRaw = \App\Models\Setting::get('seo_business_type');
-    $bizTypes = ['LocalBusiness', 'ProfessionalService', 'Electrician'];
+    $bizTypes = ['LocalBusiness', 'ProfessionalService', 'GeneralContractor'];
     if (!empty($bizTypeRaw)) {
         if (str_starts_with(trim($bizTypeRaw), '[')) {
             $parsed = json_decode($bizTypeRaw, true);
             if (is_array($parsed) && count($parsed) > 0) {
-                $filtered = array_values(array_filter($parsed, fn($t) => !in_array($t, ['HomeGoodsStore', 'Store'])));
+                $filtered = array_values(array_filter($parsed, fn($t) => !in_array($t, ['HomeGoodsStore', 'Store', 'Electrician'])));
                 if (!empty($filtered)) {
                     $bizTypes = $filtered;
                 }
             }
-        } elseif (!in_array(trim($bizTypeRaw), ['HomeGoodsStore', 'Store'])) {
+        } elseif (!in_array(trim($bizTypeRaw), ['HomeGoodsStore', 'Store', 'Electrician'])) {
             $bizTypes = trim($bizTypeRaw);
         }
     }
@@ -393,7 +413,8 @@ if ($isArticleDetail && isset($article)) {
         ],
         'image'         => [
             '@type' => 'ImageObject',
-            'url'   => $ogImage
+            '@id'   => $appUrl . '/#logo',
+            'url'   => $logoUrl
         ],
         'telephone'     => $phoneIntl,
         'email'         => $companyEmail,
@@ -425,9 +446,15 @@ if ($isArticleDetail && isset($article)) {
     $localBusinessEntity['openingHoursSpecification'] = [
         [
             '@type'     => 'OpeningHoursSpecification',
-            'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
             'opens'     => '08:00',
             'closes'    => '17:00'
+        ],
+        [
+            '@type'     => 'OpeningHoursSpecification',
+            'dayOfWeek' => ['Saturday'],
+            'opens'     => '08:00',
+            'closes'    => '13:00'
         ]
     ];
 

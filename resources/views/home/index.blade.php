@@ -1777,7 +1777,7 @@
                     <div class="mse-h2-top-row">
                         <div class="mse-h2-headline-col" data-aos="fade-up">
                             <h1 class="mse-h2-title">
-                                <span class="mse-h2-line1 {{ $h2HasShape === 'line1' || $h2HasShape === 'both' ? 'mse-h2-shape-active' : '' }} {{ $h2Line1Bold ? 'is-bold' : 'is-normal' }}">{{ $h2Line1 }}</span>
+                                <span class="mse-h2-line1 {{ $h2HasShape === 'line1' || $h2HasShape === 'both' ? 'mse-h2-shape-active' : '' }} {{ $h2Line1Bold ? 'is-bold' : 'is-normal' }}">{{ $h2Line1 }} </span>
                                 <span class="mse-h2-line2">
                                     <span class="mse-h2-icon-badge" title="Icon Badge">
                                         {!! $h2IconSvg !!}
@@ -1893,7 +1893,7 @@
 
                 // 4. WhatsApp Setting untuk Form Lead
                 $waSetting = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
-                $waNumber = $waSetting?->nomor_wa ?? ($settings['company_whatsapp'] ?? ($settings['phone_number'] ?? ($settings['phone'] ?? '082241162788')));
+                $waNumber = $waSetting?->nomor_wa ?? ($settings['company_whatsapp'] ?? ($settings['phone_number'] ?? ($settings['phone'] ?? '081805890181')));
                 $cleanWa = preg_replace('/[^0-9]/', '', $waNumber);
                 if (str_starts_with($cleanWa, '0')) {
                     $cleanWa = '62' . substr($cleanWa, 1);
@@ -2426,7 +2426,7 @@
                     <div class="mse-hero-cards-row">
                         {{-- Kolom Kiri: Foto Utama / vBanner --}}
                         <div class="mse-hero-banner-card">
-                            <img src="{{ $heroFeatImg }}" alt="{{ strip_tags($heroTitle) }}" class="mse-hero-banner-img"
+                            <img src="{{ $heroFeatImg }}" alt="Layanan Pemeliharaan dan Purifikasi Transformator Surabaya - PT Mardika Sarana Engineering" class="mse-hero-banner-img"
                                 loading="eager" fetchpriority="high" width="600" height="450">
                         </div>
 
