@@ -292,34 +292,126 @@ if ($isArticleDetail && isset($article)) {
 
 $graph[] = $webPageEntity;
 
-// 3. Organization / LocalBusiness & BlogPosting Entities
-if ($isArticleDetail && isset($article)) {
-    // Concise Organization publisher reference for articles
-    $graph[] = [
-        '@type'     => 'Organization',
-        '@id'       => $appUrl . '/#organization',
-        'name'      => $companyName,
-        'legalName' => $companyLegalName,
-        'url'       => $appUrl,
-        'logo'      => [
-            '@type' => 'ImageObject',
-            '@id'   => $appUrl . '/#logo',
-            'url'   => $logoUrl
-        ],
-        'telephone' => $phoneIntl,
-        'email'     => $companyEmail,
-        'sameAs'    => $sameAsArr
-    ];
+// 3. Organization / LocalBusiness (Unified Canonical Entity on ALL pages)
+$bizTypeRaw = \App\Models\Setting::get('seo_business_type');
+$bizTypes = ['LocalBusiness', 'ProfessionalService', 'GeneralContractor'];
+if (!empty($bizTypeRaw)) {
+    if (str_starts_with(trim($bizTypeRaw), '[')) {
+        $parsed = json_decode($bizTypeRaw, true);
+        if (is_array($parsed) && count($parsed) > 0) {
+            $filtered = array_values(array_filter($parsed, fn($t) => !in_array($t, ['HomeGoodsStore', 'Store', 'Electrician'])));
+            if (!empty($filtered)) {
+                $bizTypes = $filtered;
+            }
+        }
+    } elseif (!in_array(trim($bizTypeRaw), ['HomeGoodsStore', 'Store', 'Electrician'])) {
+        $bizTypes = trim($bizTypeRaw);
+    }
+}
 
-    // BlogPosting Schema for Article Detail
+$localBusinessEntity = [
+    '@type'         => $bizTypes,
+    '@id'           => $appUrl . '/#organization',
+    'name'          => $companyName,
+    'legalName'     => $companyLegalName,
+    'alternateName' => $companyName,
+    'description'   => $companyTagline,
+    'url'           => $appUrl,
+    'logo'          => [
+        '@type' => 'ImageObject',
+        '@id'   => $appUrl . '/#logo',
+        'url'   => $logoUrl
+    ],
+    'image'         => [
+        '@type' => 'ImageObject',
+        '@id'   => $appUrl . '/#logo',
+        'url'   => $logoUrl
+    ],
+    'telephone'     => $phoneIntl,
+    'email'         => $companyEmail,
+    'priceRange'    => $priceRange,
+    'slogan'        => $seoSlogan,
+    'foundingDate'  => $foundingDate,
+    'knowsAbout'    => $knowsAboutArr,
+    'areaServed'    => $areaServedEntities,
+    'sameAs'        => $sameAsArr,
+    'hasMap'        => $hasMapUrl,
+    'address'       => [
+        '@type'           => 'PostalAddress',
+        'streetAddress'   => $addressStreet,
+        'addressLocality' => $addressCity,
+        'addressRegion'   => $addressProvince,
+        'postalCode'      => $addressPostal,
+        'addressCountry'  => 'ID'
+    ]
+];
+
+if ($hasValidGeo) {
+    $localBusinessEntity['geo'] = [
+        '@type'     => 'GeoCoordinates',
+        'latitude'  => (float) $geoLat,
+        'longitude' => (float) $geoLng
+    ];
+}
+
+$localBusinessEntity['openingHoursSpecification'] = [
+    [
+        '@type'     => 'OpeningHoursSpecification',
+        'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+        'opens'     => '08:00',
+        'closes'    => '17:00'
+    ],
+    [
+        '@type'     => 'OpeningHoursSpecification',
+        'dayOfWeek' => ['Saturday'],
+        'opens'     => '08:00',
+        'closes'    => '13:00'
+    ]
+];
+
+$localBusinessEntity['contactPoint'] = [
+    [
+        '@type'             => 'ContactPoint',
+        'contactType'       => 'customer service',
+        'telephone'         => $phoneIntl,
+        'availableLanguage' => ['Indonesian', 'English']
+    ]
+];
+
+if (!empty($founderName)) {
+    $localBusinessEntity['founder'] = [
+        '@type' => 'Person',
+        'name'  => $founderName
+    ];
+}
+
+// AggregateRating ONLY on Homepage IF valid numeric values exist
+if ($isHomePage) {
+    $ratingVal   = \App\Models\Setting::get('seo_rating_value');
+    $ratingCount = \App\Models\Setting::get('seo_rating_count');
+    if (!empty($ratingVal) && !empty($ratingCount) && is_numeric($ratingVal) && is_numeric($ratingCount) && (float)$ratingVal > 0 && (int)$ratingCount > 0) {
+        $localBusinessEntity['aggregateRating'] = [
+            '@type'       => 'AggregateRating',
+            'ratingValue' => (float) $ratingVal,
+            'reviewCount' => (int) $ratingCount
+        ];
+    }
+}
+
+$graph[] = $localBusinessEntity;
+
+// 4. Article Entity (Uniformly in Graph with E-E-A-T Person Author)
+if ($isArticleDetail && isset($article)) {
     $artImgUrl = !empty($article->image) ? $appUrl . '/storage/' . ltrim($article->image, '/') : $ogImage;
     $pubDate   = $article->published_at ? \Carbon\Carbon::parse($article->published_at)->toIso8601String() : \Carbon\Carbon::parse($article->created_at)->toIso8601String();
     $modDate   = \Carbon\Carbon::parse($article->updated_at)->toIso8601String();
+    $authorName = $cleanText($article->author ?? 'Tim Engineer ' . $companyName);
 
-    $blogPostingEntity = [
-        '@type'            => 'BlogPosting',
-        '@id'              => $canonical . '/#article',
-        'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $canonical . '/#webpage'],
+    $articleEntity = [
+        '@type'            => 'Article',
+        '@id'              => $canonical . '#article',
+        'isPartOf'         => ['@id' => $appUrl . '/#website'],
+        'mainEntityOfPage' => ['@id' => $canonical . '#webpage'],
         'headline'         => $cleanText($article->title),
         'description'      => $cleanText($article->excerpt ?? \Illuminate\Support\Str::limit(strip_tags($article->content ?? ''), 160)),
         'articleBody'      => $cleanText(strip_tags($article->content ?? '')),
@@ -334,29 +426,23 @@ if ($isArticleDetail && isset($article)) {
             'height' => 675
         ],
         'author'           => [
-            '@type' => 'Organization',
-            'name'  => $cleanText($article->author ?? $companyName),
-            'url'   => $appUrl
+            '@type'    => 'Person',
+            'name'     => $authorName,
+            'jobTitle' => 'Electrical & Transformer Maintenance Specialist',
+            'worksFor' => ['@id' => $appUrl . '/#organization']
         ],
         'publisher'        => [
-            '@type' => 'Organization',
-            '@id'   => $appUrl . '/#organization',
-            'name'  => $companyName,
-            'url'   => $appUrl,
-            'logo'  => [
-                '@type' => 'ImageObject',
-                'url'   => $logoUrl
-            ]
+            '@id' => $appUrl . '/#organization'
         ]
     ];
 
     if (!empty($article->category)) {
-        $blogPostingEntity['articleSection'] = $cleanText($article->category);
+        $articleEntity['articleSection'] = $cleanText($article->category);
     }
 
-    $graph[] = $blogPostingEntity;
+    $graph[] = $articleEntity;
 
-    // Optional Article Specific FAQs (ONLY if specifically present on the article)
+    // Article FAQs into graph
     $articleFaqs = $article->faqs ?? [];
     $validArticleFaqs = array_filter($articleFaqs, fn($f) => !empty($f['q']) && !empty($f['a']));
     if (!empty($validArticleFaqs)) {
@@ -374,170 +460,74 @@ if ($isArticleDetail && isset($article)) {
         if (count($faqEntities) > 0) {
             $graph[] = [
                 '@type'      => 'FAQPage',
-                '@id'        => $canonical . '/#faq',
-                'mainEntity' => $faqEntities
-            ];
-        }
-    }
-
-} else {
-    // On Homepage, Contact, and General Pages: Output Full LocalBusiness / Engineering Entity
-    $bizTypeRaw = \App\Models\Setting::get('seo_business_type');
-    $bizTypes = ['LocalBusiness', 'ProfessionalService', 'GeneralContractor'];
-    if (!empty($bizTypeRaw)) {
-        if (str_starts_with(trim($bizTypeRaw), '[')) {
-            $parsed = json_decode($bizTypeRaw, true);
-            if (is_array($parsed) && count($parsed) > 0) {
-                $filtered = array_values(array_filter($parsed, fn($t) => !in_array($t, ['HomeGoodsStore', 'Store', 'Electrician'])));
-                if (!empty($filtered)) {
-                    $bizTypes = $filtered;
-                }
-            }
-        } elseif (!in_array(trim($bizTypeRaw), ['HomeGoodsStore', 'Store', 'Electrician'])) {
-            $bizTypes = trim($bizTypeRaw);
-        }
-    }
-
-    $localBusinessEntity = [
-        '@type'         => $bizTypes,
-        '@id'           => $appUrl . '/#organization',
-        'name'          => $companyName,
-        'legalName'     => $companyLegalName,
-        'alternateName' => $companyName,
-        'description'   => $companyTagline,
-        'url'           => $appUrl,
-        'logo'          => [
-            '@type' => 'ImageObject',
-            '@id'   => $appUrl . '/#logo',
-            'url'   => $logoUrl
-        ],
-        'image'         => [
-            '@type' => 'ImageObject',
-            '@id'   => $appUrl . '/#logo',
-            'url'   => $logoUrl
-        ],
-        'telephone'     => $phoneIntl,
-        'email'         => $companyEmail,
-        'priceRange'    => $priceRange,
-        'slogan'        => $seoSlogan,
-        'foundingDate'  => $foundingDate,
-        'knowsAbout'    => $knowsAboutArr,
-        'areaServed'    => $areaServedEntities,
-        'sameAs'        => $sameAsArr,
-        'hasMap'        => $hasMapUrl,
-        'address'       => [
-            '@type'           => 'PostalAddress',
-            'streetAddress'   => $addressStreet,
-            'addressLocality' => $addressCity,
-            'addressRegion'   => $addressProvince,
-            'postalCode'      => $addressPostal,
-            'addressCountry'  => 'ID'
-        ]
-    ];
-
-    if ($hasValidGeo) {
-        $localBusinessEntity['geo'] = [
-            '@type'     => 'GeoCoordinates',
-            'latitude'  => (float) $geoLat,
-            'longitude' => (float) $geoLng
-        ];
-    }
-
-    $localBusinessEntity['openingHoursSpecification'] = [
-        [
-            '@type'     => 'OpeningHoursSpecification',
-            'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            'opens'     => '08:00',
-            'closes'    => '17:00'
-        ],
-        [
-            '@type'     => 'OpeningHoursSpecification',
-            'dayOfWeek' => ['Saturday'],
-            'opens'     => '08:00',
-            'closes'    => '13:00'
-        ]
-    ];
-
-    $localBusinessEntity['contactPoint'] = [
-        [
-            '@type'             => 'ContactPoint',
-            'contactType'       => 'customer service',
-            'telephone'         => $phoneIntl,
-            'availableLanguage' => ['Indonesian', 'English']
-        ]
-    ];
-
-    if (!empty($founderName)) {
-        $localBusinessEntity['founder'] = [
-            '@type' => 'Person',
-            'name'  => $founderName
-        ];
-    }
-
-    // AggregateRating ONLY on Homepage IF valid numeric values exist
-    if ($isHomePage) {
-        $ratingVal   = \App\Models\Setting::get('seo_rating_value');
-        $ratingCount = \App\Models\Setting::get('seo_rating_count');
-        if (!empty($ratingVal) && !empty($ratingCount) && is_numeric($ratingVal) && is_numeric($ratingCount) && (float)$ratingVal > 0 && (int)$ratingCount > 0) {
-            $localBusinessEntity['aggregateRating'] = [
-                '@type'       => 'AggregateRating',
-                'ratingValue' => (float) $ratingVal,
-                'reviewCount' => (int) $ratingCount
-            ];
-        }
-    }
-
-    $graph[] = $localBusinessEntity;
-
-    // FAQPage schema on Homepage & Contact page
-    if ($isHomePage || $isContactPage) {
-        $faqEntities = [];
-        foreach ($faqItems as $item) {
-            if (!is_array($item)) continue;
-            $shouldShow = ($item['show'] ?? '1');
-            if ($shouldShow == '1' || $shouldShow === 'on' || $shouldShow === true) {
-                $qText = $cleanText($item['question'] ?? ($item['q'] ?? ($item['name'] ?? '')));
-                $aText = $cleanText($item['answer'] ?? ($item['a'] ?? ($item['acceptedAnswer'] ?? '')));
-                if (!empty($qText) && !empty($aText)) {
-                    $faqEntities[] = [
-                        '@type'          => 'Question',
-                        'name'           => $qText,
-                        'acceptedAnswer' => [
-                            '@type' => 'Answer',
-                            'text'  => $aText
-                        ]
-                    ];
-                }
-            }
-        }
-        if (count($faqEntities) > 0) {
-            $graph[] = [
-                '@type'      => 'FAQPage',
-                '@id'        => $appUrl . '/#faq',
+                '@id'        => $canonical . '#faq',
                 'mainEntity' => $faqEntities
             ];
         }
     }
 }
 
-$fullGraphJson = json_encode([
-    '@context' => 'https://schema.org',
-    '@graph'   => $graph
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-@endphp
+// 5. FAQPage schema on Homepage & Contact page
+if ($isHomePage || $isContactPage) {
+    $faqEntities = [];
+    foreach ($faqItems as $item) {
+        if (!is_array($item)) continue;
+        $shouldShow = ($item['show'] ?? '1');
+        if ($shouldShow == '1' || $shouldShow === 'on' || $shouldShow === true) {
+            $qText = $cleanText($item['question'] ?? ($item['q'] ?? ($item['name'] ?? '')));
+            $aText = $cleanText($item['answer'] ?? ($item['a'] ?? ($item['acceptedAnswer'] ?? '')));
+            if (!empty($qText) && !empty($aText)) {
+                $faqEntities[] = [
+                    '@type'          => 'Question',
+                    'name'           => $qText,
+                    'acceptedAnswer' => [
+                        '@type' => 'Answer',
+                        'text'  => $aText
+                    ]
+                ];
+            }
+        }
+    }
+    if (count($faqEntities) > 0) {
+        $graph[] = [
+            '@type'      => 'FAQPage',
+            '@id'        => $appUrl . '/#faq',
+            'mainEntity' => $faqEntities
+        ];
+    }
+}
 
-<script type="application/ld+json">
-{!! $fullGraphJson !!}
-</script>
+// 6. Merge Custom/Page Schema if provided (e.g. Service schema from ServiceController)
+if (!empty($schemaData)) {
+    $decoded = is_string($schemaData) ? json_decode($schemaData, true) : (is_array($schemaData) ? $schemaData : null);
+    if ($decoded) {
+        $itemsToMerge = [];
+        if (isset($decoded['@graph']) && is_array($decoded['@graph'])) {
+            $itemsToMerge = $decoded['@graph'];
+        } elseif (isset($decoded['@type'])) {
+            $itemsToMerge = [$decoded];
+        } elseif (is_array($decoded) && isset($decoded[0])) {
+            $itemsToMerge = $decoded;
+        }
+        foreach ($itemsToMerge as $item) {
+            if (!is_array($item)) continue;
+            unset($item['@context']);
+            $itemType = $item['@type'] ?? '';
+            $itemId   = $item['@id'] ?? '';
+            // Skip duplicate Organization or WebSite definitions
+            if (in_array($itemType, ['Organization', 'LocalBusiness', 'WebSite', 'BreadcrumbList']) && str_contains($itemId, '#organization')) {
+                continue;
+            }
+            if ($itemType === 'Service') {
+                $item['provider'] = ['@id' => $appUrl . '/#organization'];
+            }
+            $graph[] = $item;
+        }
+    }
+}
 
-{{-- Additional custom schema string if provided --}}
-@if(!empty($schemaData))
-<script type="application/ld+json">{!! $schemaData !!}</script>
-@endif
-
-{{-- BreadcrumbList --}}
-@if(!empty($breadcrumbData))
-@php
+// 7. BreadcrumbList directly in Graph
+if (!empty($breadcrumbData)) {
     $bcItems = [];
     foreach ($breadcrumbData as $idx => $crumb) {
         $cName = $cleanText($crumb['name'] ?? '');
@@ -552,16 +542,21 @@ $fullGraphJson = json_encode([
         }
     }
     if (count($bcItems) > 0) {
-        $bcJson = json_encode([
-            '@context'        => 'https://schema.org',
+        $graph[] = [
             '@type'           => 'BreadcrumbList',
+            '@id'             => $canonical . '#breadcrumb',
             'itemListElement' => $bcItems,
-        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-    } else {
-        $bcJson = null;
+        ];
     }
+}
+
+$fullGraphJson = json_encode([
+    '@context' => 'https://schema.org',
+    '@graph'   => $graph
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
 @endphp
-@if($bcJson)
-<script type="application/ld+json">{!! $bcJson !!}</script>
-@endif
-@endif
+
+{{-- Single Unified JSON-LD Schema Script on Entire Page --}}
+<script type="application/ld+json">
+{!! $fullGraphJson !!}
+</script>

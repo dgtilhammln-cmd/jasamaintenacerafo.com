@@ -773,13 +773,13 @@ HTML MARKUP — INDUSTRIAL FOOTER
                             </svg>
                         </div>
                         <div class="mse-footer-cta-info">
-                            <h3 class="mse-footer-cta-title">
+                            <p class="mse-footer-cta-title" style="margin:0;">
                                 @if(str_contains($ctaTitle, 'dan Informasi'))
                                     {!! str_replace('dan Informasi', '<br>dan Informasi', e($ctaTitle)) !!}
                                 @else
                                     {{ $ctaTitle }}
                                 @endif
-                            </h3>
+                            </p>
 
                         </div>
                     </div>
@@ -856,7 +856,7 @@ HTML MARKUP — INDUSTRIAL FOOTER
 
             {{-- Column 2: Useful Links --}}
             <div class="mse-footer-col">
-                <h4 class="mse-footer-col-title">{{ $col1Title }}</h4>
+                <p class="mse-footer-col-title">{{ $col1Title }}</p>
                 <ul class="mse-footer-link-list">
                     @foreach($col1Links as $lnk)
                         <li><a href="{{ $lnk['url'] }}">- {{ $lnk['label'] }}</a></li>
@@ -866,7 +866,7 @@ HTML MARKUP — INDUSTRIAL FOOTER
 
             {{-- Column 3: Quick Services --}}
             <div class="mse-footer-col">
-                <h4 class="mse-footer-col-title">{{ $col2Title }}</h4>
+                <p class="mse-footer-col-title">{{ $col2Title }}</p>
                 <ul class="mse-footer-link-list">
                     @foreach($col2Links as $lnk)
                         <li><a href="{{ $lnk['url'] }}">- {{ $lnk['label'] }}</a></li>
@@ -876,7 +876,7 @@ HTML MARKUP — INDUSTRIAL FOOTER
 
             {{-- Column 4: Contact Info --}}
             <div class="mse-footer-col mse-footer-col-contact">
-                <h4 class="mse-footer-col-title">{{ $col3Title }}</h4>
+                <p class="mse-footer-col-title">{{ $col3Title }}</p>
 
                 <div class="mse-footer-contact-row">
                     <div class="mse-footer-contact-lbl">Alamat</div>

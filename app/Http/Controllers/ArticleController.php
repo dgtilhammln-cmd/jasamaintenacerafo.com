@@ -77,54 +77,12 @@ class ArticleController extends Controller
             ['name' => $article->title, 'url' => route('articles.show', $slug)],
         ];
 
-        // Article JSON-LD (no LocalBusiness duplicate — that's in seo.blade.php)
-        $schemas = [];
+        // Related Services for Hub-and-Spoke internal linking
+        $relatedServices = \App\Models\Service::active()->ordered()->limit(4)->get();
 
-        $schemas[] = [
-            '@context'         => 'https://schema.org',
-            '@type'            => 'Article',
-            'headline'         => $article->title,
-            'description'      => $article->excerpt,
-            'image'            => $ogImg,
-            'datePublished'    => $article->published_at?->toIso8601String(),
-            'dateModified'     => $article->updated_at->toIso8601String(),
-            'wordCount'        => $wordCount,
-            'articleSection'   => $article->category ?? 'Artikel',
-            'inLanguage'       => 'id-ID',
-            'author'           => [
-                '@type' => 'Organization',
-                'name'  => $article->author ?? ('Tim ' . Setting::get('company_name', config('app.name'))),
-            ],
-            'publisher'        => [
-                '@type'  => 'Organization',
-                'name'   => Setting::get('company_name', config('app.name')),
-                '@id'    => $appUrl.'/#organization',
-                'logo'   => ['@type' => 'ImageObject', 'url' => $appUrl.'/images/logo.png'],
-            ],
-            'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => route('articles.show', $slug)],
-            'url'              => route('articles.show', $slug),
-        ];
+        // Schema is handled uniformly by components/seo.blade.php linked @graph
+        $schema = null;
 
-        // FAQPage schema if article has FAQs
-        $faqs = $article->faqs ?? [];
-        $validFaqs = array_filter($faqs, fn($f) => !empty($f['q']) && !empty($f['a']));
-        if (!empty($validFaqs)) {
-            $schemas[] = [
-                '@context'   => 'https://schema.org',
-                '@type'      => 'FAQPage',
-                'mainEntity' => array_values(array_map(fn($f) => [
-                    '@type'          => 'Question',
-                    'name'           => $f['q'],
-                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
-                ], $validFaqs)),
-            ];
-        }
-
-        // Output as @graph if multiple schemas
-        $schema = count($schemas) > 1
-            ? json_encode(['@context' => 'https://schema.org', '@graph' => array_map(fn($s) => array_diff_key($s, ['@context' => '']), $schemas)], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE)
-            : json_encode($schemas[0], JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE);
-
-        return view('articles.show', compact('article','related','settings','seo','schema','breadcrumbs','readTime','wordCount'));
+        return view('articles.show', compact('article','related','relatedServices','settings','seo','schema','breadcrumbs','readTime','wordCount'));
     }
 }

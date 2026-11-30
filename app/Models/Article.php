@@ -144,16 +144,32 @@ class Article extends Model
     }
 
     /**
-     * Auto-inject IDs into headings for TOC anchors
+     * Auto-inject IDs into headings for TOC anchors and parse markdown emphasis/tables
      */
     public function getContentWithTocIdsAttribute(): string
     {
+        $content = $this->content ?? '';
+
+        // 1. Parse bold Markdown: **bold** or __bold__
+        $content = preg_replace('/(\*\*|__)(.+?)\1/s', '<strong>$2</strong>', $content);
+
+        // 2. Parse italic Markdown: *italic* (ensure not inside HTML attributes or multiple asterisks)
+        $content = preg_replace('/(?<![\w*])\*([^*\n\r]+?)\*(?![\w*])/s', '<em>$1</em>', $content);
+
+        // 3. Wrap tables in responsive container to prevent mobile horizontal blowout
+        if (str_contains($content, '<table') && !str_contains($content, 'ar-table-responsive')) {
+            $content = preg_replace_callback('/<table\b[^>]*>.*?<\/table>/is', function($m) {
+                return '<div class="ar-table-responsive">' . $m[0] . '</div>';
+            }, $content);
+        }
+
+        // 4. Inject TOC IDs into H2 and H3
         return preg_replace_callback('/<h([23])([^>]*)>(.*?)<\/h[23]>/i', function($m) {
             $text = strip_tags($m[3]);
             $id   = \Illuminate\Support\Str::slug($text);
             // Don't duplicate id if already present
             if (str_contains($m[2], 'id=')) return $m[0];
             return "<h{$m[1]} id=\"{$id}\"{$m[2]}>{$m[3]}</h{$m[1]}>";
-        }, $this->content ?? '');
+        }, $content);
     }
 }

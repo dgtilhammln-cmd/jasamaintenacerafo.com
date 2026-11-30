@@ -219,6 +219,147 @@ a { text-decoration: none; color: inherit; }
 }
 .ar-content strong { color:var(--c-text); font-weight:700; }
 
+/* ════ AEO COMPONENTS (TABLES, TL;DR, STEPS, CTAs) ════ */
+.ar-tldr-box {
+    background: #F8FAFC;
+    border: 1.5px solid var(--c-border);
+    border-left: 4px solid #DC2626;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 2.25rem;
+    border-radius: 0 !important;
+}
+.ar-tldr-header {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #0F172A;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-family: var(--font);
+}
+.ar-tldr-body p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #334155;
+    margin: 0;
+}
+
+/* Responsive Table */
+.ar-table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin: 2rem 0;
+    border: 1.5px solid var(--c-border);
+    -webkit-overflow-scrolling: touch;
+    border-radius: 0 !important;
+}
+.ar-content table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    min-width: 550px;
+    margin: 0;
+    text-align: left;
+}
+.ar-content th {
+    background: #0F172A;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    padding: 0.875rem 1.125rem;
+    border: 1px solid #1E293B;
+    font-family: var(--font);
+}
+.ar-content td {
+    padding: 0.8125rem 1.125rem;
+    border: 1px solid var(--c-border);
+    color: #334155;
+    font-family: var(--font);
+}
+.ar-content tr:nth-child(even) { background: #F8FAFC; }
+.ar-content tr:hover { background: #F1F5F9; }
+
+/* Numbered Steps / Prosedur */
+.ar-content ol.ar-steps {
+    list-style: none;
+    counter-reset: step-counter;
+    padding-left: 0;
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+.ar-content ol.ar-steps > li {
+    counter-increment: step-counter;
+    position: relative;
+    padding-left: 3rem;
+    line-height: 1.75;
+}
+.ar-content ol.ar-steps > li::before {
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2rem;
+    height: 2rem;
+    background: #0F172A;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 3px solid #DC2626;
+}
+
+/* Contextual Service Hub CTA */
+.ar-service-cta-card {
+    background: #F8FAFC;
+    border: 1.5px solid var(--c-border);
+    border-left: 4px solid #DC2626;
+    padding: 2rem 2.25rem;
+    margin: 3.5rem 0 2.5rem;
+    border-radius: 0 !important;
+}
+
+/* Author Credentials Box (E-E-A-T) */
+.ar-eeat-card {
+    background: #F8FAFC;
+    border: 1.5px solid var(--c-border);
+    border-radius: 0 !important;
+    padding: 1.75rem 2rem;
+    margin-top: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.ar-eeat-top {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+.ar-eeat-avatar {
+    width: 52px;
+    height: 52px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--c-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 0 !important;
+}
+.ar-eeat-desc {
+    font-size: 0.875rem;
+    color: #475569;
+    line-height: 1.65;
+    border-top: 1px solid var(--c-border);
+    padding-top: 0.875rem;
+    margin: 0;
+}
+
 /* ════ FAQ ════ */
 .ar-faq { margin-top:3rem; padding-top:2.5rem; border-top:1.5px solid var(--c-border); }
 .ar-faq-title {
@@ -440,7 +581,11 @@ a { text-decoration: none; color: inherit; }
         @endif
 
         <div class="ar-meta-row">
-            <span>{{ $article->formatted_date }}</span>
+            <span><strong>Diterbitkan:</strong> {{ $article->formatted_date }}</span>
+            @if($article->updated_at && $article->updated_at->gt($article->published_at ?? $article->created_at))
+            <span class="ar-meta-sep">·</span>
+            <span><strong>Diperbarui:</strong> {{ $article->updated_at->translatedFormat('d F Y') }}</span>
+            @endif
             <span class="ar-meta-sep">·</span>
             <span>{{ $readTime ?? $article->read_time }} menit baca</span>
             <span class="ar-meta-sep">·</span>
@@ -471,12 +616,28 @@ a { text-decoration: none; color: inherit; }
 <div class="ar-featured-img">
     <img src="{{ asset('storage/' . $article->image) }}"
          alt="{{ $article->alt_text ?? $article->title }}"
-         loading="eager">
+         width="960" height="540"
+         loading="eager" fetchpriority="high">
 </div>
 @endif
 
 {{-- ════ ARTICLE BODY ════ --}}
 <section class="ar-body-section">
+
+    {{-- ════ AEO QUICK SUMMARY / TL;DR BOX ════ --}}
+    @if(!empty($article->excerpt))
+    <div class="ar-tldr-box">
+        <div class="ar-tldr-header">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="color:#DC2626;">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+            Ringkasan Teknis (Key Takeaways)
+        </div>
+        <div class="ar-tldr-body">
+            <p>{{ $article->excerpt }}</p>
+        </div>
+    </div>
+    @endif
 
     {{-- TOC — elegant premium style ════ --}}
     @if($article->show_toc && count($article->toc) > 0)
@@ -505,6 +666,48 @@ a { text-decoration: none; color: inherit; }
     <article class="ar-content">
         {!! $article->content_with_toc_ids !!}
     </article>
+
+    {{-- ════ HUB-AND-SPOKE: CONTEXTUAL SERVICE HUB CTA ════ --}}
+    <div class="ar-service-cta-card">
+        <div style="display:flex; align-items:center; gap:0.5rem; font-size:0.75rem; font-weight:700; color:#DC2626; text-transform:uppercase; letter-spacing:0.12em; margin-bottom:0.75rem;">
+            <span style="display:inline-block; width:8px; height:8px; background:#DC2626;"></span>
+            Layanan Terkait & Konsultasi Engineering
+        </div>
+        <h3 style="font-size:1.35rem; font-weight:700; color:#0F172A; margin:0 0 0.75rem; letter-spacing:-0.02em;">
+            Butuh Layanan Maintenance Trafo & Uji Kelistrikan?
+        </h3>
+        <p style="font-size:0.95rem; color:#475569; line-height:1.65; margin:0 0 1.5rem;">
+            PT. Mardika Sarana Engineering siap memobilisasi armada unit purifier, tim engineer ahli, dan peralatan uji berstandar PLN & IEC untuk gardu induk serta industri Anda di seluruh Indonesia & Asia Tenggara.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
+            <button type="button" onclick="openOrderModal('Artikel: ' + {{ json_encode($article->title) }})" class="order-submit-btn-light" style="width:auto; padding:0.875rem 1.75rem; background:#DC2626; font-size:0.875rem;">
+                Konsultasi via WhatsApp
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+            <a href="{{ route('products') }}" style="font-size:0.875rem; font-weight:700; color:#0F172A; text-decoration:none; padding:0.875rem 1.5rem; border:1.5px solid #CBD5E1; display:inline-flex; align-items:center; gap:0.5rem; transition:all 0.2s;">
+                Katalog Layanan & Alat Uji
+            </a>
+        </div>
+    </div>
+
+    {{-- ════ E-E-A-T AUTHOR & REVIEWER CREDENTIALS BOX ════ --}}
+    <div class="ar-eeat-card">
+        <div class="ar-eeat-top">
+            <div class="ar-eeat-avatar">
+                <svg width="24" height="24" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                </svg>
+            </div>
+            <div>
+                <div style="font-size:0.75rem; font-weight:700; color:#DC2626; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.25rem;">Ditulis & Ditinjau Oleh Tim Ahli</div>
+                <div style="font-size:1.05rem; font-weight:700; color:#0F172A;">{{ $article->author ?? 'Tim Engineer ' . $companyName }}</div>
+                <div style="font-size:0.8125rem; color:#64748B;">Divisi Pengujian & Maintenance Transformator — {{ $companyName }}</div>
+            </div>
+        </div>
+        <p class="ar-eeat-desc">
+            Informasi teknis pada artikel ini disusun dan ditinjau oleh tim engineer profesional PT. Mardika Sarana Engineering. Seluruh materi mengacu pada standar keselamatan kerja, sistem manajemen mutu ISO 9001:2015, standar PLN, serta pedoman internasional IEC 60422 dan IEEE C57 untuk keandalan aset kelistrikan industri.
+        </p>
+    </div>
 
     {{-- FAQ --}}
     @if($article->faqs && count($article->faqs) > 0)
@@ -588,6 +791,50 @@ a { text-decoration: none; color: inherit; }
 
 </section>
 
+{{-- ════ HUB-AND-SPOKE: RELATED SERVICES HUB GRID ════ --}}
+@if(isset($relatedServices) && $relatedServices->count())
+<section class="ar-related" style="background:#FFFFFF; border-top:1.5px solid var(--c-border);">
+    <div class="ar-related-inner">
+        <div class="ar-related-header">
+            <div>
+                <div class="ar-related-label">Solusi & Layanan Terkait</div>
+                <h2 class="ar-related-title">Layanan Trafo Terkait Topik Ini</h2>
+            </div>
+            <a href="{{ route('products') }}" class="ar-related-link">
+                Semua Layanan
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </a>
+        </div>
+
+        <div class="ar-related-grid" style="grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));">
+            @foreach($relatedServices as $srv)
+            <a href="{{ route('products.show', $srv->slug) }}" class="ar-related-card" data-aos="fade-up">
+                <div class="ar-related-card-img" style="aspect-ratio:16/9;">
+                    @if($srv->image)
+                        <img src="{{ asset('storage/' . $srv->image) }}" alt="{{ $srv->name }}" loading="lazy">
+                    @else
+                        <div style="width:100%;height:100%;background:#0F172A;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">
+                            {{ $srv->name }}
+                        </div>
+                    @endif
+                    @if($srv->category)
+                        <span class="ar-related-card-badge" style="background:#DC2626;border-color:#DC2626;">{{ $srv->category->name ?? 'Layanan' }}</span>
+                    @endif
+                </div>
+                <div class="ar-related-card-body">
+                    <h3 class="ar-related-card-title">{{ $srv->name }}</h3>
+                    <p class="ar-related-card-excerpt">{{ Str::limit($srv->excerpt ?? strip_tags($srv->description), 90) }}</p>
+                    <span class="ar-related-card-more">
+                        Pelajari Layanan
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                    </span>
+                </div>
+            </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 
 {{-- ════ RELATED ARTICLES ════ --}}
 @if($related->count())

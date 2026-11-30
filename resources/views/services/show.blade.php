@@ -1397,13 +1397,14 @@
         .sh-faq-item {
             background: var(--surface);
             border: 1.5px solid var(--border);
-            border-radius: 14px;
+            border-radius: 0 !important;
             overflow: hidden;
             transition: border-color .25s;
         }
 
-        .sh-faq-item.open {
-            border-color: var(--accent);
+        .sh-faq-item[open] {
+            border-color: #DC2626;
+            background: #FFFFFF;
         }
 
         .sh-faq-q {
@@ -1414,21 +1415,27 @@
             padding: 1.1rem 1.375rem;
             cursor: pointer;
             user-select: none;
+            list-style: none;
+            outline: none;
+        }
+
+        .sh-faq-q::-webkit-details-marker {
+            display: none;
         }
 
         .sh-faq-q-text {
             font-size: .9375rem;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--text);
             line-height: 1.4;
         }
 
         .sh-faq-chevron {
             flex-shrink: 0;
-            width: 22px;
-            height: 22px;
+            width: 24px;
+            height: 24px;
             background: #F1F5F9;
-            border-radius: 50%;
+            border-radius: 0 !important;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1436,25 +1443,18 @@
             color: #64748B;
         }
 
-        .sh-faq-item.open .sh-faq-chevron {
+        .sh-faq-item[open] .sh-faq-chevron {
             transform: rotate(180deg);
-            background: var(--accent);
+            background: #DC2626;
             color: #fff;
         }
 
         .sh-faq-a {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height .35s cubic-bezier(0.22, 1, 0.36, 1), padding .3s;
-            padding: 0 1.375rem;
+            padding: 0.75rem 1.375rem 1.25rem;
+            border-top: 1px solid var(--border);
             font-size: .9rem;
             color: var(--muted);
             line-height: 1.75;
-        }
-
-        .sh-faq-item.open .sh-faq-a {
-            max-height: 800px;
-            padding: 0 1.375rem 1.25rem;
         }
 
         /* ── RESPONSIVE ── */
@@ -1792,10 +1792,9 @@
                     </div>
                     <div class="sh-faq-list">
                         @foreach($faqs as $idx => $f)
-                            <div class="sh-faq-item"
+                            <details class="sh-faq-item"
                                 style="border-radius:0 !important; border:1.5px solid #E2E8F0; margin-bottom:.75rem;">
-                                <div class="sh-faq-q" onclick="shToggleFaq(this.parentElement)" aria-expanded="false" role="button"
-                                    style="border-radius:0 !important;">
+                                <summary class="sh-faq-q" style="border-radius:0 !important;">
                                     <span class="sh-faq-q-text"
                                         style="font-weight:700; color:#0F172A;">{{ $f['q'] ?? '' }}</span>
                                     <div class="sh-faq-chevron" aria-hidden="true">
@@ -1804,11 +1803,11 @@
                                             <polyline points="6 9 12 15 18 9" />
                                         </svg>
                                     </div>
-                                </div>
+                                </summary>
                                 <div class="sh-faq-a">
                                     <span>{{ $f['a'] ?? '' }}</span>
                                 </div>
-                            </div>
+                            </details>
                         @endforeach
                     </div>
                 </div>
@@ -1844,7 +1843,7 @@
         <section class="sh-related">
             <div class="sh-related-inner">
                 <div class="cv-section-label" style="margin-bottom:.75rem;">Layanan Lainnya</div>
-                <h3 class="sh-related-title">Layanan Lainnya</h3>
+                <h2 class="sh-related-title">Layanan Lainnya</h2>
                 <div class="sh-related-grid">
                     @foreach($related as $r)
                         <a href="{{ route('products.show', $r->slug) }}" class="sh-related-card">
@@ -1858,6 +1857,41 @@
                                     Selengkapnya
                                     <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
                                         viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
+    {{-- ═══ HUB-AND-SPOKE: SUPPORTING KNOWLEDGE ARTICLES ═══ --}}
+    @if(isset($supportingArticles) && $supportingArticles->count() > 0)
+        <section class="sh-related" style="background:#F8FAFC; border-top:1.5px solid #E2E8F0; padding:4rem 0;">
+            <div class="sh-related-inner">
+                <div class="cv-section-label" style="margin-bottom:.75rem;">Edukasi & Standar Teknis</div>
+                <h2 class="sh-related-title" style="margin-bottom:2rem;">Artikel & Panduan Terkait Layanan Ini</h2>
+                <div class="sh-related-grid">
+                    @foreach($supportingArticles as $art)
+                        <a href="{{ route('articles.show', $art->slug) }}" class="sh-related-card" style="background:#FFFFFF;">
+                            @if($art->image)
+                                <img src="{{ asset('storage/' . $art->image) }}" alt="{{ $art->title }}" class="sh-related-img" loading="lazy">
+                            @else
+                                <div style="width:100%;height:160px;background:#0F172A;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.875rem;font-weight:700;padding:1rem;text-align:center;">
+                                    {{ $art->title }}
+                                </div>
+                            @endif
+                            <div class="sh-related-body">
+                                <div>
+                                    <div class="sh-related-name" style="font-size:1.05rem;">{{ $art->title }}</div>
+                                    <p class="sh-related-desc">{{ Str::limit($art->excerpt ?? strip_tags($art->content), 100) }}</p>
+                                </div>
+                                <div class="sh-related-btn">
+                                    Baca Panduan
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                     </svg>
                                 </div>

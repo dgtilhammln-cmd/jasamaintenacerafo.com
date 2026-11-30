@@ -266,6 +266,9 @@ class ServiceController extends Controller
 
         $faq = $faqsRaw; // alias for view compatibility
 
-        return view('services.show', compact('service', 'settings', 'related', 'wa', 'seo', 'schema', 'faq', 'breadcrumbs', 'testimonials'));
+        // Hub-and-Spoke: Load supporting technical articles for this service
+        $supportingArticles = \App\Models\Article::published()->latest()->limit(3)->get();
+
+        return view('services.show', compact('service', 'settings', 'related', 'wa', 'seo', 'schema', 'faq', 'breadcrumbs', 'testimonials', 'supportingArticles'));
     }
 }
