@@ -1557,6 +1557,200 @@
                 right: .5rem;
             }
         }
+
+        /* ════ KNOWLEDGE ARTICLES HUB SECTION (MATCHES ARTICLES SHOW) ════ */
+        .ar-related {
+            background: #FFFFFF;
+            border-top: 1.5px solid #E2E8F0;
+            padding: 4.5rem 1.5rem 5rem;
+        }
+        .ar-related-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .ar-related-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2.25rem;
+        }
+        .ar-related-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #DC2626;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-family: var(--font, 'Montserrat', sans-serif);
+        }
+        .ar-related-label::before {
+            content: '';
+            width: 12px;
+            height: 2px;
+            background: #DC2626;
+        }
+        .ar-related-title {
+            font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+            font-weight: 700;
+            color: #0F172A;
+            letter-spacing: -0.025em;
+            font-family: var(--font, 'Montserrat', sans-serif);
+            margin: 0;
+        }
+        .ar-related-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #0F172A;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 2px !important;
+            padding: 0.6rem 1.25rem;
+            transition: all 0.25s;
+            font-family: var(--font, 'Montserrat', sans-serif);
+            white-space: nowrap;
+            background: #FFFFFF;
+            text-decoration: none !important;
+        }
+        .ar-related-link:hover {
+            border-color: #DC2626;
+            color: #DC2626;
+        }
+        .ar-related-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+        .ar-related-card {
+            background: #FFFFFF;
+            border: 1.5px solid #E2E8F0 !important;
+            border-radius: 0 !important;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none !important;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+        .ar-related-card:hover {
+            border-color: #DC2626 !important;
+            transform: translateY(-6px) !important;
+            box-shadow: 0 12px 24px rgba(220, 38, 38, 0.15) !important;
+        }
+        .ar-related-card-img {
+            width: 100%;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            position: relative;
+            background: #F1F5F9;
+            border-bottom: 1.5px solid #E2E8F0;
+        }
+        .ar-related-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0 !important;
+            transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .ar-related-card:hover .ar-related-card-img img {
+            transform: scale(1.05);
+        }
+        .ar-related-card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #0F172A;
+            border: 1px solid #334155;
+            color: #FFFFFF;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.25rem 0.6rem;
+            border-radius: 2px !important;
+            z-index: 2;
+            font-family: var(--font, 'Montserrat', sans-serif);
+        }
+        .ar-related-card-body {
+            padding: 1.25rem 1.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .ar-related-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            color: #64748B;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            font-family: var(--font, 'Montserrat', sans-serif);
+        }
+        .ar-related-card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0F172A;
+            line-height: 1.45;
+            font-family: var(--font, 'Montserrat', sans-serif);
+            margin: 0 0 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            transition: color 0.2s;
+        }
+        .ar-related-card:hover .ar-related-card-title {
+            color: #DC2626;
+        }
+        .ar-related-card-excerpt {
+            font-size: 0.8125rem;
+            color: #64748B;
+            line-height: 1.6;
+            margin: 0 0 1rem;
+            font-family: var(--font, 'Montserrat', sans-serif);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .ar-related-card-more {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.8125rem;
+            font-weight: 700;
+            color: #DC2626;
+            font-family: var(--font, 'Montserrat', sans-serif);
+        }
+
+        @media (max-width: 960px) {
+            .ar-related-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.25rem;
+            }
+        }
+        @media (max-width: 640px) {
+            .ar-related {
+                padding: 3rem 1rem;
+            }
+            .ar-related-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+            .ar-related-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+        }
     </style>
 
     {{-- ═══ HERO ═══ --}}
@@ -1870,31 +2064,45 @@
 
     {{-- ═══ HUB-AND-SPOKE: SUPPORTING KNOWLEDGE ARTICLES ═══ --}}
     @if(isset($supportingArticles) && $supportingArticles->count() > 0)
-        <section class="sh-related" style="background:#F8FAFC; border-top:1.5px solid #E2E8F0; padding:4rem 0;">
-            <div class="sh-related-inner">
-                <div class="cv-section-label" style="margin-bottom:.75rem;">Edukasi & Standar Teknis</div>
-                <h2 class="sh-related-title" style="margin-bottom:2rem;">Artikel & Panduan Terkait Layanan Ini</h2>
-                <div class="sh-related-grid">
+        <section class="ar-related" style="background:#FFFFFF; border-top:1.5px solid #E2E8F0;">
+            <div class="ar-related-inner">
+                <div class="ar-related-header">
+                    <div>
+                        <div class="ar-related-label">Edukasi & Standar Teknis</div>
+                        <h2 class="ar-related-title">Artikel & Panduan Terkait Layanan Ini</h2>
+                    </div>
+                    <a href="{{ route('articles') }}" class="ar-related-link">
+                        Semua Artikel
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                    </a>
+                </div>
+                <div class="ar-related-grid">
                     @foreach($supportingArticles as $art)
-                        <a href="{{ route('articles.show', $art->slug) }}" class="sh-related-card" style="background:#FFFFFF;">
-                            @if($art->image)
-                                <img src="{{ asset('storage/' . $art->image) }}" alt="{{ $art->title }}" class="sh-related-img" loading="lazy">
-                            @else
-                                <div style="width:100%;height:160px;background:#0F172A;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.875rem;font-weight:700;padding:1rem;text-align:center;">
-                                    {{ $art->title }}
+                        <a href="{{ route('articles.show', $art->slug) }}" class="ar-related-card" data-aos="fade-up">
+                            <div class="ar-related-card-img">
+                                @if($art->image)
+                                    <img src="{{ asset('storage/' . $art->image) }}" alt="{{ $art->title }}" loading="lazy">
+                                @else
+                                    <div style="width:100%;height:100%;min-height:160px;background:linear-gradient(135deg,#E2E8F0,#CBD5E1);display:flex;align-items:center;justify-content:center;">
+                                        <svg width="28" height="28" fill="none" stroke="#94A3B8" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                    </div>
+                                @endif
+                                @if($art->category)
+                                    <span class="ar-related-card-badge">{{ $art->category }}</span>
+                                @endif
+                            </div>
+                            <div class="ar-related-card-body">
+                                <div class="ar-related-card-meta">
+                                    <span>{{ $art->formatted_date }}</span>
+                                    <span>·</span>
+                                    <span>{{ $art->read_time }} menit baca</span>
                                 </div>
-                            @endif
-                            <div class="sh-related-body">
-                                <div>
-                                    <div class="sh-related-name" style="font-size:1.05rem;">{{ $art->title }}</div>
-                                    <p class="sh-related-desc">{{ Str::limit($art->excerpt ?? strip_tags($art->content), 100) }}</p>
-                                </div>
-                                <div class="sh-related-btn">
-                                    Baca Panduan
-                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                                    </svg>
-                                </div>
+                                <h3 class="ar-related-card-title">{{ $art->title }}</h3>
+                                <p class="ar-related-card-excerpt">{{ Str::limit($art->excerpt ?? strip_tags($art->content), 85) }}</p>
+                                <span class="ar-related-card-more">
+                                    Baca Selengkapnya
+                                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                                </span>
                             </div>
                         </a>
                     @endforeach
