@@ -463,6 +463,15 @@ a { text-decoration: none; color: inherit; }
 .ar-related-grid {
     display:grid; grid-template-columns:repeat(3, 1fr); gap:1.75rem;
 }
+.ar-services-hub-grid {
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1.5rem;
+}
+@media (max-width:1024px) {
+    .ar-services-hub-grid { grid-template-columns:repeat(2, 1fr); gap:1.25rem; }
+}
+@media (max-width:600px) {
+    .ar-services-hub-grid { grid-template-columns:1fr; gap:1.25rem; }
+}
 .ar-related-card {
     background:#FFFFFF; border:1.5px solid #E2E8F0 !important;
     border-radius:0 !important; overflow:hidden; display:flex;
@@ -806,12 +815,12 @@ a { text-decoration: none; color: inherit; }
             </a>
         </div>
 
-        <div class="ar-related-grid" style="grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));">
+        <div class="ar-services-hub-grid">
             @foreach($relatedServices as $srv)
             <a href="{{ route('products.show', $srv->slug) }}" class="ar-related-card" data-aos="fade-up">
-                <div class="ar-related-card-img" style="aspect-ratio:16/9;">
+                <div class="ar-related-card-img" style="aspect-ratio:1/1 !important; width:100%; overflow:hidden;">
                     @if($srv->image)
-                        <img src="{{ asset('storage/' . $srv->image) }}" alt="{{ $srv->name }}" loading="lazy">
+                        <img src="{{ asset('storage/' . $srv->image) }}" alt="{{ $srv->name }}" loading="lazy" style="width:100%; height:100%; object-fit:cover !important;">
                     @else
                         <div style="width:100%;height:100%;background:#0F172A;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">
                             {{ $srv->name }}
@@ -825,7 +834,7 @@ a { text-decoration: none; color: inherit; }
                     <h3 class="ar-related-card-title">{{ $srv->name }}</h3>
                     <p class="ar-related-card-excerpt">{{ Str::limit($srv->excerpt ?? strip_tags($srv->description), 90) }}</p>
                     <span class="ar-related-card-more">
-                        Pelajari Layanan
+                        Lihat Layanan
                         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
                     </span>
                 </div>

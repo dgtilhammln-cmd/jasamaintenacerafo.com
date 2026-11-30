@@ -5915,8 +5915,8 @@
                     'show'     => '1'
                 ],
                 [
-                    'question' => 'Bagaimana prosedur untuk mengajukan permintaan penawaran harga atau survei lokasi?',
-                    'answer'   => 'Anda dapat langsung menghubungi teknisi kami via WhatsApp resmi di 0818-0589-0181, email ke office@mse.co.id, atau mengisi form Request Penawaran pada halaman ini untuk mendapatkan konsultasi awal dan proposal teknis resmi.',
+                    'question' => 'Bagaimana prosedur konsultasi teknis dan permintaan penawaran harga?',
+                    'answer'   => 'Untuk konsultasi teknis, survei lapangan, dan permintaan penawaran harga resmi (RAB), silakan langsung klik tombol WhatsApp di pojok kanan bawah layar untuk terhubung langsung dengan tim engineer kami, atau kunjungi langsung <a href="/kontak" style="color:#DC2626;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
                     'show'     => '1'
                 ]
             ];
@@ -6436,7 +6436,7 @@
                                     </svg>
                                 </summary>
                                 <div style="padding: 0 1.75rem 1.35rem; font-size: 0.98rem; line-height: 1.75; color: #475569; border-top: 1px solid #F1F5F9; padding-top: 1rem;">
-                                    {!! nl2br(e($aText)) !!}
+                                    {!! nl2br(strip_tags($aText, '<a><strong><em><br>')) !!}
                                 </div>
                             </details>
                         @endif

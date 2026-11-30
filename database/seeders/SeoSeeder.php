@@ -131,7 +131,7 @@ class SeoSeeder extends Seeder
             ],
             [
                 'question' => 'Bagaimana prosedur konsultasi teknis dan permintaan penawaran harga?',
-                'answer'   => 'Anda dapat menghubungi tim technical engineering kami melalui WhatsApp resmi di 0818-0589-0181 atau 0822-4116-2788, mengirimkan Rencana Anggaran Biaya (RAB) / spesifikasi teknis ke office@mse.co.id, atau mengisi form kontak di website untuk jadwal survei lapangan dan penawaran resmi.',
+                'answer'   => 'Untuk konsultasi teknis, survei lapangan, dan permintaan penawaran harga resmi (RAB), silakan klik tombol WhatsApp di pojok kanan bawah layar untuk terhubung langsung dengan tim engineer kami, atau kunjungi langsung <a href="/kontak" style="color:#DC2626;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
                 'show'     => '1',
             ],
         ];

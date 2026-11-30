@@ -42,8 +42,8 @@ class ContactController extends Controller
                 'a' => 'Tentu. Kami melayani proyek di seluruh wilayah Indonesia dari Sabang sampai Merauke, dan tim kami siap dimobilisasi dengan cepat untuk kebutuhan penanganan darurat maupun pemeliharaan preventif berkala.'
             ],
             [
-                'q' => 'Bagaimana cara meminta penawaran harga (quotation) atau survei teknis lapangan?',
-                'a' => 'Anda dapat menghubungi tim teknis kami melalui tombol WhatsApp yang tersedia, mengirim email ke office@mse.co.id, atau mengisi form kontak di halaman ini. Tim kami akan segera menindaklanjuti untuk jadwal survei dan penawaran teknis.'
+                'q' => 'Bagaimana prosedur konsultasi teknis dan permintaan penawaran harga?',
+                'a' => 'Untuk konsultasi teknis, survei lapangan, dan permintaan penawaran harga resmi (RAB), silakan klik tombol WhatsApp di pojok kanan bawah layar untuk terhubung langsung dengan tim engineer kami, atau kunjungi langsung <a href="/kontak" style="color:#DC2626;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.'
             ]
         ];
 
