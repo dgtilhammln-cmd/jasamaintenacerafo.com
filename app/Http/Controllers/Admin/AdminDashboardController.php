@@ -40,7 +40,7 @@ class AdminDashboardController extends Controller
             $visitorCount = AnalyticsEvent::ofType('pageview')->whereBetween('created_at', [$from, $to])->count();
             $waClicks     = AnalyticsEvent::ofType('wa_click')->whereBetween('created_at', [$from, $to])->count();
             $leadsCount   = Lead::whereBetween('created_at', [$from, $to])->count();
-            $ctr          = $visitorCount > 0 ? round(($leadsCount / $visitorCount) * 100, 2) : 0;
+            $ctr          = $waClicks > 0 ? round(($leadsCount / $waClicks) * 100, 2) : 0;
 
             $stats = [
                 'visitor' => $visitorCount,

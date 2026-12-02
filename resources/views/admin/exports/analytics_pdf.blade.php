@@ -133,7 +133,7 @@
             <th>Visitor</th>
             <th>Klik WA</th>
             <th>Leads</th>
-            <th>CTR</th>
+            <th>CTR Conversi Leads</th>
         </tr>
     </thead>
     <tbody>

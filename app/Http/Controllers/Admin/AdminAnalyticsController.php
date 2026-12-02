@@ -58,7 +58,7 @@ class AdminAnalyticsController extends Controller
 
         $leadsCount = \App\Models\Lead::whereBetween('created_at', [$from, $to])->count();
         $summary['leads'] = $leadsCount;
-        $summary['ctr'] = $summary['pageview'] > 0 ? round(($leadsCount / $summary['pageview']) * 100, 2) : 0;
+        $summary['ctr'] = $summary['wa_click'] > 0 ? round(($leadsCount / $summary['wa_click']) * 100, 2) : 0;
 
         // Daily chart pageviews
         $daily = AnalyticsEvent::ofType('pageview')
@@ -119,15 +119,45 @@ class AdminAnalyticsController extends Controller
             ->limit(10)
             ->pluck('count', 'country');
 
+        // AI Search Tracking breakdown & recent entries
+        $aiSources = AnalyticsEvent::ofType('pageview')
+            ->whereBetween('created_at', [$from, $to])
+            ->whereNotNull('ai_source')
+            ->selectRaw('ai_source, COUNT(*) as count')
+            ->groupBy('ai_source')
+            ->orderByDesc('count')
+            ->pluck('count', 'ai_source');
+
+        $aiTotal = $aiSources->sum();
+
+        $aiRecent = AnalyticsEvent::ofType('pageview')
+            ->whereBetween('created_at', [$from, $to])
+            ->whereNotNull('ai_source')
+            ->orderByDesc('created_at')
+            ->limit(6)
+            ->get(['ai_source', 'page_url', 'utm_source', 'referrer', 'created_at'])
+            ->map(function ($row) {
+                $path = parse_url($row->page_url ?? '/', PHP_URL_PATH) ?: '/';
+                return [
+                    'source'   => $row->ai_source,
+                    'path'     => $path,
+                    'via'      => $row->utm_source ? 'UTM: ' . $row->utm_source : 'Referrer',
+                    'time_ago' => $row->created_at ? $row->created_at->diffForHumans() : '-',
+                ];
+            });
+
         return response()->json([
-            'summary'   => $summary,
-            'labels'    => $labels,
+            'summary'       => $summary,
+            'labels'        => $labels,
             'visitorValues' => $visitorValues,
             'waValues'      => $waValues,
             'leadsValues'   => $leadsValues,
-            'devices'   => $devices,
-            'top_pages' => $topPages,
-            'locations' => $locations,
+            'devices'       => $devices,
+            'top_pages'     => $topPages,
+            'locations'     => $locations,
+            'ai_total'      => $aiTotal,
+            'ai_sources'    => $aiSources,
+            'ai_recent'     => $aiRecent,
         ]);
     }
 
@@ -172,7 +202,7 @@ class AdminAnalyticsController extends Controller
             fputcsv($file, ['Periode:', $from->format('d/M/Y') . ' - ' . $from->copy()->addDays($days-1)->format('d/M/Y')]);
             fputcsv($file, []);
 
-            fputcsv($file, ['Tanggal', 'Bulan', 'Tahun', 'Visitor', 'Klik WA', 'Leads', 'CTR (%)']);
+            fputcsv($file, ['Tanggal', 'Bulan', 'Tahun', 'Visitor', 'Klik WA', 'Leads', 'CTR Conversi Leads (%)']);
 
             for ($i = 0; $i < $days; $i++) {
                 $dateObj = $from->copy()->addDays($i);
@@ -181,7 +211,7 @@ class AdminAnalyticsController extends Controller
                 $v = $pageviews[$dateStr] ?? 0;
                 $w = $waClicks[$dateStr] ?? 0;
                 $l = $leads[$dateStr] ?? 0;
-                $c = $v > 0 ? round(($l / $v) * 100, 2) : 0;
+                $c = $w > 0 ? round(($l / $w) * 100, 2) : 0;
 
                 fputcsv($file, [
                     $dateObj->format('d'),
@@ -231,7 +261,7 @@ class AdminAnalyticsController extends Controller
             $v = $pageviews[$dateStr] ?? 0;
             $w = $waClicks[$dateStr] ?? 0;
             $l = $leads[$dateStr] ?? 0;
-            $c = $v > 0 ? round(($l / $v) * 100, 2) : 0;
+            $c = $w > 0 ? round(($l / $w) * 100, 2) : 0;
 
             $totals['v'] += $v;
             $totals['w'] += $w;
@@ -249,7 +279,7 @@ class AdminAnalyticsController extends Controller
             ];
         }
 
-        $totals['c'] = $totals['v'] > 0 ? round(($totals['l'] / $totals['v']) * 100, 2) : 0;
+        $totals['c'] = $totals['w'] > 0 ? round(($totals['l'] / $totals['w']) * 100, 2) : 0;
 
         return view('admin.exports.analytics_pdf', compact('data', 'totals', 'from', 'to'));
     }

@@ -8,6 +8,16 @@
     0%, 100% { opacity: 1; transform: scale(1); }
     50%       { opacity: 0.4; transform: scale(0.8); }
 }
+.an-grid-4 { display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; margin-bottom:2rem; }
+.an-grid-2-1 { display:grid; grid-template-columns:2fr 1fr; gap:1.5rem; margin-bottom:2rem; }
+.an-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2rem; }
+@media (max-width: 1024px) {
+    .an-grid-4 { grid-template-columns:repeat(2,1fr); }
+    .an-grid-2-1, .an-grid-2 { grid-template-columns:1fr; }
+}
+@media (max-width: 600px) {
+    .an-grid-4 { grid-template-columns:1fr; }
+}
 </style>
 
 <div style="margin-bottom:2rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
@@ -39,7 +49,7 @@
 </div>
 
 {{-- Summary Cards --}}
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-bottom:2rem;">
+<div class="an-grid-4">
     <div style="background:#FFFFFF;border-radius:20px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.03);display:flex;align-items:center;gap:1.25rem;transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
       <div style="width:50px;height:50px;background:rgba(59, 130, 246, 0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
         <svg width="24" height="24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
@@ -75,51 +85,14 @@
         <svg width="24" height="24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       </div>
       <div>
-        <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;">Konversi (CTR)</div>
+        <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;">CTR Conversi Leads</div>
         <div id="stat-ctr" style="font-size:1.5rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
       </div>
     </div>
 </div>
 
-{{-- CTR Alert Banner (visible only when CTR < 2%) --}}
-<div id="ctr-alert-card" style="display:none;margin-bottom:2rem;">
-    <div style="background:#fff;border-radius:20px;border:1.5px solid #BFDBFE;box-shadow:0 4px 24px rgba(59,130,246,0.08);padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:1.25rem;flex:1;min-width:260px;">
-            <div style="width:48px;height:48px;background:rgba(59,130,246,0.1);border-radius:14px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
-                <svg width="24" height="24" fill="none" stroke="#3B82F6" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </div>
-            <div>
-                <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.375rem;">
-                    <span style="font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#3B82F6;background:rgba(59,130,246,0.1);padding:.2rem .625rem;border-radius:100px;">Rekomendasi</span>
-                    <span id="ctr-current-badge" style="font-size:.65rem;font-weight:700;color:#F59E0B;background:rgba(245,158,11,0.1);padding:.2rem .625rem;border-radius:100px;">CTR: 0%</span>
-                </div>
-                <div style="font-size:1rem;font-weight:800;color:#1E293B;margin-bottom:.25rem;">Tingkatkan Konversi Website Anda</div>
-                <p style="font-size:.825rem;color:#64748B;margin:0;line-height:1.6;">CTR di bawah <strong style="color:#3B82F6;">2%</strong> menandakan banyak calon buyer yang lari ke kompetitor. Upgrade layanan SEO sekarang agar website Anda <strong>tampil teratas</strong> saat buyer mencari produk. Lebih dominan dari kompetitor = <strong style="color:#10B981;">Peluang deal jauh lebih besar!</strong></p>
-            </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:.75rem;flex-shrink:0;">
-            <a href="https://wa.me/6285179982373?text={{ urlencode('Halo, saya ingin konsultasi upgrade layanan SEO untuk website ' . \App\Models\Setting::get('company_name', config('app.name')) . '.') }}" target="_blank"
-               style="display:inline-flex;align-items:center;gap:.5rem;background:#3B82F6;color:#fff;padding:.7rem 1.5rem;border-radius:12px;text-decoration:none;font-weight:700;font-size:.85rem;box-shadow:0 4px 14px rgba(59,130,246,0.3);transition:all .2s;"
-               onmouseover="this.style.background='#2563EB';this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(59,130,246,0.4)';"
-               onmouseout="this.style.background='#3B82F6';this.style.transform='';this.style.boxShadow='0 4px 14px rgba(59,130,246,0.3)';"
-            >
-                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-                Hubungi Developer
-            </a>
-            <button onclick="document.getElementById('ctr-alert-card').style.display='none';"
-                style="width:36px;height:36px;border-radius:10px;border:1.5px solid #E2E8F0;background:#fff;color:#94A3B8;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;"
-                onmouseover="this.style.background='#F8FAFC';this.style.color='#475569';this.style.borderColor='#CBD5E1';"
-                onmouseout="this.style.background='#fff';this.style.color='#94A3B8';this.style.borderColor='#E2E8F0';"
-                title="Tutup notifikasi"
-            >
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-        </div>
-    </div>
-</div>
-
 {{-- Chart + Top Pages --}}
-<div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem;margin-bottom:2rem;">
+<div class="an-grid-2-1">
     <div style="display:flex;flex-direction:column;gap:1.5rem;">
         <div style="background:#FFFFFF;border-radius:24px;padding:1.75rem 1.75rem 1.5rem;box-shadow:0 2px 20px rgba(0,0,0,0.04);">
             <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.75rem;">
@@ -154,8 +127,8 @@
     </div>
 </div>
 
-{{-- Location Card --}}
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem;">
+{{-- Location & AI Search Tracking Cards --}}
+<div class="an-grid-2">
     {{-- Top Locations --}}
     <div style="background:#FFFFFF;border-radius:20px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.03);">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
@@ -173,23 +146,26 @@
         </div>
     </div>
 
-    {{-- Realtime Active Users --}}
-    <div style="background:#FFFFFF;border-radius:20px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.03);">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+    {{-- AI Search Tracking --}}
+    <div style="background:#FFFFFF;border-radius:20px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,0.03);display:flex;flex-direction:column;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;gap:0.75rem;">
             <div>
-                <h3 style="font-size:.875rem;font-weight:800;color:#1E293B;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .2rem;">Pengunjung Aktif (1 Jam Terakhir)</h3>
-                <p style="font-size:.75rem;color:#64748B;margin:0;">Berdasarkan kunjungan terbaru</p>
+                <h3 style="font-size:.875rem;font-weight:800;color:#1E293B;text-transform:uppercase;letter-spacing:.05em;margin:0 0 .2rem;">AI Search Tracking</h3>
+                <p style="font-size:.75rem;color:#64748B;margin:0;">Deteksi trafik AI via UTM &amp; Referrer (ChatGPT, Perplexity, Gemini, Claude, Copilot)</p>
             </div>
-            <div style="display:flex;align-items:center;gap:0.4rem;background:rgba(59,130,246,0.1);padding:.35rem .75rem;border-radius:100px;">
-                <span style="width:7px;height:7px;background:#3B82F6;border-radius:50%;animation:pulse-dot 1.5s infinite .5s;"></span>
-                <span style="font-size:.7rem;font-weight:700;color:#3B82F6;">LIVE</span>
+            <div style="display:flex;align-items:center;gap:0.4rem;background:rgba(139,92,246,0.1);padding:.35rem .75rem;border-radius:100px;flex-shrink:0;">
+                <span style="width:7px;height:7px;background:#8B5CF6;border-radius:50%;animation:pulse-dot 1.5s infinite;"></span>
+                <span style="font-size:.7rem;font-weight:700;color:#8B5CF6;">AI TRACKING</span>
             </div>
         </div>
-        <div style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.5rem;padding:1.5rem 0;">
-            <div id="active-count" style="font-size:4rem;font-weight:900;color:#1E293B;line-height:1;">—</div>
-            <div style="font-size:.875rem;color:#64748B;font-weight:600;">Sesi aktif ditemukan</div>
+        <div style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.35rem;padding:0.75rem 0 1.25rem;border-bottom:1px solid #F1F5F9;margin-bottom:1rem;">
+            <div id="ai-total-count" style="font-size:3rem;font-weight:900;color:#1E293B;line-height:1;">—</div>
+            <div style="font-size:.8rem;color:#64748B;font-weight:600;">Total kunjungan dari AI Search</div>
         </div>
-        <div id="recent-locations" style="display:flex;flex-direction:column;gap:0.5rem;max-height:200px;overflow-y:auto;">
+        <div id="ai-source-list" style="display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1rem;">
+            <div style="text-align:center;padding:1rem;color:#94A3B8;font-weight:500;">Memuat data AI Search...</div>
+        </div>
+        <div id="ai-recent-list" style="display:flex;flex-direction:column;gap:0.5rem;max-height:180px;overflow-y:auto;margin-top:auto;">
         </div>
     </div>
 </div>
@@ -424,50 +400,79 @@ function renderData(data) {
         locEl.innerHTML = '<p style="color:#94A3B8;text-align:center;padding:1rem;font-size:.875rem;">Belum ada data lokasi.<br><small>Data lokasi akan muncul pada kunjungan berikutnya.</small></p>';
     }
 
-    // CTR Alert
-    checkCtr(data.summary.ctr || 0);
-}
+    // AI Search Tracking
+    const aiTotalEl  = document.getElementById('ai-total-count');
+    const aiSourceEl = document.getElementById('ai-source-list');
+    const aiRecentEl = document.getElementById('ai-recent-list');
+    const aiTotalVal = data.ai_total || 0;
+    if (aiTotalEl) aiTotalEl.textContent = aiTotalVal.toLocaleString();
 
-function checkCtr(ctr) {
-    const card = document.getElementById('ctr-alert-card');
-    const badge = document.getElementById('ctr-current-badge');
-    if (!card) return;
-    if (parseFloat(ctr) < 2) {
-        card.style.display = 'block';
-        if (badge) badge.textContent = 'CTR: ' + ctr + '%';
-    } else {
-        card.style.display = 'none';
+    if (aiSourceEl) {
+        if (data.ai_sources && Object.keys(data.ai_sources).length) {
+            const aiColors = {
+                'ChatGPT': '#10A37F',
+                'Perplexity AI': '#20808D',
+                'Google Gemini': '#4285F4',
+                'Claude': '#D97757',
+                'Microsoft Copilot': '#0078D4',
+                'DeepSeek': '#4F46E5',
+                'Grok (xAI)': '#0F172A',
+            };
+            const fallbackColors = ['#8B5CF6','#3B82F6','#10B981','#F59E0B','#EC4899'];
+            aiSourceEl.innerHTML = Object.entries(data.ai_sources).map(([platform, count], idx) => {
+                const pct = aiTotalVal > 0 ? Math.round((count / aiTotalVal) * 100) : 0;
+                const color = aiColors[platform] || fallbackColors[idx % fallbackColors.length];
+                return `
+                <div style="margin-bottom:.2rem;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem;">
+                        <div style="display:flex;align-items:center;gap:.625rem;">
+                            <span style="width:10px;height:10px;background:${color};border-radius:50%;flex-shrink:0;"></span>
+                            <span style="font-size:.875rem;font-weight:700;color:#1E293B;">${platform}</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:.5rem;flex-shrink:0;">
+                            <span style="font-size:.8rem;font-weight:700;color:${color};">${count.toLocaleString()}</span>
+                            <span style="font-size:.7rem;color:#94A3B8;">(${pct}%)</span>
+                        </div>
+                    </div>
+                    <div style="width:100%;background:#F1F5F9;border-radius:100px;height:5px;overflow:hidden;">
+                        <div style="height:100%;background:${color};border-radius:100px;width:${pct}%;transition:width .6s ease;"></div>
+                    </div>
+                </div>`;
+            }).join('');
+        } else {
+            aiSourceEl.innerHTML = '<p style="color:#94A3B8;text-align:center;padding:0.75rem;font-size:.8rem;margin:0;">Belum ada trafik AI Search pada periode ini.<br><small>Kunjungan via <code>utm_source</code> maupun referrer langsung (ChatGPT, Perplexity, Gemini, Claude, Copilot) otomatis tercatat.</small></p>';
+        }
+    }
+
+    if (aiRecentEl) {
+        if (data.ai_recent && data.ai_recent.length) {
+            aiRecentEl.innerHTML = data.ai_recent.map(item => `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:.625rem;padding:.5rem .75rem;background:#F8FAFC;border-radius:10px;">
+                    <div style="display:flex;align-items:center;gap:.5rem;min-width:0;">
+                        <span style="width:7px;height:7px;background:#8B5CF6;border-radius:50%;flex-shrink:0;"></span>
+                        <span style="font-size:.75rem;font-weight:700;color:#1E293B;white-space:nowrap;">${item.source}</span>
+                        <span style="font-size:.72rem;color:#64748B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.path}</span>
+                    </div>
+                    <span style="font-size:.68rem;font-weight:600;color:#94A3B8;white-space:nowrap;flex-shrink:0;">${item.via} · ${item.time_ago}</span>
+                </div>
+            `).join('');
+        } else {
+            aiRecentEl.innerHTML = '';
+        }
     }
 }
 
 // Load on page init
 loadData('30');
 
-// Auto-refresh realtime every 60s
-setInterval(fetchRealtime, 60000);
-fetchRealtime();
-
-async function fetchRealtime() {
-    try {
-        const res = await fetch('/admin/analytics/data?period=7');
-        const data = await res.json();
-
-        // Active count (last 1h visits)
-        const recent = await fetch('/admin/analytics/realtime');
-        if (recent.ok) {
-            const rt = await recent.json();
-            document.getElementById('active-count').textContent = rt.active ?? '—';
-            const rlEl = document.getElementById('recent-locations');
-            if (rt.locations && rt.locations.length) {
-                rlEl.innerHTML = rt.locations.map(l => `
-                    <div style="display:flex;align-items:center;gap:.625rem;padding:.5rem .75rem;background:#F8FAFC;border-radius:10px;">
-                        <span style="width:8px;height:8px;background:#10B981;border-radius:50%;flex-shrink:0;"></span>
-                        <span style="font-size:.8rem;font-weight:600;color:#334155;">${l}</span>
-                    </div>`).join('');
-            }
-        }
-    } catch(e) {}
-}
+// Auto-refresh active data every 60s
+setInterval(() => {
+    if (currentPeriod === 'custom') {
+        loadCustomData();
+    } else {
+        loadData(currentPeriod);
+    }
+}, 60000);
 
 function downloadReport(format) {
     const start = document.getElementById('date-from').value;

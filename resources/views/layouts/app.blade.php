@@ -472,6 +472,32 @@
     });
     </script>
 
+    {{-- AI Search Tracking (2-Layer Detection: utm_source + document.referrer) --}}
+    <script>
+    (function() {
+        try {
+            var params = new URLSearchParams(window.location.search);
+            var utm = (params.get('utm_source') || '').toLowerCase();
+            var ref = (document.referrer || '').toLowerCase();
+            var aiPatterns = ['chatgpt', 'openai', 'perplexity', 'claude', 'anthropic', 'gemini', 'bard', 'aistudio', 'copilot', 'grok', 'x.ai', 'deepseek', 'meta.ai', 'you.com', 'phind', 'poe', 'mistral'];
+            var isAi = aiPatterns.some(function(p) { return utm.indexOf(p) !== -1 || ref.indexOf(p) !== -1; });
+            var storageKey = 'mse_ai_tracked_' + window.location.pathname + window.location.search;
+            if (isAi && !sessionStorage.getItem(storageKey)) {
+                sessionStorage.setItem(storageKey, '1');
+                var token = document.querySelector('meta[name="csrf-token"]')?.content;
+                if (token) {
+                    fetch('/track/ai_visit', {
+                        method: 'POST',
+                        keepalive: true,
+                        headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
+                        body: JSON.stringify({ url: window.location.href, referrer: document.referrer })
+                    }).catch(function() {});
+                }
+            }
+        } catch (e) {}
+    })();
+    </script>
+
     {{-- Service Worker: Offline & Fast Cache for User Devices --}}
     <script>
     if ('serviceWorker' in navigator) {

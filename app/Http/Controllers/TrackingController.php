@@ -7,12 +7,38 @@ use Illuminate\Http\Request;
 
 class TrackingController extends Controller
 {
-    private array $allowedTypes = ['wa_click', 'phone_click', 'email_click', 'contact_form'];
+    private array $allowedTypes = ['wa_click', 'phone_click', 'email_click', 'contact_form', 'ai_visit'];
 
     public function track(Request $request, string $type)
     {
         if (!in_array($type, $this->allowedTypes)) {
             return response()->json(['ok' => false], 400);
+        }
+
+        if ($type === 'ai_visit') {
+            $url      = $request->input('url', $request->header('referer'));
+            $referrer = $request->input('referrer', $request->header('referer'));
+            $aiSource = AnalyticsEvent::detectAiSource($url, $referrer);
+
+            if (!$aiSource) {
+                return response()->json(['ok' => true, 'ai_source' => null]);
+            }
+
+            $ip = AnalyticsEvent::resolveVisitorIp();
+            $alreadyRecorded = AnalyticsEvent::ofType('pageview')
+                ->where('ip_address', $ip)
+                ->where('ai_source', $aiSource)
+                ->where('created_at', '>=', now()->subSeconds(30))
+                ->exists();
+
+            if (!$alreadyRecorded) {
+                AnalyticsEvent::record('pageview', $url, [
+                    'referrer'  => $referrer,
+                    'ai_source' => $aiSource,
+                ]);
+            }
+
+            return response()->json(['ok' => true, 'ai_source' => $aiSource]);
         }
 
         AnalyticsEvent::record($type, $request->input('url', $request->header('referer')));
