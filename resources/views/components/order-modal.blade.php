@@ -188,26 +188,6 @@
             <input type="hidden" name="latitude" id="order-latitude" value="">
             <input type="hidden" name="longitude" id="order-longitude" value="">
 
-            {{-- GPS Marketing Terdekat Notice --}}
-            <div id="order-gps-banner"
-                style="background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #DC2626;padding:0.75rem 0.9rem;border-radius:0;display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;">
-                <div style="display:flex;align-items:flex-start;gap:0.6rem;">
-                    <svg width="18" height="18" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:2px;">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z" />
-                        <circle cx="12" cy="10" r="2.5" />
-                    </svg>
-                    <div style="font-size:0.76rem;line-height:1.45;color:#334155;">
-                        <strong style="color:#0F172A;display:block;margin-bottom:2px;">Aktifkan Izin Lokasi (GPS)</strong>
-                        Agar kami dapat mengarahkan Anda ke <strong>kontak marketing &amp; tim teknisi terdekat</strong> dengan lokasi Anda.
-                        <div id="order-gps-status" style="margin-top:4px;font-size:0.72rem;font-weight:600;color:#64748B;">Menunggu izin lokasi...</div>
-                    </div>
-                </div>
-                <button type="button" id="order-gps-btn" onclick="requestOrderGpsLocation(true)"
-                    style="flex-shrink:0;background:#0F172A;color:#FFFFFF;border:none;border-radius:0;padding:0.5rem 0.75rem;font-size:0.72rem;font-weight:700;cursor:pointer;white-space:nowrap;">
-                    Deteksi GPS
-                </button>
-            </div>
-
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:1.25rem;">
                 <div>
                     <label class="light-label" for="order-name">Nama Lengkap <span
@@ -231,10 +211,17 @@
                         placeholder="Nama instansi/perusahaan" required autocomplete="organization">
                 </div>
                 <div>
-                    <label class="light-label" for="order-location">Lokasi / Kota <span
-                            style="color:#DC2626;">*</span></label>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+                        <label class="light-label" for="order-location" style="margin-bottom:0.5rem;">Lokasi / Kota <span
+                                style="color:#DC2626;">*</span></label>
+                        <button type="button" id="order-gps-btn" onclick="requestOrderGpsLocation(true)"
+                            style="background:none;border:none;padding:0;margin-bottom:0.5rem;font-size:0.72rem;font-weight:700;color:#DC2626;cursor:pointer;text-decoration:underline;">
+                            Deteksi GPS
+                        </button>
+                    </div>
                     <input class="light-input" type="text" id="order-location" name="location"
                         placeholder="Contoh: Surabaya, Jawa Timur" required autocomplete="address-level2">
+                    <div id="order-gps-status" style="margin-top:4px;font-size:0.7rem;color:#64748B;">Aktifkan lokasi agar diarahkan ke tim terdekat.</div>
                 </div>
             </div>
 
@@ -328,7 +315,7 @@
 
         if (!navigator.geolocation) {
             if (statusEl) {
-                statusEl.textContent = 'Browser tidak mendukung GPS — silakan ketik kota/lokasi secara manual.';
+                statusEl.textContent = 'Silakan ketik kota Anda.';
                 statusEl.style.color = '#64748B';
             }
             return;
@@ -340,7 +327,7 @@
         orderGpsRequested = true;
 
         if (statusEl) {
-            statusEl.textContent = 'Mendeteksi lokasi GPS Anda...';
+            statusEl.textContent = 'Mendeteksi lokasi GPS...';
             statusEl.style.color = '#3B82F6';
         }
         if (gpsBtn) gpsBtn.disabled = true;
@@ -357,7 +344,7 @@
                     locInput.value = geo.label;
                 }
                 if (statusEl) {
-                    statusEl.textContent = '✓ Lokasi GPS terdeteksi: ' + geo.label + ' (dapat diedit manual).';
+                    statusEl.textContent = '✓ Lokasi GPS terisi otomatis.';
                     statusEl.style.color = '#10B981';
                 }
                 if (gpsBtn) {
@@ -384,12 +371,12 @@
             },
             function () {
                 if (statusEl) {
-                    statusEl.textContent = 'Izin lokasi belum aktif — silakan ketik kota/lokasi Anda secara manual.';
-                    statusEl.style.color = '#DC2626';
+                    statusEl.textContent = 'Silakan ketik kota Anda secara manual.';
+                    statusEl.style.color = '#64748B';
                 }
                 if (gpsBtn) {
                     gpsBtn.disabled = false;
-                    gpsBtn.textContent = 'Coba GPS';
+                    gpsBtn.textContent = 'Deteksi GPS';
                 }
             },
             { enableHighAccuracy: true, timeout: 8000, maximumAge: 300000 }
