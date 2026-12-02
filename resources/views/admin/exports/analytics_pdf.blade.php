@@ -7,7 +7,7 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
-        @page { size: A4 portrait; margin: 12mm; }
+        @page { size: A4 portrait; margin: 10mm 12mm; }
 
         * { box-sizing: border-box; }
 
@@ -25,7 +25,7 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(8px);
             border-bottom: 1px solid #E2E8F0;
             padding: 12px 24px;
@@ -58,15 +58,15 @@
             gap: 6px;
             font-size: 0.78rem;
             font-weight: 600;
-            color: #475569;
+            color: #334155;
             background: #F8FAFC;
             border: 1px solid #CBD5E1;
             padding: 7px 12px;
-            border-radius: 8px;
+            border-radius: 6px;
             cursor: pointer;
             user-select: none;
         }
-        .toggle-label input { accent-color: #2563EB; cursor: pointer; }
+        .toggle-label input { accent-color: #0F172A; cursor: pointer; }
         .print-btn {
             display: inline-flex;
             align-items: center;
@@ -75,7 +75,7 @@
             background: #0F172A;
             color: #FFFFFF;
             border: none;
-            border-radius: 8px;
+            border-radius: 6px;
             font-family: inherit;
             font-size: 0.8rem;
             font-weight: 700;
@@ -83,16 +83,16 @@
             text-decoration: none;
             transition: background 0.2s;
         }
-        .print-btn:hover { background: #DC2626; }
+        .print-btn:hover { background: #334155; }
 
         /* ── A4 Page Sheet ── */
         .report-sheet {
             max-width: 900px;
-            margin: 24px auto 40px;
+            margin: 22px auto 40px;
             background: #FFFFFF;
-            border-radius: 14px;
+            border-radius: 10px;
             box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-            padding: 32px;
+            padding: 28px 30px;
             position: relative;
             overflow: hidden;
         }
@@ -120,9 +120,9 @@
             justify-content: space-between;
             align-items: flex-end;
             gap: 16px;
-            padding-bottom: 16px;
+            padding-bottom: 14px;
             border-bottom: 2px solid #0F172A;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             flex-wrap: wrap;
         }
         .report-badge {
@@ -131,63 +131,67 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.12em;
-            color: #DC2626;
+            color: #475569;
             margin-bottom: 4px;
         }
         .report-header h1 {
             margin: 0;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 800;
             color: #0F172A;
             letter-spacing: -0.02em;
         }
         .report-header .company-name {
-            margin: 4px 0 0;
-            font-size: 0.85rem;
+            margin: 3px 0 0;
+            font-size: 0.82rem;
             font-weight: 600;
             color: #475569;
         }
         .report-meta {
             text-align: right;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: #475569;
-            line-height: 1.6;
+            line-height: 1.55;
         }
         .report-meta strong { color: #0F172A; }
 
-        /* ── 4 KPI Summary Cards ── */
+        /* ── 4 KPI Summary Cards (Always 1 Row Monochrome) ── */
         .kpi-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin-bottom: 18px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
         }
         .kpi-card {
             background: #F8FAFC;
-            border: 1px solid #E2E8F0;
-            border-top: 3px solid #3B82F6;
-            border-radius: 10px;
-            padding: 14px;
+            border: 1px solid #CBD5E1;
+            border-top: 3px solid #0F172A;
+            border-radius: 6px;
+            padding: 12px 13px;
+            min-width: 0;
         }
-        .kpi-card.wa { border-top-color: #10B981; }
-        .kpi-card.leads { border-top-color: #F59E0B; }
-        .kpi-card.ctr { border-top-color: #8B5CF6; }
+        .kpi-card.muted {
+            border-top-color: #475569;
+        }
         .kpi-label {
-            font-size: 0.68rem;
+            font-size: 0.64rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #64748B;
-            margin-bottom: 6px;
+            letter-spacing: 0.04em;
+            color: #475569;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
         .kpi-value {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 800;
             color: #0F172A;
             line-height: 1.1;
         }
         .kpi-sub {
-            font-size: 0.65rem;
+            font-size: 0.63rem;
             color: #64748B;
             margin-top: 4px;
             font-weight: 500;
@@ -196,21 +200,21 @@
         /* ── Section Cards ── */
         .section-card {
             background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 10px;
-            padding: 16px 18px;
-            margin-bottom: 16px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
         }
         .section-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             flex-wrap: wrap;
         }
         .section-title {
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.05em;
@@ -218,7 +222,7 @@
             margin: 0;
         }
         .section-sub {
-            font-size: 0.72rem;
+            font-size: 0.68rem;
             color: #64748B;
             margin: 2px 0 0;
         }
@@ -234,7 +238,7 @@
             background: #FFFFFF;
             color: #475569;
             font-family: inherit;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 700;
             padding: 4px 10px;
             border-radius: 100px;
@@ -247,27 +251,38 @@
             border-color: #0F172A;
         }
 
+        .chart-box {
+            width: 100%;
+            position: relative;
+        }
+        .chart-box canvas {
+            display: block;
+            width: 100% !important;
+            max-width: 100% !important;
+            height: auto !important;
+        }
+
         /* ── 2 Column Grid: Top 5 Pages & AI Search ── */
         .two-col {
             display: grid;
             grid-template-columns: 1.15fr 1fr;
-            gap: 14px;
-            margin-bottom: 16px;
+            gap: 12px;
+            margin-bottom: 12px;
         }
 
         .rank-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
         .rank-row {
-            padding: 8px 10px;
+            padding: 7px 10px;
             background: #F8FAFC;
-            border: 1px solid #F1F5F9;
-            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
             transition: border-color 0.15s;
         }
-        .rank-row:hover { border-color: #CBD5E1; }
+        .rank-row:hover { border-color: #94A3B8; }
         .rank-top {
             display: flex;
             align-items: center;
@@ -282,12 +297,12 @@
             min-width: 0;
         }
         .rank-num {
-            width: 20px;
-            height: 20px;
-            border-radius: 6px;
+            width: 19px;
+            height: 19px;
+            border-radius: 4px;
             background: #0F172A;
             color: #FFFFFF;
-            font-size: 0.68rem;
+            font-size: 0.65rem;
             font-weight: 800;
             display: inline-flex;
             align-items: center;
@@ -295,29 +310,29 @@
             flex-shrink: 0;
         }
         .rank-path {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 700;
-            color: #1E293B;
+            color: #0F172A;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
         .rank-val {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 800;
-            color: #2563EB;
+            color: #0F172A;
             white-space: nowrap;
             flex-shrink: 0;
         }
         .rank-pct {
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             font-weight: 600;
             color: #64748B;
-            margin-left: 4px;
+            margin-left: 3px;
         }
         .bar-track {
             width: 100%;
-            height: 6px;
+            height: 5px;
             background: #E2E8F0;
             border-radius: 100px;
             overflow: hidden;
@@ -327,39 +342,43 @@
             border-radius: 100px;
         }
 
-        /* AI Search Layout */
+        /* AI Search Layout (Monochrome) */
         .ai-summary-strip {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             padding: 10px 12px;
-            background: #F5F3FF;
-            border: 1px solid #DDD6FE;
-            border-radius: 8px;
-            margin-bottom: 12px;
+            background: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            margin-bottom: 10px;
         }
         .ai-donut-wrap {
-            width: 72px;
-            height: 72px;
+            width: 64px;
+            height: 64px;
             flex-shrink: 0;
         }
+        .ai-donut-wrap canvas {
+            width: 64px !important;
+            height: 64px !important;
+        }
         .ai-total-num {
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 800;
-            color: #5B21B6;
+            color: #0F172A;
             line-height: 1.1;
         }
         .ai-total-lbl {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 600;
-            color: #6D28D9;
+            color: #475569;
             margin-top: 2px;
         }
 
         /* ── Daily Breakdown Table (toggleable) ── */
         .daily-section {
             display: none;
-            margin-top: 16px;
+            margin-top: 14px;
             page-break-before: always;
             break-before: page;
         }
@@ -367,11 +386,11 @@
         table.daily-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
         }
         table.daily-table th,
         table.daily-table td {
-            border: 1px solid #E2E8F0;
+            border: 1px solid #CBD5E1;
             padding: 6px 8px;
             text-align: center;
         }
@@ -379,28 +398,29 @@
             background: #F8FAFC;
             font-weight: 700;
             text-transform: uppercase;
-            font-size: 0.68rem;
-            color: #475569;
+            font-size: 0.66rem;
+            color: #334155;
         }
         table.daily-table td.date-col { text-align: left; font-weight: 600; }
         table.daily-table tr:nth-child(even) { background: #F8FAFC; }
         table.daily-table tr.total-row { background: #E2E8F0; font-weight: 800; }
 
         .report-footer {
-            margin-top: 14px;
-            padding-top: 10px;
+            margin-top: 10px;
+            padding-top: 8px;
             border-top: 1px solid #E2E8F0;
             display: flex;
             justify-content: space-between;
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             color: #64748B;
             flex-wrap: wrap;
             gap: 8px;
         }
 
-        @media (max-width: 768px) {
-            .report-sheet { margin: 12px; padding: 18px; }
-            .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+        /* Screen-only mobile responsive (never applied on Print!) */
+        @media screen and (max-width: 720px) {
+            .report-sheet { margin: 12px; padding: 16px; }
+            .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .two-col { grid-template-columns: 1fr; }
             .report-meta { text-align: left; }
         }
@@ -413,11 +433,39 @@
                 print-color-adjust: exact;
             }
             .report-sheet {
-                max-width: 100%;
-                margin: 0;
-                padding: 0;
-                box-shadow: none;
-                border-radius: 0;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+            .report-header {
+                padding-bottom: 10px !important;
+                margin-bottom: 12px !important;
+            }
+            .kpi-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+                gap: 8px !important;
+                margin-bottom: 12px !important;
+            }
+            .kpi-card {
+                padding: 10px 11px !important;
+            }
+            .kpi-value { font-size: 1.25rem !important; }
+            .section-card {
+                padding: 12px 14px !important;
+                margin-bottom: 12px !important;
+            }
+            .two-col {
+                grid-template-columns: 1.15fr 1fr !important;
+                gap: 10px !important;
+                margin-bottom: 10px !important;
+            }
+            .chart-box canvas {
+                width: 100% !important;
+                max-width: 100% !important;
+                height: auto !important;
             }
             .kpi-card, .section-card, .rank-row, .ai-summary-strip {
                 break-inside: avoid;
@@ -441,7 +489,7 @@
             <input type="checkbox" id="toggle-daily" onchange="toggleDailyTable(this.checked)">
             Sertakan Tabel Rincian Harian
         </label>
-        <button type="button" class="print-btn" onclick="window.print()">
+        <button type="button" class="print-btn" onclick="triggerPrint()">
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
             </svg>
@@ -467,24 +515,24 @@
             </div>
         </div>
 
-        {{-- 1-4: Summary KPI Cards --}}
+        {{-- 1-4: Summary KPI Cards (1 Row Monochrome) --}}
         <div class="kpi-grid">
             <div class="kpi-card">
                 <div class="kpi-label">Total Traffic</div>
                 <div class="kpi-value">{{ number_format($totals['v']) }}</div>
-                <div class="kpi-sub">Total halaman dikunjungi</div>
+                <div class="kpi-sub">Halaman dikunjungi</div>
             </div>
-            <div class="kpi-card wa">
+            <div class="kpi-card muted">
                 <div class="kpi-label">Total Klik WA</div>
                 <div class="kpi-value">{{ number_format($totals['w']) }}</div>
-                <div class="kpi-sub">Interaksi tombol WhatsApp</div>
+                <div class="kpi-sub">Klik tombol WhatsApp</div>
             </div>
-            <div class="kpi-card leads">
+            <div class="kpi-card muted">
                 <div class="kpi-label">Total Leads</div>
                 <div class="kpi-value">{{ number_format($totals['l']) }}</div>
-                <div class="kpi-sub">Prospek form &amp; order masuk</div>
+                <div class="kpi-sub">Prospek form masuk</div>
             </div>
-            <div class="kpi-card ctr">
+            <div class="kpi-card">
                 <div class="kpi-label">CTR Conversi Leads</div>
                 <div class="kpi-value">{{ $totals['c'] }}%</div>
                 <div class="kpi-sub">Rasio Leads ÷ Klik WA</div>
@@ -504,7 +552,7 @@
                     <button type="button" class="chart-pill" onclick="filterTrend('conv', this)">Klik WA &amp; Leads</button>
                 </div>
             </div>
-            <div style="height:210px;position:relative;">
+            <div class="chart-box">
                 <canvas id="pdfTrendChart"></canvas>
             </div>
         </div>
@@ -514,7 +562,7 @@
 
             {{-- 5: Top 5 Halaman Teramai --}}
             <div class="section-card" style="margin-bottom:0;">
-                <div class="section-head" style="margin-bottom:10px;">
+                <div class="section-head" style="margin-bottom:8px;">
                     <div>
                         <h2 class="section-title">Top 5 Halaman Teramai</h2>
                         <p class="section-sub">Halaman paling banyak dikunjungi (digabung per path)</p>
@@ -540,7 +588,7 @@
                                     </div>
                                 </div>
                                 <div class="bar-track">
-                                    <div class="bar-fill" style="width:{{ $barPct }}%;background:{{ $idx === 0 ? '#2563EB' : '#60A5FA' }};"></div>
+                                    <div class="bar-fill" style="width:{{ $barPct }}%;background:{{ $idx === 0 ? '#0F172A' : '#64748B' }};"></div>
                                 </div>
                             </div>
                         @endforeach
@@ -552,7 +600,7 @@
 
             {{-- 6: AI Search Tracking --}}
             <div class="section-card" style="margin-bottom:0;display:flex;flex-direction:column;">
-                <div class="section-head" style="margin-bottom:10px;">
+                <div class="section-head" style="margin-bottom:8px;">
                     <div>
                         <h2 class="section-title">AI Search Tracking</h2>
                         <p class="section-sub">Trafik dari ChatGPT, Perplexity, Gemini, Claude &amp; Copilot</p>
@@ -573,32 +621,23 @@
 
                 @if(isset($aiSources) && $aiSources->count())
                     @php
-                        $aiColors = [
-                            'ChatGPT'           => '#10A37F',
-                            'Perplexity AI'     => '#20808D',
-                            'Google Gemini'     => '#4285F4',
-                            'Claude'            => '#D97757',
-                            'Microsoft Copilot' => '#0078D4',
-                            'DeepSeek'          => '#4F46E5',
-                            'Grok (xAI)'        => '#0F172A',
-                        ];
-                        $fallbackColors = ['#8B5CF6','#3B82F6','#10B981','#F59E0B','#EC4899'];
+                        $monoShades = ['#0F172A', '#334155', '#475569', '#64748B', '#94A3B8'];
                         $ci = 0;
                     @endphp
                     <div class="rank-list">
                         @foreach($aiSources as $platform => $count)
                             @php
                                 $pct   = $aiTotal > 0 ? round(($count / $aiTotal) * 100, 1) : 0;
-                                $color = $aiColors[$platform] ?? $fallbackColors[$ci % count($fallbackColors)];
+                                $color = $monoShades[$ci % count($monoShades)];
                                 $ci++;
                             @endphp
                             <div class="rank-row">
                                 <div class="rank-top">
                                     <div class="rank-left">
-                                        <span style="width:10px;height:10px;border-radius:50%;background:{{ $color }};flex-shrink:0;"></span>
+                                        <span style="width:9px;height:9px;border-radius:50%;background:{{ $color }};flex-shrink:0;"></span>
                                         <span class="rank-path">{{ $platform }}</span>
                                     </div>
-                                    <div class="rank-val" style="color:{{ $color }};">
+                                    <div class="rank-val">
                                         {{ number_format($count) }}
                                         <span class="rank-pct">({{ $pct }}%)</span>
                                     </div>
@@ -610,7 +649,7 @@
                         @endforeach
                     </div>
                 @else
-                    <div style="margin:auto 0;padding:14px;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:8px;text-align:center;font-size:0.74rem;color:#64748B;line-height:1.5;">
+                    <div style="margin:auto 0;padding:14px;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:6px;text-align:center;font-size:0.72rem;color:#64748B;line-height:1.5;">
                         Belum ada trafik AI Search tercatat pada periode ini.<br>
                         Kunjungan dengan <code>?utm_source=...</code> maupun referrer langsung dari AI akan otomatis muncul di sini.
                     </div>
@@ -682,8 +721,8 @@ const trendChart = new Chart(trendCtx, {
             {
                 label: 'Total Traffic',
                 data: trendVisitor,
-                borderColor: '#2563EB',
-                backgroundColor: 'rgba(37, 99, 235, 0.10)',
+                borderColor: '#0F172A',
+                backgroundColor: 'rgba(15, 23, 42, 0.08)',
                 borderWidth: 2.2,
                 tension: 0.35,
                 fill: true,
@@ -693,22 +732,24 @@ const trendChart = new Chart(trendCtx, {
             {
                 label: 'Klik WA',
                 data: trendWa,
-                borderColor: '#10B981',
-                backgroundColor: 'rgba(16, 185, 129, 0.10)',
-                borderWidth: 2.2,
+                borderColor: '#475569',
+                backgroundColor: 'rgba(71, 85, 105, 0.08)',
+                borderWidth: 2,
+                borderDash: [5, 3],
                 tension: 0.35,
-                fill: true,
+                fill: false,
                 pointRadius: 2,
                 pointHoverRadius: 5,
             },
             {
                 label: 'Leads',
                 data: trendLeads,
-                borderColor: '#F59E0B',
-                backgroundColor: 'rgba(245, 158, 11, 0.12)',
-                borderWidth: 2.2,
+                borderColor: '#94A3B8',
+                backgroundColor: 'rgba(148, 163, 184, 0.12)',
+                borderWidth: 2,
+                borderDash: [2, 2],
                 tension: 0.35,
-                fill: true,
+                fill: false,
                 pointRadius: 2,
                 pointHoverRadius: 5,
             }
@@ -717,7 +758,8 @@ const trendChart = new Chart(trendCtx, {
     options: {
         animation: false,
         responsive: true,
-        maintainAspectRatio: false,
+        maintainAspectRatio: true,
+        aspectRatio: 3.7,
         interaction: { mode: 'index', intersect: false },
         plugins: {
             legend: {
@@ -725,7 +767,7 @@ const trendChart = new Chart(trendCtx, {
                 align: 'end',
                 labels: {
                     boxWidth: 12,
-                    font: { family: 'Montserrat', size: 11, weight: '600' },
+                    font: { family: 'Montserrat', size: 10, weight: '600' },
                     color: '#334155'
                 }
             },
@@ -738,12 +780,12 @@ const trendChart = new Chart(trendCtx, {
         scales: {
             x: {
                 grid: { display: false },
-                ticks: { color: '#64748B', font: { size: 10 }, maxTicksLimit: 12 }
+                ticks: { color: '#475569', font: { size: 9.5 }, maxTicksLimit: 10 }
             },
             y: {
                 beginAtZero: true,
                 grid: { color: '#F1F5F9' },
-                ticks: { color: '#64748B', font: { size: 10 }, precision: 0 }
+                ticks: { color: '#475569', font: { size: 9.5 }, precision: 0 }
             }
         }
     }
@@ -763,24 +805,16 @@ function toggleDailyTable(show) {
     if (el) el.classList.toggle('visible', show);
 }
 
+let aiChart = null;
 @if(($aiTotal ?? 0) > 0 && isset($aiSources) && $aiSources->count())
 const aiCanvas = document.getElementById('pdfAiChart');
 if (aiCanvas) {
     const aiLabels = @json($aiSources->keys()->values());
     const aiCounts = @json($aiSources->values()->values());
-    const aiPaletteMap = {
-        'ChatGPT': '#10A37F',
-        'Perplexity AI': '#20808D',
-        'Google Gemini': '#4285F4',
-        'Claude': '#D97757',
-        'Microsoft Copilot': '#0078D4',
-        'DeepSeek': '#4F46E5',
-        'Grok (xAI)': '#0F172A'
-    };
-    const fallback = ['#8B5CF6','#3B82F6','#10B981','#F59E0B','#EC4899'];
-    const bgColors = aiLabels.map((lbl, i) => aiPaletteMap[lbl] || fallback[i % fallback.length]);
+    const monoShades = ['#0F172A', '#334155', '#475569', '#64748B', '#94A3B8'];
+    const bgColors = aiLabels.map((_, i) => monoShades[i % monoShades.length]);
 
-    new Chart(aiCanvas.getContext('2d'), {
+    aiChart = new Chart(aiCanvas.getContext('2d'), {
         type: 'doughnut',
         data: {
             labels: aiLabels,
@@ -807,6 +841,21 @@ if (aiCanvas) {
     });
 }
 @endif
+
+function triggerPrint() {
+    if (trendChart) trendChart.resize();
+    if (aiChart) aiChart.resize();
+    setTimeout(() => window.print(), 80);
+}
+
+window.addEventListener('beforeprint', function() {
+    if (trendChart) trendChart.resize();
+    if (aiChart) aiChart.resize();
+});
+window.addEventListener('afterprint', function() {
+    if (trendChart) trendChart.resize();
+    if (aiChart) aiChart.resize();
+});
 </script>
 </body>
 </html>
