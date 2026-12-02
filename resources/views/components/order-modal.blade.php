@@ -52,11 +52,15 @@
         justify-content: space-between;
         gap: 1rem;
         position: relative;
+        flex-shrink: 0;
     }
 
     .order-modal-body {
         padding: 1.75rem 2.5rem 2.5rem;
         overflow-y: auto;
+        flex: 1 1 auto;
+        min-height: 0;
+        -webkit-overflow-scrolling: touch;
         display: flex;
         flex-direction: column;
         gap: 1.25rem;
@@ -142,22 +146,34 @@
     }
 
     @media(max-width: 600px) {
-        .modal-box-light {
-            border-radius: 0;
-            max-height: 95vh;
-            transform: translateY(100%);
+        #order-modal-overlay {
+            align-items: center;
+            padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)) 12px;
         }
 
-        #order-modal-overlay {
-            align-items: flex-end;
+        .modal-box-light {
+            border-radius: 0;
+            max-height: 86vh;
+            max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+            transform: translateY(20px);
         }
 
         .order-modal-header {
-            padding: 1.5rem 1.5rem 1.25rem;
+            padding: 1rem 1.25rem;
         }
 
         .order-modal-body {
-            padding: 1.25rem 1.5rem 2rem;
+            padding: 1rem 1.25rem 1.25rem;
+            gap: 0.9rem;
+        }
+
+        .light-input {
+            padding: 0.75rem 0.875rem;
+            font-size: 16px;
+        }
+
+        .order-submit-btn-light {
+            padding: 0.95rem 1rem;
         }
     }
 </style>
@@ -327,7 +343,7 @@
         orderGpsRequested = true;
 
         if (statusEl) {
-            statusEl.textContent = 'Mendeteksi lokasi GPS...';
+            statusEl.textContent = 'Mendeteksi lokasi Anda...';
             statusEl.style.color = '#3B82F6';
         }
         if (gpsBtn) gpsBtn.disabled = true;
@@ -349,7 +365,7 @@
                 }
                 if (gpsBtn) {
                     gpsBtn.disabled = false;
-                    gpsBtn.textContent = 'Perbarui GPS';
+                    gpsBtn.textContent = 'Lokasi via GPS';
                 }
 
                 // Autotrack resolved GPS city to analytics
@@ -418,7 +434,9 @@
         o.classList.add('active');
         document.body.style.overflow = 'hidden';
         requestOrderGpsLocation(false);
-        setTimeout(() => document.getElementById('order-name')?.focus(), 300);
+        if (window.innerWidth > 768) {
+            setTimeout(() => document.getElementById('order-name')?.focus(), 300);
+        }
     }
     function closeOrderModal() {
         document.getElementById('order-modal-overlay').classList.remove('active');
