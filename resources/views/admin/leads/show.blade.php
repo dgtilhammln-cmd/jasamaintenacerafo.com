@@ -154,8 +154,14 @@
             <div class="premium-card">
                 <h3 class="premium-title">Informasi Kontak & Metadata</h3>
                 <div style="display:flex;flex-direction:column;">
+                    @php
+                        $gpsLink = ($lead->latitude && $lead->longitude)
+                            ? ' <a href="https://maps.google.com/?q='.$lead->latitude.','.$lead->longitude.'" target="_blank" style="color:#DC2626;font-weight:700;text-decoration:underline;margin-left:6px;">(Buka Maps)</a>'
+                            : '';
+                    @endphp
                     @foreach([
                         ['Nomor Telepon / WA', $lead->phone],
+                        ['Lokasi / Kota', e($lead->location ?: '-') . $gpsLink],
                         ['Email', $lead->email ?: '-'],
                         ['Produk Diminati', $lead->product ?: '-'],
                         ['Halaman Asal (URL)', $lead->page_url ? '<a href="'.$lead->page_url.'" target="_blank" style="color:#3B82F6;font-weight:700;">'.$lead->page_url.'</a>' : '-'],

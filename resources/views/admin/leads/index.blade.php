@@ -251,6 +251,7 @@
             <td class="td-cell">
               <div style="font-size:.875rem;font-weight:700;color:#1E293B;">{{ $lead->name }}</div>
               @if($lead->company)<div style="font-size:.75rem;color:#64748B;margin-top:2px;">{{ $lead->company }}</div>@endif
+              @if($lead->location)<div style="font-size:.72rem;color:#0F172A;font-weight:600;margin-top:2px;">📍 {{ $lead->location }}</div>@endif
             </td>
             <td class="td-cell">
               <div style="font-size:.85rem;color:#334155;font-weight:600;white-space:nowrap;">{{ $lead->phone }}</div>
@@ -278,6 +279,7 @@
               @else
                 <div style="font-size:.875rem;font-weight:700;color:#1E293B;">{{ $lead->name }}</div>
                 @if($lead->company)<div style="font-size:.75rem;color:#64748B;">{{ $lead->company }}</div>@endif
+                @if($lead->location)<div style="font-size:.72rem;color:#0F172A;font-weight:600;margin-top:2px;">📍 {{ $lead->location }}</div>@endif
               @endif
             </td>
             <td class="td-cell">

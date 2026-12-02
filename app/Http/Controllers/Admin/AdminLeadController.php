@@ -121,16 +121,19 @@ class AdminLeadController extends Controller
             } elseif ($type === 'popup') {
                 // Mode Popup Form Column Schema
                 fputcsv($handle, [
-                    'Tanggal', 'Waktu', 'Nama Lengkap', 'Perusahaan',
+                    'Tanggal', 'Waktu', 'Nama Lengkap', 'Perusahaan', 'Lokasi', 'Koordinat GPS',
                     'Email', 'Telepon / WA', 'Produk / Kebutuhan',
                     'Sumber Halaman', 'Perangkat', 'Status', 'Pesan'
                 ]);
                 foreach ($leads as $lead) {
+                    $gps = ($lead->latitude && $lead->longitude) ? ($lead->latitude . ',' . $lead->longitude) : '-';
                     fputcsv($handle, [
                         $lead->created_at->format('d/m/Y'),
                         $lead->created_at->format('H:i:s'),
                         $lead->name,
                         $lead->company ?? '-',
+                        $lead->location ?? '-',
+                        $gps,
                         $lead->email ?? '-',
                         $lead->phone,
                         $lead->product ?? '-',
@@ -144,7 +147,7 @@ class AdminLeadController extends Controller
                 // All / Rekap Mode
                 fputcsv($handle, [
                     'Tipe Mode', 'Kode Unik / ID', 'Tanggal', 'Waktu',
-                    'Nama / Identitas', 'Telepon / WA', 'Perusahaan',
+                    'Nama / Identitas', 'Telepon / WA', 'Perusahaan', 'Lokasi',
                     'Kebutuhan / Pesan', 'Sumber Halaman', 'Perangkat', 'Status'
                 ]);
                 foreach ($leads as $lead) {
@@ -156,6 +159,7 @@ class AdminLeadController extends Controller
                         $lead->name,
                         $lead->phone,
                         $lead->company ?? '-',
+                        $lead->location ?? '-',
                         $lead->message ?? ($lead->product ?? '-'),
                         $lead->source ?? 'Website',
                         $lead->device_type ?? '',

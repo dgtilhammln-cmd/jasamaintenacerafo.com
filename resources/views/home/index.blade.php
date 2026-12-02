@@ -2706,6 +2706,7 @@
                                 body: JSON.stringify({
                                     name: nama,
                                     company: perusahaan,
+                                    location: lokasi,
                                     phone: noWa,
                                     product: "Request Penawaran Trafo (" + lokasi + ")",
                                     message: kebutuhan + " | Lokasi: " + lokasi,
@@ -2768,6 +2769,7 @@
                                 body: JSON.stringify({
                                     name: mNama,
                                     company: mPerusahaan,
+                                    location: mLokasi,
                                     phone: mNoWa,
                                     product: "Request Penawaran Trafo (" + mLokasi + ")",
                                     message: mKebutuhan + " | Lokasi: " + mLokasi,

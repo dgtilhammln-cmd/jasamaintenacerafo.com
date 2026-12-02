@@ -246,4 +246,26 @@ class AnalyticsEvent extends Model
             ->orderByDesc('count')
             ->pluck('count', 'ai_source');
     }
+
+    /**
+     * Update visitor IP location cache & recent pageviews using verified GPS city.
+     */
+    public static function updateGpsLocation(string $cityLabel): void
+    {
+        try {
+            $cityLabel = trim(mb_substr($cityLabel, 0, 120));
+            if ($cityLabel === '') {
+                return;
+            }
+            $ip = static::resolveVisitorIp();
+            if ($ip) {
+                \Illuminate\Support\Facades\Cache::put('ip_loc_' . $ip, $cityLabel, 86400);
+                static::where('ip_address', $ip)
+                    ->where('created_at', '>=', now()->subHours(2))
+                    ->update(['country' => $cityLabel]);
+            }
+        } catch (\Exception $e) {
+            // Silently fail
+        }
+    }
 }

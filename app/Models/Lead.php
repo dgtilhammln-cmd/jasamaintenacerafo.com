@@ -8,7 +8,7 @@ class Lead extends Model
 {
     protected $fillable = [
         'lead_type', 'ref_code', 'seq_number',
-        'name', 'company', 'email', 'phone', 'product', 'message',
+        'name', 'company', 'location', 'latitude', 'longitude', 'email', 'phone', 'product', 'message',
         'source', 'page_url', 'ip_address', 'device_type',
         'status', 'notes', 'wa_number',
         'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',

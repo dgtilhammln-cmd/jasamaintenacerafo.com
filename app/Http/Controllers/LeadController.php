@@ -12,17 +12,21 @@ class LeadController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name'    => 'required|min:2|max:100',
-            'company' => 'required|min:2|max:150',
-            'email'   => 'nullable|email|max:100',
-            'phone'   => 'required|min:7|max:20',
-            'product' => 'nullable|max:200',
-            'message' => 'required|min:3|max:2000',
+            'name'      => 'required|min:2|max:100',
+            'company'   => 'required|min:2|max:150',
+            'location'  => 'required|min:2|max:150',
+            'latitude'  => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
+            'email'     => 'nullable|email|max:100',
+            'phone'     => 'required|min:7|max:20',
+            'product'   => 'nullable|max:200',
+            'message'   => 'required|min:3|max:2000',
         ], [
-            'name.required'    => 'Nama lengkap wajib diisi.',
-            'phone.required'   => 'Nomor telepon / WhatsApp wajib diisi.',
-            'company.required' => 'Nama instansi/perusahaan wajib diisi.',
-            'message.required' => 'Pesan / kebutuhan wajib diisi.',
+            'name.required'     => 'Nama lengkap wajib diisi.',
+            'phone.required'    => 'Nomor telepon / WhatsApp wajib diisi.',
+            'company.required'  => 'Nama instansi/perusahaan wajib diisi.',
+            'location.required' => 'Lokasi / kota Anda wajib diisi.',
+            'message.required'  => 'Pesan / kebutuhan wajib diisi.',
         ]);
 
         // Get primary WA
@@ -32,11 +36,12 @@ class LeadController extends Controller
         $comp = \App\Models\Setting::get('company_name', config('app.name'));
         $msg = "Halo {$comp},\n\n";
         $msg .= "Nama: {$validated['name']}\n";
-        if (!empty($validated['company'])) $msg .= "Perusahaan: {$validated['company']}\n";
-        if (!empty($validated['email']))   $msg .= "Email: {$validated['email']}\n";
+        if (!empty($validated['company']))  $msg .= "Perusahaan: {$validated['company']}\n";
+        if (!empty($validated['location'])) $msg .= "Lokasi: {$validated['location']}\n";
+        if (!empty($validated['email']))    $msg .= "Email: {$validated['email']}\n";
         $msg .= "Telepon: {$validated['phone']}\n";
-        if (!empty($validated['product'])) $msg .= "Produk: {$validated['product']}\n";
-        if (!empty($validated['message'])) $msg .= "\nPesan: {$validated['message']}\n";
+        if (!empty($validated['product']))  $msg .= "Produk: {$validated['product']}\n";
+        if (!empty($validated['message']))  $msg .= "\nPesan: {$validated['message']}\n";
         $msg .= "\nTerima kasih.";
 
         // Build WA URL — only if a primary WA number is configured in admin
@@ -66,6 +71,10 @@ class LeadController extends Controller
         AnalyticsEvent::record('lead', $request->header('Referer'), [
             'page_title' => 'Request Order - ' . $validated['name'],
         ]);
+
+        if (!empty($validated['latitude']) && !empty($validated['longitude']) && !empty($validated['location'])) {
+            AnalyticsEvent::updateGpsLocation($validated['location']);
+        }
 
         // Return WA redirect URL to frontend
         return response()->json([

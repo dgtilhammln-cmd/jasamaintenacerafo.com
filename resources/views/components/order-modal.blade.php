@@ -185,6 +185,28 @@
         <form id="order-form" class="order-modal-body">
             @csrf
             <input type="hidden" name="source" id="order-source" value="Website">
+            <input type="hidden" name="latitude" id="order-latitude" value="">
+            <input type="hidden" name="longitude" id="order-longitude" value="">
+
+            {{-- GPS Marketing Terdekat Notice --}}
+            <div id="order-gps-banner"
+                style="background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #DC2626;padding:0.75rem 0.9rem;border-radius:0;display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;">
+                <div style="display:flex;align-items:flex-start;gap:0.6rem;">
+                    <svg width="18" height="18" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0;margin-top:2px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z" />
+                        <circle cx="12" cy="10" r="2.5" />
+                    </svg>
+                    <div style="font-size:0.76rem;line-height:1.45;color:#334155;">
+                        <strong style="color:#0F172A;display:block;margin-bottom:2px;">Aktifkan Izin Lokasi (GPS)</strong>
+                        Agar kami dapat mengarahkan Anda ke <strong>kontak marketing &amp; tim teknisi terdekat</strong> dengan lokasi Anda.
+                        <div id="order-gps-status" style="margin-top:4px;font-size:0.72rem;font-weight:600;color:#64748B;">Menunggu izin lokasi...</div>
+                    </div>
+                </div>
+                <button type="button" id="order-gps-btn" onclick="requestOrderGpsLocation(true)"
+                    style="flex-shrink:0;background:#0F172A;color:#FFFFFF;border:none;border-radius:0;padding:0.5rem 0.75rem;font-size:0.72rem;font-weight:700;cursor:pointer;white-space:nowrap;">
+                    Deteksi GPS
+                </button>
+            </div>
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:1.25rem;">
                 <div>
@@ -201,11 +223,19 @@
                 </div>
             </div>
 
-            <div>
-                <label class="light-label" for="order-company">Perusahaan / Instansi <span
-                        style="color:#DC2626;">*</span></label>
-                <input class="light-input" type="text" id="order-company" name="company"
-                    placeholder="Nama instansi/perusahaan" required autocomplete="organization">
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:1.25rem;">
+                <div>
+                    <label class="light-label" for="order-company">Perusahaan / Instansi <span
+                            style="color:#DC2626;">*</span></label>
+                    <input class="light-input" type="text" id="order-company" name="company"
+                        placeholder="Nama instansi/perusahaan" required autocomplete="organization">
+                </div>
+                <div>
+                    <label class="light-label" for="order-location">Lokasi / Kota <span
+                            style="color:#DC2626;">*</span></label>
+                    <input class="light-input" type="text" id="order-location" name="location"
+                        placeholder="Contoh: Surabaya, Jawa Timur" required autocomplete="address-level2">
+                </div>
             </div>
 
             <div>
@@ -254,6 +284,118 @@
     @endphp
     const CURRENT_LEAD_MODE = "{{ $currentLeadMode }}";
 
+    let orderGpsRequested = false;
+
+    async function reverseGeocodeOrder(lat, lng) {
+        try {
+            const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&localityLanguage=id`);
+            if (r.ok) {
+                const d = await r.json();
+                const city = d.city || d.locality || d.principalSubdivision || '';
+                const region = d.principalSubdivision && d.principalSubdivision !== city ? d.principalSubdivision : '';
+                const cc = d.countryCode || 'ID';
+                const fullLabel = [city, region].filter(Boolean).join(', ');
+                if (fullLabel) {
+                    return { label: fullLabel, city: city || region, countryCode: cc };
+                }
+            }
+        } catch (e) {}
+
+        try {
+            const r2 = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&accept-language=id`);
+            if (r2.ok) {
+                const d2 = await r2.json();
+                const addr = d2.address || {};
+                const city = addr.city || addr.town || addr.county || addr.municipality || addr.state || '';
+                const state = addr.state && addr.state !== city ? addr.state : '';
+                const cc = (addr.country_code || 'id').toUpperCase();
+                const fullLabel = [city, state].filter(Boolean).join(', ');
+                if (fullLabel) {
+                    return { label: fullLabel, city: city || state, countryCode: cc };
+                }
+            }
+        } catch (e) {}
+
+        return { label: `${lat.toFixed(5)}, ${lng.toFixed(5)}`, city: '', countryCode: 'ID' };
+    }
+
+    function requestOrderGpsLocation(force = false) {
+        const statusEl = document.getElementById('order-gps-status');
+        const locInput = document.getElementById('order-location');
+        const latInput = document.getElementById('order-latitude');
+        const lngInput = document.getElementById('order-longitude');
+        const gpsBtn   = document.getElementById('order-gps-btn');
+
+        if (!navigator.geolocation) {
+            if (statusEl) {
+                statusEl.textContent = 'Browser tidak mendukung GPS — silakan ketik kota/lokasi secara manual.';
+                statusEl.style.color = '#64748B';
+            }
+            return;
+        }
+
+        if (orderGpsRequested && !force && latInput?.value) {
+            return;
+        }
+        orderGpsRequested = true;
+
+        if (statusEl) {
+            statusEl.textContent = 'Mendeteksi lokasi GPS Anda...';
+            statusEl.style.color = '#3B82F6';
+        }
+        if (gpsBtn) gpsBtn.disabled = true;
+
+        navigator.geolocation.getCurrentPosition(
+            async function (pos) {
+                const lat = pos.coords.latitude;
+                const lng = pos.coords.longitude;
+                if (latInput) latInput.value = lat.toFixed(7);
+                if (lngInput) lngInput.value = lng.toFixed(7);
+
+                const geo = await reverseGeocodeOrder(lat, lng);
+                if (locInput && (force || !locInput.value.trim())) {
+                    locInput.value = geo.label;
+                }
+                if (statusEl) {
+                    statusEl.textContent = '✓ Lokasi GPS terdeteksi: ' + geo.label + ' (dapat diedit manual).';
+                    statusEl.style.color = '#10B981';
+                }
+                if (gpsBtn) {
+                    gpsBtn.disabled = false;
+                    gpsBtn.textContent = 'Perbarui GPS';
+                }
+
+                // Autotrack resolved GPS city to analytics
+                try {
+                    const token = document.querySelector('meta[name="csrf-token"]')?.content;
+                    fetch('/track/gps_location', {
+                        method: 'POST',
+                        keepalive: true,
+                        headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token },
+                        body: JSON.stringify({
+                            city: geo.city,
+                            country_code: geo.countryCode,
+                            location: geo.label,
+                            latitude: lat,
+                            longitude: lng
+                        })
+                    }).catch(() => {});
+                } catch (e) {}
+            },
+            function () {
+                if (statusEl) {
+                    statusEl.textContent = 'Izin lokasi belum aktif — silakan ketik kota/lokasi Anda secara manual.';
+                    statusEl.style.color = '#DC2626';
+                }
+                if (gpsBtn) {
+                    gpsBtn.disabled = false;
+                    gpsBtn.textContent = 'Coba GPS';
+                }
+            },
+            { enableHighAccuracy: true, timeout: 8000, maximumAge: 300000 }
+        );
+    }
+
     async function openOrderModal(source = 'Website') {
         trackModalWaClick();
 
@@ -288,6 +430,7 @@
         if (sourceInput) sourceInput.value = source;
         o.classList.add('active');
         document.body.style.overflow = 'hidden';
+        requestOrderGpsLocation(false);
         setTimeout(() => document.getElementById('order-name')?.focus(), 300);
     }
     function closeOrderModal() {
@@ -311,10 +454,11 @@
         const name = (document.getElementById('order-name')?.value || '').trim();
         const phone = (document.getElementById('order-phone')?.value || '').trim();
         const company = (document.getElementById('order-company')?.value || '').trim();
+        const location = (document.getElementById('order-location')?.value || '').trim();
         const message = (document.getElementById('order-message')?.value || '').trim();
 
-        if (!name || !phone || !company || !message) {
-            err.textContent = 'Harap isi semua kolom formulir (Nama Lengkap, Telepon/WA, Perusahaan, dan Pesan).';
+        if (!name || !phone || !company || !location || !message) {
+            err.textContent = 'Harap isi semua kolom formulir (Nama Lengkap, Telepon/WA, Perusahaan, Lokasi, dan Pesan).';
             err.style.display = 'block';
             return;
         }

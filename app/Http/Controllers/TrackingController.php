@@ -7,12 +7,24 @@ use Illuminate\Http\Request;
 
 class TrackingController extends Controller
 {
-    private array $allowedTypes = ['wa_click', 'phone_click', 'email_click', 'contact_form', 'ai_visit'];
+    private array $allowedTypes = ['wa_click', 'phone_click', 'email_click', 'contact_form', 'ai_visit', 'gps_location'];
 
     public function track(Request $request, string $type)
     {
         if (!in_array($type, $this->allowedTypes)) {
             return response()->json(['ok' => false], 400);
+        }
+
+        if ($type === 'gps_location') {
+            $city        = trim((string) $request->input('city', ''));
+            $countryCode = strtoupper(trim((string) $request->input('country_code', 'ID')));
+            $label       = $city !== '' ? ($city . ', ' . ($countryCode ?: 'ID')) : trim((string) $request->input('location', ''));
+
+            if ($label !== '') {
+                AnalyticsEvent::updateGpsLocation($label);
+            }
+
+            return response()->json(['ok' => true, 'location' => $label]);
         }
 
         if ($type === 'ai_visit') {
