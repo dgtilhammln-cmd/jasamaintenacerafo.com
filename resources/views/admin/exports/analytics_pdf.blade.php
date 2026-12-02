@@ -7,7 +7,10 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
-        @page { size: A4 portrait; margin: 10mm 12mm; }
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
 
         * { box-sizing: border-box; }
 
@@ -436,9 +439,12 @@
                 width: 100% !important;
                 max-width: 100% !important;
                 margin: 0 !important;
-                padding: 0 !important;
+                padding: 10mm 12mm !important;
                 box-shadow: none !important;
                 border-radius: 0 !important;
+            }
+            .daily-section {
+                padding-top: 10mm !important;
             }
             .report-header {
                 padding-bottom: 10px !important;
