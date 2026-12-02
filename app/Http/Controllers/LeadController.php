@@ -11,22 +11,26 @@ class LeadController extends Controller
 {
     public function store(Request $request)
     {
+        $requireGps = $request->boolean('require_gps');
+
         $validated = $request->validate([
             'name'      => 'required|min:2|max:100',
             'company'   => 'required|min:2|max:150',
             'location'  => 'required|min:2|max:150',
-            'latitude'  => 'nullable|numeric|between:-90,90',
-            'longitude' => 'nullable|numeric|between:-180,180',
+            'latitude'  => ($requireGps ? 'required' : 'nullable') . '|numeric|between:-90,90',
+            'longitude' => ($requireGps ? 'required' : 'nullable') . '|numeric|between:-180,180',
             'email'     => 'nullable|email|max:100',
             'phone'     => 'required|min:7|max:20',
             'product'   => 'nullable|max:200',
             'message'   => 'required|min:3|max:2000',
         ], [
-            'name.required'     => 'Nama lengkap wajib diisi.',
-            'phone.required'    => 'Nomor telepon / WhatsApp wajib diisi.',
-            'company.required'  => 'Nama instansi/perusahaan wajib diisi.',
-            'location.required' => 'Lokasi / kota Anda wajib diisi.',
-            'message.required'  => 'Pesan / kebutuhan wajib diisi.',
+            'name.required'      => 'Nama lengkap wajib diisi.',
+            'phone.required'     => 'Nomor telepon / WhatsApp wajib diisi.',
+            'company.required'   => 'Nama instansi/perusahaan wajib diisi.',
+            'location.required'  => 'Lokasi GPS wajib diaktifkan.',
+            'latitude.required'  => 'Lokasi GPS wajib diaktifkan agar terhubung ke marketing terdekat.',
+            'longitude.required' => 'Lokasi GPS wajib diaktifkan agar terhubung ke marketing terdekat.',
+            'message.required'   => 'Pesan / kebutuhan wajib diisi.',
         ]);
 
         // Get primary WA

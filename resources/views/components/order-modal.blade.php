@@ -201,6 +201,7 @@
         <form id="order-form" class="order-modal-body">
             @csrf
             <input type="hidden" name="source" id="order-source" value="Website">
+            <input type="hidden" name="require_gps" value="1">
             <input type="hidden" name="latitude" id="order-latitude" value="">
             <input type="hidden" name="longitude" id="order-longitude" value="">
 
@@ -227,17 +228,25 @@
                         placeholder="Nama instansi/perusahaan" required autocomplete="organization">
                 </div>
                 <div>
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-                        <label class="light-label" for="order-location" style="margin-bottom:0.5rem;">Lokasi / Kota <span
-                                style="color:#DC2626;">*</span></label>
+                    <label class="light-label" for="order-location">Lokasi Proyek (GPS) <span
+                            style="color:#DC2626;">*</span></label>
+                    <div style="display:flex;align-items:stretch;gap:0;">
+                        <input class="light-input" type="text" id="order-location" name="location"
+                            placeholder="Klik 'Aktifkan Lokasi'" readonly required
+                            onclick="if(!document.getElementById('order-latitude').value) requestOrderGpsLocation(true);"
+                            style="background:#F8FAFC;cursor:pointer;flex:1;min-width:0;">
                         <button type="button" id="order-gps-btn" onclick="requestOrderGpsLocation(true)"
-                            style="background:none;border:none;padding:0;margin-bottom:0.5rem;font-size:0.72rem;font-weight:700;color:#DC2626;cursor:pointer;text-decoration:underline;">
-                            Deteksi GPS
+                            style="background:#DC2626;color:#FFFFFF;border:1.5px solid #DC2626;border-left:none;border-radius:0;padding:0 0.9rem;font-size:0.75rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:0.35rem;">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z" />
+                                <circle cx="12" cy="10" r="2.5" />
+                            </svg>
+                            Aktifkan Lokasi
                         </button>
                     </div>
-                    <input class="light-input" type="text" id="order-location" name="location"
-                        placeholder="Contoh: Surabaya, Jawa Timur" required autocomplete="address-level2">
-                    <div id="order-gps-status" style="margin-top:4px;font-size:0.7rem;color:#64748B;">Aktifkan lokasi agar diarahkan ke tim terdekat.</div>
+                    <div id="order-gps-status" style="margin-top:5px;font-size:0.71rem;color:#64748B;line-height:1.4;">
+                        Aktifkan lokasi agar terhubung dengan marketing terdekat Anda.
+                    </div>
                 </div>
             </div>
 
@@ -329,21 +338,23 @@
         const lngInput = document.getElementById('order-longitude');
         const gpsBtn   = document.getElementById('order-gps-btn');
 
+        const gpsBtnIcon = '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>';
+
         if (!navigator.geolocation) {
             if (statusEl) {
-                statusEl.textContent = 'Silakan ketik kota Anda.';
-                statusEl.style.color = '#64748B';
+                statusEl.textContent = 'Browser tidak mendukung GPS.';
+                statusEl.style.color = '#DC2626';
             }
             return;
         }
 
-        if (orderGpsRequested && !force && latInput?.value) {
+        if (orderGpsRequested && !force && latInput?.value && locInput?.value) {
             return;
         }
         orderGpsRequested = true;
 
         if (statusEl) {
-            statusEl.textContent = 'Mendeteksi lokasi Anda...';
+            statusEl.textContent = 'Mendeteksi lokasi GPS Anda...';
             statusEl.style.color = '#3B82F6';
         }
         if (gpsBtn) gpsBtn.disabled = true;
@@ -356,16 +367,18 @@
                 if (lngInput) lngInput.value = lng.toFixed(7);
 
                 const geo = await reverseGeocodeOrder(lat, lng);
-                if (locInput && (force || !locInput.value.trim())) {
+                if (locInput) {
                     locInput.value = geo.label;
                 }
                 if (statusEl) {
-                    statusEl.textContent = '✓ Lokasi GPS terisi otomatis.';
+                    statusEl.textContent = '✓ Terhubung ke area marketing: ' + geo.label;
                     statusEl.style.color = '#10B981';
                 }
                 if (gpsBtn) {
                     gpsBtn.disabled = false;
-                    gpsBtn.textContent = 'Lokasi via GPS';
+                    gpsBtn.style.background = '#0F172A';
+                    gpsBtn.style.borderColor = '#0F172A';
+                    gpsBtn.innerHTML = gpsBtnIcon + ' Perbarui GPS';
                 }
 
                 // Autotrack resolved GPS city to analytics
@@ -385,14 +398,18 @@
                     }).catch(() => {});
                 } catch (e) {}
             },
-            function () {
+            function (err) {
                 if (statusEl) {
-                    statusEl.textContent = 'Silakan ketik kota Anda secara manual.';
-                    statusEl.style.color = '#64748B';
+                    statusEl.textContent = (err && err.code === 1)
+                        ? 'Izin lokasi ditolak. Izinkan Lokasi di browser lalu klik Aktifkan Lokasi.'
+                        : 'Aktifkan lokasi agar terhubung dengan marketing terdekat Anda.';
+                    statusEl.style.color = '#DC2626';
                 }
                 if (gpsBtn) {
                     gpsBtn.disabled = false;
-                    gpsBtn.textContent = 'Deteksi GPS';
+                    gpsBtn.style.background = '#DC2626';
+                    gpsBtn.style.borderColor = '#DC2626';
+                    gpsBtn.innerHTML = gpsBtnIcon + ' Aktifkan Lokasi';
                 }
             },
             { enableHighAccuracy: true, timeout: 8000, maximumAge: 300000 }
@@ -460,10 +477,19 @@
         const phone = (document.getElementById('order-phone')?.value || '').trim();
         const company = (document.getElementById('order-company')?.value || '').trim();
         const location = (document.getElementById('order-location')?.value || '').trim();
+        const lat = (document.getElementById('order-latitude')?.value || '').trim();
+        const lng = (document.getElementById('order-longitude')?.value || '').trim();
         const message = (document.getElementById('order-message')?.value || '').trim();
 
-        if (!name || !phone || !company || !location || !message) {
-            err.textContent = 'Harap isi semua kolom formulir (Nama Lengkap, Telepon/WA, Perusahaan, Lokasi, dan Pesan).';
+        if (!location || !lat || !lng) {
+            err.textContent = 'Wajib klik "Aktifkan Lokasi" (GPS) agar kami dapat menghubungkan Anda dengan marketing terdekat.';
+            err.style.display = 'block';
+            requestOrderGpsLocation(true);
+            return;
+        }
+
+        if (!name || !phone || !company || !message) {
+            err.textContent = 'Harap isi semua kolom formulir yang wajib diisi.';
             err.style.display = 'block';
             return;
         }
@@ -484,6 +510,11 @@
             if (json.success && json.wa_url) {
                 closeOrderModal();
                 this.reset();
+                const statusEl = document.getElementById('order-gps-status');
+                if (statusEl) {
+                    statusEl.textContent = 'Aktifkan lokasi agar terhubung dengan marketing terdekat Anda.';
+                    statusEl.style.color = '#64748B';
+                }
 
                 window.pendingWaUrl = null;
                 let finalUrl = json.wa_url;
