@@ -2686,13 +2686,13 @@
                             btn.disabled = true;
                             btn.innerHTML = '<span>Mengirim Permintaan...</span>';
 
-                            var waText = "Halo PT. Mardika Sarana Engineering, saya ingin mengajukan Request Penawaran:\n\n" +
-                                "• *Nama:* " + nama + "\n" +
-                                "• *Perusahaan:* " + perusahaan + "\n" +
-                                "• *Lokasi Proyek:* " + lokasi + "\n" +
-                                "• *No. WhatsApp:* " + noWa + "\n" +
-                                "• *Kebutuhan Trafo:* " + kebutuhan + "\n\n" +
-                                "Mohon informasi estimasi biaya dan penawaran resminya. Terima kasih.";
+                            var waText = "Halo PT. Mardika Sarana Engineering | " + window.location.hostname + "\n\n" +
+                                "Nama: " + nama + "\n" +
+                                "Perusahaan: " + perusahaan + "\n" +
+                                "Lokasi: " + lokasi + "\n" +
+                                "Telepon: " + noWa + "\n\n" +
+                                "Pesan: " + kebutuhan + "\n\n" +
+                                "Terima kasih.";
 
                             var waTargetUrl = "https://wa.me/{{ $cleanWa }}?text=" + encodeURIComponent(waText);
 
@@ -2749,13 +2749,13 @@
                             mBtn.disabled = true;
                             mBtn.innerHTML = '<span>Mengirim Permintaan...</span>';
 
-                            var waText = "Halo PT. Mardika Sarana Engineering, saya ingin mengajukan Request Penawaran:\n\n" +
-                                "• *Nama:* " + mNama + "\n" +
-                                "• *Perusahaan:* " + mPerusahaan + "\n" +
-                                "• *Lokasi Proyek:* " + mLokasi + "\n" +
-                                "• *No. WhatsApp:* " + mNoWa + "\n" +
-                                "• *Kebutuhan Trafo:* " + mKebutuhan + "\n\n" +
-                                "Mohon informasi estimasi biaya dan penawaran resminya. Terima kasih.";
+                            var waText = "Halo PT. Mardika Sarana Engineering | " + window.location.hostname + "\n\n" +
+                                "Nama: " + mNama + "\n" +
+                                "Perusahaan: " + mPerusahaan + "\n" +
+                                "Lokasi: " + mLokasi + "\n" +
+                                "Telepon: " + mNoWa + "\n\n" +
+                                "Pesan: " + mKebutuhan + "\n\n" +
+                                "Terima kasih.";
 
                             var waTargetUrl = "https://wa.me/{{ $cleanWa }}?text=" + encodeURIComponent(waText);
 

@@ -480,9 +480,8 @@
                 closeOrderModal();
                 this.reset();
 
-                // Gunakan URL khusus dari in-text link jika ada, jika tidak gunakan fallback JSON
-                let finalUrl = window.pendingWaUrl ? window.pendingWaUrl : json.wa_url;
-                window.pendingWaUrl = null; // reset
+                window.pendingWaUrl = null;
+                let finalUrl = json.wa_url;
 
                 // Small delay so modal closes first
                 setTimeout(() => { window.open(finalUrl, '_blank', 'noopener,noreferrer'); }, 200);

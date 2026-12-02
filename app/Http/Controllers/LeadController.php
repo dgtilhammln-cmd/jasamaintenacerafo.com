@@ -33,8 +33,9 @@ class LeadController extends Controller
         $wa = WaSetting::primary();
 
         // Build WA message
-        $comp = \App\Models\Setting::get('company_name', config('app.name'));
-        $msg = "Halo {$comp},\n\n";
+        $comp   = \App\Models\Setting::get('company_name', 'PT. Mardika Sarana Engineering') ?: 'PT. Mardika Sarana Engineering';
+        $domain = $request->getHost();
+        $msg = "Halo {$comp} | {$domain}\n\n";
         $msg .= "Nama: {$validated['name']}\n";
         if (!empty($validated['company']))  $msg .= "Perusahaan: {$validated['company']}\n";
         if (!empty($validated['location'])) $msg .= "Lokasi: {$validated['location']}\n";
@@ -111,8 +112,9 @@ class LeadController extends Controller
         }
 
         // 4. Build WA Template Message
-        $comp = \App\Models\Setting::get('company_name', config('app.name', 'PT. Mardika Sarana Engineering'));
-        $defaultTpl = "Halo {$comp}, saya tertarik dengan layanan pemeliharaan transformator dan kelistrikan. (Kode Referensi: {code}, Halaman: {page})";
+        $comp = \App\Models\Setting::get('company_name', config('app.name', 'PT. Mardika Sarana Engineering')) ?: 'PT. Mardika Sarana Engineering';
+        $domain = $request->getHost();
+        $defaultTpl = "Halo {$comp} | {$domain}, saya tertarik dengan layanan pemeliharaan transformator dan kelistrikan. (Kode Referensi: {code}, Halaman: {page})";
         $rawTpl = \App\Models\Setting::get('wa_template_text', $defaultTpl);
         if (empty(trim($rawTpl))) {
             $rawTpl = $defaultTpl;
