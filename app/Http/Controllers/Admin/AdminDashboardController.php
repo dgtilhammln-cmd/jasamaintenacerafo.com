@@ -78,10 +78,7 @@ class AdminDashboardController extends Controller
                 $waValues[] = $waChart[$date] ?? 0;
             }
 
-            $topPages = AnalyticsEvent::ofType('pageview')
-                ->whereBetween('created_at', [$from, $to])
-                ->selectRaw('page_url, COUNT(*) as views')
-                ->groupBy('page_url')->orderByDesc('views')->limit(8)->get();
+            $topPages = AnalyticsEvent::topPagesByPath($from, $to, 8);
 
             $counts = [
                 'services' => Service::count(),

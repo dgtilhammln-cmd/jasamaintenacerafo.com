@@ -100,14 +100,8 @@ class AdminAnalyticsController extends Controller
             ->groupBy('device_type')
             ->pluck('count', 'device_type');
 
-        // Top pages
-        $topPages = AnalyticsEvent::ofType('pageview')
-            ->whereBetween('created_at', [$from, $to])
-            ->selectRaw('page_url, COUNT(*) as views')
-            ->groupBy('page_url')
-            ->orderByDesc('views')
-            ->limit(10)
-            ->get();
+        // Top pages (normalized by path so http/https/domains/UTM don't split '/')
+        $topPages = AnalyticsEvent::topPagesByPath($from, $to, 10);
 
         // Top Locations
         $locations = AnalyticsEvent::ofType('pageview')
@@ -120,13 +114,7 @@ class AdminAnalyticsController extends Controller
             ->pluck('count', 'country');
 
         // AI Search Tracking breakdown & recent entries
-        $aiSources = AnalyticsEvent::ofType('pageview')
-            ->whereBetween('created_at', [$from, $to])
-            ->whereNotNull('ai_source')
-            ->selectRaw('ai_source, COUNT(*) as count')
-            ->groupBy('ai_source')
-            ->orderByDesc('count')
-            ->pluck('count', 'ai_source');
+        $aiSources = AnalyticsEvent::aiSourceBreakdown($from, $to);
 
         $aiTotal = $aiSources->sum();
 
@@ -268,19 +256,24 @@ class AdminAnalyticsController extends Controller
             $totals['l'] += $l;
 
             $data[] = [
-                'date' => $dateObj->format('d/m/Y'),
-                'tgl'  => $dateObj->format('d'),
-                'bln'  => $dateObj->format('M'),
-                'thn'  => $dateObj->format('Y'),
-                'v'    => $v,
-                'w'    => $w,
-                'l'    => $l,
-                'c'    => $c
+                'date'  => $dateObj->format('d/m/Y'),
+                'label' => $dateObj->format('d/m'),
+                'tgl'   => $dateObj->format('d'),
+                'bln'   => $dateObj->format('M'),
+                'thn'   => $dateObj->format('Y'),
+                'v'     => $v,
+                'w'     => $w,
+                'l'     => $l,
+                'c'     => $c
             ];
         }
 
         $totals['c'] = $totals['w'] > 0 ? round(($totals['l'] / $totals['w']) * 100, 2) : 0;
 
-        return view('admin.exports.analytics_pdf', compact('data', 'totals', 'from', 'to'));
+        $topPages  = AnalyticsEvent::topPagesByPath($from, $to, 5);
+        $aiSources = AnalyticsEvent::aiSourceBreakdown($from, $to);
+        $aiTotal   = $aiSources->sum();
+
+        return view('admin.exports.analytics_pdf', compact('data', 'totals', 'topPages', 'aiSources', 'aiTotal', 'from', 'to'));
     }
 }

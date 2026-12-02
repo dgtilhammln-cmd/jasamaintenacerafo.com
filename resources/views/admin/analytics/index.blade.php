@@ -193,8 +193,20 @@ async function loadCustomData() {
     renderData(data);
 }
 
+function syncDateInputs(daysCount) {
+    const end = new Date();
+    const start = new Date();
+    start.setDate(end.getDate() - (parseInt(daysCount, 10) - 1));
+    const fmt = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const fromEl = document.getElementById('date-from');
+    const toEl   = document.getElementById('date-to');
+    if (fromEl) fromEl.value = fmt(start);
+    if (toEl)   toEl.value   = fmt(end);
+}
+
 async function loadData(period) {
     currentPeriod = period;
+    syncDateInputs(period);
     // Update button styles
     ['7','30','365'].forEach(p => {
         const btn = document.getElementById('btn-' + p);
@@ -328,9 +340,9 @@ function renderData(data) {
     const topPagesEl = document.getElementById('top-pages');
     if (data.top_pages && data.top_pages.length) {
         topPagesEl.innerHTML = data.top_pages.map(p => {
-            const path = p.page_url ? (new URL(p.page_url, window.location.origin)).pathname : '/';
+            const path = p.path || (p.page_url ? (new URL(p.page_url, window.location.origin)).pathname : '/');
             return `<div style="display:flex;justify-content:space-between;align-items:center;padding:0.625rem 0;border-bottom:1px solid var(--border);font-size:0.875rem;">
-                <span style="color:var(--text2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:75%;">${path}</span>
+                <span style="color:var(--text2);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:75%;" title="${path}">${path}</span>
                 <span style="font-weight:800;color:#3B82F6;flex-shrink:0;">${parseInt(p.views).toLocaleString()}</span>
             </div>`;
         }).join('');

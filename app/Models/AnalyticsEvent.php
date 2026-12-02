@@ -197,4 +197,53 @@ class AnalyticsEvent extends Model
             // Silently fail - analytics should not break the site
         }
     }
+
+    /**
+     * Aggregate top visited pages normalized by clean URL path (merges domains, schemes, queries, trailing slashes).
+     */
+    public static function topPagesByPath($from, $to, int $limit = 10): \Illuminate\Support\Collection
+    {
+        $rows = static::ofType('pageview')
+            ->whereBetween('created_at', [$from, $to])
+            ->selectRaw('page_url, COUNT(*) as views')
+            ->groupBy('page_url')
+            ->get();
+
+        $merged = [];
+        foreach ($rows as $row) {
+            $path = parse_url($row->page_url ?? '/', PHP_URL_PATH) ?: '/';
+            if ($path !== '/') {
+                $path = rtrim($path, '/');
+                if ($path === '') {
+                    $path = '/';
+                }
+            }
+            $merged[$path] = ($merged[$path] ?? 0) + (int) $row->views;
+        }
+
+        arsort($merged);
+
+        return collect($merged)
+            ->take($limit)
+            ->map(fn($views, $path) => (object) [
+                'page_url' => $path,
+                'path'     => $path,
+                'views'    => $views,
+            ])
+            ->values();
+    }
+
+    /**
+     * Aggregate AI Search platform breakdown for a date range.
+     */
+    public static function aiSourceBreakdown($from, $to): \Illuminate\Support\Collection
+    {
+        return static::ofType('pageview')
+            ->whereBetween('created_at', [$from, $to])
+            ->whereNotNull('ai_source')
+            ->selectRaw('ai_source, COUNT(*) as count')
+            ->groupBy('ai_source')
+            ->orderByDesc('count')
+            ->pluck('count', 'ai_source');
+    }
 }
