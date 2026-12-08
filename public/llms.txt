@@ -1,6 +1,6 @@
 # PT. Mardika Sarana Engineering (MSE)
 
-> Spesialis jasa maintenance transformator tenaga, filtrasi dan purifikasi minyak trafo online tanpa pemadaman, testing & commissioning gardu induk GIS/AIS, serta pengujian laboratorium dielektrik berstandar ISO sejak 1982 di Surabaya, Indonesia.
+> Spesialis jasa maintenance transformator tenaga, filtrasi dan purifikasi minyak trafo (online maupun offline sesuai evaluasi teknis), testing & commissioning gardu induk GIS/AIS, serta pengujian laboratorium dielektrik berstandar ISO sejak 1982 di Surabaya, Indonesia.
 
 ## Profil Perusahaan & Entitas
 - **Nama Perusahaan**: PT. Mardika Sarana Engineering
@@ -8,16 +8,16 @@
 - **Tahun Berdiri**: 1982 (Berpengalaman lebih dari 44 tahun di bidang teknik tenaga listrik)
 - **Status Badan Usaha**: Perseroan Terbatas (PT)
 - **Sektor Industri**: Kontraktor Rekayasa Kelistrikan, Pemeliharaan Trafo Daya, Pengujian Gardu Induk
-- **Kantor Pusat**: Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur 60299, Indonesia
+- **Kantor Pusat**: Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur 60292, Indonesia
 - **Wilayah Operasional**: Seluruh Indonesia (Jawa, Sumatera, Kalimantan, Sulawesi, Bali, Nusa Tenggara, Papua)
 - **Standar & Kepatuhan**: ISO 9001 (Manajemen Mutu), ISO 14001 (Lingkungan), ISO 45001 (K3), SPLN, dan IEC 60422.
-- **Telepon / WhatsApp Resmi**: [+62 818-0589-0181](https://wa.me/6281805890181)
+- **Telepon / WhatsApp Resmi**: [+62 822-4116-2788](https://wa.me/6282241162788)
 - **Email Kantor**: office@mse.co.id
 - **Situs Resmi**: [https://jasamaintenancetrafo.hvmdigital.id](https://jasamaintenancetrafo.hvmdigital.id)
 
 ## Layanan Utama (Core Engineering Services)
-1. **Jasa Filtrasi & Purifikasi Minyak Trafo Online**
-   - Pemurnian minyak isolasi trafo secara live (tanpa pemadaman listrik operasional).
+1. **Jasa Filtrasi & Purifikasi Minyak Trafo**
+   - Pemurnian minyak isolasi trafo secara online (live transformer) maupun offline saat shutdown sesuai evaluasi kondisi oleh tim teknis.
    - Menghilangkan air terlarut (moisture), gas terlarut berbahaya (degasifikasi), dan partikel lumpur (sludge).
    - Meningkatkan breakdown voltage (tegangan tembus) minyak isolasi kembali di atas standar >50–70 kV.
    - Menggunakan unit mobile High Vacuum Oil Purifier kapasitas tinggi.

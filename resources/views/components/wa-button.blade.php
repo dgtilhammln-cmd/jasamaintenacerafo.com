@@ -1,7 +1,7 @@
 {{-- Floating WhatsApp Button --}}
 @php
     $wa = \App\Models\WaSetting::primary();
-    $rawWa = $wa ? $wa->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? \App\Models\Setting::get('phone') ?? '081805890181');
+    $rawWa = $wa ? $wa->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? \App\Models\Setting::get('phone') ?? '082241162788');
     $cleanWa = preg_replace('/[^0-9]/', '', $rawWa);
     if (str_starts_with($cleanWa, '0')) {
         $cleanWa = '62' . substr($cleanWa, 1);

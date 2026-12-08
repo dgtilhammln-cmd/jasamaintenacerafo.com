@@ -26,8 +26,8 @@ class ContactController extends Controller
 
         $defaultFaqs = [
             [
-                'q' => 'Apakah PT. Mardika Sarana Engineering melayani filtrasi minyak trafo tanpa pemadaman listrik?',
-                'a' => 'Ya, kami melayani purifikasi dan degasifikasi minyak transformator secara online (live transformer) menggunakan unit High Vacuum Oil Purifier modern, sehingga operasional pabrik atau fasilitas Anda tetap berjalan lancar tanpa downtime.'
+                'q' => 'Apakah proses filtrasi minyak trafo selalu dilakukan tanpa pemadaman listrik?',
+                'a' => 'Metode filtrasi — baik secara online saat trafo beroperasi maupun offline saat shutdown — ditentukan oleh tim teknis kami setelah memeriksa kondisi minyak isolasi, faktor keselamatan, dan spesifikasi trafo Anda.'
             ],
             [
                 'q' => 'Layanan apa saja yang disediakan untuk pemeliharaan gardu induk dan trafo?',

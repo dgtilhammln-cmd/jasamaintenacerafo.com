@@ -54,7 +54,7 @@ class HomeController extends Controller
             HeroSlide::create([
                 'title'        => "Solusi Konstruksi & Maintenance\nTransformator Terpercaya",
                 'subtitle'     => 'PT. Mardika Sarana Engineering',
-                'description'  => 'Layanan konstruksi gardu induk, filtrasi minyak trafo online tanpa downtime, serta testing & commissioning berpengalaman sejak 1982.',
+                'description'  => 'Layanan konstruksi gardu induk, filtrasi & purifikasi minyak trafo, serta testing & commissioning berpengalaman sejak 1982.',
                 'tags'         => 'Maintenance Trafo, Filtrasi Minyak, Gardu Induk, Testing Commissioning, ISO Certified',
                 'stat_1_value' => '40+',
                 'stat_1_label' => 'Tahun Pengalaman',
@@ -67,7 +67,7 @@ class HomeController extends Controller
                 'image'        => null,
             ]);
             HeroSlide::create([
-                'title'        => "Filtrasi Minyak Trafo Online\nTanpa Pemadaman Listrik",
+                'title'        => "Filtrasi & Purifikasi Minyak Trafo\nHigh Vacuum Oil Purifier",
                 'subtitle'     => 'High Vacuum Oil Purifier',
                 'description'  => 'Meningkatkan breakdown voltage dan keandalan dielektrik minyak trafo menggunakan unit degasifikasi vakum modern tanpa mengganggu operasional.',
                 'tags'         => 'Purifikasi Minyak, Breakdown Voltage, Uji DGA, Treatment Oli, Live Trafo',

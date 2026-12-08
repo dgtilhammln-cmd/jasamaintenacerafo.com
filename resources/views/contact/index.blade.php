@@ -695,13 +695,17 @@
                     </div>
                     <div class="ct-info-body">
                         <div class="ct-info-label">Telepon</div>
-                        @if(!empty($settings['phone']))
-                            <a href="tel:{{ preg_replace('/[^0-9+]/', '', $settings['phone']) }}" class="ct-info-value"
-                                data-track="phone">
-                                {{ $settings['phone'] }}
+                        @if(!empty($wa?->nomor_wa) || !empty($settings['phone']))
+                            @php
+                                $rawTel = preg_replace('/[^0-9]/', '', $wa?->nomor_wa ?: $settings['phone']);
+                                if (str_starts_with($rawTel, '0')) $rawTel = '62' . substr($rawTel, 1);
+                                $dispTel = preg_replace('/^62(\d{3})(\d{4})(\d+)$/', '+62 $1-$2-$3', $rawTel) ?: ('+' . $rawTel);
+                            @endphp
+                            <a href="tel:+{{ $rawTel }}" class="ct-info-value" data-track="phone">
+                                {{ $dispTel }}
                             </a>
                         @endif
-                        <div class="ct-info-sub">Senin–Sabtu {{ $settings['business_hours'] ?? '08.00–17.00 WIB' }}</div>
+                        <div class="ct-info-sub">{{ $settings['footer_contact_hours'] ?? 'Senin - Jumat: 08:00 - 17:00 WIB' }}</div>
                     </div>
                 </div>
 

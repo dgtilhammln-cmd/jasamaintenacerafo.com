@@ -18,11 +18,12 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // WA Setting
     $wa = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
-    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '081805890181'));
+    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '082241162788'));
     $cleanWa = preg_replace('/[^0-9]/', '', $waNumber);
     if (str_starts_with($cleanWa, '0')) {
         $cleanWa = '62' . substr($cleanWa, 1);
     }
+    $displayPhone = preg_replace('/^62(\d{3})(\d{4})(\d+)$/', '+62 $1-$2-$3', $cleanWa) ?: ('+' . $cleanWa);
     $defaultWaUrl = 'https://wa.me/' . $cleanWa . '?text=' . urlencode('Halo PT. Mardika Sarana Engineering, saya ingin konsultasi layanan perawatan transformator.');
     $ctaWaUrl = !empty($s['footer_cta_wa_url']) ? $s['footer_cta_wa_url'] : $defaultWaUrl;
     $ctaWaLabel = !empty($s['footer_cta_wa_label']) ? $s['footer_cta_wa_label'] : 'WHATSAPP';
@@ -41,7 +42,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
             'type'  => 'wa',
             'title' => 'WhatsApp',
             'show'  => ($s['show_social_wa'] ?? '1') === '1',
-            'url'   => $s['footer_social_wa'] ?? ($s['company_whatsapp'] ?? 'https://wa.me/6281131102828'),
+            'url'   => $wa?->nomor_wa ? ('https://wa.me/' . $cleanWa) : ($s['footer_social_wa'] ?? ($s['company_whatsapp'] ?? ('https://wa.me/' . $cleanWa))),
         ],
         [
             'type'  => 'instagram',
@@ -136,7 +137,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     // 5. Column 4: Contact Info
     $col3Title = !empty($s['footer_col_3_title']) ? $s['footer_col_3_title'] : 'Kontak & Lokasi';
     $contactAddress = !empty($s['footer_contact_address']) ? $s['footer_contact_address'] : (!empty($s['address_full']) ? $s['address_full'] : 'Jl. Tenggilis Lama IV No. 54, Surabaya, Jawa Timur 60292');
-    $contactHours = !empty($s['footer_contact_hours']) ? $s['footer_contact_hours'] : "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 13:00 WIB";
+    $contactHours = !empty($s['footer_contact_hours']) ? $s['footer_contact_hours'] : 'Senin - Jumat: 08:00 - 17:00 WIB';
 
     // 6. Footer Colors & Bottom Bar
     $footerBgColor = !empty($s['footer_bg_color']) ? $s['footer_bg_color'] : '#0A0A0C';
@@ -877,6 +878,13 @@ HTML MARKUP — INDUSTRIAL FOOTER
             {{-- Column 4: Contact Info --}}
             <div class="mse-footer-col mse-footer-col-contact">
                 <p class="mse-footer-col-title">{{ $col3Title }}</p>
+
+                <div class="mse-footer-contact-row">
+                    <div class="mse-footer-contact-lbl">Telepon / WhatsApp</div>
+                    <div class="mse-footer-contact-val">
+                        <a href="tel:+{{ $cleanWa }}" style="color:#E2E8F0; text-decoration:none; font-weight:600;" data-track="phone">{{ $displayPhone }}</a>
+                    </div>
+                </div>
 
                 <div class="mse-footer-contact-row">
                     <div class="mse-footer-contact-lbl">Alamat</div>

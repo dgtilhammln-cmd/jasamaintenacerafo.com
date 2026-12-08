@@ -25,7 +25,7 @@
         ],
         [
             'title' => 'Filtrasi & Purifikasi Minyak Trafo',
-            'desc'  => 'Layanan filtrasi minyak isolasi transformator online (tanpa downtime) menggunakan unit degasifikasi vakum berteknologi tinggi.',
+            'desc'  => 'Layanan filtrasi minyak isolasi transformator menggunakan unit degasifikasi vakum sesuai evaluasi kondisi oleh tim teknis.',
             'icon'  => '<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
             'img'   => !empty($settings['app_img_gor']) ? asset('storage/' . $settings['app_img_gor']) : 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&q=80'
         ],

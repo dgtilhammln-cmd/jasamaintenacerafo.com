@@ -2073,7 +2073,7 @@
               <div class="pm-col">
                 <label class="pm-label">Counter 2 — Nilai</label>
                 <input type="text" name="about_stat2_val" class="pm-input"
-                  value="{{ $settings['about_stat2_val'] ?? '459+' }}">
+                  value="{{ $settings['about_stat2_val'] ?? '500+' }}">
               </div>
               <div class="pm-col">
                 <label class="pm-label">Counter 2 — Label</label>
@@ -3792,7 +3792,7 @@
         <div>
           <label class="pm-label">Daftar Link Profil Eksternal (sameAs)</label>
           <textarea name="seo_same_as_urls" class="pm-input" rows="5"
-            placeholder="https://g.co/kgs/... (Google Business Profile)&#10;https://www.instagram.com/pt.mardikasaranaengineering&#10;https://www.linkedin.com/company/pt-mardika-sarana-engineering">{{ $settings['seo_same_as_urls'] ?? '' }}</textarea>
+            placeholder="https://g.co/kgs/... (Google Business Profile)&#10;https://instagram.com/ptmardikasaranaengineering&#10;https://www.linkedin.com/company/pt-mardika-sarana-engineering">{{ $settings['seo_same_as_urls'] ?? '' }}</textarea>
           <div class="pm-help">Pisahkan setiap URL dengan baris baru (Enter).</div>
         </div>
       </div>
@@ -3946,12 +3946,12 @@
           $defaultFaqs = [
             [
               'question' => 'Apa saja layanan yang disediakan PT. Mardika Sarana Engineering?',
-              'answer' => 'Kami menyediakan jasa konstruksi gardu induk GIS/AIS, filtrasi minyak transformator online tanpa pemadaman, testing & commissioning proteksi kelistrikan, serta pengujian laboratorium minyak isolasi.',
+              'answer' => 'Kami menyediakan jasa konstruksi gardu induk GIS/AIS, filtrasi dan purifikasi minyak transformator (online maupun offline sesuai evaluasi teknis), testing & commissioning proteksi kelistrikan, serta pengujian laboratorium minyak isolasi.',
               'show' => '1'
             ],
             [
               'question' => 'Apakah proses filtrasi minyak trafo memerlukan pemadaman listrik?',
-              'answer' => 'Tidak, dengan teknologi High Vacuum Oil Purifier modern kami, proses purifikasi dan degasifikasi minyak isolasi dapat dilakukan secara online (live transformer) tanpa harus memadamkan operasional pabrik atau gardu.',
+              'answer' => 'Penentuan metode kerja, termasuk apakah filtrasi dapat dilakukan secara online atau memerlukan shutdown, ditentukan tim teknis kami setelah memeriksa kondisi trafo dan minyak isolasi.',
               'show' => '1'
             ],
             [
@@ -4237,7 +4237,7 @@
           <div style="grid-column: 1 / -1;">
             <label class="pm-label">Deskripsi Card Samping</label>
             <textarea name="page_articles_side_card_desc" class="pm-input"
-              rows="2">{{ $settings['page_articles_side_card_desc'] ?? 'Tim engineer PT. Mardika Sarana Engineering siap membantu perawatan, filtrasi oli trafo online tanpa downtime, dan pengujian gardu induk di lokasi Anda.' }}</textarea>
+              rows="2">{{ $settings['page_articles_side_card_desc'] ?? 'Tim engineer PT. Mardika Sarana Engineering siap membantu perawatan, filtrasi oli trafo (online maupun offline sesuai inspeksi teknis), dan pengujian gardu induk di lokasi Anda.' }}</textarea>
           </div>
           <div>
             <label class="pm-label">Teks Tombol Card</label>
@@ -4388,8 +4388,8 @@
           $rawContactFaqs = $settings['contact_faq_json'] ?? null;
           $defaultContactFaqs = [
             [
-              'q' => 'Apakah PT. Mardika Sarana Engineering melayani filtrasi minyak trafo tanpa pemadaman listrik?',
-              'a' => 'Ya, kami melayani purifikasi dan degasifikasi minyak transformator secara online (live transformer) menggunakan unit High Vacuum Oil Purifier modern, sehingga operasional pabrik atau fasilitas Anda tetap berjalan lancar tanpa downtime.',
+              'q' => 'Apakah proses filtrasi minyak trafo selalu dilakukan tanpa pemadaman listrik?',
+              'a' => 'Metode filtrasi — baik secara online maupun offline saat shutdown — ditentukan oleh tim teknis kami setelah inspeksi dan uji kondisi minyak transformator.',
               'show' => '1'
             ],
             [

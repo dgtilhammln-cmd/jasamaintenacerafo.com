@@ -466,18 +466,18 @@ class AdminServiceController extends Controller
                 'Jasa Filtrasi Minyak Trafo Online',
                 'Maintenance Trafo',
                 '0',
-                'Layanan purifikasi dan degasifikasi minyak trafo online tanpa pemadaman',
+                'Layanan purifikasi dan degasifikasi minyak trafo sesuai evaluasi teknis',
                 'Treatment minyak transformator daya dan distribusi menggunakan High Vacuum Oil Purifier berstandar IEC.',
                 '5.0',
                 '120',
                 '',
                 '',
                 '',
-                'Metode:High Vacuum Oil Purification|Standar:IEC 60296 & 60422|Kapasitas:6000 L/jam|Downtime:Tanpa Pemadaman',
-                'Apakah mengganggu operasional?:Tidak, dilakukan secara live|Apakah bergaransi?:Ya, hasil uji tegangan tembus terjamin',
+                'Metode:High Vacuum Oil Purification (Online/Offline)|Standar:IEC 60296 & 60422|Kapasitas:6000 L/jam',
+                'Apakah metode online selalu bisa dilakukan?:Ditentukan tim teknis setelah pemeriksaan kondisi trafo & uji oli|Apakah ada laporan hasil uji?:Ya, lengkap dengan pengujian tegangan tembus',
                 '1',
-                'Jasa Filtrasi Minyak Trafo Online Surabaya',
-                'Layanan purifikasi minyak transformator online tanpa pemadaman listrik di seluruh Indonesia.',
+                'Jasa Filtrasi Minyak Trafo Surabaya',
+                'Layanan purifikasi minyak transformator online maupun offline sesuai kondisi teknis di seluruh Indonesia.',
                 'filtrasi minyak trafo, purifikasi oli trafo, treatment trafo'
             ]);
 

@@ -14,7 +14,7 @@ $favicon = \App\Models\Setting::get('favicon') ? asset('storage/'.\App\Models\Se
 <link rel="apple-touch-icon" href="{{ $favicon }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ asset('css/app.css') }}">
+<link rel="stylesheet" href="{{ asset('css/admin.css') }}?v={{ file_exists(public_path('css/admin.css')) ? filemtime(public_path('css/admin.css')) : '1' }}">
 @stack('styles')
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }

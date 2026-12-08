@@ -24,14 +24,14 @@
 
     // Global Phone & Location Fallbacks
     $primaryWaModel   = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
-    $rawWaPhone       = $primaryWaModel?->nomor_wa ?? \App\Models\Setting::get('company_whatsapp', \App\Models\Setting::get('phone', '081805890181'));
+    $rawWaPhone       = $primaryWaModel?->nomor_wa ?? \App\Models\Setting::get('company_whatsapp', \App\Models\Setting::get('phone', '082241162788'));
     $cleanWa          = preg_replace('/[^0-9]/', '', $rawWaPhone);
     if (str_starts_with($cleanWa, '0')) {
         $cleanWa = '62' . substr($cleanWa, 1);
     }
     $defaultPhoneIntl = '+' . ltrim($cleanWa, '+');
 
-    $globalStreet     = \App\Models\Setting::get('address_full', \App\Models\Setting::get('address_street', 'Jl. Tenggilis Lama IV No. 54'));
+    $globalStreet     = \App\Models\Setting::get('address_street', \App\Models\Setting::get('address_full', 'Jl. Tenggilis Lama IV No. 54'));
     $globalCity       = \App\Models\Setting::get('address_city', 'Surabaya');
     $globalProv       = \App\Models\Setting::get('address_province', 'Jawa Timur');
     $globalPostal     = \App\Models\Setting::get('address_postal', '60292');
@@ -57,18 +57,19 @@
     $addressProvince  = $cleanText((is_numeric($rawProvince) || preg_match('/^[0-9]+$/', trim($rawProvince))) ? 'Jawa Timur' : $rawProvince);
     if (empty($addressProvince)) $addressProvince = 'Jawa Timur';
 
-    $seoStreet        = \App\Models\Setting::get('address_street_full');
-    $addressStreet    = $cleanText(!empty(trim($seoStreet)) ? $seoStreet : $globalStreet);
+    $seoStreet        = \App\Models\Setting::get('address_street', \App\Models\Setting::get('address_street_full'));
+    $addressStreet    = $cleanText(!empty(trim((string) $seoStreet)) ? $seoStreet : $globalStreet);
+    $addressStreet    = str_replace('60299', '60292', $addressStreet);
     if (empty($addressStreet)) $addressStreet = 'Jl. Tenggilis Lama IV No. 54';
 
     $seoPostal        = \App\Models\Setting::get('address_postal_code');
-    $addressPostal    = $cleanText(!empty(trim($seoPostal)) ? $seoPostal : $globalPostal);
+    $addressPostal    = $cleanText(!empty(trim((string) $seoPostal)) ? $seoPostal : $globalPostal);
+    $addressPostal    = $addressPostal === '60299' ? '60292' : $addressPostal;
     if (empty($addressPostal)) $addressPostal = '60292';
 
-    // Phone International Format
-    $seoPhoneIntl     = \App\Models\Setting::get('phone_international');
-    $phoneIntl        = $cleanText(!empty(trim($seoPhoneIntl)) ? $seoPhoneIntl : $defaultPhoneIntl);
-    if (empty($phoneIntl)) $phoneIntl = '+6281805890181';
+    // Phone International Format (Synced with active primary WA / telephone)
+    $phoneIntl        = !empty($primaryWaModel?->nomor_wa) ? $defaultPhoneIntl : $cleanText(\App\Models\Setting::get('phone_international', $defaultPhoneIntl));
+    if (empty($phoneIntl)) $phoneIntl = '+6282241162788';
 
     $companyEmail     = $cleanText(\App\Models\Setting::get('email', 'office@mse.co.id'));
 
@@ -115,11 +116,12 @@
         }
     }
 
-    // SameAs Array Fix (Include verified official MSE socials)
+    // SameAs Array Fix (Canonical official socials — single Instagram handle, deduplicated)
+    $canonicalIg      = \App\Models\Setting::get('footer_social_ig') ?: (\App\Models\Setting::get('social_instagram') ?: (\App\Models\Setting::get('instagram') ?: 'https://instagram.com/ptmardikasaranaengineering'));
     $officialSocials  = [
-        'https://instagram.com/ptmardikasaranaengineering',
+        $canonicalIg,
         'https://tiktok.com/@mardikasaranaengineering',
-        'https://www.facebook.com/profile.php?id=100065040881949'
+        'https://www.facebook.com/profile.php?id=100065040881949',
     ];
     $sameAsRaw        = \App\Models\Setting::get('seo_same_as_urls', '');
     $sameAsArr        = $officialSocials;
@@ -129,6 +131,7 @@
             $line = trim($line);
             if (!empty($line) && filter_var($line, FILTER_VALIDATE_URL)) {
                 if (str_contains($line, 'wa.me') || str_contains($line, 'whatsapp.com')) continue;
+                if (str_contains($line, 'instagram.com')) continue; // Keep single canonical Instagram account
                 if ($line !== $appUrl && $line !== $appUrl . '/' && !str_contains($line, 'maps.app.goo.gl') && !in_array($line, $sameAsArr)) {
                     $sameAsArr[] = $line;
                 }
@@ -186,12 +189,12 @@
         $faqItems = [
             [
                 'question' => 'Apa saja layanan yang disediakan PT. Mardika Sarana Engineering?',
-                'answer'   => 'Kami menyediakan jasa konstruksi gardu induk GIS/AIS, filtrasi minyak transformator online tanpa pemadaman, testing & commissioning proteksi kelistrikan, serta pengujian laboratorium minyak isolasi.',
+                'answer'   => 'Kami menyediakan jasa konstruksi gardu induk GIS/AIS, filtrasi dan purifikasi minyak transformator (online maupun offline sesuai evaluasi tim teknis), testing & commissioning proteksi kelistrikan, serta pengujian laboratorium minyak isolasi.',
                 'show'     => '1'
             ],
             [
                 'question' => 'Apakah proses filtrasi minyak trafo memerlukan pemadaman listrik?',
-                'answer'   => 'Tidak, dengan teknologi High Vacuum Oil Purifier modern kami, proses purifikasi dan degasifikasi minyak isolasi dapat dilakukan secara online (live transformer) tanpa harus memadamkan operasional pabrik atau gardu.',
+                'answer'   => 'Penentuan metode kerja, termasuk apakah filtrasi dapat dilakukan secara online (live transformer) atau memerlukan shutdown, ditentukan oleh tim teknis setelah mengevaluasi kondisi oli, keselamatan kerja, dan transformator Anda.',
                 'show'     => '1'
             ],
             [
@@ -354,19 +357,18 @@ if ($hasValidGeo) {
     ];
 }
 
+$openingDaysRaw = \App\Models\Setting::get('seo_opening_days', 'Monday,Tuesday,Wednesday,Thursday,Friday');
+$openingDays = array_values(array_filter(array_map('trim', explode(',', $openingDaysRaw))));
+if (empty($openingDays)) {
+    $openingDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+}
 $localBusinessEntity['openingHoursSpecification'] = [
     [
         '@type'     => 'OpeningHoursSpecification',
-        'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        'opens'     => '08:00',
-        'closes'    => '17:00'
+        'dayOfWeek' => $openingDays,
+        'opens'     => \App\Models\Setting::get('seo_opening_time', '08:00') ?: '08:00',
+        'closes'    => \App\Models\Setting::get('seo_closing_time', '17:00') ?: '17:00',
     ],
-    [
-        '@type'     => 'OpeningHoursSpecification',
-        'dayOfWeek' => ['Saturday'],
-        'opens'     => '08:00',
-        'closes'    => '13:00'
-    ]
 ];
 
 $localBusinessEntity['contactPoint'] = [

@@ -895,7 +895,7 @@
                 <div class="corp-nav-left">
                     <a href="{{ route('home') }}" class="corp-logo-wrap">
                         @if($logo)
-                            <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" class="corp-logo-img">
+                            <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" class="corp-logo-img" loading="eager" decoding="async" fetchpriority="high">
                         @else
                             <span class="corp-logo-text">{{ $companyName }}</span>
                         @endif
@@ -974,7 +974,7 @@
                         @php
                             $ctaHref = $headerCtaUrl;
                             if ($headerCtaType === 'wa') {
-                                $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '081805890181');
+                                $waVal = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? '082241162788');
                                 $cWa = preg_replace('/[^0-9]/', '', $waVal);
                                 if (str_starts_with($cWa, '0')) {
                                     $cWa = '62' . substr($cWa, 1);
@@ -1024,9 +1024,9 @@
 
         <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;">
             @if($logo)
-                <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" style="height:36px;object-fit:contain;">
+                <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" style="height:36px;object-fit:contain;" loading="eager" decoding="async" fetchpriority="high">
             @else
-                <span style="font-weight:900;color:#0F172A;font-size:1.3rem;">{{ $companyName }}</span>
+                <span style="font-weight:800;color:#0F172A;font-size:1.3rem;">{{ $companyName }}</span>
             @endif
         </div>
 
@@ -1594,9 +1594,9 @@
             <a href="{{ route('home') }}" class="nav-pill-box nav-pill-logo">
                 <div class="nav-logo-img-wrap">
                     @if($logo)
-                        <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}">
+                        <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" loading="eager" decoding="async" fetchpriority="high">
                     @else
-                        <span style="font-weight:900;color:{{ $headerAccent }};font-size:1rem;">{{ $companyName }}</span>
+                        <span style="font-weight:800;color:{{ $headerAccent }};font-size:1rem;">{{ $companyName }}</span>
                     @endif
                 </div>
                 <div>
@@ -1693,9 +1693,9 @@
         </button>
         <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:2.5rem;">
             @if($logo)
-                <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" style="height:38px;object-fit:contain;">
+                <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" style="height:38px;object-fit:contain;" loading="eager" decoding="async" fetchpriority="high">
             @else
-                <span style="font-weight:900;color:{{ $headerAccent }};font-size:1.4rem;">{{ $companyName }}</span>
+                <span style="font-weight:800;color:{{ $headerAccent }};font-size:1.4rem;">{{ $companyName }}</span>
             @endif
         </div>
         <nav style="display:flex;flex-direction:column;gap:0.85rem;overflow-y:auto;">
@@ -1728,7 +1728,7 @@
             @if(($headerCtaShow ?? '1') == '1' || ($headerCtaShow ?? '1') === 'on')
                 @if($headerCtaType === 'wa')
                     @php
-                        $waValMobile = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? \App\Models\Setting::get('phone') ?? '081805890181');
+                        $waValMobile = $waNav ? $waNav->nomor_wa : (\App\Models\Setting::get('company_whatsapp') ?? \App\Models\Setting::get('phone') ?? '082241162788');
                         $waNumberMobile = preg_replace('/[^0-9]/', '', $waValMobile);
                         if (str_starts_with($waNumberMobile, '0')) {
                             $waNumberMobile = '62' . substr($waNumberMobile, 1);

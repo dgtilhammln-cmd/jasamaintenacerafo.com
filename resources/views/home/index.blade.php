@@ -15,6 +15,7 @@
     <link rel="preload" as="style" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}"></noscript>
     <style>
+        @if(($settings['hero_model'] ?? 'model_1') !== 'model_2')
         .cv-hero-modern {
             background-color:
                 {{ $settings['page_home_hero_bg'] ?? '#FAFAFA' }}
@@ -45,6 +46,7 @@
                 {{ $settings['page_home_hero_card_bg'] ?? '#0A1930' }}
             ;
         }
+        @endif
 
         /* ── Product / Catalog Section ── */
         .cv-products,
@@ -181,6 +183,7 @@
 
         @endif
 
+        @if(($settings['hero_model'] ?? 'model_1') !== 'model_2')
         /* ── NEW COMPACT HERO REDESIGN (IMAGE 2 STYLE) ── */
         .cv-hero-modern {
             background-color:
@@ -754,6 +757,8 @@
                 background: #ffffff;
             }
         }
+
+        @endif
 
         /* ── PRODUCTS ─────────────────────── */
         .cv-products {
@@ -1431,34 +1436,62 @@
                 $h2AutoplaySec = (int) ($settings['hero_model2_slider_autoplay'] ?? 5);
                 $h2AutoplayMs = $h2AutoplaySec > 0 ? $h2AutoplaySec * 1000 : 5000;
 
-                // Collect Slider Images
+                // Collect Slider Images with descriptive per-slide alt attributes
+                $h2DefaultAlts = [
+                    'Layanan Maintenance Transformator & Purifikasi Minyak Trafo — ' . ($companyName ?? 'PT. Mardika Sarana Engineering'),
+                    'Unit High Vacuum Oil Purifier & Pengujian Minyak Isolasi — ' . ($companyName ?? 'PT. Mardika Sarana Engineering'),
+                    'Testing & Commissioning Gardu Induk Standar PLN & IEC — ' . ($companyName ?? 'PT. Mardika Sarana Engineering'),
+                    'Overhaul & Inspeksi Transformator Daya Tegangan Tinggi — ' . ($companyName ?? 'PT. Mardika Sarana Engineering'),
+                ];
                 $h2SliderImages = [];
                 for ($si = 1; $si <= 4; $si++) {
                     $k = 'hero_model2_slide_' . $si;
                     if (!empty($settings[$k])) {
-                        $h2SliderImages[] = asset('storage/' . $settings[$k]);
+                        $idx = count($h2SliderImages);
+                        $h2SliderImages[] = [
+                            'url' => asset('storage/' . $settings[$k]),
+                            'alt' => $h2DefaultAlts[$idx] ?? ($h2Line1 . ' — Slide ' . ($idx + 1)),
+                        ];
                     }
                 }
                 $includeHeroSlides = ($settings['hero_model2_include_hero_slides'] ?? '1') === '1';
                 if (($includeHeroSlides || count($h2SliderImages) === 0) && isset($heroSlides) && $heroSlides->count() > 0) {
                     foreach ($heroSlides as $hs) {
                         if (!empty($hs->image)) {
-                            $h2SliderImages[] = asset('storage/' . $hs->image);
+                            $idx = count($h2SliderImages);
+                            $slideAlt = !empty($hs->title)
+                                ? trim(preg_replace('/\s+/', ' ', $hs->title)) . (!empty($hs->subtitle) ? ' — ' . trim($hs->subtitle) : '')
+                                : ($h2DefaultAlts[$idx] ?? ($h2Line1 . ' — Slide ' . ($idx + 1)));
+                            $h2SliderImages[] = [
+                                'url' => asset('storage/' . $hs->image),
+                                'alt' => $slideAlt,
+                            ];
                         }
                     }
                 }
                 if (count($h2SliderImages) === 0) {
                     if (!empty($settings['hero_featured_image'])) {
-                        $h2SliderImages[] = asset('storage/' . $settings['hero_featured_image']);
+                        $idx = count($h2SliderImages);
+                        $h2SliderImages[] = [
+                            'url' => asset('storage/' . $settings['hero_featured_image']),
+                            'alt' => $h2DefaultAlts[$idx] ?? ($h2Line1 . ' — Slide ' . ($idx + 1)),
+                        ];
                     }
                     foreach (['hero_bg_image_1', 'hero_bg_image_2', 'hero_bg_image_3', 'hero_bg_image_4'] as $bgk) {
                         if (!empty($settings[$bgk])) {
-                            $h2SliderImages[] = asset('storage/' . $settings[$bgk]);
+                            $idx = count($h2SliderImages);
+                            $h2SliderImages[] = [
+                                'url' => asset('storage/' . $settings[$bgk]),
+                                'alt' => $h2DefaultAlts[$idx] ?? ($h2Line1 . ' — Slide ' . ($idx + 1)),
+                            ];
                         }
                     }
                 }
                 if (count($h2SliderImages) === 0) {
-                    $h2SliderImages[] = asset('images/about-featured-default.jpg');
+                    $h2SliderImages[] = [
+                        'url' => asset('images/about-featured-default.jpg'),
+                        'alt' => $h2DefaultAlts[0],
+                    ];
                 }
 
                 $h2IconSvg = match ($h2IconType) {
@@ -1813,7 +1846,7 @@
                             <div class="swiper-wrapper">
                                 @foreach($h2SliderImages as $sImg)
                                     <div class="swiper-slide">
-                                        <img src="{{ $sImg }}" alt="{{ $h2Line1 }}" class="mse-h2-slide-img" @if($loop->first) fetchpriority="high" loading="eager" @else loading="lazy" @endif>
+                                        <img src="{{ is_array($sImg) ? $sImg['url'] : $sImg }}" alt="{{ is_array($sImg) ? $sImg['alt'] : $h2Line1 }}" class="mse-h2-slide-img" @if($loop->first) fetchpriority="high" loading="eager" @else loading="lazy" @endif>
                                     </div>
                                 @endforeach
                             </div>
@@ -1893,7 +1926,7 @@
 
                 // 4. WhatsApp Setting untuk Form Lead
                 $waSetting = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
-                $waNumber = $waSetting?->nomor_wa ?? ($settings['company_whatsapp'] ?? ($settings['phone_number'] ?? ($settings['phone'] ?? '081805890181')));
+                $waNumber = $waSetting?->nomor_wa ?? ($settings['company_whatsapp'] ?? ($settings['phone_number'] ?? ($settings['phone'] ?? '082241162788')));
                 $cleanWa = preg_replace('/[^0-9]/', '', $waNumber);
                 if (str_starts_with($cleanWa, '0')) {
                     $cleanWa = '62' . substr($cleanWa, 1);
@@ -2831,14 +2864,14 @@
         $aboutHeadLine1 = $settings['about_heading_line1'] ?? 'Solusi Maintenance';
         $aboutHeadLine2 = $settings['about_heading_line2'] ?? 'Transformator Profesional';
         $aboutDesc = $settings['about_desc'] ?? ('PT. Mardika Sarana Engineering menyediakan layanan perawatan dan pemeliharaan transformator berkualitas tinggi, berpengalaman lebih dari ' . $yearsExp . ' tahun melayani industri dan utilitas di seluruh Indonesia.');
-        $aboutClientTagline = $settings['about_client_tagline'] ?? 'Dipercaya 459+ klien industri dan utilitas di seluruh Indonesia';
+        $aboutClientTagline = $settings['about_client_tagline'] ?? 'Dipercaya 300+ perusahaan industri dan utilitas di seluruh Indonesia';
         $aboutFeatImage = !empty($settings['about_featured_image']) ? asset('storage/' . $settings['about_featured_image']) : asset('images/about-featured-default.jpg');
         $aboutFloatingBadge = $settings['about_floating_badge_text'] ?? 'Layanan Trafo Terpercaya Sejak 1982';
         $stat1Val = $settings['about_stat1_val'] ?? $yearsExp;
         $stat1Label = $settings['about_stat1_label'] ?? 'Years Experience';
-        $stat2Val = $settings['about_stat2_val'] ?? '459+';
+        $stat2Val = $settings['about_stat2_val'] ?? '500+';
         $stat2Label = $settings['about_stat2_label'] ?? 'Projects Completed';
-        $stat3Val = $settings['about_stat3_val'] ?? '459+';
+        $stat3Val = $settings['about_stat3_val'] ?? '300+';
         $stat3Label = $settings['about_stat3_label'] ?? 'Total Clients';
         $stat4Val = $settings['about_stat4_val'] ?? '12+';
         $stat4Label = $settings['about_stat4_label'] ?? 'Projects On Going';
@@ -3482,7 +3515,6 @@
 
         .mse-about-col {
             flex-direction: column;
-        }
         }
     </style>
 
@@ -5296,7 +5328,7 @@
                                 <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
                             </svg>
                             <span style="font-weight: 600; font-size: 1.05rem; color: {{ $kotaStatTitleColor }};">
-                                {{ $settings['kota_stat_2_title'] ?? '459+ Klien Aktif' }}
+                                {{ $settings['kota_stat_2_title'] ?? '300+ Perusahaan Dilayani' }}
                             </span>
                         </div>
                         <p style="color: {{ $kotaStatSubColor }}; font-size: 0.9rem; line-height: 1.5; margin: 0;">
@@ -5904,12 +5936,12 @@
             $homeFaqs = [
                 [
                     'question' => 'Apa saja spesialisasi layanan dari PT. Mardika Sarana Engineering?',
-                    'answer'   => 'PT. Mardika Sarana Engineering (MSE) adalah spesialis konstruksi kelistrikan dan maintenance transformator berpengalaman sejak 1982. Layanan utama mencakup filtrasi dan purifikasi minyak trafo secara online (tanpa pemadaman), testing & commissioning gardu induk GIS/AIS, overhaul mekanik internal, serta pengujian laboratorium kualitas minyak isolasi.',
+                    'answer'   => 'PT. Mardika Sarana Engineering (MSE) adalah spesialis konstruksi kelistrikan dan maintenance transformator berpengalaman sejak 1982. Layanan utama mencakup filtrasi dan purifikasi minyak trafo (online maupun offline sesuai evaluasi teknis), testing & commissioning gardu induk GIS/AIS, overhaul mekanik internal, serta pengujian laboratorium kualitas minyak isolasi.',
                     'show'     => '1'
                 ],
                 [
                     'question' => 'Apakah proses filtrasi minyak trafo memerlukan pemadaman listrik operasional?',
-                    'answer'   => 'Tidak. Dengan armada High Vacuum Oil Purifier modern kami, proses sirkulasi, dehidrasi termal, dan degasifikasi minyak isolasi dapat dikerjakan secara live (online treatment) tanpa harus memadamkan aliran listrik pabrik atau fasilitas industri Anda.',
+                    'answer'   => 'Penentuan metode filtrasi (online saat trafo beroperasi atau offline saat shutdown) ditentukan oleh tim teknis setelah inspeksi dan uji kondisi oli/trafo. Jika kondisi trafo memenuhi syarat keselamatan, purifikasi dapat dilakukan secara online dengan unit High Vacuum Oil Purifier tanpa mengganggu operasional.',
                     'show'     => '1'
                 ],
                 [
@@ -6486,6 +6518,7 @@
     @endphp
 
     <script defer src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
+    @if(($settings['hero_model'] ?? 'model_1') !== 'model_2')
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             if (!document.querySelector('.hero-banner-swiper')) return;
@@ -6608,5 +6641,6 @@
             });
         });
     </script>
+    @endif
 
 @endsection

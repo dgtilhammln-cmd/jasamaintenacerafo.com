@@ -150,6 +150,22 @@ class Article extends Model
     {
         $content = $this->content ?? '';
 
+        // 0. Defensively convert invisible white-on-white heading spans and remove white inline text colors
+        $content = preg_replace_callback(
+            '/<span\b[^>]*style=["\'][^"\']*color\s*:\s*(?:rgb\(\s*255\s*,\s*255\s*,\s*255\s*\)|#fff(?:fff)?\b|white)[^"\']*["\'][^>]*>(.*?)<\/span>/is',
+            function ($m) {
+                $innerText = trim(strip_tags($m[1]));
+                if ($innerText !== '' && mb_strlen($innerText) <= 120) {
+                    return '<h2>' . $innerText . '</h2>';
+                }
+                return $m[1];
+            },
+            $content
+        );
+        // Clean broken nesting if <h2> ended up inside <p> right after an <img> or text
+        $content = preg_replace('/<p\b([^>]*)>(.*?)(<h[23][^>]*>.*?<\/h[23]>)\s*<\/p>/is', '<p$1>$2</p>$3', $content);
+        $content = preg_replace('/style=(["\'])(.*?)\bcolor\s*:\s*(?:rgb\(\s*255\s*,\s*255\s*,\s*255\s*\)|#fff(?:fff)?\b|white)\s*;?(.*?)\1/is', 'style=$1$2$3$1', $content);
+
         // 1. Parse bold Markdown: **bold** or __bold__
         $content = preg_replace('/(\*\*|__)(.+?)\1/s', '<strong>$2</strong>', $content);
 

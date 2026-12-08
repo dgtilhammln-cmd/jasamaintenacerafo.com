@@ -808,7 +808,7 @@
 
         .sh-adv-num {
             font-size: 2.5rem;
-            font-weight: 300;
+            font-weight: 400;
             line-height: 1;
             letter-spacing: -.04em;
             color: var(--text);
@@ -1097,7 +1097,7 @@
 
         .sh-stat-val {
             font-size: 3.5rem;
-            font-weight: 300;
+            font-weight: 400;
             color: var(--text);
             line-height: 1;
             letter-spacing: -.05em;

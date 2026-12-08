@@ -55,7 +55,7 @@
                     @if($item->content)
                     <div class="article-content">{!! $item->content !!}</div>
                     @elseif($item->description)
-                    <div style="color:var(--text-3,#A0A0A8);line-height:1.8;font-size:0.9375rem;font-weight:300;">{{ $item->description }}</div>
+                    <div style="color:var(--text-3,#64748B);line-height:1.8;font-size:0.9375rem;font-weight:400;">{{ $item->description }}</div>
                     @endif
                 </div>
                 @endif

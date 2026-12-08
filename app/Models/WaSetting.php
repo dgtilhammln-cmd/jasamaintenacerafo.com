@@ -38,7 +38,7 @@ class WaSetting extends Model
                 ['is_primary' => true],
                 [
                     'label'          => 'CS Utama',
-                    'nomor_wa'       => '081805890181',
+                    'nomor_wa'       => '082241162788',
                     'template_pesan' => 'Halo admin, saya ingin bertanya tentang [produk]',
                     'is_active'      => true,
                     'is_primary'     => true,

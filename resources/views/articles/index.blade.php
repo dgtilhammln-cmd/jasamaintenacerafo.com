@@ -9,7 +9,7 @@
 
         $sideLabel = !empty(trim($settings['page_articles_side_card_label'] ?? '')) ? trim($settings['page_articles_side_card_label']) : 'KONSULTASI TEKNIS';
         $sideTitle = !empty(trim($settings['page_articles_side_card_title'] ?? '')) ? trim($settings['page_articles_side_card_title']) : 'Butuh Layanan Maintenance Trafo?';
-        $sideDesc = !empty(trim($settings['page_articles_side_card_desc'] ?? '')) ? trim($settings['page_articles_side_card_desc']) : 'Tim engineer PT. Mardika Sarana Engineering siap melayani pengujian minyak, purifikasi online tanpa downtime, dan pengujian gardu induk di lokasi Anda.';
+        $sideDesc = !empty(trim($settings['page_articles_side_card_desc'] ?? '')) ? trim($settings['page_articles_side_card_desc']) : 'Tim engineer PT. Mardika Sarana Engineering siap melayani pengujian minyak, purifikasi oli trafo, dan pengujian gardu induk sesuai kondisi teknis di lokasi Anda.';
         $sideBtnText = !empty(trim($settings['page_articles_side_card_btn_text'] ?? '')) ? trim($settings['page_articles_side_card_btn_text']) : 'Hubungi Kami';
         $sideBtnUrl = !empty(trim($settings['page_articles_side_card_btn_url'] ?? '')) ? trim($settings['page_articles_side_card_btn_url']) : url('/contact');
         $sideBgStart = !empty(trim($settings['page_articles_side_card_bg_start'] ?? '')) ? trim($settings['page_articles_side_card_bg_start']) : '#0F172A';
