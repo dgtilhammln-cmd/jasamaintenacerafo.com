@@ -805,8 +805,7 @@
             </svg>
             <div>
               <div class="pm-card-title">Manajemen Menu Navigasi Header</div>
-              <div class="pm-help">Tambah menu baru, ubah label, atur link tujuan, serta tampilkan atau sembunyikan menu
-                header.</div>
+              <div class="pm-help">Tambah menu baru, ubah label, atur link tujuan, serta kelola item dropdown (hover/klik) di setiap menu header.</div>
             </div>
           </div>
           <button type="button" onclick="addHeaderMenuItem()"
@@ -819,15 +818,29 @@
           </button>
         </div>
 
+        <input type="hidden" name="header_menus_present" value="1">
+        <datalist id="pm-header-url-suggestions">
+          <option value="/">Beranda</option>
+          <option value="/about">Tentang Kami</option>
+          <option value="/product">Semua Layanan / Produk</option>
+          <option value="/equipment">Equipment</option>
+          <option value="/gallery">Galeri</option>
+          <option value="/articles">Artikel</option>
+          <option value="/contact">Kontak</option>
+          @foreach($allServices ?? [] as $srvOpt)
+            <option value="/product/{{ $srvOpt->slug }}">{{ $srvOpt->name }}</option>
+          @endforeach
+        </datalist>
+
         @php
           $rawMenus = $settings['header_menus'] ?? null;
           $defaultNavs = [
-            ['label' => 'Beranda', 'url' => route('home'), 'show' => '1'],
-            ['label' => 'Tentang', 'url' => route('about'), 'show' => '1'],
-            ['label' => 'Layanan', 'url' => route('products'), 'show' => '1'],
-            ['label' => 'Galeri', 'url' => route('gallery'), 'show' => '1'],
-            ['label' => 'Artikel', 'url' => route('articles'), 'show' => '1'],
-            ['label' => 'Kontak', 'url' => route('contact'), 'show' => '1'],
+            ['label' => 'Beranda', 'url' => route('home'), 'show' => '1', 'children' => []],
+            ['label' => 'Tentang', 'url' => route('about'), 'show' => '1', 'children' => []],
+            ['label' => 'Layanan', 'url' => route('products'), 'show' => '1', 'children' => []],
+            ['label' => 'Galeri', 'url' => route('gallery'), 'show' => '1', 'children' => []],
+            ['label' => 'Artikel', 'url' => route('articles'), 'show' => '1', 'children' => []],
+            ['label' => 'Kontak', 'url' => route('contact'), 'show' => '1', 'children' => []],
           ];
           if (!empty($rawMenus)) {
             $headerMenus = is_string($rawMenus) ? json_decode($rawMenus, true) : $rawMenus;
@@ -839,36 +852,74 @@
           }
         @endphp
 
-        <div id="header-menu-container" style="display:flex; flex-direction:column; gap:0.75rem;">
+        <div id="header-menu-container" style="display:flex; flex-direction:column; gap:0.85rem;">
           @foreach($headerMenus as $idx => $m)
-            <div class="pm-menu-item-row"
-              style="display:grid; grid-template-columns: 2fr 3fr 1.2fr 40px; gap:0.75rem; align-items:center; background:#F8FAFC; padding:0.75rem 1rem; border-radius:12px; border:1px solid #E2E8F0;">
-              <div>
-                <label class="pm-label" style="font-size:0.75rem;">Label Menu</label>
-                <input type="text" name="header_menus[{{ $idx }}][label]" class="pm-input" value="{{ $m['label'] ?? '' }}"
-                  placeholder="Nama Menu">
+            @php $subChildren = is_array($m['children'] ?? null) ? $m['children'] : []; @endphp
+            <div class="pm-menu-item-row" data-parent-idx="{{ $idx }}" data-sub-idx="{{ count($subChildren) }}"
+              style="background:#F8FAFC; padding:0.9rem 1rem; border-radius:12px; border:1px solid #E2E8F0; display:flex; flex-direction:column; gap:0.75rem;">
+              <div style="display:grid; grid-template-columns: 2fr 2.6fr 1.1fr auto 40px; gap:0.75rem; align-items:end;">
+                <div>
+                  <label class="pm-label" style="font-size:0.75rem;">Label Menu</label>
+                  <input type="text" name="header_menus[{{ $idx }}][label]" class="pm-input" value="{{ $m['label'] ?? '' }}"
+                    placeholder="Nama Menu">
+                </div>
+                <div>
+                  <label class="pm-label" style="font-size:0.75rem;">Tujuan Link / URL</label>
+                  <input type="text" name="header_menus[{{ $idx }}][url]" list="pm-header-url-suggestions" class="pm-input" value="{{ $m['url'] ?? '' }}"
+                    placeholder="https://... atau /route">
+                </div>
+                <div>
+                  <label class="pm-label" style="font-size:0.75rem;">Status Tampil</label>
+                  <select name="header_menus[{{ $idx }}][show]" class="pm-input" style="padding:.75rem .5rem !important;">
+                    <option value="1" {{ ($m['show'] ?? '1') == '1' ? 'selected' : '' }}>Tampil</option>
+                    <option value="0" {{ ($m['show'] ?? '1') == '0' ? 'selected' : '' }}>Sembunyi</option>
+                  </select>
+                </div>
+                <div>
+                  <button type="button" onclick="addHeaderSubmenuItem(this)"
+                    style="height:42px; padding:0 0.75rem; background:#EFF6FF; border:1px solid #BFDBFE; color:#1D4ED8; border-radius:10px; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.35rem; white-space:nowrap;"
+                    title="Tambah Submenu Dropdown">
+                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                    Dropdown
+                  </button>
+                </div>
+                <div>
+                  <button type="button" onclick="this.closest('.pm-menu-item-row').remove()"
+                    style="background:#F1F5F9; border:none; color:#334155; width:36px; height:42px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center;"
+                    title="Hapus Menu">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path
+                        d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
               </div>
-              <div>
-                <label class="pm-label" style="font-size:0.75rem;">Tujuan Link / URL</label>
-                <input type="text" name="header_menus[{{ $idx }}][url]" class="pm-input" value="{{ $m['url'] ?? '' }}"
-                  placeholder="https://... atau /route">
-              </div>
-              <div>
-                <label class="pm-label" style="font-size:0.75rem;">Status Tampil</label>
-                <select name="header_menus[{{ $idx }}][show]" class="pm-input" style="padding:.75rem .5rem !important;">
-                  <option value="1" {{ ($m['show'] ?? '1') == '1' ? 'selected' : '' }}>Tampil</option>
-                  <option value="0" {{ ($m['show'] ?? '1') == '0' ? 'selected' : '' }}>Sembunyi</option>
-                </select>
-              </div>
-              <div style="padding-top:1.25rem;">
-                <button type="button" onclick="this.closest('.pm-menu-item-row').remove()"
-                  style="background:#F1F5F9; border:none; color:#334155; width:36px; height:36px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center;"
-                  title="Hapus Menu">
-                  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path
-                      d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
-                </button>
+
+              {{-- Submenu / Dropdown Items --}}
+              <div class="pm-submenu-list" style="display:{{ count($subChildren) ? 'flex' : 'none' }}; flex-direction:column; gap:0.5rem; margin-left:1rem; padding-left:0.9rem; border-left:2px solid #CBD5E1;">
+                <div style="font-size:0.7rem; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.06em;">
+                  Submenu Dropdown ({{ $m['label'] ?? 'Menu' }})
+                </div>
+                @foreach($subChildren as $cIdx => $child)
+                  <div class="pm-submenu-item-row"
+                    style="display:grid; grid-template-columns: 2fr 3fr 36px; gap:0.65rem; align-items:center; background:#FFFFFF; padding:0.55rem 0.75rem; border-radius:8px; border:1px solid #E2E8F0;">
+                    <input type="text" name="header_menus[{{ $idx }}][children][{{ $cIdx }}][label]" class="pm-input"
+                      value="{{ $child['label'] ?? '' }}" placeholder="Nama Dropdown (mis: Purifikasi Oil)" style="padding:0.5rem 0.7rem !important; font-size:0.8125rem !important;">
+                    <input type="text" name="header_menus[{{ $idx }}][children][{{ $cIdx }}][url]" list="pm-header-url-suggestions" class="pm-input"
+                      value="{{ $child['url'] ?? '' }}" placeholder="/product/... atau https://..." style="padding:0.5rem 0.7rem !important; font-size:0.8125rem !important;">
+                    <button type="button" onclick="removeHeaderSubmenuItem(this)"
+                      style="background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; width:34px; height:34px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center;"
+                      title="Hapus Dropdown">
+                      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                      </svg>
+                    </button>
+                  </div>
+                @endforeach
               </div>
             </div>
           @endforeach
@@ -4563,34 +4614,93 @@
     function addHeaderMenuItem() {
       const container = document.getElementById('header-menu-container');
       if (!container) return;
+      const idx = headerMenuIndex++;
       const row = document.createElement('div');
       row.className = 'pm-menu-item-row';
-      row.style.cssText = 'display:grid; grid-template-columns: 2fr 3fr 1.2fr 40px; gap:0.75rem; align-items:center; background:#F8FAFC; padding:0.75rem 1rem; border-radius:12px; border:1px solid #E2E8F0;';
+      row.setAttribute('data-parent-idx', idx);
+      row.setAttribute('data-sub-idx', '0');
+      row.style.cssText = 'background:#F8FAFC; padding:0.9rem 1rem; border-radius:12px; border:1px solid #E2E8F0; display:flex; flex-direction:column; gap:0.75rem;';
       row.innerHTML = `
-                  <div>
-                    <label class="pm-label" style="font-size:0.75rem;">Label Menu</label>
-                    <input type="text" name="header_menus[${headerMenuIndex}][label]" class="pm-input" value="" placeholder="Menu Baru">
-                  </div>
-                  <div>
-                    <label class="pm-label" style="font-size:0.75rem;">Tujuan Link / URL</label>
-                    <input type="text" name="header_menus[${headerMenuIndex}][url]" class="pm-input" value="#" placeholder="/halaman-tujuan">
-                  </div>
-                  <div>
-                    <label class="pm-label" style="font-size:0.75rem;">Status Tampil</label>
-                    <select name="header_menus[${headerMenuIndex}][show]" class="pm-input" style="padding:.75rem .5rem !important;">
-                      <option value="1" selected>Tampil</option>
-                      <option value="0">Sembunyi</option>
-                    </select>
-                  </div>
-                  <div style="padding-top:1.25rem;">
-                    <button type="button" onclick="this.closest('.pm-menu-item-row').remove()"
-                      style="background:#F1F5F9; border:none; color:#334155; width:36px; height:36px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center;" title="Hapus Menu">
-                      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                    </button>
-                  </div>
-                `;
+        <div style="display:grid; grid-template-columns: 2fr 2.6fr 1.1fr auto 40px; gap:0.75rem; align-items:end;">
+          <div>
+            <label class="pm-label" style="font-size:0.75rem;">Label Menu</label>
+            <input type="text" name="header_menus[${idx}][label]" class="pm-input" value="" placeholder="Menu Baru">
+          </div>
+          <div>
+            <label class="pm-label" style="font-size:0.75rem;">Tujuan Link / URL</label>
+            <input type="text" name="header_menus[${idx}][url]" list="pm-header-url-suggestions" class="pm-input" value="#" placeholder="/halaman-tujuan">
+          </div>
+          <div>
+            <label class="pm-label" style="font-size:0.75rem;">Status Tampil</label>
+            <select name="header_menus[${idx}][show]" class="pm-input" style="padding:.75rem .5rem !important;">
+              <option value="1" selected>Tampil</option>
+              <option value="0">Sembunyi</option>
+            </select>
+          </div>
+          <div>
+            <button type="button" onclick="addHeaderSubmenuItem(this)"
+              style="height:42px; padding:0 0.75rem; background:#EFF6FF; border:1px solid #BFDBFE; color:#1D4ED8; border-radius:10px; font-size:0.75rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.35rem; white-space:nowrap;"
+              title="Tambah Submenu Dropdown">
+              <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Dropdown
+            </button>
+          </div>
+          <div>
+            <button type="button" onclick="this.closest('.pm-menu-item-row').remove()"
+              style="background:#F1F5F9; border:none; color:#334155; width:36px; height:42px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center;" title="Hapus Menu">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pm-submenu-list" style="display:none; flex-direction:column; gap:0.5rem; margin-left:1rem; padding-left:0.9rem; border-left:2px solid #CBD5E1;">
+          <div style="font-size:0.7rem; font-weight:700; color:#64748B; text-transform:uppercase; letter-spacing:0.06em;">
+            Submenu Dropdown
+          </div>
+        </div>
+      `;
       container.appendChild(row);
-      headerMenuIndex++;
+    }
+
+    function addHeaderSubmenuItem(btn) {
+      const parentRow = btn.closest('.pm-menu-item-row');
+      if (!parentRow) return;
+      const parentIdx = parentRow.getAttribute('data-parent-idx');
+      let subIdx = parseInt(parentRow.getAttribute('data-sub-idx') || '0', 10);
+      parentRow.setAttribute('data-sub-idx', subIdx + 1);
+
+      const list = parentRow.querySelector('.pm-submenu-list');
+      if (!list) return;
+      list.style.display = 'flex';
+
+      const subRow = document.createElement('div');
+      subRow.className = 'pm-submenu-item-row';
+      subRow.style.cssText = 'display:grid; grid-template-columns: 2fr 3fr 36px; gap:0.65rem; align-items:center; background:#FFFFFF; padding:0.55rem 0.75rem; border-radius:8px; border:1px solid #E2E8F0;';
+      subRow.innerHTML = `
+        <input type="text" name="header_menus[${parentIdx}][children][${subIdx}][label]" class="pm-input"
+          value="" placeholder="Nama Dropdown (mis: Purifikasi Oil)" style="padding:0.5rem 0.7rem !important; font-size:0.8125rem !important;">
+        <input type="text" name="header_menus[${parentIdx}][children][${subIdx}][url]" list="pm-header-url-suggestions" class="pm-input"
+          value="" placeholder="/product/... atau https://..." style="padding:0.5rem 0.7rem !important; font-size:0.8125rem !important;">
+        <button type="button" onclick="removeHeaderSubmenuItem(this)"
+          style="background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; width:34px; height:34px; border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center;"
+          title="Hapus Dropdown">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      `;
+      list.appendChild(subRow);
+      subRow.querySelector('input')?.focus();
+    }
+
+    function removeHeaderSubmenuItem(btn) {
+      const subRow = btn.closest('.pm-submenu-item-row');
+      const list = btn.closest('.pm-submenu-list');
+      if (subRow) subRow.remove();
+      if (list && list.querySelectorAll('.pm-submenu-item-row').length === 0) {
+        list.style.display = 'none';
+      }
     }
 
     let seoFaqIndex = {{ isset($seoFaqs) ? count($seoFaqs) : 10 }};

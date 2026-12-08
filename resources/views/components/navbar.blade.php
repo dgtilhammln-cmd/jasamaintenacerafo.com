@@ -168,6 +168,20 @@
     }
 
     $currentUrl = url()->current();
+
+    $resolveNavUrl = function (?string $rawUrl): string {
+        $u = trim((string) $rawUrl);
+        if ($u === '' || $u === '#') {
+            return '#';
+        }
+        if (str_starts_with($u, 'http://') || str_starts_with($u, 'https://') || str_starts_with($u, '/') || str_starts_with($u, '#')) {
+            return $u;
+        }
+        if (\Illuminate\Support\Facades\Route::has($u)) {
+            return route($u);
+        }
+        return '/' . ltrim($u, '/');
+    };
 @endphp
 
 @if($headerModel === 'model_2')
@@ -378,6 +392,235 @@
             right: 0;
             height: 3.5px;
             background: #DC2626;
+        }
+
+        /* ── Corporate Dropdown Submenu (Desktop) ── */
+        .corp-nav-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .corp-nav-item.has-dropdown.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3.5px;
+            background: #DC2626;
+        }
+
+        .corp-nav-item.has-dropdown .corp-nav-link.active::before {
+            display: none;
+        }
+
+        .corp-nav-chevron-btn {
+            background: transparent;
+            border: none;
+            padding: 0.35rem 0.2rem 0.35rem 0.25rem;
+            color: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .corp-nav-item.has-dropdown:hover .corp-nav-chevron-btn,
+        .corp-nav-item.has-dropdown.is-open .corp-nav-chevron-btn,
+        .corp-nav-item.has-dropdown.active .corp-nav-chevron-btn {
+            color: #DC2626;
+        }
+
+        .corp-nav-chevron {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            flex-shrink: 0;
+        }
+
+        .corp-nav-item.has-dropdown.is-open .corp-nav-chevron {
+            transform: rotate(180deg);
+        }
+
+        @media (hover: hover) {
+            .corp-nav-item.has-dropdown:hover .corp-nav-chevron {
+                transform: rotate(180deg);
+            }
+
+            .corp-nav-item.has-dropdown:hover > .corp-nav-link {
+                color: #DC2626;
+            }
+
+            .corp-nav-item.has-dropdown:hover > .corp-dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+        }
+
+        .corp-dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            min-width: 260px;
+            max-width: 340px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-top: 3px solid #DC2626;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+            padding: 0.45rem 0;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.24s;
+        }
+
+        .corp-nav-item.has-dropdown.is-open > .corp-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .corp-dropdown-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.65rem 1.15rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: #334155;
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+            line-height: 1.35;
+        }
+
+        .corp-dropdown-link:hover,
+        .corp-dropdown-link.active {
+            background: #FEF2F2;
+            color: #DC2626;
+            border-left-color: #DC2626;
+            padding-left: 1.35rem;
+        }
+
+        .corp-dropdown-dot {
+            width: 5px;
+            height: 5px;
+            background: #CBD5E1;
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: background 0.2s;
+        }
+
+        .corp-dropdown-link:hover .corp-dropdown-dot,
+        .corp-dropdown-link.active .corp-dropdown-dot {
+            background: #DC2626;
+        }
+
+        /* ── Mobile Drawer Accordion ── */
+        .corp-mob-group {
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .corp-mob-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .corp-mob-link {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #1E293B;
+            text-decoration: none;
+            padding: 0.55rem 0;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .corp-mob-link.active {
+            color: #DC2626;
+        }
+
+        .corp-mob-toggle {
+            width: 38px;
+            height: 38px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 6px;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.22s ease;
+        }
+
+        .corp-mob-toggle svg {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .corp-mob-group.is-open .corp-mob-toggle {
+            background: #FEF2F2;
+            border-color: #FECACA;
+            color: #DC2626;
+        }
+
+        .corp-mob-group.is-open .corp-mob-toggle svg {
+            transform: rotate(180deg);
+        }
+
+        .corp-mob-submenu {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+        }
+
+        .corp-mob-group.is-open .corp-mob-submenu {
+            opacity: 1;
+        }
+
+        .corp-mob-sub-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            padding: 0.15rem 0 0.7rem 0.85rem;
+            margin: 0.1rem 0 0.35rem 0.25rem;
+            border-left: 2px solid #E2E8F0;
+        }
+
+        .corp-mob-sublink {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #475569;
+            text-decoration: none;
+            padding: 0.45rem 0.6rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .corp-mob-sublink:hover,
+        .corp-mob-sublink.active {
+            color: #DC2626;
+            background: #FEF2F2;
         }
 
         .corp-nav-right {
@@ -665,19 +908,51 @@
                         @foreach($headerMenus as $link)
                             @if(($link['show'] ?? '1') == '1' || ($link['show'] ?? true) === true || ($link['show'] ?? '1') === 'on')
                                 @php
-                                    $targetUrl = $link['url'] ?? '#';
-                                    if (!str_starts_with($targetUrl, 'http') && !str_starts_with($targetUrl, '/')) {
-                                        if (\Illuminate\Support\Facades\Route::has($targetUrl)) {
-                                            $targetUrl = route($targetUrl);
-                                        } else {
-                                            $targetUrl = '/' . ltrim($targetUrl, '/');
+                                    $targetUrl = $resolveNavUrl($link['url'] ?? '#');
+                                    $children = is_array($link['children'] ?? null) ? array_values(array_filter($link['children'], fn($c) => !empty(trim((string)($c['label'] ?? ''))))) : [];
+                                    $hasChildren = count($children) > 0;
+                                    $isActive = ($targetUrl !== '#' && ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)));
+                                    if ($hasChildren && !$isActive) {
+                                        foreach ($children as $ch) {
+                                            $chUrl = $resolveNavUrl($ch['url'] ?? '#');
+                                            if ($chUrl !== '#' && ($currentUrl == $chUrl || $currentUrl == url($chUrl))) {
+                                                $isActive = true;
+                                                break;
+                                            }
                                         }
                                     }
-                                    $isActive = ($currentUrl == $targetUrl || $currentUrl == url($targetUrl));
                                 @endphp
-                                <a href="{{ $targetUrl }}" class="corp-nav-link {{ $isActive ? 'active' : '' }}">
-                                    {{ $link['label'] ?? 'Menu' }}
-                                </a>
+                                @if($hasChildren)
+                                    <div class="corp-nav-item has-dropdown {{ $isActive ? 'active' : '' }}" data-corp-dropdown>
+                                        <a href="{{ $targetUrl }}"
+                                            class="corp-nav-link corp-nav-parent-trigger {{ $isActive ? 'active' : '' }}"
+                                            data-is-hash="{{ $targetUrl === '#' ? '1' : '0' }}"
+                                            aria-haspopup="true" aria-expanded="false">
+                                            {{ $link['label'] ?? 'Menu' }}
+                                        </a>
+                                        <button type="button" class="corp-nav-chevron-btn" aria-label="Buka submenu {{ $link['label'] ?? 'Menu' }}" aria-expanded="false">
+                                            <svg class="corp-nav-chevron" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                                <polyline points="6 9 12 15 18 9"/>
+                                            </svg>
+                                        </button>
+                                        <div class="corp-dropdown-menu" role="menu">
+                                            @foreach($children as $child)
+                                                @php
+                                                    $childUrl = $resolveNavUrl($child['url'] ?? '#');
+                                                    $childActive = ($childUrl !== '#' && ($currentUrl == $childUrl || $currentUrl == url($childUrl)));
+                                                @endphp
+                                                <a href="{{ $childUrl }}" class="corp-dropdown-link {{ $childActive ? 'active' : '' }}" role="menuitem">
+                                                    <span class="corp-dropdown-dot"></span>
+                                                    <span>{{ $child['label'] }}</span>
+                                                </a>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                @else
+                                    <a href="{{ $targetUrl }}" class="corp-nav-link {{ $isActive ? 'active' : '' }}">
+                                        {{ $link['label'] ?? 'Menu' }}
+                                    </a>
+                                @endif
                             @endif
                         @endforeach
                     </nav>
@@ -755,27 +1030,65 @@
             @endif
         </div>
 
-        <nav style="display:flex;flex-direction:column;gap:1.15rem;margin-bottom:2rem;">
+        <nav style="display:flex;flex-direction:column;gap:0.35rem;margin-bottom:2rem;">
             @foreach($headerMenus as $link)
                 @if(($link['show'] ?? '1') == '1' || ($link['show'] ?? true) === true || ($link['show'] ?? '1') === 'on')
                     @php
-                        $targetUrl = $link['url'] ?? '#';
-                        if (!str_starts_with($targetUrl, 'http') && !str_starts_with($targetUrl, '/')) {
-                            if (\Illuminate\Support\Facades\Route::has($targetUrl)) {
-                                $targetUrl = route($targetUrl);
-                            } else {
-                                $targetUrl = '/' . ltrim($targetUrl, '/');
+                        $targetUrl = $resolveNavUrl($link['url'] ?? '#');
+                        $children = is_array($link['children'] ?? null) ? array_values(array_filter($link['children'], fn($c) => !empty(trim((string)($c['label'] ?? ''))))) : [];
+                        $hasChildren = count($children) > 0;
+                        $isActive = ($targetUrl !== '#' && ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)));
+                        $hasActiveChild = false;
+                        if ($hasChildren) {
+                            foreach ($children as $ch) {
+                                $chUrl = $resolveNavUrl($ch['url'] ?? '#');
+                                if ($chUrl !== '#' && ($currentUrl == $chUrl || $currentUrl == url($chUrl))) {
+                                    $hasActiveChild = true;
+                                    break;
+                                }
                             }
                         }
-                        $isActive = ($currentUrl == $targetUrl || $currentUrl == url($targetUrl));
                     @endphp
-                    <a href="{{ $targetUrl }}" onclick="closeCorpMobileDrawer()"
-                        style="font-family:'Montserrat',sans-serif;font-size:1.05rem;font-weight:700;color:{{ $isActive ? '#DC2626' : '#1e293b' }};text-decoration:none;display:flex;align-items:center;justify-content:space-between;padding:0.4rem 0;border-bottom:1px solid #F1F5F9;">
-                        <span>{{ $link['label'] ?? 'Menu' }}</span>
-                        @if($isActive)
-                            <span style="width:8px;height:8px;background:#DC2626;border-radius:50%;"></span>
-                        @endif
-                    </a>
+                    @if($hasChildren)
+                        <div class="corp-mob-group {{ $hasActiveChild ? 'is-open' : '' }}">
+                            <div class="corp-mob-row">
+                                <a href="{{ $targetUrl }}"
+                                    class="corp-mob-link {{ ($isActive || $hasActiveChild) ? 'active' : '' }}"
+                                    onclick="if(this.getAttribute('href') === '#'){ event.preventDefault(); toggleCorpMobileSubmenu(this.closest('.corp-mob-group').querySelector('.corp-mob-toggle')); } else { closeCorpMobileDrawer(); }">
+                                    <span>{{ $link['label'] ?? 'Menu' }}</span>
+                                </a>
+                                <button type="button" class="corp-mob-toggle" onclick="toggleCorpMobileSubmenu(this)" aria-expanded="{{ $hasActiveChild ? 'true' : 'false' }}" aria-label="Buka submenu {{ $link['label'] ?? 'Menu' }}">
+                                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                        <polyline points="6 9 12 15 18 9"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="corp-mob-submenu" {!! $hasActiveChild ? 'style="max-height:500px;"' : '' !!}>
+                                <div class="corp-mob-sub-inner">
+                                    @foreach($children as $child)
+                                        @php
+                                            $childUrl = $resolveNavUrl($child['url'] ?? '#');
+                                            $childActive = ($childUrl !== '#' && ($currentUrl == $childUrl || $currentUrl == url($childUrl)));
+                                        @endphp
+                                        <a href="{{ $childUrl }}" onclick="closeCorpMobileDrawer()" class="corp-mob-sublink {{ $childActive ? 'active' : '' }}">
+                                            <span style="width:5px;height:5px;border-radius:50%;background:{{ $childActive ? '#DC2626' : '#CBD5E1' }};flex-shrink:0;"></span>
+                                            <span>{{ $child['label'] }}</span>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        </div>
+                    @else
+                        <div class="corp-mob-group">
+                            <a href="{{ $targetUrl }}" onclick="closeCorpMobileDrawer()"
+                                class="corp-mob-link {{ $isActive ? 'active' : '' }}">
+                                <span>{{ $link['label'] ?? 'Menu' }}</span>
+                                @if($isActive)
+                                    <span style="width:8px;height:8px;background:#DC2626;border-radius:50%;"></span>
+                                @endif
+                            </a>
+                        </div>
+                    @endif
                 @endif
             @endforeach
         </nav>
@@ -841,6 +1154,92 @@
                 }
             }
         }
+
+        function toggleCorpMobileSubmenu(btn) {
+            if (!btn) return;
+            var group = btn.closest('.corp-mob-group');
+            if (!group) return;
+            var sub = group.querySelector('.corp-mob-submenu');
+            var willOpen = !group.classList.contains('is-open');
+
+            // Close sibling open groups cleanly
+            document.querySelectorAll('#corp-mobile-drawer .corp-mob-group.is-open').forEach(function (other) {
+                if (other !== group) {
+                    other.classList.remove('is-open');
+                    var otherSub = other.querySelector('.corp-mob-submenu');
+                    var otherBtn = other.querySelector('.corp-mob-toggle');
+                    if (otherSub) otherSub.style.maxHeight = '0px';
+                    if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            if (willOpen) {
+                group.classList.add('is-open');
+                btn.setAttribute('aria-expanded', 'true');
+                if (sub) sub.style.maxHeight = sub.scrollHeight + 'px';
+            } else {
+                group.classList.remove('is-open');
+                btn.setAttribute('aria-expanded', 'false');
+                if (sub) sub.style.maxHeight = '0px';
+            }
+        }
+
+        // Desktop dropdown click/touch & outside-close handling
+        document.addEventListener('DOMContentLoaded', function () {
+            const dropdownItems = document.querySelectorAll('[data-corp-dropdown]');
+
+            function closeAllCorpDropdowns(except = null) {
+                dropdownItems.forEach(function (item) {
+                    if (item !== except) {
+                        item.classList.remove('is-open');
+                        item.querySelectorAll('[aria-expanded]').forEach(el => el.setAttribute('aria-expanded', 'false'));
+                    }
+                });
+            }
+
+            dropdownItems.forEach(function (item) {
+                const chevronBtn = item.querySelector('.corp-nav-chevron-btn');
+                const parentLink = item.querySelector('.corp-nav-parent-trigger');
+
+                if (chevronBtn) {
+                    chevronBtn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const willOpen = !item.classList.contains('is-open');
+                        closeAllCorpDropdowns(item);
+                        item.classList.toggle('is-open', willOpen);
+                        item.querySelectorAll('[aria-expanded]').forEach(el => el.setAttribute('aria-expanded', willOpen ? 'true' : 'false'));
+                    });
+                }
+
+                if (parentLink) {
+                    parentLink.addEventListener('click', function (e) {
+                        const isHash = parentLink.getAttribute('data-is-hash') === '1';
+                        const isHoverCapable = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+                        if (isHash || (!isHoverCapable && !item.classList.contains('is-open'))) {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            const willOpen = !item.classList.contains('is-open');
+                            closeAllCorpDropdowns(item);
+                            item.classList.toggle('is-open', willOpen);
+                            item.querySelectorAll('[aria-expanded]').forEach(el => el.setAttribute('aria-expanded', willOpen ? 'true' : 'false'));
+                        }
+                    });
+                }
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('[data-corp-dropdown]')) {
+                    closeAllCorpDropdowns();
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeAllCorpDropdowns();
+                }
+            });
+        });
 
         // Sticky Navbar when scrolling past topbar
         document.addEventListener('DOMContentLoaded', function () {
@@ -1036,6 +1435,75 @@
             font-weight: 600;
         }
 
+        .pill-nav-item {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .pill-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            min-width: 240px;
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.14);
+            padding: 0.45rem;
+            z-index: 10000;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(8px);
+            transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.24s;
+        }
+
+        .pill-nav-item::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 100%;
+            height: 12px;
+        }
+
+        @media (hover: hover) {
+            .pill-nav-item:hover > .pill-dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+        }
+
+        .pill-nav-item.is-open > .pill-dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .pill-dropdown-link {
+            display: block;
+            padding: 0.55rem 0.9rem;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #334155;
+            text-decoration: none;
+            transition: background 0.18s, color 0.18s;
+        }
+
+        .pill-dropdown-link:hover,
+        .pill-dropdown-link.active {
+            background: #F1F5F9;
+            color: #0A1930;
+        }
+
         /* ── Action Buttons Pill ── */
         .nav-pill-actions {
             padding: 0.3rem;
@@ -1144,19 +1612,37 @@
                 @foreach($headerMenus as $link)
                     @if(($link['show'] ?? '1') == '1' || ($link['show'] ?? true) === true || ($link['show'] ?? '1') === 'on')
                         @php
-                            $targetUrl = $link['url'] ?? '#';
-                            if (!str_starts_with($targetUrl, 'http') && !str_starts_with($targetUrl, '/')) {
-                                if (\Illuminate\Support\Facades\Route::has($targetUrl)) {
-                                    $targetUrl = route($targetUrl);
-                                } else {
-                                    $targetUrl = '/' . ltrim($targetUrl, '/');
-                                }
-                            }
+                            $targetUrl = $resolveNavUrl($link['url'] ?? '#');
+                            $children = is_array($link['children'] ?? null) ? array_values(array_filter($link['children'], fn($c) => !empty(trim((string)($c['label'] ?? ''))))) : [];
+                            $hasChildren = count($children) > 0;
+                            $isActive = ($targetUrl !== '#' && ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)));
                         @endphp
-                        <a href="{{ $targetUrl }}"
-                            class="pill-link {{ ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)) ? 'active' : '' }}">
-                            {{ $link['label'] ?? 'Menu' }}
-                        </a>
+                        @if($hasChildren)
+                            <div class="pill-nav-item" data-pill-dropdown>
+                                <a href="{{ $targetUrl }}"
+                                    class="pill-link {{ $isActive ? 'active' : '' }}"
+                                    onclick="if(this.getAttribute('href') === '#'){ event.preventDefault(); this.closest('.pill-nav-item').classList.toggle('is-open'); }"
+                                    style="display:inline-flex;align-items:center;gap:0.3rem;">
+                                    <span>{{ $link['label'] ?? 'Menu' }}</span>
+                                    <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                        <polyline points="6 9 12 15 18 9"/>
+                                    </svg>
+                                </a>
+                                <div class="pill-dropdown-menu">
+                                    @foreach($children as $child)
+                                        @php $childUrl = $resolveNavUrl($child['url'] ?? '#'); @endphp
+                                        <a href="{{ $childUrl }}" class="pill-dropdown-link {{ ($childUrl !== '#' && ($currentUrl == $childUrl || $currentUrl == url($childUrl))) ? 'active' : '' }}">
+                                            {{ $child['label'] }}
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @else
+                            <a href="{{ $targetUrl }}"
+                                class="pill-link {{ $isActive ? 'active' : '' }}">
+                                {{ $link['label'] ?? 'Menu' }}
+                            </a>
+                        @endif
                     @endif
                 @endforeach
             </nav>
@@ -1212,23 +1698,29 @@
                 <span style="font-weight:900;color:{{ $headerAccent }};font-size:1.4rem;">{{ $companyName }}</span>
             @endif
         </div>
-        <nav style="display:flex;flex-direction:column;gap:1.25rem;">
+        <nav style="display:flex;flex-direction:column;gap:0.85rem;overflow-y:auto;">
             @foreach($headerMenus as $link)
                 @if(($link['show'] ?? '1') == '1' || ($link['show'] ?? true) === true || ($link['show'] ?? '1') === 'on')
                     @php
-                        $targetUrl = $link['url'] ?? '#';
-                        if (!str_starts_with($targetUrl, 'http') && !str_starts_with($targetUrl, '/')) {
-                            if (\Illuminate\Support\Facades\Route::has($targetUrl)) {
-                                $targetUrl = route($targetUrl);
-                            } else {
-                                $targetUrl = '/' . ltrim($targetUrl, '/');
-                            }
-                        }
+                        $targetUrl = $resolveNavUrl($link['url'] ?? '#');
+                        $children = is_array($link['children'] ?? null) ? array_values(array_filter($link['children'], fn($c) => !empty(trim((string)($c['label'] ?? ''))))) : [];
                     @endphp
-                    <a href="{{ $targetUrl }}"
-                        style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:600;color:{{ ($currentUrl == $targetUrl || $currentUrl == url($targetUrl)) ? '#0A1930' : '#1e293b' }};text-decoration:none;transition:color .2s;">
-                        {{ $link['label'] ?? 'Menu' }}
-                    </a>
+                    <div>
+                        <a href="{{ $targetUrl }}"
+                            style="font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:600;color:{{ ($targetUrl !== '#' && ($currentUrl == $targetUrl || $currentUrl == url($targetUrl))) ? '#0A1930' : '#1e293b' }};text-decoration:none;transition:color .2s;">
+                            {{ $link['label'] ?? 'Menu' }}
+                        </a>
+                        @if(count($children) > 0)
+                            <div style="display:flex;flex-direction:column;gap:0.4rem;margin:0.4rem 0 0 0.75rem;padding-left:0.75rem;border-left:2px solid #E2E8F0;">
+                                @foreach($children as $child)
+                                    <a href="{{ $resolveNavUrl($child['url'] ?? '#') }}"
+                                        style="font-family:'Montserrat',sans-serif;font-size:0.9rem;font-weight:500;color:#475569;text-decoration:none;">
+                                        {{ $child['label'] }}
+                                    </a>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
                 @endif
             @endforeach
         </nav>

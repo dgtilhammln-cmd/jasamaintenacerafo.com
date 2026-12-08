@@ -36,8 +36,55 @@ class AdminPageManagementController extends Controller
             unset($data['product_manual_ids']);
         }
 
+        // Ensure header_menus saves even if all items were removed
+        if ($request->has('header_menus_present') && !$request->has('header_menus')) {
+            Setting::set('header_menus', json_encode([]), 'text', 'page_management');
+        }
+        unset($data['header_menus_present']);
+
         // Save normal input fields & JSON arrays
         foreach ($data as $key => $value) {
+            if ($key === 'header_menus') {
+                $cleanMenus = [];
+                foreach ((array) $value as $item) {
+                    if (!is_array($item)) {
+                        continue;
+                    }
+                    $label = trim((string) ($item['label'] ?? ''));
+                    $url   = trim((string) ($item['url'] ?? '#'));
+                    if ($label === '') {
+                        continue;
+                    }
+
+                    $children = [];
+                    if (!empty($item['children']) && is_array($item['children'])) {
+                        foreach ($item['children'] as $child) {
+                            if (!is_array($child)) {
+                                continue;
+                            }
+                            $cLabel = trim((string) ($child['label'] ?? ''));
+                            $cUrl   = trim((string) ($child['url'] ?? '#'));
+                            if ($cLabel === '') {
+                                continue;
+                            }
+                            $children[] = [
+                                'label' => $cLabel,
+                                'url'   => $cUrl !== '' ? $cUrl : '#',
+                            ];
+                        }
+                    }
+
+                    $cleanMenus[] = [
+                        'label'    => $label,
+                        'url'      => $url !== '' ? $url : '#',
+                        'show'     => isset($item['show']) ? (string) $item['show'] : '1',
+                        'children' => $children,
+                    ];
+                }
+                Setting::set('header_menus', json_encode($cleanMenus, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 'text', 'page_management');
+                continue;
+            }
+
             if ($key === 'contact_faq' || $key === 'contact_faq_json') {
                 $cleanFaqs = [];
                 foreach ((array)$value as $item) {
