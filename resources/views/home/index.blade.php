@@ -3615,16 +3615,12 @@
         }
 
         .cv-catalog-badge {
-            margin-bottom: 0.65rem;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
+            margin-bottom: 1.25rem;
             color: #94A3B8;
         }
 
         .cv-catalog-title {
-            font-family: var(--font);
+            font-family: var(--font-jakarta, 'Montserrat', sans-serif);
             font-size: clamp(1.75rem, 3.2vw, 2.8rem);
             font-weight: 400;
             color:
@@ -4325,13 +4321,12 @@
             }
 
             .cv-catalog-badge {
-                margin-bottom: 0.35rem !important;
-                font-size: 0.68rem !important;
+                margin-bottom: 0.65rem !important;
             }
 
             .cv-catalog-title {
-                font-size: clamp(1.4rem, 5.2vw, 1.85rem) !important;
-                line-height: 1.2 !important;
+                font-size: clamp(1.75rem, 3.2vw, 2.8rem) !important;
+                line-height: 1.15 !important;
             }
 
             .cv-catalog-right-info p {
@@ -4403,8 +4398,28 @@
                         <span class="mse-badge-dot"></span>
                         {{ $settings['product_badge_text'] ?? 'Layanan Unggulan' }}
                     </div>
+                    @php
+                        $rawProductTitle = trim($settings['product_section_title'] ?? "Solusi Maintenance\nTransformator");
+                        $productTitleHtml = '';
+                        if (str_contains($rawProductTitle, "\n")) {
+                            $lines = preg_split("/\r\n|\n|\r/", $rawProductTitle);
+                            $lastIdx = count($lines) - 1;
+                            foreach ($lines as $idx => $line) {
+                                $escapedLine = e(trim($line));
+                                $productTitleHtml .= ($idx === $lastIdx ? '<strong>' . $escapedLine . '</strong>' : $escapedLine . '<br>');
+                            }
+                        } else {
+                            $words = preg_split('/\s+/', $rawProductTitle);
+                            if (count($words) > 1) {
+                                $lastWord = e(array_pop($words));
+                                $productTitleHtml = e(implode(' ', $words)) . ' <strong>' . $lastWord . '</strong>';
+                            } else {
+                                $productTitleHtml = '<strong>' . e($rawProductTitle) . '</strong>';
+                            }
+                        }
+                    @endphp
                     <h2 class="cv-catalog-title">
-                        {!! nl2br(e($settings['product_section_title'] ?? "Solusi Maintenance\nTransformator")) !!}
+                        {!! $productTitleHtml !!}
                     </h2>
                 </div>
                 <div class="cv-catalog-header-right">
@@ -5739,25 +5754,23 @@
             color: #DC2626;
             display: inline-flex;
             align-items: center;
-            gap: 0.4rem;
-            font-weight: 800;
+            gap: 0.35rem;
+            font-weight: 700;
             text-transform: uppercase;
-            font-size: 0.78rem;
-            letter-spacing: 0.06em;
-            padding: 4px 10px;
-            border: 1.5px solid #DC2626;
-            border-radius: 0 !important;
-            background: #FEF2F2;
-            transition: all 0.2s;
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
+            padding: 0;
+            border: none;
+            background: transparent;
+            transition: color 0.2s ease;
         }
 
         .cv-article-read-v2 svg {
-            transition: transform 0.3s;
+            transition: transform 0.25s ease;
         }
 
         .cv-article-card-v2:hover .cv-article-read-v2 {
-            background: #DC2626;
-            color: #ffffff !important;
+            color: #B91C1C;
         }
 
         .cv-article-card-v2:hover .cv-article-read-v2 svg {
@@ -5812,14 +5825,12 @@
             <div class="cv-articles-inner">
                 <div class="cv-articles-header">
                     <div>
-                        <div
-                            style="font-size:0.75rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:#64748b; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.5rem;">
-                            <span style="width:4px; height:4px; background:var(--brand); border-radius:50%;"></span>
+                        <div class="mse-badge">
+                            <span class="mse-badge-dot"></span>
                             ARTIKEL &amp; TIPS
                         </div>
-                        <h2
-                            style="font-size:clamp(2rem, 4vw, 3.5rem); font-weight:500; line-height:1.15; letter-spacing:-0.03em; color:#0f172a !important; margin-top:0; margin-bottom:0;">
-                            Artikel & Insight
+                        <h2 class="mse-about-heading" style="color:#0f172a !important; margin:0;">
+                            Artikel &amp; <strong>Insight</strong>
                         </h2>
                     </div>
                     <a href="{{ route('articles') }}" class="btn-ghost"
