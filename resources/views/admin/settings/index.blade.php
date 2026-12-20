@@ -537,15 +537,41 @@ button[style*="background:rgba(37,211,102,.15)"]:hover {
     </div>
     
     {{-- Google Search Console --}}
-    <div style="background:#FFFFFF;border:1px solid rgba(16,185,129,.15);border-radius:10px;padding:1.5rem;">
+    <div style="background:#FFFFFF;border:1px solid rgba(16,185,129,.2);border-radius:10px;padding:1.5rem;">
       <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1.25rem;">
         <svg width="14" height="14" fill="none" stroke="#10b981" stroke-width="2" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
-        <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#10b981;">Google Search Console Verification</div>
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#10b981;">Google Tracking & Verification (GTM, GA4 &amp; Search Console)</div>
       </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+        <div>
+          <label class="form-label" for="s-gtm_id">Google Tag Manager (GTM ID)</label>
+          <input type="text" name="gtm_id" id="s-gtm_id" class="form-input"
+                 value="{{ $settings['gtm_id'] ?? '' }}"
+                 placeholder="GTM-XXXXXXX">
+          <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;line-height:1.45;">
+            Otomatis memasang script GTM di <code>&lt;head&gt;</code> dan tag <code>&lt;noscript&gt;</code> tepat setelah <code>&lt;body&gt;</code>.
+          </p>
+        </div>
+        <div>
+          <label class="form-label" for="s-ga4_id">Google Analytics 4 (Measurement ID)</label>
+          <input type="text" name="ga4_id" id="s-ga4_id" class="form-input"
+                 value="{{ $settings['ga4_id'] ?? '' }}"
+                 placeholder="G-XXXXXXXXXX">
+          <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;line-height:1.45;">
+            Otomatis memasang <code>gtag.js</code> di <code>&lt;head&gt;</code>. Kosongkan jika GA4 sudah dipicu lewat GTM.
+          </p>
+        </div>
+      </div>
+
       <div>
-        <label class="form-label" for="s-google_search_console">Meta Tag Verifikasi</label>
-        <input type="text" name="google_search_console" id="s-google_search_console" class="form-input" value="{{ $settings['google_search_console'] ?? '' }}" placeholder="<meta name=&quot;google-site-verification&quot; content=&quot;...&quot; />">
-        <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;">Paste meta tag verifikasi HTML dari Google Search Console di sini. Kode ini akan otomatis dipasang di bagian <code>&lt;head&gt;</code> website agar terbaca oleh Google.</p>
+        <label class="form-label" for="s-google_search_console">Google Search Console (Meta Tag / Kode Verifikasi)</label>
+        <input type="text" name="google_search_console" id="s-google_search_console" class="form-input"
+               value="{{ $settings['google_search_console'] ?? '' }}"
+               placeholder="<meta name=&quot;google-site-verification&quot; content=&quot;...&quot; />">
+        <p style="font-size:.7rem;color:#94A3B8;margin:.375rem 0 0;line-height:1.45;">
+          Paste full <code>&lt;meta name="google-site-verification" ...&gt;</code> atau cukup kode token verifikasinya saja — otomatis dipasang di dalam <code>&lt;head&gt;</code>.
+        </p>
       </div>
     </div>
     @foreach([

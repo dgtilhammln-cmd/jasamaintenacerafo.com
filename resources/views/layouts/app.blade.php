@@ -4,10 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    {{-- Google Search Console Verification (set via Admin > Pengaturan) --}}
-    @if(!empty($googleVerif))
-        {!! $googleVerif !!}
-    @endif
 
     @php
         // Single cached DB call for ALL settings — prevents N+1 queries per page load
@@ -27,7 +23,10 @@
         $preloaderStyle  = $layoutSettings['preloader_style'] ?? 'option_2';
         $scrollbarThumb  = $layoutSettings['scrollbar_thumb_color'] ?? '#00875A';
         $scrollbarTrack  = $layoutSettings['scrollbar_track_color'] ?? '#F1F5F9';
-        $googleVerif     = $layoutSettings['google_verification'] ?? '';
+        $rawGtmId        = trim((string) ($layoutSettings['gtm_id'] ?? ''));
+        $gtmId           = preg_match('/^GTM-[A-Z0-9]+$/i', $rawGtmId) ? strtoupper($rawGtmId) : '';
+        $rawGa4Id        = trim((string) ($layoutSettings['ga4_id'] ?? ''));
+        $ga4Id           = preg_match('/^G-[A-Z0-9]+$/i', $rawGa4Id) ? strtoupper($rawGa4Id) : '';
     @endphp
 
     {{-- SEO Component --}}
@@ -110,10 +109,25 @@
     {{-- Performance: Critical rendering path meta --}}
     <meta name="theme-color" content="{{ $brandColor }}">
 
+    {{-- Google Tag Manager (Head) --}}
+    @if(!empty($gtmId))
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ $gtmId }}');</script>
+    @endif
+
+    {{-- Google Analytics 4 (gtag.js) --}}
+    @if(!empty($ga4Id))
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ $ga4Id }}"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','{{ $ga4Id }}');</script>
+    @endif
+
     {{-- Custom Head Scripts (e.g. GTM, Analytics) --}}
     {!! $headScripts !!}
 </head>
 <body>
+    {{-- Google Tag Manager (noscript) --}}
+    @if(!empty($gtmId))
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtmId }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    @endif
     {{-- Preloader --}}
     <div id="cv-preloader">
         @if($preloaderStyle === 'option_1')

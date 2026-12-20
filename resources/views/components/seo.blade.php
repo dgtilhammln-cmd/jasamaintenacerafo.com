@@ -231,8 +231,15 @@
 <meta name="robots" content="{{ $robotsDirective }}">
 <link rel="canonical" href="{{ $canonical }}">
 
-@if(\App\Models\Setting::get('google_search_console'))
-    {!! \App\Models\Setting::get('google_search_console') !!}
+@php
+    $gscVerificationRaw = trim((string) (\App\Models\Setting::get('google_search_console') ?: \App\Models\Setting::get('google_verification', '')));
+@endphp
+@if(!empty($gscVerificationRaw))
+    @if(str_contains(strtolower($gscVerificationRaw), '<meta'))
+        {!! $gscVerificationRaw !!}
+    @else
+        <meta name="google-site-verification" content="{{ $gscVerificationRaw }}">
+    @endif
 @endif
 
 {{-- Open Graph --}}

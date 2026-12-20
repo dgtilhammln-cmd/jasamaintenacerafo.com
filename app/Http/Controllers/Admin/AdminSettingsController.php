@@ -56,6 +56,25 @@ class AdminSettingsController extends Controller
             Setting::set('footer_social_wa', $wa);
         }
 
+        // Normalize GTM, GA4 & GSC inputs
+        if ($request->has('gtm_id')) {
+            $rawGtm = trim((string) $request->input('gtm_id'));
+            if ($rawGtm !== '' && preg_match('/GTM-[A-Z0-9]+/i', $rawGtm, $m)) {
+                $rawGtm = strtoupper($m[0]);
+            }
+            Setting::set('gtm_id', $rawGtm, 'text', 'seo');
+        }
+        if ($request->has('ga4_id')) {
+            $rawGa4 = trim((string) $request->input('ga4_id'));
+            if ($rawGa4 !== '' && preg_match('/\bG-[A-Z0-9]+\b/i', $rawGa4, $m)) {
+                $rawGa4 = strtoupper($m[0]);
+            }
+            Setting::set('ga4_id', $rawGa4, 'text', 'seo');
+        }
+        if ($request->has('google_search_console')) {
+            Setting::set('google_search_console', trim((string) $request->input('google_search_console')), 'text', 'seo');
+        }
+
         // Handle URL Domain (APP_URL) and APP_NAME synchronization to .env
         $envUpdates = [];
         if ($request->has('app_url')) {
