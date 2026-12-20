@@ -43,7 +43,7 @@ return new class extends Migration
 
         // 2. AEO (AI Engine Optimization) & E-E-A-T Schema
         $sameAs = implode("\n", [
-            'https://jasamaintenancetrafo.hvmdigital.id',
+            'https://jasamaintenancetrafo.com',
             'https://www.linkedin.com/company/pt-mardika-sarana-engineering',
             'https://www.instagram.com/pt.mardikasaranaengineering',
             'https://wa.me/6281805890181',

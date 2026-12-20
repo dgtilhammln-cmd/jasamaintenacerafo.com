@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jasamaintenancetrafo.hvmdigital.id/sitemap.xml
+Sitemap: https://jasamaintenancetrafo.com/sitemap.xml

@@ -17,7 +17,7 @@ return new class extends Migration
             'company_name'                  => 'PT. Mardika Sarana Engineering',
             'company_legal_name'            => 'PT. Mardika Sarana Engineering',
             'app_name'                      => 'PT. Mardika Sarana Engineering',
-            'app_url'                       => 'https://jasamaintenancetrafo.hvmdigital.id',
+            'app_url'                       => 'https://jasamaintenancetrafo.com',
             'company_phone'                 => '0818-0589-0181',
             'phone'                         => '0818-0589-0181',
             'wa1'                           => '081805890181',

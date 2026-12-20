@@ -1,5 +1,5 @@
 ﻿# ============================================================
-# DEPLOY SCRIPT — jasamaintenancetrafo.hvmdigital.id
+# DEPLOY SCRIPT — jasamaintenancetrafo.com
 # Cara pakai: ./deploy
 # ============================================================
 
@@ -9,7 +9,7 @@ $SSH_USER = "u664715641"
 
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Cyan
-Write-Host "  DEPLOY - jasamaintenancetrafo.hvmdigital.id" -ForegroundColor Cyan
+Write-Host "  DEPLOY - jasamaintenancetrafo.com" -ForegroundColor Cyan
 Write-Host "==============================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -37,8 +37,8 @@ Write-Host "[3/3] Deploy ke Hosting..." -ForegroundColor Yellow
 # Semua $ di sini adalah milik bash, bukan PowerShell
 $bashScript = @'
 #!/bin/bash
-DEPLOY_DIR="/home/u664715641/domains/jasamaintenancetrafo.hvmdigital.id"
-ALT_DEPLOY_DIR="/home/u664715641/domains/jasamaintenancetrafo.com"
+DEPLOY_DIR="/home/u664715641/domains/jasamaintenancetrafo.com"
+ALT_DEPLOY_DIR="/home/u664715641/domains/jasamaintenancetrafo.hvmdigital.id"
 REPO_URL="https://github.com/dgtilhammln-cmd/jasamaintenacerafo.com.git"
 
 deploy_target() {
@@ -66,7 +66,7 @@ APP_NAME="Jasa Maintenance Trafo"
 APP_ENV=production
 APP_KEY=base64:8v7nZVLpqpXmf3DacvEgc4/ohLjd4ABdBqOc5hTG5rg=
 APP_DEBUG=true
-APP_URL=https://jasamaintenancetrafo.hvmdigital.id
+APP_URL=https://jasamaintenancetrafo.com
 
 APP_LOCALE=id
 APP_FALLBACK_LOCALE=en
@@ -106,14 +106,14 @@ MAIL_HOST=127.0.0.1
 MAIL_PORT=2525
 MAIL_USERNAME=null
 MAIL_PASSWORD=null
-MAIL_FROM_ADDRESS="info@jasamaintenancetrafo.hvmdigital.id"
+MAIL_FROM_ADDRESS="info@jasamaintenancetrafo.com"
 MAIL_FROM_NAME="${APP_NAME}"
 
 VITE_APP_NAME="${APP_NAME}"
 EOF
     else
         sed -i 's/APP_DEBUG=false/APP_DEBUG=true/g' "$TARGET_DIR/.env"
-        sed -i 's|APP_URL=.*|APP_URL=https://jasamaintenancetrafo.hvmdigital.id|g' "$TARGET_DIR/.env"
+        sed -i 's|APP_URL=.*|APP_URL=https://jasamaintenancetrafo.com|g' "$TARGET_DIR/.env"
         sed -i 's|DB_DATABASE=.*|DB_DATABASE=u664715641_NEWMSE2|g' "$TARGET_DIR/.env"
         sed -i 's|DB_USERNAME=.*|DB_USERNAME=u664715641_NEWMSE2|g' "$TARGET_DIR/.env"
         sed -i 's|DB_PASSWORD=.*|DB_PASSWORD="#Ilhammaulana23"|g' "$TARGET_DIR/.env"
@@ -151,40 +151,43 @@ EOF
 deploy_target "$DEPLOY_DIR"
 [ -d "$ALT_DEPLOY_DIR" ] && deploy_target "$ALT_DEPLOY_DIR"
 
+ACTIVE_DIR="$DEPLOY_DIR"
+[ ! -d "$ACTIVE_DIR" ] && [ -d "$ALT_DEPLOY_DIR" ] && ACTIVE_DIR="$ALT_DEPLOY_DIR"
+
 echo ""
-echo "--- Menjalankan artisan commands..."
-cd "$DEPLOY_DIR"
+echo "--- Menjalankan artisan commands di $ACTIVE_DIR..."
+cd "$ACTIVE_DIR"
 php artisan migrate --force
 # php artisan db:seed --class=DatabaseSeeder --force
 
 echo "--- Fix storage symlink & sync public_html..."
-mkdir -p "$DEPLOY_DIR/public_html"
-if [ -f "$DEPLOY_DIR/public/index.php" ]; then
-    cp -f "$DEPLOY_DIR/public/index.php" "$DEPLOY_DIR/public_html/index.php"
+mkdir -p "$ACTIVE_DIR/public_html"
+if [ -f "$ACTIVE_DIR/public/index.php" ]; then
+    cp -f "$ACTIVE_DIR/public/index.php" "$ACTIVE_DIR/public_html/index.php"
 fi
-if [ -f "$DEPLOY_DIR/public/.htaccess" ]; then
-    cp -f "$DEPLOY_DIR/public/.htaccess" "$DEPLOY_DIR/public_html/.htaccess"
+if [ -f "$ACTIVE_DIR/public/.htaccess" ]; then
+    cp -f "$ACTIVE_DIR/public/.htaccess" "$ACTIVE_DIR/public_html/.htaccess"
 fi
 # Copy robots.txt & llms.txt to public_html
-if [ -f "$DEPLOY_DIR/public/robots.txt" ]; then
-    cp -f "$DEPLOY_DIR/public/robots.txt" "$DEPLOY_DIR/public_html/robots.txt"
+if [ -f "$ACTIVE_DIR/public/robots.txt" ]; then
+    cp -f "$ACTIVE_DIR/public/robots.txt" "$ACTIVE_DIR/public_html/robots.txt"
 fi
-if [ -f "$DEPLOY_DIR/public/llms.txt" ]; then
-    cp -f "$DEPLOY_DIR/public/llms.txt" "$DEPLOY_DIR/public_html/llms.txt"
+if [ -f "$ACTIVE_DIR/public/llms.txt" ]; then
+    cp -f "$ACTIVE_DIR/public/llms.txt" "$ACTIVE_DIR/public_html/llms.txt"
 fi
 # Remove any static sitemap.xml so Laravel dynamically generates /sitemap.xml from DB
-rm -f "$DEPLOY_DIR/public/sitemap.xml" "$DEPLOY_DIR/public_html/sitemap.xml" "$DEPLOY_DIR/public_html/sitemap.xsl"
+rm -f "$ACTIVE_DIR/public/sitemap.xml" "$ACTIVE_DIR/public_html/sitemap.xml" "$ACTIVE_DIR/public_html/sitemap.xsl"
 # Copy proper favicon files (generated from storage/settings/favicon.png)
-[ -f "$DEPLOY_DIR/public/favicon.ico" ]       && cp -f "$DEPLOY_DIR/public/favicon.ico"       "$DEPLOY_DIR/public_html/favicon.ico"
-[ -f "$DEPLOY_DIR/public/favicon.png" ]       && cp -f "$DEPLOY_DIR/public/favicon.png"       "$DEPLOY_DIR/public_html/favicon.png"
-[ -f "$DEPLOY_DIR/public/favicon-32x32.png" ] && cp -f "$DEPLOY_DIR/public/favicon-32x32.png" "$DEPLOY_DIR/public_html/favicon-32x32.png"
-[ -f "$DEPLOY_DIR/public/favicon-16x16.png" ] && cp -f "$DEPLOY_DIR/public/favicon-16x16.png" "$DEPLOY_DIR/public_html/favicon-16x16.png"
+[ -f "$ACTIVE_DIR/public/favicon.ico" ]       && cp -f "$ACTIVE_DIR/public/favicon.ico"       "$ACTIVE_DIR/public_html/favicon.ico"
+[ -f "$ACTIVE_DIR/public/favicon.png" ]       && cp -f "$ACTIVE_DIR/public/favicon.png"       "$ACTIVE_DIR/public_html/favicon.png"
+[ -f "$ACTIVE_DIR/public/favicon-32x32.png" ] && cp -f "$ACTIVE_DIR/public/favicon-32x32.png" "$ACTIVE_DIR/public_html/favicon-32x32.png"
+[ -f "$ACTIVE_DIR/public/favicon-16x16.png" ] && cp -f "$ACTIVE_DIR/public/favicon-16x16.png" "$ACTIVE_DIR/public_html/favicon-16x16.png"
 # Remove old Google Search Console HTML verification file
-rm -f "$DEPLOY_DIR/public_html/google2d6265e5f3ef15fd.html" 2>/dev/null || true
+rm -f "$ACTIVE_DIR/public_html/google2d6265e5f3ef15fd.html" 2>/dev/null || true
 echo "--- Copied robots.txt, llms.txt, favicon files to public_html!"
-rm -f "$DEPLOY_DIR/public_html/storage"
-ln -s "$DEPLOY_DIR/storage/app/public" "$DEPLOY_DIR/public_html/storage"
-chmod -R 775 "$DEPLOY_DIR/storage" "$DEPLOY_DIR/bootstrap/cache"
+rm -f "$ACTIVE_DIR/public_html/storage"
+ln -s "$ACTIVE_DIR/storage/app/public" "$ACTIVE_DIR/public_html/storage"
+chmod -R 775 "$ACTIVE_DIR/storage" "$ACTIVE_DIR/bootstrap/cache"
 echo "--- Symlink storage & public_html OK!"
 
 php artisan view:clear
@@ -217,5 +220,5 @@ Remove-Item $tmpScript -ErrorAction SilentlyContinue
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Green
 Write-Host "  Deploy Berhasil!" -ForegroundColor Green
-Write-Host "  https://jasamaintenancetrafo.hvmdigital.id" -ForegroundColor Green
+Write-Host "  https://jasamaintenancetrafo.com" -ForegroundColor Green
 Write-Host "==============================================" -ForegroundColor Green
