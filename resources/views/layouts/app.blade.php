@@ -82,6 +82,25 @@
         * { scrollbar-width: thin; scrollbar-color: {{ $scrollbarThumb }} {{ $scrollbarTrack }}; }
         @if(($preloaderEnable ?? '1') == '0')
         #cv-preloader { display: none !important; }
+        @else
+        #cv-preloader {
+            position: fixed; inset: 0; z-index: 99999;
+            display: flex; align-items: center; justify-content: center;
+            background: {{ ($preloaderStyle ?? 'option_2') === 'option_1' ? '#ffffff' : '#090E17' }};
+            opacity: 1; visibility: visible;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        body.loaded #cv-preloader { opacity: 0; visibility: hidden; pointer-events: none; }
+        .cv-preloader-op1 {
+            background: #ffffff; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .cv-op1-logo-wrap { position: relative; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; }
+        .cv-op1-logo { max-width: 170px; max-height: 85px; object-fit: contain; animation: op1-pulse 1.6s ease-in-out infinite; }
+        .cv-op1-bar { width: 180px; height: 3px; background: #F1F5F9; position: relative; overflow: hidden; }
+        .cv-op1-bar-fill { position: absolute; left: 0; top: 0; height: 100%; width: 50%; background: var(--preloader-accent, #0F172A); animation: op1-slide 1.2s ease-in-out infinite; }
+        @keyframes op1-pulse { 0%, 100% { opacity: 0.88; transform: scale(1); } 50% { opacity: 1; transform: scale(1.03); } }
+        @keyframes op1-slide { 0% { left: -50%; } 100% { left: 100%; } }
         @endif
         @if($breadcrumbBg)
         .page-hero {
@@ -129,13 +148,14 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtmId }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     @endif
     {{-- Preloader --}}
+    @if(($preloaderEnable ?? '1') !== '0')
     <div id="cv-preloader">
         @if($preloaderStyle === 'option_1')
             {{-- OPSI 1: KLASIK MINIMALIS --}}
             <div class="cv-preloader-op1">
                 <div class="cv-op1-logo-wrap">
                     @if($preloaderLogo)
-                        <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="Loading..." class="cv-op1-logo">
+                        <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="{{ $companyName }}" class="cv-op1-logo" loading="eager" fetchpriority="high">
                     @else
                         <div style="font-family:'Montserrat',sans-serif;font-size:1.4rem;font-weight:800;color:#0F172A;">{{ strtoupper($companyName) }}</div>
                     @endif
@@ -160,7 +180,7 @@
                     </div>
 
                     @if($preloaderLogo)
-                        <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="PT. Mardika Sarana Engineering" class="cv-op2-logo">
+                        <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="{{ $companyName }}" class="cv-op2-logo" loading="eager" fetchpriority="high">
                     @else
                         <div style="font-size:1.25rem;font-weight:800;color:#FFFFFF;letter-spacing:-0.02em;margin-bottom:1rem;">
                             {{ strtoupper($companyName) }}
@@ -186,23 +206,36 @@
 
     <script>
         (function() {
-            function removePreloader() {
-                document.body.classList.add('loaded');
-                var p = document.getElementById('cv-preloader');
-                if (p) {
-                    setTimeout(function() {
-                        if (p && p.parentNode) p.parentNode.removeChild(p);
-                    }, 200);
-                }
+            var startTime = Date.now();
+            var minVisibleMs = 450;
+            var hidden = false;
+
+            function hidePreloader() {
+                if (hidden) return;
+                hidden = true;
+                var elapsed = Date.now() - startTime;
+                var wait = Math.max(0, minVisibleMs - elapsed);
+                setTimeout(function() {
+                    document.body.classList.add('loaded');
+                    var p = document.getElementById('cv-preloader');
+                    if (p) {
+                        setTimeout(function() {
+                            if (p && p.parentNode) p.parentNode.removeChild(p);
+                        }, 500);
+                    }
+                }, wait);
             }
-            if (document.readyState === 'complete' || document.readyState === 'interactive') {
-                removePreloader();
+
+            if (document.readyState === 'complete') {
+                hidePreloader();
             } else {
-                window.addEventListener('DOMContentLoaded', removePreloader);
-                window.addEventListener('load', removePreloader);
+                window.addEventListener('load', hidePreloader);
+                // Fallback max wait so slow external scripts never trap the preloader
+                setTimeout(hidePreloader, 2200);
             }
         })();
-    </script>    {{-- Navbar --}}
+    </script>
+    @endif    {{-- Navbar --}}
     @include('components.navbar')
 
     {{-- Main Content --}}
