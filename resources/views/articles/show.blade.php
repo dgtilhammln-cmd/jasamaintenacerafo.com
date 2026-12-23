@@ -347,14 +347,16 @@ a { text-decoration: none; color: inherit; }
     gap: 1.25rem;
 }
 .ar-eeat-avatar {
-    width: 52px;
-    height: 52px;
+    width: 56px;
+    height: 56px;
+    padding: 6px;
     background: #FFFFFF;
     border: 1.5px solid var(--c-border);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    overflow: hidden;
     border-radius: 0 !important;
 }
 .ar-eeat-desc {
@@ -722,9 +724,11 @@ a { text-decoration: none; color: inherit; }
     <div class="ar-eeat-card">
         <div class="ar-eeat-top">
             <div class="ar-eeat-avatar">
-                <svg width="24" height="24" fill="none" stroke="#DC2626" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
-                </svg>
+                @if(!empty($settings['logo']))
+                    <img src="{{ asset('storage/' . $settings['logo']) }}" alt="{{ $companyName }}" style="width:100%; height:100%; object-fit:contain; display:block;">
+                @else
+                    <img src="{{ asset('mse-icon.png') }}" alt="{{ $companyName }}" style="width:100%; height:100%; object-fit:contain; display:block;">
+                @endif
             </div>
             <div>
                 <div style="font-size:0.75rem; font-weight:700; color:#DC2626; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:0.25rem;">Ditulis & Ditinjau Oleh Tim Ahli</div>
