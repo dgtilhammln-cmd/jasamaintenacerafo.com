@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
 @php $adminLogo = \App\Models\Setting::get('logo'); @endphp
 @php 
-$favicon = \App\Models\Setting::get('favicon') ? asset('storage/'.\App\Models\Setting::get('favicon')) : asset('favicon.ico');
+$admFavRel = \App\Models\Setting::get('favicon') ? ltrim(\App\Models\Setting::get('favicon'), '/') : null;
+$admFavVer = ($admFavRel && file_exists(storage_path('app/public/' . $admFavRel)))
+    ? filemtime(storage_path('app/public/' . $admFavRel))
+    : (file_exists(public_path('favicon.png')) ? filemtime(public_path('favicon.png')) : '2');
+$favicon = ($admFavRel ? asset('storage/' . $admFavRel) : asset('favicon.png')) . '?v=' . $admFavVer;
 @endphp
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <title>@yield('title','Dashboard') | {{ $companyName }} Admin</title>

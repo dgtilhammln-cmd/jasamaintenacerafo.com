@@ -8,7 +8,11 @@
     @php
         // Single cached DB call for ALL settings — prevents N+1 queries per page load
         $layoutSettings  = \App\Models\Setting::getAllAsArray();
-        $favicon         = !empty($layoutSettings['favicon']) ? asset('storage/'.$layoutSettings['favicon']) : asset('favicon.ico');
+        $favRel          = !empty($layoutSettings['favicon']) ? ltrim($layoutSettings['favicon'], '/') : null;
+        $favVer          = ($favRel && file_exists(storage_path('app/public/' . $favRel)))
+            ? filemtime(storage_path('app/public/' . $favRel))
+            : (file_exists(public_path('favicon.png')) ? filemtime(public_path('favicon.png')) : '2');
+        $favicon         = ($favRel ? asset('storage/' . $favRel) : asset('favicon.png')) . '?v=' . $favVer;
         $tAccent         = $layoutSettings['color_accent'] ?? null;
         $tMain           = $layoutSettings['color_main']   ?? null;
         $tText           = $layoutSettings['color_text']   ?? null;
@@ -32,10 +36,11 @@
     {{-- SEO Component --}}
     @include('components.seo')
 
-    {{-- Favicon (single source of truth: /storage/settings/favicon.png) --}}
-    <link rel="icon" type="image/png" href="{{ $favicon }}">
-    <link rel="shortcut icon" href="{{ $favicon }}">
-    <link rel="apple-touch-icon" href="{{ $favicon }}">
+    {{-- Favicon (Google Search standard 192x192 + 32x32 + .ico) --}}
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ $favicon }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v={{ $favVer }}">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v={{ $favVer }}">
+    <link rel="apple-touch-icon" sizes="192x192" href="{{ $favicon }}">
 
     {{-- Resource Hints: Preconnect & DNS Prefetch for fast CDN lookups --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
