@@ -13,6 +13,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\LeadController;
 use App\Http\Controllers\McpController;
+use App\Http\Controllers\McpOAuthController;
 use App\Http\Controllers\Admin\AdminMcpController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
@@ -297,7 +298,25 @@ $categories = [
 // Tracking endpoint
 Route::post('/track/{type}', [TrackingController::class, 'track'])->name('track');
 
-// Authenticated MCP Server (Super Admin Only — Claude, ChatGPT, Gemini, Antigravity, Cursor)
+// OAuth 2.1 Discovery & Dynamic Client Registration for MCP (Gemini, Claude, ChatGPT)
+Route::get('/.well-known/oauth-protected-resource', [McpOAuthController::class, 'protectedResourceMetadata']);
+Route::get('/.well-known/oauth-protected-resource/{any}', [McpOAuthController::class, 'protectedResourceMetadata'])->where('any', '.*');
+Route::get('/.well-known/oauth-authorization-server', [McpOAuthController::class, 'authorizationServerMetadata']);
+Route::get('/.well-known/oauth-authorization-server/{any}', [McpOAuthController::class, 'authorizationServerMetadata'])->where('any', '.*');
+Route::get('/.well-known/openid-configuration', [McpOAuthController::class, 'authorizationServerMetadata']);
+Route::options('/.well-known/{any}', [McpOAuthController::class, 'preflight'])->where('any', '.*');
+
+// OAuth 2.1 PKCE Authorization Flow for MCP
+Route::post('/mcp/oauth/register', [McpOAuthController::class, 'registerClient'])->middleware('throttle:30,1');
+Route::options('/mcp/oauth/register', [McpOAuthController::class, 'preflight']);
+Route::get('/mcp/oauth/authorize', [McpOAuthController::class, 'showAuthorize'])->name('mcp.oauth.authorize');
+Route::post('/mcp/oauth/authorize', [McpOAuthController::class, 'handleAuthorize'])->middleware('throttle:20,1');
+Route::post('/mcp/oauth/token', [McpOAuthController::class, 'token'])->middleware('throttle:30,1');
+Route::options('/mcp/oauth/token', [McpOAuthController::class, 'preflight']);
+Route::post('/mcp/oauth/revoke', [McpOAuthController::class, 'revoke']);
+Route::options('/mcp/oauth/revoke', [McpOAuthController::class, 'preflight']);
+
+// Authenticated MCP Server (Super Admin / MCP-permitted Admin — Claude, ChatGPT, Gemini, Antigravity, Cursor)
 Route::post('/mcp/auth', [McpController::class, 'authenticate'])->middleware('throttle:10,1')->name('mcp.auth');
 Route::post('/mcp/logout', [McpController::class, 'logout'])->name('mcp.logout');
 Route::match(['get', 'post', 'delete', 'options'], '/mcp', [McpController::class, 'handle'])->name('mcp.handle');
@@ -423,9 +442,10 @@ Route::prefix('admin')->group(function () {
             'destroy' => 'admin.equipment.destroy',
         ])->except(['show']);
 
-        // MCP Server Management (strictly Super Admin inside AdminMcpController + AdminAuth)
+        // MCP Server Management (Super Admin or Admin with 'mcp' checked in Role Access)
         Route::get('/mcp', [AdminMcpController::class, 'index'])->name('admin.mcp.index');
         Route::post('/mcp/{user}/generate', [AdminMcpController::class, 'generateToken'])->name('admin.mcp.generate');
         Route::post('/mcp/{user}/revoke', [AdminMcpController::class, 'revokeToken'])->name('admin.mcp.revoke');
+        Route::post('/mcp/oauth/{tokenId}/revoke', [AdminMcpController::class, 'revokeOAuthToken'])->name('admin.mcp.oauth.revoke');
     });
 });

@@ -57,8 +57,47 @@
             <code style="font-size:0.82rem;color:#0F172A;background:#F1F5F9;padding:0.35rem 0.6rem;border-radius:6px;display:inline-block;">POST {{ url('/mcp/auth') }}</code>
         </div>
         <div>
-            <div style="font-size:0.72rem;font-weight:800;color:#64748B;text-transform:uppercase;margin-bottom:0.3rem;">Kebijakan Akses</div>
-            <div style="font-size:0.82rem;color:#0F172A;font-weight:600;">Wajib autentikasi Bearer / login. Hanya <code style="background:#ECFDF5;color:#065F46;padding:0.1rem 0.35rem;border-radius:4px;">Superadmin</code> atau user yang diceklis <strong>MCP Server</strong> di <a href="{{ route('admin.roles.index') }}" style="color:#2563EB;text-decoration:underline;">Peran &amp; User</a>.</div>
+            <div style="font-size:0.72rem;font-weight:800;color:#64748B;text-transform:uppercase;margin-bottom:0.3rem;">Kebijakan Akses (OAuth 2.1 + Bearer)</div>
+            <div style="font-size:0.82rem;color:#0F172A;font-weight:600;">Mendukung <strong>OAuth 2.1 + PKCE</strong> (Gemini, Claude Web, ChatGPT) &amp; Bearer Token. Hanya <code style="background:#ECFDF5;color:#065F46;padding:0.1rem 0.35rem;border-radius:4px;">Superadmin</code> atau user yang diceklis <strong>MCP Server</strong> di <a href="{{ route('admin.roles.index') }}" style="color:#2563EB;text-decoration:underline;">Peran &amp; User</a>.</div>
+        </div>
+    </div>
+
+    {{-- Connected OAuth AI Apps --}}
+    <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+        <div style="padding:1.15rem 1.5rem;border-bottom:1px solid #F1F5F9;display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:1rem;font-weight:800;color:#0F172A;">Aplikasi AI Terhubung via OAuth 2.1 ({{ $oauthConnections->count() }})</div>
+            <div style="font-size:0.75rem;color:#64748B;">Gemini, Claude.ai, ChatGPT yang diotorisasi</div>
+        </div>
+        <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
+                <thead>
+                    <tr style="background:#F8FAFC;border-bottom:1px solid #E2E8F0;text-align:left;color:#475569;">
+                        <th style="padding:0.8rem 1.25rem;">Aplikasi AI</th>
+                        <th style="padding:0.8rem 1.25rem;">Akun Pemberi Izin</th>
+                        <th style="padding:0.8rem 1.25rem;">Terakhir Dipakai</th>
+                        <th style="padding:0.8rem 1.25rem;text-align:right;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($oauthConnections as $conn)
+                    <tr style="border-bottom:1px solid #F1F5F9;">
+                        <td style="padding:0.9rem 1.25rem;font-weight:700;color:#0F172A;">{{ $conn->client_name ?: $conn->client_id }}</td>
+                        <td style="padding:0.9rem 1.25rem;">{{ $conn->user_name }} <span style="color:#64748B;">({{ $conn->user_email }})</span></td>
+                        <td style="padding:0.9rem 1.25rem;color:#475569;">{{ $conn->last_used_at ? \Carbon\Carbon::parse($conn->last_used_at)->format('d M Y H:i') : 'Belum dipakai' }}</td>
+                        <td style="padding:0.9rem 1.25rem;text-align:right;">
+                            <form method="POST" action="{{ route('admin.mcp.oauth.revoke', $conn->id) }}" style="display:inline-block;" onsubmit="return confirm('Putuskan koneksi AI ini?')">
+                                @csrf
+                                <button type="submit" style="background:#FEF2F2;color:#DC2626;border:1px solid #FECACA;border-radius:8px;padding:0.45rem 0.85rem;font-size:0.76rem;font-weight:700;cursor:pointer;">Putuskan</button>
+                            </form>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="4" style="padding:1.1rem 1.25rem;color:#64748B;text-align:center;">Belum ada aplikasi AI yang terhubung lewat OAuth 2.1.</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
         </div>
     </div>
 

@@ -30,13 +30,27 @@ class AdminMcpController extends Controller
                 ->get()
                 ->filter(fn (User $u) => $u->canAccessMcp())
                 ->values();
+            $oauthConnections = DB::table('mcp_oauth_tokens')
+                ->join('users', 'users.id', '=', 'mcp_oauth_tokens.user_id')
+                ->whereNull('mcp_oauth_tokens.revoked_at')
+                ->select('mcp_oauth_tokens.*', 'users.name as user_name', 'users.email as user_email')
+                ->orderByDesc('mcp_oauth_tokens.id')
+                ->get();
         } else {
             $authorizedUsers = collect([$currentUser]);
+            $oauthConnections = DB::table('mcp_oauth_tokens')
+                ->join('users', 'users.id', '=', 'mcp_oauth_tokens.user_id')
+                ->where('mcp_oauth_tokens.user_id', $currentUser->id)
+                ->whereNull('mcp_oauth_tokens.revoked_at')
+                ->select('mcp_oauth_tokens.*', 'users.name as user_name', 'users.email as user_email')
+                ->orderByDesc('mcp_oauth_tokens.id')
+                ->get();
         }
 
         return view('admin.mcp.index', [
-            'currentUser' => $currentUser,
-            'superadmins' => $authorizedUsers,
+            'currentUser'      => $currentUser,
+            'superadmins'      => $authorizedUsers,
+            'oauthConnections' => $oauthConnections,
         ]);
     }
 
@@ -80,5 +94,26 @@ class AdminMcpController extends Controller
         ]);
 
         return redirect()->route('admin.mcp.index')->with('success', "Token MCP untuk {$user->name} berhasil dicabut.");
+    }
+
+    public function revokeOAuthToken(Request $request, int $tokenId)
+    {
+        $currentUser = $this->ensureMcpAccess();
+
+        $row = DB::table('mcp_oauth_tokens')->where('id', $tokenId)->first();
+        if (!$row) {
+            return back()->with('error', 'Sesi OAuth AI tidak ditemukan.');
+        }
+
+        if (!$currentUser->isSuperAdmin() && (int) $row->user_id !== $currentUser->id) {
+            abort(403);
+        }
+
+        DB::table('mcp_oauth_tokens')->where('id', $tokenId)->update([
+            'revoked_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->route('admin.mcp.index')->with('success', "Koneksi OAuth AI ({$row->client_name}) berhasil diputuskan.");
     }
 }

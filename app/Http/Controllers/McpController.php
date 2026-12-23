@@ -212,6 +212,9 @@ class McpController extends Controller
      */
     private function authenticateBearer(Request $request): array
     {
+        $base = rtrim(config('app.url') ?: url('/'), '/');
+        $wwwAuth = 'Bearer realm="jasamaintenancetrafo-mcp", resource_metadata="' . $base . '/.well-known/oauth-protected-resource"';
+
         $token = $request->bearerToken()
             ?: $request->header('X-MCP-Token')
             ?: $request->header('X-API-Key')
@@ -223,12 +226,46 @@ class McpController extends Controller
                 'id'      => null,
                 'error'   => [
                     'code'    => -32001,
-                    'message' => 'Unauthorized: Super Admin MCP token required. Authenticate via POST /mcp/auth or generate a token in /admin/mcp.',
+                    'message' => 'Unauthorized: OAuth 2.1 or Super Admin Bearer token required.',
                 ],
-            ], 401)];
+            ], 401, ['WWW-Authenticate' => $wwwAuth])];
         }
 
-        $user = User::where('mcp_token_hash', hash('sha256', trim($token)))->first();
+        $tokenHash = hash('sha256', trim($token));
+
+        // 1. Check OAuth 2.1 access tokens (Gemini / Claude / ChatGPT Connected Apps)
+        $oauthRow = DB::table('mcp_oauth_tokens')
+            ->where('access_token_hash', $tokenHash)
+            ->whereNull('revoked_at')
+            ->first();
+
+        if ($oauthRow) {
+            if ($oauthRow->expires_at && now()->greaterThan($oauthRow->expires_at)) {
+                return [null, $this->mcpJson([
+                    'jsonrpc' => '2.0',
+                    'id'      => null,
+                    'error'   => ['code' => -32001, 'message' => 'Unauthorized: OAuth access token expired.'],
+                ], 401, ['WWW-Authenticate' => $wwwAuth . ', error="invalid_token"'])];
+            }
+
+            $user = User::find($oauthRow->user_id);
+            if (!$user || !$user->canAccessMcp()) {
+                return [null, $this->mcpJson([
+                    'jsonrpc' => '2.0',
+                    'id'      => null,
+                    'error'   => [
+                        'code'    => -32003,
+                        'message' => 'Forbidden: active Super Admin or user with MCP role permission is required.',
+                    ],
+                ], 403)];
+            }
+
+            DB::table('mcp_oauth_tokens')->where('id', $oauthRow->id)->update(['last_used_at' => now()]);
+            return [$user, null];
+        }
+
+        // 2. Check direct personal MCP token stored on user record
+        $user = User::where('mcp_token_hash', $tokenHash)->first();
 
         if (!$user) {
             return [null, $this->mcpJson([
@@ -238,7 +275,7 @@ class McpController extends Controller
                     'code'    => -32001,
                     'message' => 'Unauthorized: invalid or revoked MCP token.',
                 ],
-            ], 401)];
+            ], 401, ['WWW-Authenticate' => $wwwAuth . ', error="invalid_token"'])];
         }
 
         if (!$user->canAccessMcp()) {
