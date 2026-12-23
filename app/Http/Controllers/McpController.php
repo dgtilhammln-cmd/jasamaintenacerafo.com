@@ -457,7 +457,7 @@ class McpController extends Controller
     {
         $article = $this->findByIdOrSlug(Article::class, $args);
         $data = $article->toArray();
-        $data['public_url'] = route('article.show', $article->slug);
+        $data['public_url'] = route('articles.show', $article->slug);
         return $data;
     }
 
@@ -496,7 +496,7 @@ class McpController extends Controller
         ]);
 
         Cache::forget('sitemap_xml_content');
-        return ['created' => true, 'article' => $article->toArray(), 'public_url' => route('article.show', $article->slug)];
+        return ['created' => true, 'article' => $article->toArray(), 'public_url' => route('articles.show', $article->slug)];
     }
 
     private function articleUpdate(array $args): array
