@@ -54,6 +54,14 @@ class Article extends Model
         });
         static::deleted(function () {
             Cache::forget('sitemap_xml_content');
+            try {
+                if (\Illuminate\Support\Facades\DB::getDriverName() === 'mysql') {
+                    $nextId = ((int) static::max('id')) + 1;
+                    \Illuminate\Support\Facades\DB::statement('ALTER TABLE `articles` AUTO_INCREMENT = ' . max(1, $nextId));
+                }
+            } catch (\Throwable $e) {
+                // ignore if non-MySQL or permission-restricted
+            }
         });
     }
 
