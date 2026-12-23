@@ -10,12 +10,12 @@ use Illuminate\Support\Facades\DB;
 class AdminMcpController extends Controller
 {
     /**
-     * Strictly enforce Super Admin role on all MCP management actions.
+     * Enforce MCP role access (Super Admin or Admin with 'mcp' permission checked).
      */
-    private function ensureSuperAdmin(): User
+    private function ensureMcpAccess(): User
     {
         $user = User::find(session('admin_id'));
-        if (!$user || !$user->isSuperAdmin()) {
+        if (!$user || !$user->canAccessMcp()) {
             abort(404);
         }
         return $user;
@@ -23,20 +23,33 @@ class AdminMcpController extends Controller
 
     public function index()
     {
-        $currentUser = $this->ensureSuperAdmin();
-        $superadmins = User::whereRaw("LOWER(role) = 'superadmin'")
-            ->orderBy('id', 'asc')
-            ->get();
+        $currentUser = $this->ensureMcpAccess();
 
-        return view('admin.mcp.index', compact('currentUser', 'superadmins'));
+        if ($currentUser->isSuperAdmin()) {
+            $authorizedUsers = User::orderBy('id', 'asc')
+                ->get()
+                ->filter(fn (User $u) => $u->canAccessMcp())
+                ->values();
+        } else {
+            $authorizedUsers = collect([$currentUser]);
+        }
+
+        return view('admin.mcp.index', [
+            'currentUser' => $currentUser,
+            'superadmins' => $authorizedUsers,
+        ]);
     }
 
     public function generateToken(Request $request, User $user)
     {
-        $this->ensureSuperAdmin();
+        $currentUser = $this->ensureMcpAccess();
 
-        if (!$user->isSuperAdmin()) {
-            return back()->with('error', 'Token MCP hanya dapat dibuat untuk user aktif dengan role Superadmin.');
+        if (!$currentUser->isSuperAdmin() && $currentUser->id !== $user->id) {
+            abort(403);
+        }
+
+        if (!$user->canAccessMcp()) {
+            return back()->with('error', 'Token MCP hanya dapat dibuat untuk Super Admin atau user yang diceklis hak akses MCP di menu Peran & User.');
         }
 
         $plainToken = 'mse_mcp_' . bin2hex(random_bytes(24));
@@ -55,7 +68,11 @@ class AdminMcpController extends Controller
 
     public function revokeToken(Request $request, User $user)
     {
-        $this->ensureSuperAdmin();
+        $currentUser = $this->ensureMcpAccess();
+
+        if (!$currentUser->isSuperAdmin() && $currentUser->id !== $user->id) {
+            abort(403);
+        }
 
         DB::table('users')->where('id', $user->id)->update([
             'mcp_token_hash'       => null,

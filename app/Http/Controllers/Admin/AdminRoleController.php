@@ -24,6 +24,7 @@ class AdminRoleController extends Controller
         'page_management'    => 'Page Management',
         'settings'           => 'Pengaturan Situs',
         'roles'              => 'Manajemen Peran & User Admin',
+        'mcp'                => 'MCP Server (CRUD Eksternal AI)',
     ];
 
     public function index()

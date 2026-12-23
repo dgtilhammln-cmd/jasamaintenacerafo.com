@@ -543,8 +543,8 @@ body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(
       <span class="sb-link-text">Peran & User</span>
     </a>
     @endif
-    @if(isset($currentAdminUser) && $currentAdminUser->isSuperAdmin())
-    <a href="{{ route('admin.mcp.index') }}" class="sb-link {{ request()->routeIs('admin.mcp*') ? 'active' : '' }}" title="MCP Server (Super Admin Only)">
+    @if(isset($currentAdminUser) && $currentAdminUser->canAccessMcp())
+    <a href="{{ route('admin.mcp.index') }}" class="sb-link {{ request()->routeIs('admin.mcp*') ? 'active' : '' }}" title="MCP Server (CRUD Eksternal AI)">
       <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
       <span class="sb-link-text">MCP Server</span>
     </a>

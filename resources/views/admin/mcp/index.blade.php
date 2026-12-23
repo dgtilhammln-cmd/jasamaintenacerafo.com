@@ -14,7 +14,7 @@
             </p>
         </div>
         <span style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;font-weight:800;color:#059669;background:#ECFDF5;border:1px solid #A7F3D0;padding:0.45rem 0.9rem;border-radius:999px;">
-            Super Admin Only Guard Aktif
+            Super Admin / Role MCP Aktif
         </span>
     </div>
 
@@ -58,15 +58,15 @@
         </div>
         <div>
             <div style="font-size:0.72rem;font-weight:800;color:#64748B;text-transform:uppercase;margin-bottom:0.3rem;">Kebijakan Akses</div>
-            <div style="font-size:0.82rem;color:#0F172A;font-weight:600;">Wajib autentikasi Bearer / login Superadmin aktif. Role <code style="background:#FEE2E2;color:#991B1B;padding:0.1rem 0.35rem;border-radius:4px;">admin</code> biasa ditolak (403).</div>
+            <div style="font-size:0.82rem;color:#0F172A;font-weight:600;">Wajib autentikasi Bearer / login. Hanya <code style="background:#ECFDF5;color:#065F46;padding:0.1rem 0.35rem;border-radius:4px;">Superadmin</code> atau user yang diceklis <strong>MCP Server</strong> di <a href="{{ route('admin.roles.index') }}" style="color:#2563EB;text-decoration:underline;">Peran &amp; User</a>.</div>
         </div>
     </div>
 
-    {{-- Superadmin Tokens Table --}}
+    {{-- Authorized Users Tokens Table --}}
     <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
         <div style="padding:1.15rem 1.5rem;border-bottom:1px solid #F1F5F9;display:flex;justify-content:space-between;align-items:center;">
-            <div style="font-size:1rem;font-weight:800;color:#0F172A;">Akun Super Admin Terdaftar ({{ $superadmins->count() }})</div>
-            <div style="font-size:0.75rem;color:#64748B;">Hanya user aktif dengan role <strong>superadmin</strong></div>
+            <div style="font-size:1rem;font-weight:800;color:#0F172A;">Akun dengan Akses MCP ({{ $superadmins->count() }})</div>
+            <div style="font-size:0.75rem;color:#64748B;">Superadmin &amp; Admin yang diceklis izin MCP</div>
         </div>
         <div style="overflow-x:auto;">
             <table style="width:100%;border-collapse:collapse;font-size:0.85rem;">

@@ -169,7 +169,9 @@
                                         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
                                             @foreach($modules as $modKey => $modLabel)
                                                 @php
-                                                    $isAllowed = is_null($u->permissions) || in_array($modKey, $u->permissions ?? []);
+                                                    $isAllowed = $modKey === 'mcp'
+                                                        ? ($u->role === 'superadmin' || (is_array($u->permissions) && in_array('mcp', $u->permissions)))
+                                                        : (is_null($u->permissions) || in_array($modKey, $u->permissions ?? []));
                                                 @endphp
                                                 <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.8125rem;color:#334155;cursor:pointer;background:#FFF;border:1px solid #CBD5E1;padding:0.5rem 0.75rem;border-radius:8px;">
                                                     <input type="checkbox" name="permissions[]" value="{{ $modKey }}" {{ $isAllowed ? 'checked' : '' }} style="accent-color:#3B82F6;width:16px;height:16px;">

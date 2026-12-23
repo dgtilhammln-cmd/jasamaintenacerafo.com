@@ -82,10 +82,10 @@ class McpController extends Controller
             ], 403);
         }
 
-        if (strtolower((string) $user->role) !== 'superadmin') {
+        if (!$user->canAccessMcp()) {
             return $this->mcpJson([
                 'ok'    => false,
-                'error' => 'Akses ditolak. Endpoint MCP hanya dapat diakses oleh role Super Admin.',
+                'error' => 'Akses ditolak. Hanya Super Admin atau user yang diberi hak akses menu MCP di Peran & User.',
             ], 403);
         }
 
@@ -241,13 +241,13 @@ class McpController extends Controller
             ], 401)];
         }
 
-        if (!$user->is_active || strtolower((string) $user->role) !== 'superadmin') {
+        if (!$user->canAccessMcp()) {
             return [null, $this->mcpJson([
                 'jsonrpc' => '2.0',
                 'id'      => null,
                 'error'   => [
                     'code'    => -32003,
-                    'message' => 'Forbidden: only active Super Admin accounts are allowed to access MCP.',
+                    'message' => 'Forbidden: active Super Admin or user with MCP role permission is required.',
                 ],
             ], 403)];
         }

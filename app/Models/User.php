@@ -50,6 +50,24 @@ class User extends Authenticatable
     }
 
     /**
+     * Check if user is allowed to use MCP (/mcp & /admin/mcp):
+     * - Active Super Admin always has access.
+     * - Active Admin custom role has access only when 'mcp' permission is checked in Role Access.
+     */
+    public function canAccessMcp(): bool
+    {
+        if (!$this->is_active) {
+            return false;
+        }
+
+        if ($this->isSuperAdmin()) {
+            return true;
+        }
+
+        return is_array($this->permissions) && in_array('mcp', $this->permissions, true);
+    }
+
+    /**
      * Check if user has permission to access a specific module
      */
     public function hasPermission(string $module): bool
@@ -58,9 +76,8 @@ class User extends Authenticatable
             return false;
         }
 
-        // MCP endpoints & token management are strictly restricted to active superadmin role
         if ($module === 'mcp') {
-            return $this->isSuperAdmin();
+            return $this->canAccessMcp();
         }
 
         // Superadmin or null permissions array = full access to everything
