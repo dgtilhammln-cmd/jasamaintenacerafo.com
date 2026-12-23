@@ -467,7 +467,7 @@ class McpController extends Controller
         $page  = max((int) ($args['page'] ?? 1), 1);
 
         $q = Article::query()->select([
-            'id', 'title', 'slug', 'excerpt', 'category', 'tags', 'author',
+            'id', 'title', 'slug', 'excerpt', 'key_takeaways', 'category', 'tags', 'author',
             'image', 'is_published', 'published_at', 'views', 'show_toc', 'created_at', 'updated_at',
         ]);
 
@@ -517,6 +517,7 @@ class McpController extends Controller
             'slug'          => $slug,
             'content'       => $content,
             'excerpt'       => $args['excerpt'] ?? Str::limit(strip_tags($content), 180),
+            'key_takeaways' => $args['key_takeaways'] ?? null,
             'image'         => $image ?? ($args['image'] ?? null),
             'alt_text'      => $args['alt_text'] ?? $title,
             'category'      => $args['category'] ?? 'Edukasi',
@@ -541,7 +542,7 @@ class McpController extends Controller
         $article = $this->findByIdOrSlug(Article::class, $args);
         $data = [];
 
-        foreach (['title', 'content', 'excerpt', 'alt_text', 'category', 'author', 'meta_title', 'meta_desc', 'meta_keywords'] as $field) {
+        foreach (['title', 'content', 'excerpt', 'key_takeaways', 'alt_text', 'category', 'author', 'meta_title', 'meta_desc', 'meta_keywords'] as $field) {
             if (array_key_exists($field, $args)) {
                 $data[$field] = $args[$field];
             }
@@ -1401,6 +1402,7 @@ class McpController extends Controller
                         'content'       => ['type' => 'string', 'description' => 'HTML article body'],
                         'slug'          => ['type' => 'string'],
                         'excerpt'       => ['type' => 'string'],
+                        'key_takeaways' => ['type' => 'string', 'description' => 'Ringkasan Teknis (Key Takeaways) shown in the highlight box; separate points with newlines'],
                         'category'      => ['type' => 'string'],
                         'tags'          => ['type' => 'array', 'items' => ['type' => 'string']],
                         'author'        => ['type' => 'string'],
@@ -1430,6 +1432,7 @@ class McpController extends Controller
                         'title'         => ['type' => 'string'],
                         'content'       => ['type' => 'string'],
                         'excerpt'       => ['type' => 'string'],
+                        'key_takeaways' => ['type' => 'string', 'description' => 'Ringkasan Teknis (Key Takeaways) shown in the highlight box; separate points with newlines'],
                         'category'      => ['type' => 'string'],
                         'tags'          => ['type' => 'array', 'items' => ['type' => 'string']],
                         'author'        => ['type' => 'string'],

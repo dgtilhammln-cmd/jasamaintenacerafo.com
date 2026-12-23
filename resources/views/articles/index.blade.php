@@ -210,7 +210,7 @@
 
         .ar-card-img {
             width: 100%;
-            aspect-ratio: 16/10;
+            aspect-ratio: 16/9;
             overflow: hidden;
             position: relative;
             background: var(--c-surface);
@@ -222,6 +222,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
             border-radius: 0 !important;
             image-rendering: -webkit-optimize-contrast;
             image-rendering: crisp-edges;

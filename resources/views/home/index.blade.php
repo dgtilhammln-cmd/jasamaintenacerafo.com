@@ -5705,7 +5705,7 @@
 
         .cv-article-img-wrap {
             width: 100%;
-            aspect-ratio: 16/10;
+            aspect-ratio: 16/9;
             overflow: hidden;
             position: relative;
             border-bottom: 1.5px solid #E2E8F0;
@@ -5715,6 +5715,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: center;
             transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
 

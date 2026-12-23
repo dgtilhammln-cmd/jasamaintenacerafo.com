@@ -58,6 +58,7 @@ class AdminArticleController extends Controller
             'slug'           => 'nullable|max:200|regex:/^[a-z0-9\-]*$/',
             'content'        => 'required',
             'excerpt'        => 'nullable|max:500',
+            'key_takeaways'  => 'nullable|max:3000',
             'category'       => 'nullable|max:100',
             'tags'           => 'nullable|max:500',
             'author'         => 'nullable|max:100',
@@ -111,9 +112,9 @@ class AdminArticleController extends Controller
             'type' => $request->cta_type ?? 'url',
         ] : null;
 
-        // Images
+        // Images (16:9 landscape thumbnail)
         if ($request->hasFile('image')) {
-            $validated['image']    = $this->storeWebP($request->file('image'), 'articles', 1200, 630);
+            $validated['image']    = $this->storeWebP($request->file('image'), 'articles', 1280, 720);
             $validated['alt_text'] = $validated['alt_text'] ?? $validated['title'];
             if (!$request->hasFile('og_image')) {
                 $validated['og_image'] = $this->storeOgWebP($request->file('image'), 'articles/og');
@@ -135,6 +136,7 @@ class AdminArticleController extends Controller
             'slug'           => 'nullable|max:200|regex:/^[a-z0-9\-]*$/',
             'content'        => 'required',
             'excerpt'        => 'nullable|max:500',
+            'key_takeaways'  => 'nullable|max:3000',
             'category'       => 'nullable|max:100',
             'tags'           => 'nullable|max:500',
             'author'         => 'nullable|max:100',
@@ -185,10 +187,10 @@ class AdminArticleController extends Controller
             'type' => $request->cta_type ?? 'url',
         ] : null;
 
-        // Images
+        // Images (16:9 landscape thumbnail)
         if ($request->hasFile('image')) {
             $this->deleteStorageFile($article->image);
-            $validated['image'] = $this->storeWebP($request->file('image'), 'articles', 1200, 630);
+            $validated['image'] = $this->storeWebP($request->file('image'), 'articles', 1280, 720);
             if (!$request->hasFile('og_image') && !$article->og_image) {
                 $validated['og_image'] = $this->storeOgWebP($request->file('image'), 'articles/og');
             }

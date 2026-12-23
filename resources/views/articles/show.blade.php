@@ -126,7 +126,8 @@ a { text-decoration: none; color: inherit; }
     padding: 0 1.5rem;
 }
 .ar-featured-img img {
-    width:100%; height:auto; max-width:100%;
+    width:100%; aspect-ratio:16/9; object-fit:cover; object-position:center;
+    height:auto; max-width:100%;
     border-radius:0 !important;
     border:1.5px solid var(--c-border);
     display:block;
@@ -490,7 +491,7 @@ a { text-decoration: none; color: inherit; }
     box-shadow:0 12px 24px rgba(220, 38, 38, 0.15) !important;
 }
 .ar-related-card-img {
-    width:100%; aspect-ratio:16/10; overflow:hidden;
+    width:100%; aspect-ratio:16/9; overflow:hidden;
     position:relative; background:#F1F5F9;
     border-bottom:1.5px solid #E2E8F0;
 }
@@ -639,7 +640,12 @@ a { text-decoration: none; color: inherit; }
 <section class="ar-body-section">
 
     {{-- ════ AEO QUICK SUMMARY / TL;DR BOX ════ --}}
-    @if(!empty($article->excerpt))
+    @if(!empty(trim((string) $article->key_takeaways)))
+    @php
+        $ktLines = array_values(array_filter(array_map(function ($line) {
+            return trim(preg_replace('/^[\-\*\•\d\.\)\s]+/u', '', trim($line)));
+        }, preg_split('/\r\n|\r|\n/', (string) $article->key_takeaways))));
+    @endphp
     <div class="ar-tldr-box">
         <div class="ar-tldr-header">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="color:#DC2626;">
@@ -648,7 +654,15 @@ a { text-decoration: none; color: inherit; }
             Ringkasan Teknis (Key Takeaways)
         </div>
         <div class="ar-tldr-body">
-            <p>{{ $article->excerpt }}</p>
+            @if(count($ktLines) > 1)
+                <ul style="margin:0; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.4rem;">
+                    @foreach($ktLines as $ktLine)
+                        <li>{{ $ktLine }}</li>
+                    @endforeach
+                </ul>
+            @else
+                <p style="margin:0;">{{ $ktLines[0] ?? trim((string) $article->key_takeaways) }}</p>
+            @endif
         </div>
     </div>
     @endif

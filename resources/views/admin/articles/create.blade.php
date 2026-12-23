@@ -276,7 +276,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group" style="margin-bottom:0;">
+                        <div class="form-group">
                             <label class="form-label">Excerpt / Ringkasan <span class="hint">(max 160
                                     karakter)</span></label>
                             <textarea name="excerpt" class="form-textarea" rows="2" maxlength="500"
@@ -284,6 +284,15 @@
                                 placeholder="Tuliskan ringkasan singkat artikel di sini...">{{ old('excerpt', $a?->excerpt) }}</textarea>
                             <div class="char-count"><span
                                     id="exc-cnt">{{ strlen(old('excerpt', $a?->excerpt ?? '')) }}</span>/500</div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label">Ringkasan Teknis (Key Takeaways) <span class="hint">(opsional, 1 poin per baris — tampil di kotak Key Takeaways)</span></label>
+                            <textarea name="key_takeaways" class="form-textarea" rows="4" maxlength="3000"
+                                oninput="document.getElementById('kt-cnt').textContent=this.value.length"
+                                placeholder="Contoh:&#10;- Purifikasi online dapat dilakukan saat trafo bertegangan bila kondisi tangki aman.&#10;- Uji DGA &amp; kadar air wajib dilakukan sebelum dan sesudah filtrasi.">{{ old('key_takeaways', $a?->key_takeaways) }}</textarea>
+                            <div class="char-count"><span
+                                    id="kt-cnt">{{ strlen(old('key_takeaways', $a?->key_takeaways ?? '')) }}</span>/3000</div>
                         </div>
                     </div>
 
