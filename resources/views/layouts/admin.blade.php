@@ -7,10 +7,13 @@
   @php $adminLogo = \App\Models\Setting::get('logo'); @endphp
   @php 
     $admFavRel = \App\Models\Setting::get('favicon') ? ltrim(\App\Models\Setting::get('favicon'), '/') : null;
+    if ($admFavRel === 'settings/favicon.png') {
+      $admFavRel = null;
+    }
     $admFavVer = ($admFavRel && file_exists(storage_path('app/public/' . $admFavRel)))
       ? filemtime(storage_path('app/public/' . $admFavRel))
-      : (file_exists(public_path('favicon.png')) ? filemtime(public_path('favicon.png')) : '2');
-    $favicon = ($admFavRel ? asset('storage/' . $admFavRel) : asset('favicon.png')) . '?v=' . $admFavVer;
+      : (file_exists(public_path('mse-icon.png')) ? filemtime(public_path('mse-icon.png')) : '2');
+    $favicon = ($admFavRel ? asset('storage/' . $admFavRel) : asset('mse-icon.png')) . '?v=' . $admFavVer;
   @endphp
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>@yield('title', 'Dashboard') | {{ $companyName }} Admin</title>
