@@ -154,9 +154,14 @@ a { text-decoration: none; color: inherit; }
 .ar-toc-header {
     display: flex; align-items: center; justify-content: space-between;
     padding: 1.125rem 1.5rem;
-    border-bottom: 1px solid var(--c-border);
+    border-bottom: 1px solid transparent;
     cursor: pointer; user-select: none;
+    transition: border-color 0.2s;
 }
+.ar-toc-header::-webkit-details-marker { display: none; }
+.ar-toc[open] .ar-toc-header { border-bottom-color: var(--c-border); }
+.ar-toc-chevron { transition: transform 0.25s ease; }
+.ar-toc[open] .ar-toc-chevron { transform: rotate(180deg); }
 .ar-toc-title {
     font-size:0.75rem; font-weight:700; text-transform:uppercase;
     letter-spacing:0.12em; color:#0F172A;
@@ -648,14 +653,14 @@ a { text-decoration: none; color: inherit; }
     </div>
     @endif
 
-    {{-- TOC — elegant premium style ════ --}}
+    {{-- TOC — elegant premium style (collapsed by default) ════ --}}
     @if($article->show_toc && count($article->toc) > 0)
-    <details class="ar-toc" open>
+    <details class="ar-toc">
         <summary class="ar-toc-header" style="list-style:none; outline:none;">
             <div class="ar-toc-title">
                 Daftar Isi
             </div>
-            <svg style="color:var(--c-accent); flex-shrink:0; transition:transform 0.3s;" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <svg class="ar-toc-chevron" style="color:var(--c-accent); flex-shrink:0;" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <polyline points="6 9 12 15 18 9"/>
             </svg>
         </summary>

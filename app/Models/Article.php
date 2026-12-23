@@ -137,7 +137,7 @@ class Article extends Model
             $toc[] = [
                 'level' => (int)$m[1],
                 'id'    => $m[2],
-                'text'  => strip_tags($m[3]),
+                'text'  => trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($m[3]), ENT_QUOTES | ENT_HTML5, 'UTF-8'))),
             ];
         }
         return $toc;
