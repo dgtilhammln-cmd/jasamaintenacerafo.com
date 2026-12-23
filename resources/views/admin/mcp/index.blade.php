@@ -123,6 +123,26 @@
         </div>
     </div>
 
+    {{-- Multi-AI Client Connection Guide --}}
+    <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:1.25rem 1.5rem;">
+        <div style="font-size:0.95rem;font-weight:800;color:#0F172A;margin-bottom:0.35rem;">Cara Menghubungkan ke Claude, ChatGPT, Gemini, Antigravity &amp; Cursor</div>
+        <p style="font-size:0.78rem;color:#64748B;margin-bottom:0.9rem;">Server MCP menggunakan standar <strong>Streamable HTTP ({{ url('/mcp') }})</strong> + CORS + Bearer Auth sehingga kompatibel lintas model AI:</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.85rem;font-size:0.78rem;">
+            <div style="background:#F8FAFC;padding:0.9rem;border-radius:10px;border:1px solid #E2E8F0;">
+                <div style="font-weight:800;color:#0F172A;margin-bottom:0.35rem;">1. Claude (Web / Desktop / Code)</div>
+                <div style="color:#475569;line-height:1.5;"><strong>Claude.ai Custom Connector:</strong> URL <code style="background:#E2E8F0;padding:0.1rem 0.3rem;border-radius:4px;">{{ url('/mcp') }}</code>, Header <code style="background:#E2E8F0;padding:0.1rem 0.3rem;border-radius:4px;">Authorization: Bearer &lt;TOKEN&gt;</code>.<br><strong>Claude Code CLI:</strong> <code style="background:#E2E8F0;padding:0.1rem 0.3rem;border-radius:4px;">claude mcp add --transport http mse {{ url('/mcp') }} --header "Authorization: Bearer &lt;TOKEN&gt;"</code></div>
+            </div>
+            <div style="background:#F8FAFC;padding:0.9rem;border-radius:10px;border:1px solid #E2E8F0;">
+                <div style="font-weight:800;color:#0F172A;margin-bottom:0.35rem;">2. ChatGPT (Connectors / Developer Mode)</div>
+                <div style="color:#475569;line-height:1.5;">Pilih <strong>Create Connector / MCP Server</strong>, masukkan URL <code style="background:#E2E8F0;padding:0.1rem 0.3rem;border-radius:4px;">{{ url('/mcp') }}</code>, Authentication: <strong>Bearer Token / Custom Header</strong> (<code style="background:#E2E8F0;padding:0.1rem 0.3rem;border-radius:4px;">Authorization: Bearer &lt;TOKEN&gt;</code>).</div>
+            </div>
+            <div style="background:#F8FAFC;padding:0.9rem;border-radius:10px;border:1px solid #E2E8F0;">
+                <div style="font-weight:800;color:#0F172A;margin-bottom:0.35rem;">3. Gemini CLI / Antigravity / Cursor</div>
+                <div style="color:#475569;line-height:1.5;">Gunakan <code style="background:#E2E8F0;padding:0.1rem 0.3rem;border-radius:4px;">httpUrl: "{{ url('/mcp') }}"</code> + header Bearer Token, atau gunakan stdio bridge <code style="background:#E2E8F0;padding:0.1rem 0.3rem;border-radius:4px;">scripts/mcp-bridge.mjs</code> dengan <code style="background:#E2E8F0;padding:0.1rem 0.3rem;border-radius:4px;">MCP_TOKEN</code> / <code style="background:#E2E8F0;padding:0.1rem 0.3rem;border-radius:4px;">MCP_EMAIL</code>+<code style="background:#E2E8F0;padding:0.1rem 0.3rem;border-radius:4px;">MCP_PASSWORD</code>.</div>
+            </div>
+        </div>
+    </div>
+
     {{-- Supported Tools Overview --}}
     <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-radius:14px;padding:1.25rem 1.5rem;">
         <div style="font-size:0.95rem;font-weight:800;color:#0F172A;margin-bottom:0.75rem;">Daftar Tools MCP Tersedia (CRUD Lengkap)</div>

@@ -23,7 +23,37 @@ use Illuminate\Support\Str;
 
 class McpController extends Controller
 {
-    private const PROTOCOL_VERSION = '2024-11-05';
+    private const PROTOCOL_VERSION = '2025-03-26';
+
+    private function mcpHeaders(): array
+    {
+        return [
+            'Access-Control-Allow-Origin'   => '*',
+            'Access-Control-Allow-Methods'  => 'GET, POST, DELETE, OPTIONS',
+            'Access-Control-Allow-Headers'  => 'Content-Type, Authorization, X-MCP-Token, X-API-Key, Accept, Mcp-Session-Id, MCP-Protocol-Version',
+            'Access-Control-Expose-Headers' => 'Mcp-Session-Id, MCP-Protocol-Version',
+            'MCP-Protocol-Version'          => self::PROTOCOL_VERSION,
+        ];
+    }
+
+    private function mcpJson(mixed $data, int $status = 200, array $extraHeaders = []): JsonResponse
+    {
+        return response()->json($data, $status, array_merge($this->mcpHeaders(), $extraHeaders));
+    }
+
+    private function mcpRpcResponse(Request $request, mixed $data, int $status = 200, array $extraHeaders = [])
+    {
+        $accept = strtolower((string) $request->header('Accept', ''));
+        if ($status === 200 && str_contains($accept, 'text/event-stream') && !str_contains($accept, 'application/json')) {
+            $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            $sse  = "event: message\ndata: {$json}\n\n";
+            return response($sse, 200, array_merge($this->mcpHeaders(), $extraHeaders, [
+                'Content-Type'  => 'text/event-stream; charset=utf-8',
+                'Cache-Control' => 'no-cache, no-transform',
+            ]));
+        }
+        return $this->mcpJson($data, $status, $extraHeaders);
+    }
 
     /**
      * Authenticate a Super Admin via email + password and issue a personal MCP Bearer token.
@@ -39,21 +69,21 @@ class McpController extends Controller
         $user = User::whereRaw('LOWER(email) = ?', [$email])->first();
 
         if (!$user || !Hash::check((string) $validated['password'], $user->password)) {
-            return response()->json([
+            return $this->mcpJson([
                 'ok'    => false,
                 'error' => 'Email atau password tidak valid.',
             ], 401);
         }
 
         if (!$user->is_active) {
-            return response()->json([
+            return $this->mcpJson([
                 'ok'    => false,
                 'error' => 'Akun pengguna tidak aktif.',
             ], 403);
         }
 
         if (strtolower((string) $user->role) !== 'superadmin') {
-            return response()->json([
+            return $this->mcpJson([
                 'ok'    => false,
                 'error' => 'Akses ditolak. Endpoint MCP hanya dapat diakses oleh role Super Admin.',
             ], 403);
@@ -66,7 +96,7 @@ class McpController extends Controller
             'mcp_token_created_at' => now(),
         ]);
 
-        return response()->json([
+        return $this->mcpJson([
             'ok'         => true,
             'token_type' => 'Bearer',
             'token'      => $plainToken,
@@ -95,20 +125,28 @@ class McpController extends Controller
             'mcp_token_created_at' => null,
         ]);
 
-        return response()->json([
+        return $this->mcpJson([
             'ok'      => true,
             'message' => 'Token MCP berhasil dicabut.',
         ]);
     }
 
     /**
-     * Streamable / HTTP JSON-RPC 2.0 MCP Endpoint.
-     * Strictly requires an active Super Admin Bearer token.
+     * Streamable HTTP JSON-RPC 2.0 MCP Endpoint (Claude, ChatGPT, Gemini, Antigravity, Cursor, etc.).
+     * Strictly requires an active Super Admin token.
      */
-    public function handle(Request $request): JsonResponse
+    public function handle(Request $request)
     {
         if ($request->isMethod('OPTIONS')) {
-            return response()->json([], 204);
+            return response('', 204, $this->mcpHeaders());
+        }
+
+        if ($request->isMethod('DELETE')) {
+            [$user, $errorResponse] = $this->authenticateBearer($request);
+            if ($errorResponse) {
+                return $errorResponse;
+            }
+            return $this->mcpJson(['ok' => true, 'sessionClosed' => true]);
         }
 
         [$user, $errorResponse] = $this->authenticateBearer($request);
@@ -120,11 +158,14 @@ class McpController extends Controller
             'mcp_token_last_used_at' => now(),
         ]);
 
+        $sessionId = $request->header('Mcp-Session-Id') ?: ('mse-mcp-' . $user->id);
+
         if ($request->isMethod('GET')) {
-            return response()->json([
+            return $this->mcpJson([
                 'name'            => 'jasamaintenancetrafo-mcp',
                 'version'         => '1.0.0',
                 'protocolVersion' => self::PROTOCOL_VERSION,
+                'transports'      => ['streamable-http', 'stdio-bridge'],
                 'authenticatedAs' => [
                     'id'    => $user->id,
                     'name'  => $user->name,
@@ -132,7 +173,7 @@ class McpController extends Controller
                     'role'  => $user->role,
                 ],
                 'tools_count'     => count($this->toolDefinitions()),
-            ]);
+            ], 200, ['Mcp-Session-Id' => $sessionId]);
         }
 
         $payload = json_decode($request->getContent(), true);
@@ -153,36 +194,36 @@ class McpController extends Controller
                     $responses[] = $resp;
                 }
             }
-            return response()->json($responses);
+            return $this->mcpRpcResponse($request, $responses, 200, ['Mcp-Session-Id' => $sessionId]);
         }
 
         $resp = $this->dispatchRpc($payload, $user);
         if ($resp === null) {
-            return response()->json([], 204);
+            return response('', 202, array_merge($this->mcpHeaders(), ['Mcp-Session-Id' => $sessionId]));
         }
 
-        return response()->json($resp);
+        return $this->mcpRpcResponse($request, $resp, 200, ['Mcp-Session-Id' => $sessionId]);
     }
 
     /**
-     * Authenticate Bearer / X-MCP-Token header and enforce active superadmin role.
+     * Authenticate Bearer / X-MCP-Token / X-API-Key / ?token= and enforce active superadmin role.
      *
      * @return array{0: ?User, 1: ?JsonResponse}
      */
     private function authenticateBearer(Request $request): array
     {
-        $token = $request->bearerToken();
-        if (!$token) {
-            $token = $request->header('X-MCP-Token');
-        }
+        $token = $request->bearerToken()
+            ?: $request->header('X-MCP-Token')
+            ?: $request->header('X-API-Key')
+            ?: $request->query('token');
 
         if (!$token || !is_string($token)) {
-            return [null, response()->json([
+            return [null, $this->mcpJson([
                 'jsonrpc' => '2.0',
                 'id'      => null,
                 'error'   => [
                     'code'    => -32001,
-                    'message' => 'Unauthorized: Bearer MCP token is required. Authenticate via POST /mcp/auth or generate a token in /admin/mcp.',
+                    'message' => 'Unauthorized: Super Admin MCP token required. Authenticate via POST /mcp/auth or generate a token in /admin/mcp.',
                 ],
             ], 401)];
         }
@@ -190,7 +231,7 @@ class McpController extends Controller
         $user = User::where('mcp_token_hash', hash('sha256', trim($token)))->first();
 
         if (!$user) {
-            return [null, response()->json([
+            return [null, $this->mcpJson([
                 'jsonrpc' => '2.0',
                 'id'      => null,
                 'error'   => [
@@ -201,7 +242,7 @@ class McpController extends Controller
         }
 
         if (!$user->is_active || strtolower((string) $user->role) !== 'superadmin') {
-            return [null, response()->json([
+            return [null, $this->mcpJson([
                 'jsonrpc' => '2.0',
                 'id'      => null,
                 'error'   => [
@@ -305,7 +346,7 @@ class McpController extends Controller
 
     private function rpcError(mixed $id, int $code, string $message, int $httpStatus = 400): JsonResponse
     {
-        return response()->json($this->rpcErrorPayload($id, $code, $message), $httpStatus);
+        return $this->mcpJson($this->rpcErrorPayload($id, $code, $message), $httpStatus);
     }
 
     private function executeTool(string $name, array $args, User $user): mixed
@@ -1128,6 +1169,12 @@ class McpController extends Controller
     private function settingsSet(array $args): array
     {
         $items = $args['items'] ?? null;
+        if (is_string($items)) {
+            $decoded = json_decode($items, true);
+            if (is_array($decoded)) {
+                $items = $decoded;
+            }
+        }
         if (!is_array($items) || empty($items)) {
             throw new \InvalidArgumentException('items map (key => value) is required.');
         }
@@ -1843,12 +1890,15 @@ class McpController extends Controller
             ],
             [
                 'name'        => 'settings_set',
-                'description' => 'Update non-protected website settings using a key-value map.',
+                'description' => 'Update non-protected website settings using a key-value JSON object.',
                 'inputSchema' => [
                     'type'       => 'object',
                     'required'   => ['items'],
                     'properties' => [
-                        'items' => ['type' => 'object', 'additionalProperties' => true],
+                        'items' => [
+                            'type'        => 'object',
+                            'description' => 'Object mapping setting keys to values, e.g. {"company_name": "PT. Mardika Sarana Engineering"}',
+                        ],
                     ],
                 ],
             ],

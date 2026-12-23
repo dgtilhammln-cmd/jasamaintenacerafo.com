@@ -297,10 +297,10 @@ $categories = [
 // Tracking endpoint
 Route::post('/track/{type}', [TrackingController::class, 'track'])->name('track');
 
-// Authenticated MCP Server (Super Admin Only)
+// Authenticated MCP Server (Super Admin Only — Claude, ChatGPT, Gemini, Antigravity, Cursor)
 Route::post('/mcp/auth', [McpController::class, 'authenticate'])->middleware('throttle:10,1')->name('mcp.auth');
 Route::post('/mcp/logout', [McpController::class, 'logout'])->name('mcp.logout');
-Route::match(['get', 'post', 'options'], '/mcp', [McpController::class, 'handle'])->name('mcp.handle');
+Route::match(['get', 'post', 'delete', 'options'], '/mcp', [McpController::class, 'handle'])->name('mcp.handle');
 
 /*
 |--------------------------------------------------------------------------
