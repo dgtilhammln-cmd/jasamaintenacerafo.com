@@ -10,12 +10,23 @@ use Illuminate\Support\Facades\Hash;
 
 class McpOAuthController extends Controller
 {
+    private function logOAuth(string $event, array $context = []): void
+    {
+        try {
+            $line = '[' . now()->toIso8601String() . '] ' . $event . ' ' . json_encode($context, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . PHP_EOL;
+            @file_put_contents(storage_path('logs/mcp-oauth.log'), $line, FILE_APPEND);
+        } catch (\Throwable $e) {
+            // ignore logging errors
+        }
+    }
+
     private function corsHeaders(): array
     {
         return [
             'Access-Control-Allow-Origin'  => '*',
             'Access-Control-Allow-Methods' => 'GET, POST, OPTIONS',
             'Access-Control-Allow-Headers' => 'Content-Type, Authorization, Accept, MCP-Protocol-Version',
+            'Cache-Control'                => 'no-store, no-cache, must-revalidate',
         ];
     }
 
@@ -33,8 +44,9 @@ class McpOAuthController extends Controller
      * RFC 9728 OAuth 2.0 Protected Resource Metadata.
      * Required by Gemini, Claude, and ChatGPT MCP OAuth discovery.
      */
-    public function protectedResourceMetadata()
+    public function protectedResourceMetadata(Request $request)
     {
+        $this->logOAuth('DISCOVERY_RESOURCE', ['path' => $request->path(), 'ua' => $request->userAgent()]);
         $base = rtrim(config('app.url') ?: url('/'), '/');
 
         return $this->jsonCors([
@@ -49,8 +61,9 @@ class McpOAuthController extends Controller
     /**
      * RFC 8414 OAuth 2.0 Authorization Server Metadata.
      */
-    public function authorizationServerMetadata()
+    public function authorizationServerMetadata(Request $request)
     {
+        $this->logOAuth('DISCOVERY_AUTH_SERVER', ['path' => $request->path(), 'ua' => $request->userAgent()]);
         $base = rtrim(config('app.url') ?: url('/'), '/');
 
         return $this->jsonCors([
@@ -133,6 +146,13 @@ class McpOAuthController extends Controller
             'client_id_issued_at'        => time(),
         ];
 
+        $this->logOAuth('DCR_REGISTER', [
+            'client_id'   => $clientId,
+            'client_name' => $clientName,
+            'auth_method' => $authMethod,
+            'redirects'   => $validUris,
+        ]);
+
         if ($clientSecret !== null) {
             $response['client_secret'] = $clientSecret;
             $response['client_secret_expires_at'] = 0;
@@ -146,15 +166,26 @@ class McpOAuthController extends Controller
      */
     public function showAuthorize(Request $request)
     {
+        $this->logOAuth('AUTHORIZE_GET', [
+            'client_id'             => $request->query('client_id'),
+            'redirect_uri'          => $request->query('redirect_uri'),
+            'response_type'         => $request->query('response_type'),
+            'scope'                 => $request->query('scope'),
+            'code_challenge_method' => $request->query('code_challenge_method'),
+            'has_challenge'         => $request->filled('code_challenge'),
+            'all_keys'              => array_keys($request->query()),
+        ]);
+
         [$client, $error] = $this->validateAuthorizationRequest($request);
         if ($error) {
+            $this->logOAuth('AUTHORIZE_GET_ERR', ['error' => $error]);
             return response()->view('mcp.oauth-authorize', [
                 'fatalError' => $error,
                 'oauthParams' => [],
                 'clientName' => 'MCP Client',
                 'redirectHost' => '',
                 'loggedInAdmin' => null,
-            ], 400);
+            ], 400)->header('Cache-Control', 'no-store, no-cache, must-revalidate');
         }
 
         $loggedInAdmin = null;
@@ -176,7 +207,7 @@ class McpOAuthController extends Controller
             'clientName'    => $client['client_name'],
             'redirectHost'  => $redirectHost,
             'loggedInAdmin' => $loggedInAdmin,
-        ]);
+        ])->header('Cache-Control', 'no-store, no-cache, must-revalidate');
     }
 
     /**
@@ -260,6 +291,13 @@ class McpOAuthController extends Controller
     {
         $grantType = (string) $request->input('grant_type', '');
         [$clientId, $clientSecret] = $this->extractClientCredentials($request);
+        $this->logOAuth('TOKEN_POST', [
+            'grant_type'   => $grantType,
+            'client_id'    => $clientId,
+            'has_secret'   => !empty($clientSecret),
+            'has_verifier' => $request->filled('code_verifier'),
+            'redirect_uri' => $request->input('redirect_uri'),
+        ]);
 
         if ($grantType === 'authorization_code') {
             return $this->handleAuthorizationCodeGrant($request, $clientId, $clientSecret);
@@ -420,7 +458,7 @@ class McpOAuthController extends Controller
         $clientId     = trim((string) $request->input('client_id', ''));
         $redirectUri  = trim((string) $request->input('redirect_uri', ''));
         $challenge    = (string) $request->input('code_challenge', '');
-        $method       = strtoupper((string) $request->input('code_challenge_method', ''));
+        $method       = strtoupper((string) ($request->input('code_challenge_method') ?: 'PLAIN'));
 
         if ($responseType !== 'code') {
             return [null, 'Parameter response_type harus bernilai "code".'];
@@ -432,7 +470,7 @@ class McpOAuthController extends Controller
             return [null, 'redirect_uri tidak valid atau tidak menggunakan HTTPS / localhost.'];
         }
         if ($challenge !== '' && !in_array($method, ['S256', 'PLAIN'], true)) {
-            return [null, 'code_challenge_method hanya mendukung S256.'];
+            return [null, 'code_challenge_method hanya mendukung S256 atau plain.'];
         }
 
         // Lookup dynamically registered client first
