@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /mcp
+Disallow: /deploy-hostinger
+Disallow: /seed-products
 
 Sitemap: https://jasamaintenancetrafo.com/sitemap.xml

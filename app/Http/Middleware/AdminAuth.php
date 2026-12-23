@@ -22,6 +22,7 @@ class AdminAuth
         'page_management'    => ['admin.page_management', 'admin.hero_slides'],
         'settings'           => ['admin.settings'],
         'roles'              => ['admin.roles'],
+        'mcp'                => ['admin.mcp'],
     ];
 
     public function handle(Request $request, Closure $next)

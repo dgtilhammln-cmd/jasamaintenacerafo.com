@@ -12,6 +12,8 @@ use App\Http\Controllers\LegalController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TrackingController;
 use App\Http\Controllers\LeadController;
+use App\Http\Controllers\McpController;
+use App\Http\Controllers\Admin\AdminMcpController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\Admin\AdminAnalyticsController;
@@ -295,6 +297,11 @@ $categories = [
 // Tracking endpoint
 Route::post('/track/{type}', [TrackingController::class, 'track'])->name('track');
 
+// Authenticated MCP Server (Super Admin Only)
+Route::post('/mcp/auth', [McpController::class, 'authenticate'])->middleware('throttle:10,1')->name('mcp.auth');
+Route::post('/mcp/logout', [McpController::class, 'logout'])->name('mcp.logout');
+Route::match(['get', 'post', 'options'], '/mcp', [McpController::class, 'handle'])->name('mcp.handle');
+
 /*
 |--------------------------------------------------------------------------
 | Admin Routes
@@ -415,5 +422,10 @@ Route::prefix('admin')->group(function () {
             'update'  => 'admin.equipment.update',
             'destroy' => 'admin.equipment.destroy',
         ])->except(['show']);
+
+        // MCP Server Management (strictly Super Admin inside AdminMcpController + AdminAuth)
+        Route::get('/mcp', [AdminMcpController::class, 'index'])->name('admin.mcp.index');
+        Route::post('/mcp/{user}/generate', [AdminMcpController::class, 'generateToken'])->name('admin.mcp.generate');
+        Route::post('/mcp/{user}/revoke', [AdminMcpController::class, 'revokeToken'])->name('admin.mcp.revoke');
     });
 });

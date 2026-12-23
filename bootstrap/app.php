@@ -16,6 +16,12 @@ return Application::configure(basePath: dirname(__DIR__))
         // Trust all proxies (required for correct IP detection on Hostinger, Rumahweb, etc.)
         $middleware->trustProxies(at: '*');
 
+        // Exclude remote MCP JSON-RPC endpoint from CSRF token verification
+        $middleware->validateCsrfTokens(except: [
+            'mcp',
+            'mcp/*',
+        ]);
+
         // Register custom middleware aliases
         $middleware->alias([
             'admin.auth'      => AdminAuth::class,
