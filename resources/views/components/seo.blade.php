@@ -155,8 +155,8 @@
     $rawCanonical     = $seoData['canonical'] ?? url()->current();
     $canonical        = preg_replace('#^https?://[^/]+#', $appUrl, $rawCanonical);
     $canonical        = rtrim($canonical, '/');
-    if ($canonical === $appUrl . '' || empty($canonical)) {
-        $canonical = $appUrl;
+    if ($canonical === $appUrl || empty($canonical)) {
+        $canonical = $appUrl . '/';
     }
 
     $logoPath         = \App\Models\Setting::get('logo');
@@ -252,6 +252,7 @@
 <meta property="og:image:height"     content="630">
 <meta property="og:image:alt"        content="{{ $computedOgAlt }}">
 <meta property="og:url"              content="{{ $canonical }}">
+<meta name="application-name"   content="{{ $companyName }}">
 <meta property="og:site_name"        content="{{ $companyName }}">
 <meta property="og:locale"           content="id_ID">
 
@@ -274,14 +275,16 @@
 @php
 $graph = [];
 
-// 1. WebSite Entity
+// 1. WebSite Entity (Google Site Name signals)
 $graph[] = [
-    '@type'       => 'WebSite',
-    '@id'         => $appUrl . '/#website',
-    'url'         => $appUrl,
-    'name'        => $companyName,
-    'description' => $companyTagline,
-    'publisher'   => ['@id' => $appUrl . '/#organization']
+    '@type'         => 'WebSite',
+    '@id'           => $appUrl . '/#website',
+    'url'           => $appUrl . '/',
+    'name'          => $companyName,
+    'alternateName' => ['PT MSE', 'Mardika Sarana Engineering', 'PT Mardika Sarana Engineering'],
+    'inLanguage'    => 'id',
+    'description'   => $companyTagline,
+    'publisher'     => ['@id' => $appUrl . '/#organization']
 ];
 
 // 2. WebPage Entity
