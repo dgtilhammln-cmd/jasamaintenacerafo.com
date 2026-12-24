@@ -221,6 +221,41 @@
         padding: 0 1.5rem;
     }
 
+    /* Self-contained header badge & heading styles (matching About Us on Home even on standalone pages) */
+    .mse-sp-section .mse-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #374151;
+        margin-bottom: 1.15rem;
+    }
+
+    .mse-sp-section .mse-badge-dot {
+        width: 8px;
+        height: 8px;
+        background: #DC2626;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    .mse-sp-section .mse-about-heading {
+        font-family: 'Montserrat', var(--font-jakarta, sans-serif);
+        font-size: clamp(1.75rem, 3.2vw, 2.8rem);
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: #0f172a;
+        margin: 0;
+    }
+
+    .mse-sp-section .mse-about-heading strong {
+        font-weight: 700;
+    }
+
     .mse-sp-tophead {
         display: flex;
         align-items: flex-end;

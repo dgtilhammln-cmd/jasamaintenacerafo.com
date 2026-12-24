@@ -2111,6 +2111,8 @@
         </section>
     @endif
 
+    @include('components.social-proof')
+
     <script defer src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {

@@ -3594,8 +3594,6 @@
         })();
     </script>
 
-    {{-- ════ SOCIAL PROOF (FREEPORT, PLN, PLTU BIMA) ════ --}}
-    @include('components.social-proof')
 
     {{-- ════ PRODUCTS (CATALOG STYLE) ════ --}}
     <style>
@@ -4723,6 +4721,9 @@
             });
         })();
     </script>
+
+    {{-- ════ SOCIAL PROOF (FREEPORT, PLN, PLTU BIMA) — Setelah Layanan Kami ════ --}}
+    @include('components.social-proof')
 
     @if(($settings['section_show_value'] ?? '1') === '1')
         @include('components.keunggulan')

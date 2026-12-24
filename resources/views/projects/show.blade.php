@@ -385,4 +385,6 @@
     </div>
 @endif
 
+@include('components.social-proof')
+
 @endsection
