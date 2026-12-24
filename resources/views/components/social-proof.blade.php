@@ -10,7 +10,8 @@
             'scope'     => 'Purifikasi Oli Trafo & Penarikan Kabel HV',
             'headline'  => 'Dukungan Kelistrikan Proyek Smelter Gresik',
             'value'     => 'Melaksanakan transformer oil purification dan penarikan kabel tegangan tinggi di kompleks Smelter PT Freeport Indonesia Gresik dengan standar keselamatan zero-incident demi menjaga kontinuitas suplai daya smelter.',
-            'meta'      => 'Zero Incident K3 · Smelter Manyar · Purifikasi & SKTT',
+            'cta_copy'  => 'Kompleks industri strategis nasional saja mempercayakan keandalan dayanya kepada PT MSE —',
+            'cta_hook'  => 'pastikan trafo fasilitas Anda ditangani standar yang sama.',
             'logo'      => asset('images/social-proof/logo-freeport.webp'),
             'logo_alt'  => 'Logo PT Freeport Indonesia',
             'is_icon'   => false,
@@ -27,7 +28,8 @@
             'scope'     => 'Konstruksi GI, IBT 500 kV & Uji Lab Trafo',
             'headline'  => 'Mitra Strategis Gardu Induk & Transmisi PLN',
             'value'     => 'Lebih dari 40 tahun dipercaya menangani pembangunan gardu induk, purifikasi oli trafo IBT 500 kV, pengujian relai proteksi, dan komisioning SKTT 150 kV sesuai standar ketat PLN & IEC di berbagai region.',
-            'meta'      => 'Tegangan Hingga 500 kV · Standar PLN & IEC · Skala Nasional',
+            'cta_copy'  => 'Infrastruktur transmisi nasional hingga 500 kV telah mempercayai tim kami sejak 1982 —',
+            'cta_hook'  => 'kini giliran sistem kelistrikan Anda kami jaga keandalannya.',
             'logo'      => asset('images/social-proof/logo-pln.webp'),
             'logo_alt'  => 'Logo PT PLN (Persero)',
             'is_icon'   => false,
@@ -44,7 +46,8 @@
             'scope'     => 'Maintenance Trafo Pembangkit & Heavy Lifting',
             'headline'  => 'Pemeliharaan Trafo Utama Pembangkit Bima',
             'value'     => 'Menangani overhaul dan pemeliharaan transformator unit pembangkit PLTU Bima beserta inspeksi lifting crane 80T secara presisi untuk menekan downtime pembangkit dan menjaga pasokan listrik NTB.',
-            'meta'      => 'Unit Pembangkit 2×10 MW · Heavy Lifting 80T · Area NTB',
+            'cta_copy'  => 'Objek vital pembangkit nasional saja mempercayakan maintenance trafonya kepada kami —',
+            'cta_hook'  => 'amankan operasional daya perusahaan Anda sebelum gangguan terjadi.',
             'logo'      => null,
             'logo_alt'  => 'Ikon Pembangkit PLTU Bima',
             'is_icon'   => true,
@@ -135,9 +138,9 @@
 
                         <p class="mse-sp-value-text">{{ $cl['value'] }}</p>
 
-                        <div class="mse-sp-meta-line">
-                            <span>{{ $cl['meta'] }}</span>
-                        </div>
+                        <p class="mse-sp-psych-cta">
+                            {{ $cl['cta_copy'] }} <strong>{{ $cl['cta_hook'] }}</strong>
+                        </p>
 
                         <div class="mse-sp-actions">
                             <button type="button" class="mse-sp-btn-primary" onclick="if(typeof openOrderModal==='function'){openOrderModal('Konsultasi Proyek ({{ $cl['name'] }})');}">
@@ -192,27 +195,6 @@
                 @endforeach
             </div>
 
-        </div>
-
-        {{-- Elegant Executive Closing Strip (Mereka sudah, giliran fasilitas Anda kapan?) --}}
-        <div class="mse-sp-cta-bar">
-            <div class="mse-sp-cta-copy">
-                <p class="mse-sp-cta-eyebrow">STANDAR YANG SAMA UNTUK ASET ANDA</p>
-                <h3 class="mse-sp-cta-title">
-                    Mereka telah mempercayakan keandalan sistem kelistrikannya bersama kami — <span>kapan giliran fasilitas Anda?</span>
-                </h3>
-                <p class="mse-sp-cta-desc">
-                    Konsultasikan kebutuhan audit trafo, purifikasi oli online, maupun komisioning gardu listrik bersama tim engineer bersertifikat PT MSE.
-                </p>
-            </div>
-            <div class="mse-sp-cta-action">
-                <button type="button" class="mse-sp-cta-btn" onclick="if(typeof openOrderModal==='function'){openOrderModal('Jadwalkan Konsultasi Fasilitas');}">
-                    Jadwalkan Konsultasi
-                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
-                    </svg>
-                </button>
-            </div>
         </div>
 
     </div>
@@ -473,13 +455,19 @@
         max-width: 470px;
     }
 
-    .mse-sp-meta-line {
-        font-size: 0.78rem;
-        font-weight: 600;
+    .mse-sp-psych-cta {
+        font-size: 0.85rem;
+        line-height: 1.55;
         color: #334155;
-        padding-top: 0.85rem;
+        padding-top: 0.9rem;
         border-top: 1px solid #E2E8F0;
-        margin-bottom: 1.5rem;
+        margin: 0 0 1.35rem;
+        max-width: 470px;
+    }
+
+    .mse-sp-psych-cta strong {
+        color: #DC2626;
+        font-weight: 700;
     }
 
     .mse-sp-actions {
@@ -651,81 +639,6 @@
         max-width: 94%;
     }
 
-    /* ── ELEGANT CLOSING CTA BAR ── */
-    .mse-sp-cta-bar {
-        margin-top: 1.5rem;
-        padding: 1.75rem 2rem;
-        background: #FFFFFF;
-        border: 1px solid #E2E8F0;
-        border-left: 4px solid #DC2626;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1.5rem;
-        flex-wrap: wrap;
-    }
-
-    .mse-sp-cta-copy {
-        flex: 1 1 480px;
-        min-width: 0;
-    }
-
-    .mse-sp-cta-eyebrow {
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: #DC2626;
-        margin: 0 0 0.35rem;
-    }
-
-    .mse-sp-cta-title {
-        font-size: clamp(1.05rem, 1.65vw, 1.28rem);
-        font-weight: 700;
-        color: #0F172A;
-        line-height: 1.38;
-        margin: 0 0 0.35rem;
-    }
-
-    .mse-sp-cta-title span {
-        color: #DC2626;
-    }
-
-    .mse-sp-cta-desc {
-        font-size: 0.875rem;
-        line-height: 1.6;
-        color: #64748B;
-        margin: 0;
-    }
-
-    .mse-sp-cta-action {
-        flex-shrink: 0;
-    }
-
-    .mse-sp-cta-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 0.85rem 1.55rem;
-        background: #0F172A;
-        color: #FFFFFF;
-        border: none;
-        border-radius: 6px;
-        font-family: inherit;
-        font-size: 0.875rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: background-color 0.2s ease, transform 0.2s ease;
-        min-height: 46px;
-    }
-
-    .mse-sp-cta-btn:hover {
-        background: #DC2626;
-        transform: translateY(-1px);
-    }
-
     /* ── RESPONSIVE / MOBILE FRIENDLY ── */
     @media (max-width: 991px) {
         .mse-sp-section {
@@ -882,16 +795,6 @@
             flex: 1 1 auto;
             font-size: 0.82rem;
             padding: 0.72rem 1rem;
-        }
-
-        .mse-sp-cta-bar {
-            padding: 1.35rem 1.15rem;
-            gap: 1rem;
-        }
-
-        .mse-sp-cta-action,
-        .mse-sp-cta-btn {
-            width: 100%;
         }
     }
 </style>
