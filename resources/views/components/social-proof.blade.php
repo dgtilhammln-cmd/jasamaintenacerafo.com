@@ -66,7 +66,7 @@
             <div class="mse-sp-head-left">
                 <div class="mse-badge">
                     <span class="mse-badge-dot"></span>
-                    SOCIAL PROOF &amp; KLIEN STRATEGIS
+                    KLIEN STRATEGIS
                 </div>
                 <h2 class="mse-about-heading mse-sp-heading">
                     Rekam Jejak Nyata di<br>
