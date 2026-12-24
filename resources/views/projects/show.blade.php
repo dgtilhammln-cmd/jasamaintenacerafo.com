@@ -181,16 +181,18 @@
     }
     .prd-rel-card {
         background: #FFFFFF;
-        border: 1.5px solid var(--c-border);
-        padding: 1.25rem;
+        border: 1px solid var(--c-border);
+        border-top: 2px solid var(--c-red);
+        padding: 1.5rem 1.6rem;
         text-decoration: none !important;
         color: inherit;
-        transition: border-color 0.2s, transform 0.2s;
+        transition: box-shadow 0.25s, transform 0.25s;
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        justify-content: space-between;
+        gap: 0.75rem;
     }
-    .prd-rel-card:hover { border-color: var(--c-red); transform: translateY(-4px); }
+    .prd-rel-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15,23,42,0.07); }
 
     @media (max-width: 900px) {
         .prd-grid { grid-template-columns: 1fr; }
@@ -296,12 +298,14 @@
             <div class="prd-rel-grid">
                 @foreach($related as $rel)
                     <a href="{{ route('projects.show', $rel->slug) }}" class="prd-rel-card">
-                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;font-weight:700;">
-                            <span style="color:#DC2626;text-transform:uppercase;">{{ $rel->category }}</span>
-                            @if($rel->year)<span style="color:#64748B;">{{ $rel->year }}</span>@endif
+                        <div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.84rem;font-weight:700;margin-bottom:0.65rem;">
+                                <span style="color:#DC2626;">{{ $rel->category }}</span>
+                                @if($rel->year)<span style="color:#475569;">{{ $rel->year }}</span>@endif
+                            </div>
+                            <div style="font-size:1.02rem;font-weight:800;color:#0F172A;line-height:1.45;">{{ $rel->title }}</div>
                         </div>
-                        <div style="font-size:0.95rem;font-weight:800;color:#0F172A;line-height:1.4;">{{ $rel->title }}</div>
-                        <div style="font-size:0.8rem;color:#64748B;">{{ $rel->client }} @if($rel->location) · {{ $rel->location }} @endif</div>
+                        <div style="font-size:0.84rem;color:#64748B;line-height:1.55;">{{ collect([$rel->client, $rel->location])->filter()->implode(' · ') }}</div>
                     </a>
                 @endforeach
             </div>

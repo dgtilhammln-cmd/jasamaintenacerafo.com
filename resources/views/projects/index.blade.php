@@ -143,7 +143,7 @@
         opacity: 0.8;
     }
 
-    /* Project Cards Grid */
+    /* Project Cards Grid (Clean Editorial Style matching Image 2) */
     .pr-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -151,113 +151,58 @@
     }
     .pr-card {
         background: #FFFFFF;
-        border: 1.5px solid var(--c-border);
-        padding: 1.5rem;
+        border: 1px solid #E2E8F0;
+        border-top: 2px solid #DC2626;
+        padding: 1.6rem 1.75rem;
         display: flex;
         flex-direction: column;
+        justify-content: space-between;
         text-decoration: none !important;
         color: inherit;
-        transition: transform 0.3s var(--ease), border-color 0.25s ease, box-shadow 0.3s var(--ease);
-        position: relative;
+        transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s ease;
         border-radius: 0 !important;
     }
-    .pr-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        background: transparent;
-        transition: background 0.25s ease;
-    }
     .pr-card:hover {
-        transform: translateY(-5px);
-        border-color: var(--c-red);
-        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+        transform: translateY(-4px);
+        border-color: #CBD5E1;
+        border-top-color: #DC2626;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.07);
     }
-    .pr-card:hover::before { background: var(--c-red); }
 
     .pr-card-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 0.5rem;
-        margin-bottom: 1rem;
-        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 0.7rem;
     }
     .pr-badge-cat {
-        font-size: 0.68rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        background: #0F172A;
-        color: #FFFFFF;
-        border-left: 3px solid var(--c-red);
-        padding: 0.28rem 0.65rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #DC2626;
+        letter-spacing: -0.01em;
     }
     .pr-badge-year {
-        font-size: 0.72rem;
-        font-weight: 800;
-        color: var(--c-red);
-        background: rgba(220, 38, 38, 0.08);
-        padding: 0.22rem 0.6rem;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #475569;
     }
     .pr-card-title {
-        font-size: 1.05rem;
+        font-size: 1.06rem;
         font-weight: 800;
-        color: var(--c-text);
-        line-height: 1.4;
-        margin: 0 0 0.75rem;
+        color: #0F172A;
+        line-height: 1.45;
+        margin: 0 0 0.85rem;
         transition: color 0.2s;
     }
-    .pr-card:hover .pr-card-title { color: var(--c-red); }
+    .pr-card:hover .pr-card-title { color: #DC2626; }
 
-    .pr-card-meta {
-        font-size: 0.82rem;
-        color: var(--c-muted);
+    .pr-card-sub {
+        font-size: 0.86rem;
+        color: #64748B;
         line-height: 1.6;
-        margin-bottom: 1.15rem;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        gap: 0.35rem;
-    }
-    .pr-meta-line {
-        display: flex;
-        align-items: flex-start;
-        gap: 0.45rem;
-    }
-    .pr-meta-line svg { flex-shrink: 0; margin-top: 3px; color: var(--c-red); }
-
-    .pr-card-foot {
-        border-top: 1px solid var(--c-border);
-        padding-top: 0.9rem;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 0.8rem;
-        font-weight: 700;
-    }
-    .pr-status-dot {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        color: #059669;
-        font-size: 0.75rem;
-    }
-    .pr-status-dot::before {
-        content: '';
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #10B981;
-    }
-    .pr-more-link {
-        color: var(--c-red);
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3rem;
+        margin: 0;
+        font-weight: 400;
     }
 
     /* Pagination */
@@ -391,37 +336,19 @@
         <div class="pr-grid">
             @foreach($projects as $proj)
                 <a href="{{ route('projects.show', $proj->slug) }}" class="pr-card">
-                    <div class="pr-card-top">
-                        <span class="pr-badge-cat">{{ $proj->category }}</span>
-                        @if($proj->year)
-                            <span class="pr-badge-year">{{ $proj->year }}</span>
-                        @endif
+                    <div>
+                        <div class="pr-card-top">
+                            <span class="pr-badge-cat">{{ $proj->category }}</span>
+                            @if($proj->year)
+                                <span class="pr-badge-year">{{ $proj->year }}</span>
+                            @endif
+                        </div>
+                        <h2 class="pr-card-title">{{ $proj->title }}</h2>
                     </div>
 
-                    <h2 class="pr-card-title">{{ $proj->title }}</h2>
-
-                    <div class="pr-card-meta">
-                        @if($proj->client)
-                            <div class="pr-meta-line">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
-                                <span><strong>{{ $proj->client }}</strong></span>
-                            </div>
-                        @endif
-                        @if($proj->location)
-                            <div class="pr-meta-line">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                                <span>{{ $proj->location }}</span>
-                            </div>
-                        @endif
-                    </div>
-
-                    <div class="pr-card-foot">
-                        <span class="pr-status-dot">{{ $proj->status ?: 'Selesai' }}</span>
-                        <span class="pr-more-link">
-                            Detail Proyek
-                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-                        </span>
-                    </div>
+                    <p class="pr-card-sub">
+                        {{ collect([$proj->client, $proj->location])->filter()->implode(' · ') }}
+                    </p>
                 </a>
             @endforeach
         </div>
