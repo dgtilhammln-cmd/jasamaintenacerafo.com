@@ -497,18 +497,19 @@
         padding: 0.78rem 1.4rem;
         background: #DC2626;
         color: #FFFFFF;
-        border: none;
-        border-radius: 100px;
+        border: 1px solid #DC2626;
+        border-radius: 6px;
         font-family: inherit;
         font-size: 0.85rem;
         font-weight: 700;
         cursor: pointer;
-        transition: background-color 0.2s ease, transform 0.2s ease;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
         min-height: 44px;
     }
 
     .mse-sp-btn-primary:hover {
         background: #B91C1C;
+        border-color: #B91C1C;
         transform: translateY(-1px);
     }
 
@@ -520,7 +521,7 @@
         background: #FFFFFF;
         color: #0F172A;
         border: 1px solid #CBD5E1;
-        border-radius: 8px;
+        border-radius: 6px;
         font-size: 0.85rem;
         font-weight: 700;
         text-decoration: none;
@@ -711,7 +712,7 @@
         background: #0F172A;
         color: #FFFFFF;
         border: none;
-        border-radius: 8px;
+        border-radius: 6px;
         font-family: inherit;
         font-size: 0.875rem;
         font-weight: 700;
