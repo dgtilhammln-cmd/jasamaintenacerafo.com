@@ -1,4 +1,4 @@
-{{-- ════ CLIENT SOCIAL PROOF SECTION (After About) ════ --}}
+{{-- ════ CLIENT SOCIAL PROOF SECTION (After About — Clean Light Corporate Editorial Style) ════ --}}
 @php
     $spClients = [
         [
@@ -9,14 +9,14 @@
             'location'  => 'Smelter Manyar, Kabupaten Gresik',
             'scope'     => 'Purifikasi Oli Trafo & Penarikan Kabel HV',
             'headline'  => 'Dukungan Kelistrikan Proyek Smelter Gresik',
-            'value'     => 'Melaksanakan transformer oil purification serta penarikan kabel tegangan tinggi di kompleks Smelter PT Freeport Indonesia Gresik dengan standar keselamatan zero-incident untuk menjaga keandalan suplai daya operasi smelter.',
-            'metrics'   => ['Zero Incident K3', 'Smelter Manyar Gresik', 'Purifikasi & SKTT'],
+            'value'     => 'Melaksanakan transformer oil purification dan penarikan kabel tegangan tinggi di kompleks Smelter PT Freeport Indonesia Gresik dengan standar keselamatan zero-incident demi menjaga kontinuitas suplai daya smelter.',
+            'meta'      => 'Zero Incident K3 · Smelter Manyar · Purifikasi & SKTT',
             'logo'      => asset('images/social-proof/logo-freeport.webp'),
             'logo_alt'  => 'Logo PT Freeport Indonesia',
             'is_icon'   => false,
             'photo'     => asset('images/social-proof/photo-freeport.webp'),
             'photo_alt' => 'Pekerjaan penarikan kabel dan kelistrikan PT MSE di Smelter Gresik PT Freeport Indonesia',
-            'caption'   => 'Tim teknis PT MSE di area Smelter Manyar, Gresik — standar keselamatan kerja proyek strategis nasional.',
+            'caption'   => 'Tim teknis PT MSE di kompleks Smelter Manyar, Gresik — eksekusi kelistrikan berstandar keselamatan tinggi.',
         ],
         [
             'key'       => 'pln',
@@ -26,14 +26,14 @@
             'location'  => 'Gardu Induk & GITET Seluruh Indonesia',
             'scope'     => 'Konstruksi GI, IBT 500 kV & Uji Lab Trafo',
             'headline'  => 'Mitra Strategis Gardu Induk & Transmisi PLN',
-            'value'     => 'Lebih dari 40 tahun dipercaya menangani pembangunan gardu induk, purifikasi oli trafo IBT 500 kV, pengujian relai proteksi, dan komisioning jaringan SKTT 150 kV berstandar ketat PLN & IEC di berbagai region.',
-            'metrics'   => ['Hingga 500 kV', 'Standar PLN & IEC', 'Puluhan Unit Wilayah'],
+            'value'     => 'Lebih dari 40 tahun dipercaya menangani pembangunan gardu induk, purifikasi oli trafo IBT 500 kV, pengujian relai proteksi, dan komisioning SKTT 150 kV sesuai standar ketat PLN & IEC di berbagai region.',
+            'meta'      => 'Tegangan Hingga 500 kV · Standar PLN & IEC · Skala Nasional',
             'logo'      => asset('images/social-proof/logo-pln.webp'),
             'logo_alt'  => 'Logo PT PLN (Persero)',
             'is_icon'   => false,
             'photo'     => asset('images/social-proof/photo-pln.webp'),
             'photo_alt' => 'Pekerjaan jaringan transmisi dan SKTT PT PLN (Persero) oleh tim PT MSE',
-            'caption'   => 'Pekerjaan infrastruktur transmisi tegangan tinggi & SKTT untuk keandalan jaringan PT PLN (Persero).',
+            'caption'   => 'Pekerjaan infrastruktur transmisi tegangan tinggi & SKTT untuk keandalan sistem PT PLN (Persero).',
         ],
         [
             'key'       => 'pltu-bima',
@@ -43,14 +43,14 @@
             'location'  => 'Asakota, Kota Bima, NTB',
             'scope'     => 'Maintenance Trafo Pembangkit & Heavy Lifting',
             'headline'  => 'Pemeliharaan Trafo Utama Pembangkit Bima',
-            'value'     => 'Menangani overhaul dan pemeliharaan transformator unit pembangkit PLTU Bima beserta inspeksi lifting crane 80T secara presisi untuk meminimalkan downtime dan menjaga pasokan listrik regional NTB.',
-            'metrics'   => ['Unit PLTU 2×10 MW', 'Heavy Lifting & Overhaul', 'Mobilisasi NTB'],
+            'value'     => 'Menangani overhaul dan pemeliharaan transformator unit pembangkit PLTU Bima beserta inspeksi lifting crane 80T secara presisi untuk menekan downtime pembangkit dan menjaga pasokan listrik NTB.',
+            'meta'      => 'Unit Pembangkit 2×10 MW · Heavy Lifting 80T · Area NTB',
             'logo'      => null,
             'logo_alt'  => 'Ikon Pembangkit PLTU Bima',
             'is_icon'   => true,
             'photo'     => asset('images/social-proof/photo-pltu-bima.webp'),
             'photo_alt' => 'Pekerjaan maintenance transformator unit pembangkit di PLTU Bima oleh tim PT MSE',
-            'caption'   => 'Mobilisasi crane & tim spesialis PT MSE dalam pemeliharaan transformator di area switchyard PLTU Bima.',
+            'caption'   => 'Mobilisasi crane & tim spesialis PT MSE dalam pemeliharaan transformator di switchyard PLTU Bima.',
         ],
     ];
 @endphp
@@ -58,7 +58,7 @@
 <section id="social-proof" class="mse-sp-section" aria-label="Portofolio Klien Strategis PT Mardika Sarana Engineering">
     <div class="container mse-sp-container">
 
-        {{-- Section Header (Font & Warna selaras dengan section About Us) --}}
+        {{-- Section Header (Selaras 100% dengan section About Us) --}}
         <div class="mse-sp-tophead">
             <div class="mse-sp-head-left">
                 <div class="mse-badge">
@@ -71,11 +71,11 @@
                 </h2>
             </div>
             <p class="mse-sp-subdesc">
-                Klik klien di bawah untuk melihat dokumentasi proyek lapangan dan nilai engineering yang kami berikan bagi sektor pertambangan, utilitas nasional, dan pembangkit listrik.
+                Pilih salah satu klien di bawah untuk melihat dokumentasi lapangan dan kontribusi teknis yang telah kami berikan.
             </p>
         </div>
 
-        {{-- 3 Client Selector Cards (Logo / Icon + Nama + Scope) --}}
+        {{-- 3 Client Selector Tabs (Logo / Icon + Nama + Scope) --}}
         <div class="mse-sp-tabs" role="tablist" aria-label="Pilih Klien Unggulan">
             @foreach($spClients as $idx => $cl)
                 <button
@@ -91,7 +91,7 @@
                         @if(!$cl['is_icon'])
                             <img src="{{ $cl['logo'] }}" alt="{{ $cl['logo_alt'] }}" loading="lazy">
                         @else
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
                             </svg>
                         @endif
@@ -101,19 +101,14 @@
                         <strong class="mse-sp-tab-name-short">{{ $cl['short'] }}</strong>
                         <span class="mse-sp-tab-loc">{{ $cl['year'] }} · {{ Str::limit($cl['scope'], 32) }}</span>
                     </span>
-                    <span class="mse-sp-tab-indicator" aria-hidden="true">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
-                        </svg>
-                    </span>
                 </button>
             @endforeach
         </div>
 
-        {{-- Split Showcase Card (Mirip Referensi Image 1 + Gaya & Warna Home MSE) --}}
+        {{-- Split Showcase Card (Architectural Light Theme + Image 1 Split Layout) --}}
         <div id="sp-panel-main" class="mse-sp-card" role="tabpanel" aria-live="polite">
 
-            {{-- Left Dark Panel --}}
+            {{-- Left Clean Editorial Panel --}}
             <div class="mse-sp-left">
                 @foreach($spClients as $idx => $cl)
                     <div class="mse-sp-slide-content {{ $idx === 0 ? 'is-active' : '' }}" data-sp-slide="{{ $idx }}">
@@ -122,22 +117,16 @@
                                 @if(!$cl['is_icon'])
                                     <img src="{{ $cl['logo'] }}" alt="{{ $cl['logo_alt'] }}" loading="lazy">
                                 @else
-                                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Ikon Pembangkit Listrik PLTU Bima">
+                                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Ikon Pembangkit Listrik PLTU Bima">
                                         <path d="M2 20h20"/>
                                         <path d="M5 20V9l4 3V9l4 3V5h5l1 15"/>
-                                        <path d="M13.5 14.5l2-3h-2.2l1.2-2.5" stroke="#FCA5A5"/>
+                                        <path d="M13.5 14.5l2-3h-2.2l1.2-2.5" stroke="#FECACA"/>
                                     </svg>
                                 @endif
                             </div>
                             <div class="mse-sp-brand-meta">
                                 <span class="mse-sp-client-eyebrow">{{ $cl['name'] }}</span>
-                                <span class="mse-sp-location-line">
-                                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
-                                        <circle cx="12" cy="11" r="3"/>
-                                    </svg>
-                                    {{ $cl['location'] }}
-                                </span>
+                                <span class="mse-sp-location-line">{{ $cl['location'] }}</span>
                             </div>
                         </div>
 
@@ -146,19 +135,15 @@
 
                         <p class="mse-sp-value-text">{{ $cl['value'] }}</p>
 
-                        <div class="mse-sp-metrics">
-                            @foreach($cl['metrics'] as $m)
-                                <span class="mse-sp-metric-chip">
-                                    <span class="mse-sp-chip-dot"></span>{{ $m }}
-                                </span>
-                            @endforeach
+                        <div class="mse-sp-meta-line">
+                            <span>{{ $cl['meta'] }}</span>
                         </div>
 
                         <div class="mse-sp-actions">
                             <button type="button" class="mse-sp-btn-primary" onclick="if(typeof openOrderModal==='function'){openOrderModal('Konsultasi Proyek ({{ $cl['name'] }})');}">
-                                <span>Konsultasi Proyek</span>
-                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+                                Konsultasi Proyek
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
                                 </svg>
                             </button>
                             <a href="{{ route('projects.index') }}" class="mse-sp-btn-secondary">
@@ -169,20 +154,20 @@
                 @endforeach
             </div>
 
-            {{-- Center Circular Rotating Stamp Badge (Ciri khas Referensi Image 1) --}}
+            {{-- Center Circular Rotating Stamp Badge (Signature Detail Image 1) --}}
             <button type="button" class="mse-sp-seal" id="sp-next-seal" title="Lihat klien berikutnya" aria-label="Lanjut ke klien berikutnya">
-                <svg class="mse-sp-seal-ring" viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">
+                <svg class="mse-sp-seal-ring" viewBox="0 0 120 120" width="108" height="108" aria-hidden="true">
                     <defs>
-                        <path id="mseSpSealPath" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                        <path id="mseSpSealPath" d="M 60, 60 m -43, 0 a 43,43 0 1,1 86,0 a 43,43 0 1,1 -86,0" />
                     </defs>
-                    <text fill="#0F172A" font-size="10.2" font-weight="800" letter-spacing="2.35" font-family="Montserrat, sans-serif">
-                        <textPath href="#mseSpSealPath" startOffset="0%">
-                            TRUSTED CLIENT • PT MSE 1982 •
+                    <text fill="#0F172A" font-size="8.6" font-weight="800" letter-spacing="1.65" font-family="Montserrat, sans-serif">
+                        <textPath href="#mseSpSealPath" startOffset="0%" textLength="264">
+                            • TRUSTED CLIENT • PT MSE SEJAK 1982&nbsp;
                         </textPath>
                     </text>
                 </svg>
                 <span class="mse-sp-seal-core">
-                    <svg width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                    <svg width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
                     </svg>
                 </span>
@@ -208,11 +193,33 @@
             </div>
 
         </div>
+
+        {{-- Elegant Executive Closing Strip (Mereka sudah, giliran fasilitas Anda kapan?) --}}
+        <div class="mse-sp-cta-bar">
+            <div class="mse-sp-cta-copy">
+                <p class="mse-sp-cta-eyebrow">STANDAR YANG SAMA UNTUK ASET ANDA</p>
+                <h3 class="mse-sp-cta-title">
+                    Mereka telah mempercayakan keandalan sistem kelistrikannya bersama kami — <span>kapan giliran fasilitas Anda?</span>
+                </h3>
+                <p class="mse-sp-cta-desc">
+                    Konsultasikan kebutuhan audit trafo, purifikasi oli online, maupun komisioning gardu listrik bersama tim engineer bersertifikat PT MSE.
+                </p>
+            </div>
+            <div class="mse-sp-cta-action">
+                <button type="button" class="mse-sp-cta-btn" onclick="if(typeof openOrderModal==='function'){openOrderModal('Jadwalkan Konsultasi Fasilitas');}">
+                    Jadwalkan Konsultasi
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
     </div>
 </section>
 
 <style>
-    /* ══ SOCIAL PROOF SECTION (HOME THEME + IMAGE 1 SPLIT) ══ */
+    /* ══ SOCIAL PROOF SECTION (LIGHT CORPORATE EDITORIAL) ══ */
     .mse-sp-section {
         background: #FFFFFF;
         padding: 4.5rem 0 5rem;
@@ -246,7 +253,7 @@
     }
 
     .mse-sp-subdesc {
-        max-width: 440px;
+        max-width: 430px;
         font-size: 0.92rem;
         line-height: 1.65;
         color: #475569;
@@ -267,11 +274,11 @@
         gap: 0.875rem;
         padding: 0.85rem 1rem;
         background: #F8FAFC;
-        border: 1.5px solid #E2E8F0;
-        border-radius: 14px;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
         cursor: pointer;
         text-align: left;
-        transition: all 0.25s ease;
+        transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
         font-family: inherit;
         min-width: 0;
     }
@@ -279,20 +286,18 @@
     .mse-sp-tab:hover {
         background: #FFFFFF;
         border-color: #CBD5E1;
-        transform: translateY(-2px);
-        box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.12);
     }
 
     .mse-sp-tab.is-active {
         background: #FFFFFF;
         border-color: #DC2626;
-        box-shadow: 0 10px 24px -10px rgba(220, 38, 38, 0.24);
+        box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.08);
     }
 
     .mse-sp-tab-media {
         width: 46px;
         height: 46px;
-        border-radius: 10px;
+        border-radius: 8px;
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
         display: flex;
@@ -310,13 +315,13 @@
     }
 
     .mse-sp-tab-media.is-icon-box {
-        background: linear-gradient(135deg, #0F172A, #1E293B);
+        background: #0F172A;
         color: #FFFFFF;
         border-color: #0F172A;
     }
 
     .mse-sp-tab.is-active .mse-sp-tab-media.is-icon-box {
-        background: linear-gradient(135deg, #DC2626, #991B1B);
+        background: #DC2626;
         border-color: #DC2626;
     }
 
@@ -352,33 +357,21 @@
         text-overflow: ellipsis;
     }
 
-    .mse-sp-tab-indicator {
-        color: #94A3B8;
-        flex-shrink: 0;
-        transition: transform 0.2s ease, color 0.2s ease;
-    }
-
-    .mse-sp-tab.is-active .mse-sp-tab-indicator {
-        color: #DC2626;
-        transform: translateX(2px);
-    }
-
-    /* ── SPLIT CARD (IMAGE 1 STRUCTURE + MSE HOME PALETTE) ── */
+    /* ── SPLIT CARD (CLEAN LIGHT ARCHITECTURAL PANEL + PHOTO) ── */
     .mse-sp-card {
         position: relative;
         display: grid;
         grid-template-columns: 1fr 1fr;
-        border-radius: 22px;
+        border-radius: 14px;
         overflow: hidden;
-        background: #0F172A;
-        box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.24);
-        min-height: 470px;
-        border: 1px solid rgba(15, 23, 42, 0.08);
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        box-shadow: 0 18px 44px -20px rgba(15, 23, 42, 0.14);
+        min-height: 460px;
     }
 
     .mse-sp-left {
-        background: radial-gradient(circle at top left, rgba(220, 38, 38, 0.14), transparent 52%),
-                    linear-gradient(145deg, #0F172A 0%, #161E2E 100%);
+        background: #F8FAFC;
         padding: 3rem 4rem 3rem 3rem;
         display: flex;
         flex-direction: column;
@@ -389,7 +382,7 @@
 
     .mse-sp-slide-content {
         display: none;
-        animation: mseSpFadeIn 0.35s ease;
+        animation: mseSpFadeIn 0.3s ease;
     }
 
     .mse-sp-slide-content.is-active {
@@ -397,28 +390,28 @@
     }
 
     @keyframes mseSpFadeIn {
-        from { opacity: 0; transform: translateY(6px); }
+        from { opacity: 0; transform: translateY(4px); }
         to   { opacity: 1; transform: translateY(0); }
     }
 
     .mse-sp-brand-bar {
         display: flex;
         align-items: center;
-        gap: 1rem;
+        gap: 0.9rem;
         margin-bottom: 1.5rem;
     }
 
     .mse-sp-logo-badge {
-        width: 72px;
-        height: 54px;
+        width: 70px;
+        height: 52px;
         background: #FFFFFF;
-        border-radius: 12px;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
         padding: 6px 8px;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
     }
 
     .mse-sp-logo-badge img {
@@ -428,16 +421,16 @@
     }
 
     .mse-sp-logo-badge.is-pltu-icon {
-        width: 56px;
-        height: 54px;
-        background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
-        border: 1px solid rgba(255, 255, 255, 0.22);
+        width: 54px;
+        height: 52px;
+        background: #DC2626;
+        border-color: #DC2626;
     }
 
     .mse-sp-brand-meta {
         display: flex;
         flex-direction: column;
-        gap: 3px;
+        gap: 2px;
         min-width: 0;
     }
 
@@ -446,69 +439,47 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: #F87171;
+        color: #DC2626;
     }
 
     .mse-sp-location-line {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
         font-size: 0.82rem;
-        color: #94A3B8;
+        color: #64748B;
         font-weight: 500;
     }
 
     .mse-sp-big-year {
-        font-size: clamp(2rem, 3.2vw, 2.75rem);
+        font-size: clamp(2rem, 3vw, 2.65rem);
         font-weight: 300;
         letter-spacing: -0.03em;
-        color: #FFFFFF;
-        line-height: 1.05;
+        color: #0F172A;
+        line-height: 1.08;
         margin-bottom: 0.35rem;
     }
 
     .mse-sp-project-sub {
-        font-size: clamp(1rem, 1.4vw, 1.15rem);
+        font-size: clamp(1rem, 1.35vw, 1.15rem);
         font-weight: 700;
-        color: #F8FAFC;
-        margin: 0 0 1rem;
+        color: #0F172A;
+        margin: 0 0 0.9rem;
         line-height: 1.35;
     }
 
     .mse-sp-value-text {
         font-size: 0.93rem;
-        line-height: 1.7;
-        color: #CBD5E1;
+        line-height: 1.72;
+        color: #475569;
         margin: 0 0 1.25rem;
         max-width: 470px;
     }
 
-    .mse-sp-metrics {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-bottom: 1.75rem;
-    }
-
-    .mse-sp-metric-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 0.35rem 0.75rem;
-        background: rgba(255, 255, 255, 0.07);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        border-radius: 100px;
-        font-size: 0.75rem;
+    .mse-sp-meta-line {
+        font-size: 0.78rem;
         font-weight: 600;
-        color: #E2E8F0;
-    }
-
-    .mse-sp-chip-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #DC2626;
-        flex-shrink: 0;
+        color: #334155;
+        padding-top: 0.85rem;
+        border-top: 1px solid #E2E8F0;
+        margin-bottom: 1.5rem;
     }
 
     .mse-sp-actions {
@@ -529,17 +500,16 @@
         border: none;
         border-radius: 100px;
         font-family: inherit;
-        font-size: 0.86rem;
+        font-size: 0.85rem;
         font-weight: 700;
         cursor: pointer;
-        transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-        box-shadow: 0 8px 20px -6px rgba(220, 38, 38, 0.55);
+        transition: background-color 0.2s ease, transform 0.2s ease;
         min-height: 44px;
     }
 
     .mse-sp-btn-primary:hover {
         background: #B91C1C;
-        transform: translateY(-2px);
+        transform: translateY(-1px);
     }
 
     .mse-sp-btn-secondary {
@@ -549,21 +519,21 @@
         padding: 0.78rem 1.35rem;
         background: #FFFFFF;
         color: #0F172A;
-        border-radius: 10px;
-        font-size: 0.86rem;
+        border: 1px solid #CBD5E1;
+        border-radius: 8px;
+        font-size: 0.85rem;
         font-weight: 700;
         text-decoration: none;
-        transition: background 0.2s ease, transform 0.2s ease;
+        transition: border-color 0.2s ease, color 0.2s ease;
         min-height: 44px;
     }
 
     .mse-sp-btn-secondary:hover {
-        background: #F1F5F9;
+        border-color: #0F172A;
         color: #DC2626;
-        transform: translateY(-2px);
     }
 
-    /* ── CENTER CIRCULAR BADGE (IMAGE 1 SIGNATURE) ── */
+    /* ── CENTER CIRCULAR STAMP BADGE ── */
     .mse-sp-seal {
         position: absolute;
         left: 50%;
@@ -574,22 +544,22 @@
         height: 108px;
         border-radius: 50%;
         background: #FFFFFF;
-        border: none;
+        border: 1px solid #E2E8F0;
         padding: 0;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
-        transition: transform 0.25s ease;
+        box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+        transition: transform 0.2s ease;
     }
 
     .mse-sp-seal:hover {
-        transform: translate(-50%, -50%) scale(1.06);
+        transform: translate(-50%, -50%) scale(1.05);
     }
 
     .mse-sp-seal-ring {
-        animation: mseSpSpin 18s linear infinite;
+        animation: mseSpSpin 20s linear infinite;
         display: block;
     }
 
@@ -600,14 +570,14 @@
 
     .mse-sp-seal-core {
         position: absolute;
-        width: 46px;
-        height: 46px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         background: #0F172A;
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: background 0.2s ease;
+        transition: background-color 0.2s ease;
     }
 
     .mse-sp-seal:hover .mse-sp-seal-core {
@@ -617,8 +587,8 @@
     /* ── RIGHT FULL-BLEED PHOTO PANEL ── */
     .mse-sp-right {
         position: relative;
-        min-height: 470px;
-        background: #1E293B;
+        min-height: 460px;
+        background: #E2E8F0;
         overflow: hidden;
     }
 
@@ -627,7 +597,7 @@
         inset: 0;
         opacity: 0;
         visibility: hidden;
-        transition: opacity 0.45s ease, visibility 0.45s ease;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
     .mse-sp-photo-slide.is-active {
@@ -646,7 +616,7 @@
     .mse-sp-photo-scrim {
         position: absolute;
         inset: 0;
-        background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.18) 55%, rgba(15, 23, 42, 0.85) 100%);
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.04) 0%, rgba(15, 23, 42, 0.12) 55%, rgba(15, 23, 42, 0.78) 100%);
         pointer-events: none;
     }
 
@@ -655,20 +625,20 @@
         left: 0;
         right: 0;
         bottom: 0;
-        padding: 1.5rem 2rem 1.5rem 2.75rem;
+        padding: 1.4rem 1.75rem 1.4rem 2.75rem;
         color: #FFFFFF;
         z-index: 2;
     }
 
     .mse-sp-photo-count {
         display: inline-block;
-        font-size: 0.72rem;
+        font-size: 0.7rem;
         font-weight: 800;
         letter-spacing: 0.12em;
         color: #FFFFFF;
         background: #DC2626;
-        padding: 0.2rem 0.6rem;
-        border-radius: 100px;
+        padding: 0.18rem 0.58rem;
+        border-radius: 4px;
         margin-bottom: 0.45rem;
     }
 
@@ -676,8 +646,83 @@
         margin: 0;
         font-size: 0.82rem;
         line-height: 1.5;
-        color: #E2E8F0;
-        max-width: 92%;
+        color: #F8FAFC;
+        max-width: 94%;
+    }
+
+    /* ── ELEGANT CLOSING CTA BAR ── */
+    .mse-sp-cta-bar {
+        margin-top: 1.5rem;
+        padding: 1.75rem 2rem;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-left: 4px solid #DC2626;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .mse-sp-cta-copy {
+        flex: 1 1 480px;
+        min-width: 0;
+    }
+
+    .mse-sp-cta-eyebrow {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #DC2626;
+        margin: 0 0 0.35rem;
+    }
+
+    .mse-sp-cta-title {
+        font-size: clamp(1.05rem, 1.65vw, 1.28rem);
+        font-weight: 700;
+        color: #0F172A;
+        line-height: 1.38;
+        margin: 0 0 0.35rem;
+    }
+
+    .mse-sp-cta-title span {
+        color: #DC2626;
+    }
+
+    .mse-sp-cta-desc {
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: #64748B;
+        margin: 0;
+    }
+
+    .mse-sp-cta-action {
+        flex-shrink: 0;
+    }
+
+    .mse-sp-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0.85rem 1.55rem;
+        background: #0F172A;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.875rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+        min-height: 46px;
+    }
+
+    .mse-sp-cta-btn:hover {
+        background: #DC2626;
+        transform: translateY(-1px);
     }
 
     /* ── RESPONSIVE / MOBILE FRIENDLY ── */
@@ -712,7 +757,7 @@
         }
 
         .mse-sp-seal:hover {
-            transform: scale(1.05);
+            transform: scale(1.04);
         }
 
         .mse-sp-seal-ring {
@@ -756,18 +801,15 @@
             text-align: center;
             padding: 0.65rem 0.4rem;
             gap: 0.45rem;
-            border-radius: 12px;
         }
 
         .mse-sp-tab-media {
             width: 40px;
             height: 40px;
-            border-radius: 9px;
         }
 
         .mse-sp-tab-name-full,
-        .mse-sp-tab-loc,
-        .mse-sp-tab-indicator {
+        .mse-sp-tab-loc {
             display: none;
         }
 
@@ -777,7 +819,7 @@
         }
 
         .mse-sp-card {
-            border-radius: 16px;
+            border-radius: 12px;
         }
 
         .mse-sp-right {
@@ -814,7 +856,6 @@
         .mse-sp-logo-badge {
             width: 58px;
             height: 44px;
-            border-radius: 10px;
         }
 
         .mse-sp-logo-badge.is-pltu-icon {
@@ -840,6 +881,16 @@
             flex: 1 1 auto;
             font-size: 0.82rem;
             padding: 0.72rem 1rem;
+        }
+
+        .mse-sp-cta-bar {
+            padding: 1.35rem 1.15rem;
+            gap: 1rem;
+        }
+
+        .mse-sp-cta-action,
+        .mse-sp-cta-btn {
+            width: 100%;
         }
     }
 </style>
