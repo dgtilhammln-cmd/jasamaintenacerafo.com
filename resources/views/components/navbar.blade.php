@@ -191,6 +191,30 @@
         $headerMenus = $updatedNavList;
     }
 
+    // Ensure Karir (/karir) is present in header menus before Kontak
+    $hasKarirMenu = false;
+    foreach ($headerMenus as $m) {
+        if (str_contains(strtolower($m['url'] ?? ''), 'karir') || strtolower($m['label'] ?? '') === 'karir') {
+            $hasKarirMenu = true;
+            break;
+        }
+    }
+    if (!$hasKarirMenu) {
+        $insertedKarir = false;
+        $updatedNavList = [];
+        foreach ($headerMenus as $m) {
+            if (str_contains(strtolower($m['url'] ?? ''), 'contact') || strtolower($m['label'] ?? '') === 'kontak') {
+                $updatedNavList[] = ['label' => 'Karir', 'url' => route('careers.index'), 'show' => '1'];
+                $insertedKarir = true;
+            }
+            $updatedNavList[] = $m;
+        }
+        if (!$insertedKarir) {
+            $updatedNavList[] = ['label' => 'Karir', 'url' => route('careers.index'), 'show' => '1'];
+        }
+        $headerMenus = $updatedNavList;
+    }
+
     $currentUrl = url()->current();
 
     $resolveNavUrl = function (?string $rawUrl): string {

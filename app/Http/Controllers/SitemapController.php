@@ -7,6 +7,7 @@ use App\Models\ServiceCategory;
 use App\Models\Article;
 use App\Models\GalleryProject;
 use App\Models\Project;
+use App\Models\Career;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -43,6 +44,7 @@ class SitemapController extends Controller
             [$base . '/product',  $fileModDate('services/index.blade.php'), 'daily',   '0.9'],
             [$base . '/gallery',  $fileModDate('gallery/index.blade.php'),  'weekly',  '0.8'],
             [$base . '/projects', $fileModDate('projects/index.blade.php'), 'daily',   '0.9'],
+            [$base . '/karir',    $fileModDate('careers/index.blade.php'),  'weekly',  '0.8'],
             [$base . '/articles', $fileModDate('articles/index.blade.php'), 'daily',   '0.8'],
             [$base . '/contact',  $fileModDate('contact/index.blade.php'),  'monthly', '0.7'],
         ];
@@ -131,6 +133,24 @@ class SitemapController extends Controller
             }
         } catch (\Throwable $e) {
             Log::warning('Sitemap projects fetch error: ' . $e->getMessage());
+        }
+
+        // 6. Careers
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('careers')) {
+                foreach (Career::active()->ordered()->get(['slug', 'updated_at']) as $cr) {
+                    if (!empty($cr->slug)) {
+                        $entries[] = [
+                            $base . '/karir/' . $cr->slug,
+                            optional($cr->updated_at)->toDateString() ?? $today,
+                            'weekly',
+                            '0.7',
+                        ];
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Sitemap careers fetch error: ' . $e->getMessage());
         }
 
         // ── Build XML string ─────────────────────────────────────────────────

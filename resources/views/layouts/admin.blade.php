@@ -764,6 +764,16 @@
           <span class="sb-link-text">Proyek</span>
         </a>
       @endif
+      @if(!isset($currentAdminUser) || $currentAdminUser->hasPermission('careers'))
+        <a href="{{ route('admin.careers.index') }}"
+          class="sb-link {{ request()->routeIs('admin.careers*') ? 'active' : '' }}" title="Karir & Lowongan">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="2" y="7" width="20" height="14" rx="2" />
+            <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+          </svg>
+          <span class="sb-link-text">Karir</span>
+        </a>
+      @endif
       @if(!isset($currentAdminUser) || $currentAdminUser->hasPermission('equipment') || $currentAdminUser->hasPermission('services'))
         <a href="{{ route('admin.equipment.index') }}"
           class="sb-link {{ request()->routeIs('admin.equipment*') ? 'active' : '' }}" title="Peralatan">

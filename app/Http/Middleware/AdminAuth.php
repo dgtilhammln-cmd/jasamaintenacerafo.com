@@ -15,6 +15,7 @@ class AdminAuth
         'service_categories' => ['admin.service-categories'],
         'gallery'            => ['admin.gallery'],
         'projects'           => ['admin.projects'],
+        'careers'            => ['admin.careers'],
         'articles'           => ['admin.articles'],
         'testimonials'       => ['admin.testimonials'],
         'clients'            => ['admin.clients'],

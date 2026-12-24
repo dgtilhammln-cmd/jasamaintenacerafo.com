@@ -41,7 +41,7 @@ class ProjectSeeder extends Seeder
                     'meta_desc'     => $item['meta_desc'] ?? null,
                     'meta_keywords' => 'MSE, PT Mardika Sarana Engineering, ' . ($item['category'] ?? 'Maintenance') . ', ' . ($item['location'] ?? 'Indonesia') . ', Jasa Maintenance Trafo',
                     'is_featured'   => $idx < 6,
-                    'is_active'     => true,
+                    'is_active'     => in_array(strtolower(trim((string) ($item['category'] ?? ''))), ['maintenance', 'uji lab'], true),
                     'order'         => (int) ($item['order'] ?? ($idx + 1)),
                 ]
             );

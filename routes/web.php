@@ -6,6 +6,7 @@ use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\CareerController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EquipmentController;
@@ -23,6 +24,7 @@ use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Admin\AdminServiceController;
 use App\Http\Controllers\Admin\AdminGalleryController;
 use App\Http\Controllers\Admin\AdminProjectController;
+use App\Http\Controllers\Admin\AdminCareerController;
 use App\Http\Controllers\Admin\AdminArticleController;
 use App\Http\Controllers\Admin\AdminClientController;
 use App\Http\Controllers\Admin\AdminWaController;
@@ -79,6 +81,10 @@ Route::middleware(['track.pageview'])->group(function () {
     Route::get('/projects/{slug}', [ProjectController::class, 'show'])->name('projects.show');
     Route::get('/proyek', function () { return redirect()->route('projects.index', [], 301); });
     Route::get('/proyek/{slug}', function ($slug) { return redirect()->route('projects.show', $slug, 301); });
+    Route::get('/karir', [CareerController::class, 'index'])->name('careers.index');
+    Route::get('/karir/{slug}', [CareerController::class, 'show'])->name('careers.show');
+    Route::get('/career', function () { return redirect()->route('careers.index', [], 301); });
+    Route::get('/careers', function () { return redirect()->route('careers.index', [], 301); });
     Route::get('/equipment', [EquipmentController::class, 'index'])->name('equipment');
     Route::get('/equipments', function () { return redirect()->route('equipment', [], 301); });
     Route::get('/articles', [ArticleController::class, 'index'])->name('articles');
@@ -381,10 +387,17 @@ Route::prefix('admin')->group(function () {
             'destroy' => 'admin.gallery.destroy',
         ]);
 
+        Route::post('projects/{project}/toggle', [AdminProjectController::class, 'toggleActive'])->name('admin.projects.toggle');
         Route::resource('projects', AdminProjectController::class)->names([
             'index'   => 'admin.projects.index',   'create'  => 'admin.projects.create',
             'store'   => 'admin.projects.store',   'edit'    => 'admin.projects.edit',
             'update'  => 'admin.projects.update',  'destroy' => 'admin.projects.destroy',
+        ])->except(['show']);
+
+        Route::resource('careers', AdminCareerController::class)->names([
+            'index'   => 'admin.careers.index',   'create'  => 'admin.careers.create',
+            'store'   => 'admin.careers.store',   'edit'    => 'admin.careers.edit',
+            'update'  => 'admin.careers.update',  'destroy' => 'admin.careers.destroy',
         ])->except(['show']);
 
         Route::post('articles/authors/update', [AdminArticleController::class, 'updateAuthor'])->name('admin.articles.authors.update');

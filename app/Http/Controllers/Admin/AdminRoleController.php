@@ -17,6 +17,7 @@ class AdminRoleController extends Controller
         'service_categories' => 'Kategori Layanan',
         'gallery'            => 'Galeri & Portofolio',
         'projects'           => 'Track Record Proyek',
+        'careers'            => 'Karir & Lowongan',
         'articles'           => 'Artikel & Blog',
         'testimonials'       => 'Testimoni Pelanggan',
         'clients'            => 'Client & Partner',

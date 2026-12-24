@@ -35,6 +35,10 @@
     <div style="font-size:.75rem;color:#64748B;font-weight:600;">Aktif Publik</div>
   </div>
   <div style="background:#fff;border-radius:14px;padding:1.1rem 1.25rem;border:1px solid #E2E8F0;">
+    <div style="font-size:1.5rem;font-weight:800;color:#64748B;">{{ number_format($stats['archived']) }}</div>
+    <div style="font-size:.75rem;color:#64748B;font-weight:600;">Diarsipkan</div>
+  </div>
+  <div style="background:#fff;border-radius:14px;padding:1.1rem 1.25rem;border:1px solid #E2E8F0;">
     <div style="font-size:1.5rem;font-weight:800;color:#D97706;">{{ number_format($stats['featured']) }}</div>
     <div style="font-size:.75rem;color:#64748B;font-weight:600;">Featured (Beranda)</div>
   </div>
@@ -59,8 +63,13 @@
       <option value="{{ $y }}" {{ (string) $year === (string) $y ? 'selected' : '' }}>{{ $y }}</option>
     @endforeach
   </select>
+  <select name="status" style="border:1.5px solid #CBD5E1;border-radius:8px;padding:.55rem .85rem;font-size:.85rem;">
+    <option value="">Semua Status</option>
+    <option value="active" {{ ($status ?? '') === 'active' ? 'selected' : '' }}>Aktif Publik</option>
+    <option value="archived" {{ ($status ?? '') === 'archived' ? 'selected' : '' }}>Diarsipkan</option>
+  </select>
   <button type="submit" style="background:#0F172A;color:#fff;border:none;border-radius:8px;padding:.6rem 1.1rem;font-size:.85rem;font-weight:700;cursor:pointer;">Filter</button>
-  @if($search || $category || $year)
+  @if($search || $category || $year || ($status ?? ''))
     <a href="{{ route('admin.projects.index') }}" style="font-size:.8rem;color:#64748B;text-decoration:none;padding:.5rem .75rem;">Reset</a>
   @endif
 </form>
@@ -98,11 +107,19 @@
             @if($item->is_active)
               <span style="background:#ECFDF5;color:#059669;font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;">Aktif</span>
             @else
-              <span style="background:#F1F5F9;color:#64748B;font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;">Nonaktif</span>
+              <span style="background:#FEF3C7;color:#B45309;font-size:.72rem;font-weight:700;padding:.2rem .55rem;border-radius:999px;">Diarsipkan</span>
             @endif
           </td>
           <td style="padding:.85rem 1rem;text-align:right;white-space:nowrap;">
-            <a href="{{ route('projects.show', $item->slug) }}" target="_blank" style="color:#64748B;text-decoration:none;font-size:.78rem;font-weight:700;margin-right:.5rem;">Lihat</a>
+            @if($item->is_active)
+              <a href="{{ route('projects.show', $item->slug) }}" target="_blank" style="color:#64748B;text-decoration:none;font-size:.78rem;font-weight:700;margin-right:.5rem;">Lihat</a>
+            @endif
+            <form method="POST" action="{{ route('admin.projects.toggle', $item) }}" style="display:inline-block;margin-right:.35rem;">
+              @csrf
+              <button type="submit" style="background:{{ $item->is_active ? '#FEF3C7' : '#ECFDF5' }};color:{{ $item->is_active ? '#B45309' : '#059669' }};border:none;padding:.4rem .65rem;border-radius:8px;font-size:.76rem;font-weight:700;cursor:pointer;">
+                {{ $item->is_active ? 'Arsipkan' : 'Aktifkan' }}
+              </button>
+            </form>
             <a href="{{ route('admin.projects.edit', $item) }}" style="background:#EFF6FF;color:#2563EB;padding:.4rem .75rem;border-radius:8px;text-decoration:none;font-size:.78rem;font-weight:700;margin-right:.35rem;">Edit</a>
             <form method="POST" action="{{ route('admin.projects.destroy', $item) }}" style="display:inline-block;" onsubmit="return confirm('Hapus proyek ini?')">
               @csrf

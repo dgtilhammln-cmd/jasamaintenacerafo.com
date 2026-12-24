@@ -16,6 +16,7 @@ class AdminProjectController extends Controller
         $search   = trim((string) $request->query('q', ''));
         $category = trim((string) $request->query('category', ''));
         $year     = trim((string) $request->query('year', ''));
+        $status   = trim((string) $request->query('status', ''));
 
         $query = Project::query();
 
@@ -34,6 +35,11 @@ class AdminProjectController extends Controller
         if ($year !== '' && is_numeric($year)) {
             $query->where('year', (int) $year);
         }
+        if ($status === 'active') {
+            $query->where('is_active', true);
+        } elseif ($status === 'archived') {
+            $query->where('is_active', false);
+        }
 
         $items      = $query->ordered()->paginate(25)->withQueryString();
         $categories = Project::select('category')->whereNotNull('category')->distinct()->orderBy('category')->pluck('category');
@@ -42,11 +48,12 @@ class AdminProjectController extends Controller
         $stats = [
             'total'    => Project::count(),
             'active'   => Project::where('is_active', true)->count(),
+            'archived' => Project::where('is_active', false)->count(),
             'featured' => Project::where('is_featured', true)->count(),
             'latest'   => Project::max('year') ?? date('Y'),
         ];
 
-        return view('admin.projects.index', compact('items', 'categories', 'years', 'search', 'category', 'year', 'stats'));
+        return view('admin.projects.index', compact('items', 'categories', 'years', 'search', 'category', 'year', 'status', 'stats'));
     }
 
     public function create()
@@ -113,6 +120,12 @@ class AdminProjectController extends Controller
         $project->update($v);
 
         return redirect()->route('admin.projects.index')->with('success', 'Data proyek berhasil diperbarui.');
+    }
+
+    public function toggleActive(Project $project)
+    {
+        $project->update(['is_active' => !$project->is_active]);
+        return back()->with('success', $project->is_active ? 'Proyek diaktifkan ke halaman publik.' : 'Proyek diarsipkan dari halaman publik.');
     }
 
     public function destroy(Project $project)
