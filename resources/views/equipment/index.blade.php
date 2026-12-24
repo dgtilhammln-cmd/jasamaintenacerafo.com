@@ -18,7 +18,6 @@
         color: var(--c-text);
         font-weight: 400;
     }
-    .ph-title { font-weight: 500 !important; letter-spacing: -0.02em; }
 
     .eq-wrap {
         max-width: 1240px;

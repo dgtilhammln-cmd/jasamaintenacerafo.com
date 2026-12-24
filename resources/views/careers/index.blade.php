@@ -13,7 +13,6 @@
     }
 
     body { background: var(--c-bg); font-family: var(--font); color: var(--c-text); font-weight: 400; }
-    .ph-title { font-weight: 500 !important; letter-spacing: -0.02em; }
 
     .kr-wrap { max-width: 1200px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
     .kr-wrap *, .kr-wrap *::before, .kr-wrap *::after { box-sizing: border-box; }

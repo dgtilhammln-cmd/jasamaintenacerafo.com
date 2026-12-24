@@ -1,93 +1,40 @@
 @php
     /*
     |─────────────────────────────────────────────────────────────────────────
-    | COMPONENT: page-hero (Banner Breadcrumb / Header Halaman)
-    |
-    | Cara pakai:
-    |   @include('components.page-hero', [
-    |       'pageTitle'          => 'Equipment',
-    |       'crumbs'             => [
-    |           ['label' => 'Beranda', 'url' => route('home')],
-    |           ['label' => 'Equipment'], // tanpa url = item aktif
-    |       ],
-    |       'heroSettingPrefix'  => 'equipment', // opsional (fallback ke global)
-    |   ])
+    | COMPONENT: page-hero (Banner Breadcrumb Industrial MSE + Animated Ruler)
     |─────────────────────────────────────────────────────────────────────────
     */
-
-    $_phSettings = \App\Models\Setting::getAllAsArray();
-    $_pfx        = $heroSettingPrefix ?? 'global';
-
-    // Prioritas: prop eksplisit > setting per-page > setting global > fallback (filter empty string!)
-    $_candidateImages = array_filter([
-        $bgImage ?? null,
-        $_phSettings["page_hero_{$_pfx}_bg_image"] ?? null,
-        $_phSettings['page_hero_global_bg_image'] ?? null,
-        $_phSettings['breadcrumb_bg'] ?? null,
-        $_phSettings['hero_bg_image'] ?? null,
-    ], fn($v) => !empty(trim((string)$v)));
-
-    $_phBgImage = !empty($_candidateImages) ? reset($_candidateImages) : null;
-    $_phBgUrl = null;
-    if ($_phBgImage) {
-        if (str_starts_with($_phBgImage, 'http://') || str_starts_with($_phBgImage, 'https://')) {
-            $_phBgUrl = $_phBgImage;
-        } elseif (str_starts_with($_phBgImage, 'storage/')) {
-            $_phBgUrl = asset($_phBgImage);
-        } else {
-            $_phBgUrl = asset('storage/' . ltrim($_phBgImage, '/'));
-        }
-    }
-
-    $_candidateBgColors = array_filter([
-        $bgColor ?? null,
-        $_phSettings["page_hero_{$_pfx}_bg_color"] ?? null,
-        $_phSettings['page_hero_global_bg_color'] ?? null,
-        '#0F172A'
-    ], fn($v) => !empty(trim((string)$v)));
-    $_phBgColor = reset($_candidateBgColors);
-
-    $_phOverlayOp = $bgOpacity  ?? ($_phSettings["page_hero_{$_pfx}_overlay_opacity"] ?? ($_phSettings['page_hero_global_overlay_opacity'] ?? 65));
-    $_phImgOp     = $imgOpacity ?? ($_phSettings["page_hero_{$_pfx}_img_opacity"]     ?? ($_phSettings['page_hero_global_img_opacity']     ?? 100));
-
     $_phTitle  = $pageTitle ?? 'Halaman';
     $_phCrumbs = $crumbs ?? [];
 
-    // Parse overlay color (RGBA conversion untuk hex)
-    $_hex = ltrim($_phBgColor, '#');
-    if (!str_starts_with($_phBgColor, 'rgba') && !str_starts_with($_phBgColor, 'rgb') && !str_starts_with($_phBgColor, 'linear') && strlen($_hex) >= 6) {
-        if (strlen($_hex) === 3) { $_hex = $_hex[0].$_hex[0].$_hex[1].$_hex[1].$_hex[2].$_hex[2]; }
-        $_r = hexdec(substr($_hex,0,2)); $_g = hexdec(substr($_hex,2,2)); $_b = hexdec(substr($_hex,4,2));
-        $_overlayColor = "rgba({$_r},{$_g},{$_b}," . round($_phOverlayOp / 100, 2) . ')';
-    } else {
-        $_overlayColor = $_phBgColor;
-    }
+    $_phBgUrl = !empty($bgImage)
+        ? (str_starts_with($bgImage, 'http') || str_starts_with($bgImage, '/')
+            ? $bgImage
+            : asset(str_starts_with($bgImage, 'images/') || str_starts_with($bgImage, 'storage/') ? $bgImage : 'storage/' . ltrim($bgImage, '/')))
+        : asset('images/page-hero-bg.webp');
 
     $_headerModel = \App\Models\Setting::get('header_model', 'model_1');
-
-    // Model 2: Header berada di aliran dokumen normal (bukan fixed saat load), jadi padding atas cukup 2.25rem (tidak ada gap kosong jauh!)
-    // Model 1: Pill floating fixed navbar di atas hero, butuh offset agar judul tidak tertutup (~72px + 2rem)
-    $_isModel2 = ($_headerModel === 'model_2');
-    $_ptDesk   = $_isModel2 ? '2.25rem' : 'calc(74px + 2rem)';
-    $_pbDesk   = '2.25rem';
-    $_ptMob    = $_isModel2 ? '1.5rem'  : 'calc(62px + 1.25rem)';
-    $_pbMob    = '1.5rem';
+    $_isModel2    = ($_headerModel === 'model_2');
+    $_ptDesk      = $_isModel2 ? '4.25rem' : 'calc(74px + 3.75rem)';
+    $_pbDesk      = '5.25rem';
+    $_ptMob       = $_isModel2 ? '2.5rem'  : 'calc(62px + 2.25rem)';
+    $_pbMob       = '3.5rem';
 @endphp
 
-<section class="ph-hero ph-hero-{{ $_headerModel }}" style="--ph-pt:{{ $_ptDesk }}; --ph-pb:{{ $_pbDesk }}; --ph-pt-mob:{{ $_ptMob }}; --ph-pb-mob:{{ $_pbMob }};" aria-label="Page Header">
-    {{-- Background image layer (bisa diatur opacity-nya agar dominan atau samar) --}}
-    @if($_phBgUrl)
-        <div class="ph-bg-img" style="background-image:url('{{ $_phBgUrl }}'); opacity:{{ $_phImgOp / 100 }};"></div>
-    @endif
+<section class="ph-hero ph-hero-{{ $_headerModel }}"
+         style="--ph-pt:{{ $_ptDesk }}; --ph-pb:{{ $_pbDesk }}; --ph-pt-mob:{{ $_ptMob }}; --ph-pb-mob:{{ $_pbMob }};"
+         aria-label="Page Header">
+    {{-- Crisp Bima field transformer background --}}
+    <div class="ph-bg-img" style="background-image:url('{{ $_phBgUrl }}');"></div>
 
-    {{-- Background overlay / tint color --}}
-    <div class="ph-bg-overlay" style="background:{{ $_overlayColor }};"></div>
+    {{-- Dark left-to-right gradient overlay matching MSE industrial banner --}}
+    <div class="ph-bg-overlay"></div>
 
-    {{-- Content --}}
+    {{-- Title & Breadcrumb --}}
     <div class="ph-inner">
         <h1 class="ph-title">{{ $_phTitle }}</h1>
         <nav class="ph-breadcrumb" aria-label="Breadcrumb">
-            @foreach($_phCrumbs as $i => $_crumb)
+            @foreach($_phCrumbs as $_crumb)
                 @if(isset($_crumb['url']) && $_crumb['url'])
                     <a href="{{ $_crumb['url'] }}" class="ph-crumb-link">{{ $_crumb['label'] }}</a>
                 @else
@@ -99,6 +46,29 @@
             @endforeach
         </nav>
     </div>
+
+    {{-- Animated Bottom Engineering Ruler Ticks (Gerigi Presisi) --}}
+    <div class="ph-ruler" aria-hidden="true">
+        <div class="ph-ruler-track">
+            <svg class="ph-ruler-svg" width="100%" height="34" preserveAspectRatio="none">
+                <defs>
+                    <pattern id="phRulerTicks" width="100" height="34" patternUnits="userSpaceOnUse">
+                        <rect x="0"  y="2"  width="1.5" height="32" fill="rgba(255,255,255,0.78)" />
+                        <rect x="10" y="18" width="1"   height="16" fill="rgba(255,255,255,0.48)" />
+                        <rect x="20" y="18" width="1"   height="16" fill="rgba(255,255,255,0.48)" />
+                        <rect x="30" y="18" width="1"   height="16" fill="rgba(255,255,255,0.48)" />
+                        <rect x="40" y="18" width="1"   height="16" fill="rgba(255,255,255,0.48)" />
+                        <rect x="50" y="18" width="1"   height="16" fill="rgba(255,255,255,0.48)" />
+                        <rect x="60" y="18" width="1"   height="16" fill="rgba(255,255,255,0.48)" />
+                        <rect x="70" y="18" width="1"   height="16" fill="rgba(255,255,255,0.48)" />
+                        <rect x="80" y="18" width="1"   height="16" fill="rgba(255,255,255,0.48)" />
+                        <rect x="90" y="18" width="1"   height="16" fill="rgba(255,255,255,0.48)" />
+                    </pattern>
+                </defs>
+                <rect x="0" y="0" width="100%" height="34" fill="url(#phRulerTicks)" />
+            </svg>
+        </div>
+    </div>
 </section>
 
 <style>
@@ -106,27 +76,27 @@
         position: relative;
         display: flex;
         align-items: center;
-        min-height: 120px;
-        padding-top: var(--ph-pt, 2.25rem);
-        padding-bottom: var(--ph-pb, 2.25rem);
-        padding-left: 1.5rem;
-        padding-right: 1.5rem;
+        min-height: 290px;
+        padding: var(--ph-pt, 4.25rem) 1.5rem var(--ph-pb, 5.25rem);
         overflow: hidden;
-        background: #0F172A;
+        background: #0B0D10;
         box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
     }
     .ph-bg-img {
         position: absolute;
         inset: 0;
         background-size: cover;
-        background-position: center;
+        background-position: center 45%;
+        background-repeat: no-repeat;
         z-index: 0;
-        transition: opacity 0.3s ease;
     }
     .ph-bg-overlay {
         position: absolute;
         inset: 0;
         z-index: 1;
+        background: linear-gradient(90deg, rgba(10, 11, 14, 0.86) 0%, rgba(12, 13, 16, 0.62) 48%, rgba(12, 13, 16, 0.30) 100%);
     }
     .ph-inner {
         position: relative;
@@ -135,16 +105,19 @@
         width: 100%;
         margin: 0 auto;
         text-align: left;
+        min-width: 0;
     }
     .ph-title {
         font-family: 'Montserrat', sans-serif;
-        font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+        font-size: clamp(1.5rem, 3.6vw, 2.75rem);
         font-weight: 700;
         color: #FFFFFF;
-        line-height: 1.25;
-        letter-spacing: -0.02em;
-        margin: 0 0 0.5rem;
-        text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        text-transform: uppercase;
+        line-height: 1.15;
+        letter-spacing: 0.01em;
+        margin: 0 0 0.65rem;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+        overflow-wrap: anywhere;
     }
     .ph-breadcrumb {
         display: flex;
@@ -152,12 +125,12 @@
         gap: 0.45rem;
         flex-wrap: wrap;
         font-family: 'Montserrat', sans-serif;
-        font-size: 0.82rem;
-        font-weight: 500;
-        letter-spacing: 0.01em;
+        font-size: 0.88rem;
+        font-weight: 400;
+        line-height: 1.4;
     }
     .ph-crumb-link {
-        color: rgba(255, 255, 255, 0.72);
+        color: rgba(255, 255, 255, 0.82);
         text-decoration: none;
         transition: color 0.2s ease;
     }
@@ -166,29 +139,63 @@
         text-decoration: underline;
     }
     .ph-crumb-sep {
-        color: rgba(255, 255, 255, 0.4);
-        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 0.8rem;
         user-select: none;
     }
     .ph-crumb-current {
         color: #FFFFFF;
         font-weight: 700;
     }
+
+    /* Animated Bottom Ruler Ticks */
+    .ph-ruler {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 34px;
+        z-index: 3;
+        pointer-events: none;
+        overflow: hidden;
+    }
+    .ph-ruler-track {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: calc(100% + 200px);
+        height: 34px;
+        will-change: transform;
+        animation: phRulerGlide 6s linear infinite;
+    }
+    .ph-ruler-svg {
+        display: block;
+        width: 100%;
+        height: 34px;
+    }
+    @keyframes phRulerGlide {
+        0%   { transform: translate3d(0, 0, 0); }
+        100% { transform: translate3d(-100px, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .ph-ruler-track { animation: none; }
+    }
+
     @media (max-width: 768px) {
         .ph-hero {
-            min-height: 95px;
-            padding-top: var(--ph-pt-mob, 1.5rem) !important;
-            padding-bottom: var(--ph-pb-mob, 1.5rem) !important;
-            padding-left: 1rem;
-            padding-right: 1rem;
+            min-height: 195px;
+            padding: var(--ph-pt-mob, 2.5rem) 1rem var(--ph-pb-mob, 3.5rem) !important;
         }
         .ph-title {
-            font-size: clamp(1.15rem, 4.8vw, 1.5rem);
-            margin-bottom: 0.35rem;
+            font-size: clamp(1.3rem, 5.4vw, 1.85rem);
+            margin-bottom: 0.45rem;
         }
         .ph-breadcrumb {
-            font-size: 0.74rem;
+            font-size: 0.78rem;
             gap: 0.35rem;
+        }
+        .ph-ruler, .ph-ruler-track, .ph-ruler-svg {
+            height: 24px;
         }
     }
 </style>
