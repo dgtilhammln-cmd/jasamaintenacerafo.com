@@ -80,7 +80,7 @@
     .prd-body {
         max-width: 1100px;
         margin: 0 auto;
-        padding: 3.5rem 1.5rem 5rem;
+        padding: 3.5rem 1.5rem 3.5rem;
     }
     .prd-grid {
         display: grid;
@@ -149,29 +149,78 @@
         word-break: break-word;
     }
 
-    .prd-cta-card {
-        background: #0F172A;
+    /* Landscape CTA Banner (100% matching MSE dark horizontal strip) */
+    .prd-cta-band {
+        background: #000000;
         color: #FFFFFF;
-        padding: 1.75rem;
-        margin-top: 1.5rem;
-        border-top: 3px solid var(--c-red);
+        width: 100%;
+        padding: 3.75rem 1.5rem;
     }
-    .prd-btn-wa {
+    .prd-cta-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2.5rem;
+    }
+    .prd-cta-copy {
+        max-width: 680px;
+    }
+    .prd-cta-title {
+        font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+        font-weight: 800;
+        color: #FFFFFF;
+        letter-spacing: -0.02em;
+        line-height: 1.22;
+        margin: 0 0 0.55rem;
+    }
+    .prd-cta-desc {
+        font-size: 0.95rem;
+        font-weight: 400;
+        color: #A1A1AA;
+        line-height: 1.65;
+        margin: 0;
+    }
+    .prd-btn-cta {
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        gap: 0.5rem;
-        width: 100%;
+        justify-content: space-between;
+        gap: 1.15rem;
         background: var(--c-red);
         color: #FFFFFF;
         border: none;
-        padding: 0.9rem 1.25rem;
-        font-size: 0.9rem;
+        padding: 0.45rem 0.45rem 0.45rem 1.4rem;
+        font-family: var(--font);
+        font-size: 0.78rem;
         font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
         cursor: pointer;
-        margin-top: 1rem;
+        flex-shrink: 0;
+        transition: background 0.2s ease;
     }
-    .prd-btn-wa:hover { background: #B91C1C; }
+    .prd-btn-cta:hover { background: #B91C1C; }
+    .prd-btn-cta-icon {
+        width: 34px;
+        height: 34px;
+        background: #FFFFFF;
+        color: var(--c-red);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+    }
+    .prd-btn-cta:hover .prd-btn-cta-icon svg {
+        transform: translate(1px, -1px);
+    }
+    .prd-rel-wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 3.5rem 1.5rem 4.5rem;
+    }
 
     .prd-rel-grid {
         display: grid;
@@ -197,10 +246,13 @@
     @media (max-width: 900px) {
         .prd-grid { grid-template-columns: 1fr; }
         .prd-rel-grid { grid-template-columns: repeat(2, 1fr); }
+        .prd-cta-inner { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
     }
     @media (max-width: 640px) {
         .prd-hero { padding: 6.5rem 1rem 3rem; }
-        .prd-body { padding: 2.25rem 1rem 3.5rem; }
+        .prd-body { padding: 2.25rem 1rem 2.75rem; }
+        .prd-cta-band { padding: 2.75rem 1rem; }
+        .prd-rel-wrap { padding: 2.5rem 1rem 3.5rem; }
         .prd-dl-row { grid-template-columns: 1fr; }
         .prd-dl dt { padding-bottom: 0.35rem; }
         .prd-rel-grid { grid-template-columns: 1fr; }
@@ -279,38 +331,46 @@
                 <div class="prd-dl-row"><dt>Status</dt><dd style="color:#059669;">{{ $project->status ?: 'Selesai' }}</dd></div>
                 <div class="prd-dl-row"><dt>Pelaksana</dt><dd>PT. Mardika Sarana Engineering</dd></div>
             </dl>
-
-            <div class="prd-cta-card">
-                <div style="font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#FCA5A5;margin-bottom:0.4rem;">Konsultasi Teknis &amp; Penawaran</div>
-                <h3 style="font-size:1.12rem;font-weight:800;margin:0 0 0.6rem;color:#FFFFFF;">Butuh Pekerjaan Serupa di Fasilitas Anda?</h3>
-                <p style="font-size:0.85rem;color:#CBD5E1;line-height:1.6;margin:0;">Diskusikan kebutuhan maintenance trafo, uji minyak lab, atau commissioning gardu induk bersama tim engineer MSE.</p>
-                <button type="button" onclick="openOrderModal('Proyek: ' + {{ json_encode($project->title) }})" class="prd-btn-wa">
-                    Konsultasi via WhatsApp
-                </button>
-            </div>
         </aside>
     </div>
-
-    @if($related->count())
-        <div style="margin-top:4rem;padding-top:3rem;border-top:1px solid var(--c-border);">
-            <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#DC2626;margin-bottom:0.35rem;">Portofolio Terkait</div>
-            <h2 style="font-size:1.4rem;font-weight:800;color:#0F172A;margin:0;">Proyek Lainnya</h2>
-            <div class="prd-rel-grid">
-                @foreach($related as $rel)
-                    <a href="{{ route('projects.show', $rel->slug) }}" class="prd-rel-card">
-                        <div>
-                            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.84rem;font-weight:700;margin-bottom:0.65rem;">
-                                <span style="color:#DC2626;">{{ $rel->category }}</span>
-                                @if($rel->year)<span style="color:#475569;">{{ $rel->year }}</span>@endif
-                            </div>
-                            <div style="font-size:1.02rem;font-weight:800;color:#0F172A;line-height:1.45;">{{ $rel->title }}</div>
-                        </div>
-                        <div style="font-size:0.84rem;color:#64748B;line-height:1.55;">{{ collect([$rel->client, $rel->location])->filter()->implode(' · ') }}</div>
-                    </a>
-                @endforeach
-            </div>
-        </div>
-    @endif
 </div>
+
+<section class="prd-cta-band" aria-label="Konsultasi Proyek & Penawaran">
+    <div class="prd-cta-inner">
+        <div class="prd-cta-copy">
+            <h2 class="prd-cta-title">Butuh pekerjaan serupa di fasilitas Anda?</h2>
+            <p class="prd-cta-desc">Tim engineer dan laboratorium MSE siap membantu maintenance trafo, treatment oli, dan uji kelistrikan sesuai standar PLN &amp; IEC.</p>
+        </div>
+        <button type="button" onclick="openOrderModal('Proyek: ' + {{ json_encode($project->title) }})" class="prd-btn-cta">
+            <span>KONSULTASI VIA WHATSAPP</span>
+            <span class="prd-btn-cta-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter">
+                    <path d="M7 17L17 7M9 7h8v8"/>
+                </svg>
+            </span>
+        </button>
+    </div>
+</section>
+
+@if($related->count())
+    <div class="prd-rel-wrap">
+        <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#DC2626;margin-bottom:0.35rem;">Portofolio Terkait</div>
+        <h2 style="font-size:1.4rem;font-weight:800;color:#0F172A;margin:0;">Proyek Lainnya</h2>
+        <div class="prd-rel-grid">
+            @foreach($related as $rel)
+                <a href="{{ route('projects.show', $rel->slug) }}" class="prd-rel-card">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.84rem;font-weight:700;margin-bottom:0.65rem;">
+                            <span style="color:#DC2626;">{{ $rel->category }}</span>
+                            @if($rel->year)<span style="color:#475569;">{{ $rel->year }}</span>@endif
+                        </div>
+                        <div style="font-size:1.02rem;font-weight:800;color:#0F172A;line-height:1.45;">{{ $rel->title }}</div>
+                    </div>
+                    <div style="font-size:0.84rem;color:#64748B;line-height:1.55;">{{ collect([$rel->client, $rel->location])->filter()->implode(' · ') }}</div>
+                </a>
+            @endforeach
+        </div>
+    </div>
+@endif
 
 @endsection
