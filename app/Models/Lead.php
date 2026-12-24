@@ -62,9 +62,28 @@ class Lead extends Model
         return $phone;
     }
 
+    public function getCreatedAtWibAttribute(): \Carbon\Carbon
+    {
+        return ($this->created_at ?? now())->copy()->timezone('Asia/Jakarta');
+    }
+
     public function scopePopup($query)     { return $query->where('lead_type', 'popup'); }
     public function scopeWaCode($query)    { return $query->where('lead_type', 'wa_code'); }
     public function scopeNew($query)       { return $query->where('status', 'new'); }
-    public function scopeToday($query)     { return $query->whereDate('created_at', today()); }
-    public function scopeThisMonth($q)    { return $q->whereMonth('created_at', now()->month)->whereYear('created_at', now()->year); }
+    public function scopeToday($query)
+    {
+        $nowWib = now('Asia/Jakarta');
+        return $query->whereBetween('created_at', [
+            $nowWib->copy()->startOfDay()->utc(),
+            $nowWib->copy()->endOfDay()->utc(),
+        ]);
+    }
+    public function scopeThisMonth($q)
+    {
+        $nowWib = now('Asia/Jakarta');
+        return $q->whereBetween('created_at', [
+            $nowWib->copy()->startOfMonth()->utc(),
+            $nowWib->copy()->endOfMonth()->utc(),
+        ]);
+    }
 }

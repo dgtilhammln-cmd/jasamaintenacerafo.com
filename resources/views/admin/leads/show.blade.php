@@ -139,7 +139,7 @@
                     @if($lead->company)
                         <span style="color:#334155;font-weight:700;">{{ $lead->company }}</span> &bull; 
                     @endif
-                    Masuk {{ $lead->created_at->format('d M Y, H:i') }}
+                    Masuk {{ $lead->created_at_wib->format('d M Y, H:i') }} WIB
                 </div>
             </div>
         </div>

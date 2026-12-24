@@ -241,7 +241,7 @@
             </td>
             <td class="td-cell" style="font-size:.8rem;color:#475569;white-space:nowrap;font-weight:500;">
               {{ $lead->created_at->diffForHumans() }}
-              <div style="font-size:0.7rem;color:#94A3B8;margin-top:2px;font-weight:400;">{{ $lead->created_at->format('d/m/Y H:i:s') }}</div>
+              <div style="font-size:0.7rem;color:#94A3B8;margin-top:2px;font-weight:400;">{{ $lead->created_at_wib->format('d/m/Y H:i:s') }} WIB</div>
             </td>
             <td class="td-cell" style="font-size:.85rem;color:#334155;font-weight:600;white-space:nowrap;">
               {{ $lead->wa_number ? ('+' . $lead->wa_number) : '-' }}
@@ -331,7 +331,7 @@
           </td>
           <td class="td-cell" style="font-size:.8rem;color:#475569;white-space:nowrap;font-weight:500;">
             {{ $lead->created_at->diffForHumans() }}
-            <div style="font-size:0.7rem;color:#94A3B8;margin-top:2px;font-weight:400;">{{ $lead->created_at->format('d/m/Y H:i') }}</div>
+            <div style="font-size:0.7rem;color:#94A3B8;margin-top:2px;font-weight:400;">{{ $lead->created_at_wib->format('d/m/Y H:i') }} WIB</div>
           </td>
           <td class="td-cell">
             @php

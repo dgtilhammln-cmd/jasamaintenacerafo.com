@@ -516,7 +516,7 @@
             </div>
             <div class="report-meta">
                 <div><strong>Periode:</strong> {{ $from->format('d M Y') }} – {{ $to->format('d M Y') }}</div>
-                <div><strong>Tanggal Cetak:</strong> {{ now()->format('d M Y, H:i') }} WIB</div>
+                <div><strong>Tanggal Cetak:</strong> {{ now('Asia/Jakarta')->format('d M Y, H:i') }} WIB</div>
                 <div><strong>Sumber:</strong> System hvmdigital.id</div>
             </div>
         </div>
@@ -705,7 +705,7 @@
 
         <div class="report-footer">
             <span>{{ \App\Models\Setting::get('company_name', config('app.name')) }}</span>
-            <span>Digenerate oleh sistem hvmdigital.id · {{ now()->format('d F Y') }}</span>
+            <span>Digenerate oleh sistem hvmdigital.id · {{ now('Asia/Jakarta')->format('d F Y') }}</span>
         </div>
 
     </div>

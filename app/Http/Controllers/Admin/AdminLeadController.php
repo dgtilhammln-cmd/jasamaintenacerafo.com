@@ -72,10 +72,12 @@ class AdminLeadController extends Controller
             return back()->with('error', 'Silakan pilih periode tanggal terlebih dahulu sebelum download laporan.');
         }
 
+        $startUtc = \Carbon\Carbon::parse($request->start_date, 'Asia/Jakarta')->startOfDay()->utc();
+        $endUtc   = \Carbon\Carbon::parse($request->end_date, 'Asia/Jakarta')->endOfDay()->utc();
+
         $type  = $request->query('type', 'all');
         $query = Lead::latest();
-        $query->whereDate('created_at', '>=', $request->start_date);
-        $query->whereDate('created_at', '<=', $request->end_date);
+        $query->whereBetween('created_at', [$startUtc, $endUtc]);
 
         if ($type === 'popup') {
             $query->popup();
@@ -97,7 +99,7 @@ class AdminLeadController extends Controller
 
             // Watermark / info rows
             fputcsv($handle, ['Laporan Leads & Request Order:', strtoupper($type)]);
-            fputcsv($handle, ['Tanggal Cetak:', now()->format('d/m/Y H:i')]);
+            fputcsv($handle, ['Tanggal Cetak:', now('Asia/Jakarta')->format('d/m/Y H:i') . ' WIB']);
             fputcsv($handle, []);
 
             if ($type === 'wa_code') {
@@ -109,8 +111,8 @@ class AdminLeadController extends Controller
                 foreach ($leads as $lead) {
                     fputcsv($handle, [
                         $lead->ref_code ?? ('UDSM-' . str_pad((string)$lead->seq_number, 4, '0', STR_PAD_LEFT)),
-                        $lead->created_at->format('d/m/Y'),
-                        $lead->created_at->format('H:i:s'),
+                        $lead->created_at_wib->format('d/m/Y'),
+                        $lead->created_at_wib->format('H:i:s'),
                         $lead->wa_number ? ('+' . $lead->wa_number) : '-',
                         $lead->source ?? 'Tombol WhatsApp',
                         $lead->device_type ?? 'Unknown',
@@ -128,8 +130,8 @@ class AdminLeadController extends Controller
                 foreach ($leads as $lead) {
                     $gps = ($lead->latitude && $lead->longitude) ? ($lead->latitude . ',' . $lead->longitude) : '-';
                     fputcsv($handle, [
-                        $lead->created_at->format('d/m/Y'),
-                        $lead->created_at->format('H:i:s'),
+                        $lead->created_at_wib->format('d/m/Y'),
+                        $lead->created_at_wib->format('H:i:s'),
                         $lead->name,
                         $lead->company ?? '-',
                         $lead->location ?? '-',
@@ -154,8 +156,8 @@ class AdminLeadController extends Controller
                     fputcsv($handle, [
                         $lead->lead_type === 'wa_code' ? 'Kode WA' : 'Popup Form',
                         $lead->ref_code ?? ('ID-' . $lead->id),
-                        $lead->created_at->format('d/m/Y'),
-                        $lead->created_at->format('H:i:s'),
+                        $lead->created_at_wib->format('d/m/Y'),
+                        $lead->created_at_wib->format('H:i:s'),
                         $lead->name,
                         $lead->phone,
                         $lead->company ?? '-',
@@ -180,10 +182,12 @@ class AdminLeadController extends Controller
             return back()->with('error', 'Silakan pilih periode tanggal terlebih dahulu sebelum download PDF.');
         }
 
+        $startUtc = \Carbon\Carbon::parse($request->start_date, 'Asia/Jakarta')->startOfDay()->utc();
+        $endUtc   = \Carbon\Carbon::parse($request->end_date, 'Asia/Jakarta')->endOfDay()->utc();
+
         $type  = $request->query('type', 'all');
         $query = Lead::latest();
-        $query->whereDate('created_at', '>=', $request->start_date);
-        $query->whereDate('created_at', '<=', $request->end_date);
+        $query->whereBetween('created_at', [$startUtc, $endUtc]);
 
         if ($type === 'popup') {
             $query->popup();
