@@ -102,7 +102,7 @@
             transition: opacity 0.4s ease, visibility 0.4s ease;
         }
         #cv-preloader img {
-            width: min(240px, 55vw);
+            width: min(120px, 32vw);
             height: auto;
             display: block;
         }

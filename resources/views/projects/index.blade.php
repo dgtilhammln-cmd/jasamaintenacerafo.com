@@ -30,10 +30,10 @@
     }
     .pr-wrap *, .pr-wrap *::before, .pr-wrap *::after { box-sizing: border-box; }
 
-    /* Stats Strip (100% matching MSE Home Shield/Wings Geometric Grid) */
+    /* Stats Strip (100% matching MSE Home 5-Card Shield/Wings Grid) */
     .pr-stats {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(5, minmax(0, 1fr));
         border: 1px solid #E5E7EB;
         background: #FFFFFF;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
@@ -332,14 +332,18 @@
 
     @media (max-width: 1024px) {
         .pr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .pr-stat-card:nth-child(2) { border-right: none; }
-        .pr-stat-card:nth-child(1), .pr-stat-card:nth-child(2) { border-bottom: 1px solid #E5E7EB; }
+        .pr-stat-card:nth-child(2n) { border-right: none; }
+        .pr-stat-card:nth-child(-n+4) { border-bottom: 1px solid #E5E7EB; }
+        .pr-stat-card:nth-child(5) { grid-column: span 2; border-right: none; }
         .pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
         .pr-wrap { padding: 2.25rem 1rem 3.5rem; }
         .pr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .pr-stat-card { padding: 1.5rem 0.75rem 1.35rem; }
+        .pr-stat-card:nth-child(2n) { border-right: none; }
+        .pr-stat-card:nth-child(-n+4) { border-bottom: 1px solid #E5E7EB; }
+        .pr-stat-card:nth-child(5) { grid-column: span 2; border-right: none; }
         .pr-badge-wrap { width: 58px; height: 50px; margin-bottom: 0.9rem; }
         .pr-stat-val { font-size: 1.65rem; }
         .pr-stat-lbl { font-size: 0.8rem; }
@@ -360,9 +364,22 @@
 
 <div class="pr-wrap">
 
-    {{-- Stats Bar (MSE Shield/Wings + Count-Up Animation) --}}
+    @php
+        $stat1Val   = $settings['about_stat1_val']   ?? ((date('Y') - 1982) . '+');
+        $stat1Label = $settings['about_stat1_label'] ?? 'Tahun Pengalaman';
+        $stat2Val   = $settings['about_stat2_val']   ?? '500+';
+        $stat2Label = $settings['about_stat2_label'] ?? 'Unit Trafo Ditangani';
+        $stat3Val   = $settings['about_stat3_val']   ?? '300+';
+        $stat3Label = $settings['about_stat3_label'] ?? 'Klien Industri';
+        $stat4Val   = $settings['about_stat4_val']   ?? '12+';
+        $stat4Label = $settings['about_stat4_label'] ?? 'Proyek Berjalan';
+        $stat5Val   = $settings['about_stat5_val']   ?? '34+';
+        $stat5Label = $settings['about_stat5_label'] ?? 'Kota Jangkauan';
+    @endphp
+
+    {{-- Stats Bar (MSE 5-Card Shield/Wings + Count-Up Animation) --}}
     <div class="pr-stats" id="prStatsGrid">
-        {{-- Card 1: Total Proyek --}}
+        {{-- Card 1: Tahun Pengalaman --}}
         <div class="pr-stat-card">
             <div class="pr-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
             <div class="pr-stat-content">
@@ -382,12 +399,12 @@
                         </svg>
                     </div>
                 </div>
-                <div class="pr-stat-val" data-counter="{{ $totalAll }}+">{{ $totalAll }}+</div>
-                <div class="pr-stat-lbl">Proyek Terdokumentasi</div>
+                <div class="pr-stat-val" data-counter="{{ $stat1Val }}">{{ $stat1Val }}</div>
+                <div class="pr-stat-lbl">{{ $stat1Label }}</div>
             </div>
         </div>
 
-        {{-- Card 2: Pemberi Kerja --}}
+        {{-- Card 2: Unit Trafo Ditangani --}}
         <div class="pr-stat-card">
             <div class="pr-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
             <div class="pr-stat-content">
@@ -409,12 +426,12 @@
                         </svg>
                     </div>
                 </div>
-                <div class="pr-stat-val" data-counter="{{ $clientCount }}+">{{ $clientCount }}+</div>
-                <div class="pr-stat-lbl">Pemberi Kerja</div>
+                <div class="pr-stat-val" data-counter="{{ $stat2Val }}">{{ $stat2Val }}</div>
+                <div class="pr-stat-lbl">{{ $stat2Label }}</div>
             </div>
         </div>
 
-        {{-- Card 3: Kategori Spesialisasi --}}
+        {{-- Card 3: Klien Industri --}}
         <div class="pr-stat-card">
             <div class="pr-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
             <div class="pr-stat-content">
@@ -437,12 +454,38 @@
                         </svg>
                     </div>
                 </div>
-                <div class="pr-stat-val" data-counter="{{ $categories->count() }}">{{ $categories->count() }}</div>
-                <div class="pr-stat-lbl">Kategori Spesialisasi</div>
+                <div class="pr-stat-val" data-counter="{{ $stat3Val }}">{{ $stat3Val }}</div>
+                <div class="pr-stat-lbl">{{ $stat3Label }}</div>
             </div>
         </div>
 
-        {{-- Card 4: Provinsi Terlayani --}}
+        {{-- Card 4: Proyek Berjalan --}}
+        <div class="pr-stat-card">
+            <div class="pr-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
+            <div class="pr-stat-content">
+                <div class="pr-badge-wrap">
+                    <svg class="pr-badge-svg" viewBox="0 0 80 68" width="70" height="60" aria-hidden="true">
+                        <path class="pr-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
+                        <path class="pr-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
+                    </svg>
+                    <div class="pr-badge-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9a6 6 0 0 1 12 0" />
+                            <path d="M4 10h16" />
+                            <path d="M12 3v7" />
+                            <circle cx="12" cy="13" r="2.8" />
+                            <path d="M6 21v-2a4 4 0 0 1 8 0v2" />
+                            <path d="M9 19v2" />
+                            <path d="M15 19v2" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="pr-stat-val" data-counter="{{ $stat4Val }}">{{ $stat4Val }}</div>
+                <div class="pr-stat-lbl">{{ $stat4Label }}</div>
+            </div>
+        </div>
+
+        {{-- Card 5: Kota Jangkauan --}}
         <div class="pr-stat-card">
             <div class="pr-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
             <div class="pr-stat-content">
@@ -458,8 +501,8 @@
                         </svg>
                     </div>
                 </div>
-                <div class="pr-stat-val" data-counter="{{ $provinceCount }}">{{ $provinceCount }}</div>
-                <div class="pr-stat-lbl">Provinsi Terlayani</div>
+                <div class="pr-stat-val" data-counter="{{ $stat5Val }}">{{ $stat5Val }}</div>
+                <div class="pr-stat-lbl">{{ $stat5Label }}</div>
             </div>
         </div>
     </div>
