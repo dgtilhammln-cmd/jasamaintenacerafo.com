@@ -262,7 +262,7 @@
         .pr-stat-val { font-size: 1.25rem; }
         .pr-stat-lbl { font-size: 0.7rem; letter-spacing: 0.04em; }
         .pr-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-        .pr-cats-scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; -webkit-overflow-scrolling: touch; }
+        .pr-cats-scroll { flex-wrap: wrap; }
         .pr-year-select, .pr-btn-filter { width: 100%; }
     }
 </style>

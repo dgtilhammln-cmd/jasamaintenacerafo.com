@@ -336,7 +336,7 @@
         .eq-wrap { padding: 2.25rem 1rem 3.25rem; }
         .eq-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
         .eq-btn-filter { width: 100%; }
-        .eq-cats-scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; -webkit-overflow-scrolling: touch; }
+        .eq-cats-scroll { flex-wrap: wrap; }
         .eq-other-list li { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
         .eq-other-spec { text-align: left; }
         .eq-cta-band { padding: 2.5rem 1rem; }
