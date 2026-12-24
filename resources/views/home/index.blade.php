@@ -3594,6 +3594,8 @@
         })();
     </script>
 
+    {{-- ════ SOCIAL PROOF (FREEPORT, PLN, PLTU BIMA) ════ --}}
+    @include('components.social-proof')
 
     {{-- ════ PRODUCTS (CATALOG STYLE) ════ --}}
     <style>
