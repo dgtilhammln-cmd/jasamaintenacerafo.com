@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AboutController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EquipmentController;
@@ -21,6 +22,7 @@ use App\Http\Controllers\Admin\AdminAnalyticsController;
 use App\Http\Controllers\Admin\AdminSettingsController;
 use App\Http\Controllers\Admin\AdminServiceController;
 use App\Http\Controllers\Admin\AdminGalleryController;
+use App\Http\Controllers\Admin\AdminProjectController;
 use App\Http\Controllers\Admin\AdminArticleController;
 use App\Http\Controllers\Admin\AdminClientController;
 use App\Http\Controllers\Admin\AdminWaController;
@@ -73,6 +75,10 @@ Route::middleware(['track.pageview'])->group(function () {
 
     Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery');
     Route::get('/gallery/{slug}', [GalleryController::class, 'show'])->name('gallery.show');
+    Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+    Route::get('/projects/{slug}', [ProjectController::class, 'show'])->name('projects.show');
+    Route::get('/proyek', function () { return redirect()->route('projects.index', [], 301); });
+    Route::get('/proyek/{slug}', function ($slug) { return redirect()->route('projects.show', $slug, 301); });
     Route::get('/equipment', [EquipmentController::class, 'index'])->name('equipment');
     Route::get('/equipments', function () { return redirect()->route('equipment', [], 301); });
     Route::get('/articles', [ArticleController::class, 'index'])->name('articles');
@@ -374,6 +380,12 @@ Route::prefix('admin')->group(function () {
             'edit'    => 'admin.gallery.edit',    'update'  => 'admin.gallery.update',
             'destroy' => 'admin.gallery.destroy',
         ]);
+
+        Route::resource('projects', AdminProjectController::class)->names([
+            'index'   => 'admin.projects.index',   'create'  => 'admin.projects.create',
+            'store'   => 'admin.projects.store',   'edit'    => 'admin.projects.edit',
+            'update'  => 'admin.projects.update',  'destroy' => 'admin.projects.destroy',
+        ])->except(['show']);
 
         Route::post('articles/authors/update', [AdminArticleController::class, 'updateAuthor'])->name('admin.articles.authors.update');
         Route::post('articles/authors/delete', [AdminArticleController::class, 'deleteAuthor'])->name('admin.articles.authors.delete');

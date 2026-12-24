@@ -5030,6 +5030,53 @@
         </section>
     @endif
 
+    {{-- ════ TRACK RECORD PROYEK (HOME THEME) ════ --}}
+    @if(isset($featuredProjects) && $featuredProjects->count() > 0)
+        <section id="proyek" style="background:#F8FAFC;padding:5.5rem 0;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;">
+            <div style="max-width:1240px;margin:0 auto;padding:0 1.5rem;">
+                <div class="cv-gallery-header">
+                    <div>
+                        <div class="cv-adv-section-label">PORTOFOLIO &amp; PROYEK</div>
+                        <h2 class="cv-adv-section-title" style="margin-top:0.75rem;">
+                            {{ number_format($totalProjectsCount) }}+ Track Record Proyek<br>Seluruh Indonesia
+                        </h2>
+                    </div>
+                    <a href="{{ route('projects.index') }}" class="btn-ghost" style="color:#0F172A;border-color:#E2E8F0;background:#FFFFFF;">
+                        Lihat Semua Proyek ({{ number_format($totalProjectsCount) }})
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </a>
+                </div>
+
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1.5rem;">
+                    @foreach($featuredProjects as $proj)
+                        <a href="{{ route('projects.show', $proj->slug) }}"
+                           style="background:#FFFFFF;border:1.5px solid #E2E8F0;padding:1.5rem;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;"
+                           onmouseover="this.style.transform='translateY(-5px)';this.style.borderColor='#DC2626';this.style.boxShadow='0 12px 24px rgba(15,23,42,0.08)';"
+                           onmouseout="this.style.transform='translateY(0)';this.style.borderColor='#E2E8F0';this.style.boxShadow='none';">
+                            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.85rem;">
+                                <span style="font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;background:#0F172A;color:#FFFFFF;border-left:3px solid #DC2626;padding:0.28rem 0.65rem;">{{ $proj->category }}</span>
+                                @if($proj->year)
+                                    <span style="font-size:0.72rem;font-weight:800;color:#DC2626;background:rgba(220,38,38,0.08);padding:0.22rem 0.6rem;">{{ $proj->year }}</span>
+                                @endif
+                            </div>
+                            <h3 style="font-size:1.02rem;font-weight:800;color:#0F172A;line-height:1.4;margin:0 0 0.65rem;">{{ $proj->title }}</h3>
+                            <p style="font-size:0.82rem;color:#64748B;line-height:1.55;margin:0 0 1rem;flex:1;">
+                                @if($proj->client)<strong>{{ $proj->client }}</strong>@endif
+                                @if($proj->location) · {{ $proj->location }}@endif
+                            </p>
+                            <div style="border-top:1px solid #E2E8F0;padding-top:0.85rem;display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;font-weight:700;">
+                                <span style="color:#059669;">● {{ $proj->status ?: 'Selesai' }}</span>
+                                <span style="color:#DC2626;">Detail Proyek &rarr;</span>
+                            </div>
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
+
     {{-- ════ TESTIMONIALS (PREMIUM) ════ --}}
     @include('components.testimonials')
 

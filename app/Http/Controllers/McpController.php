@@ -7,6 +7,7 @@ use App\Models\Client;
 use App\Models\Equipment;
 use App\Models\GalleryProject;
 use App\Models\Lead;
+use App\Models\Project;
 use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\Setting;
@@ -432,6 +433,13 @@ class McpController extends Controller
             'gallery_update'      => $this->galleryUpdate($args),
             'gallery_delete'      => $this->galleryDelete($args),
 
+            // Projects
+            'projects_list'       => $this->projectsList($args),
+            'project_get'         => $this->projectGet($args),
+            'project_create'      => $this->projectCreate($args),
+            'project_update'      => $this->projectUpdate($args),
+            'project_delete'      => $this->projectDelete($args),
+
             // Testimonials
             'testimonials_list'   => $this->testimonialsList($args),
             'testimonial_create'  => $this->testimonialCreate($args),
@@ -448,6 +456,88 @@ class McpController extends Controller
             'leads_list'          => $this->leadsList($args),
             'lead_update'         => $this->leadUpdate($args),
             'lead_delete'         => $this->leadDelete($args),
+
+            [
+                'name'        => 'projects_list',
+                'description' => 'List track record engineering projects with category, year, and search filters.',
+                'inputSchema' => [
+                    'type'       => 'object',
+                    'properties' => [
+                        'search'    => ['type' => 'string'],
+                        'category'  => ['type' => 'string'],
+                        'year'      => ['type' => 'integer'],
+                        'is_active' => ['type' => 'boolean'],
+                        'limit'     => ['type' => 'integer', 'default' => 30],
+                        'page'      => ['type' => 'integer', 'default' => 1],
+                    ],
+                ],
+            ],
+            [
+                'name'        => 'project_get',
+                'description' => 'Get full project details by id or slug.',
+                'inputSchema' => [
+                    'type'       => 'object',
+                    'properties' => ['id' => ['type' => 'integer'], 'slug' => ['type' => 'string']],
+                ],
+            ],
+            [
+                'name'        => 'project_create',
+                'description' => 'Create a new track record project item.',
+                'inputSchema' => [
+                    'type'       => 'object',
+                    'required'   => ['title'],
+                    'properties' => [
+                        'title'        => ['type' => 'string'],
+                        'slug'         => ['type' => 'string'],
+                        'category'     => ['type' => 'string'],
+                        'year'         => ['type' => 'integer'],
+                        'client'       => ['type' => 'string'],
+                        'location'     => ['type' => 'string'],
+                        'period'       => ['type' => 'string'],
+                        'status'       => ['type' => 'string'],
+                        'summary'      => ['type' => 'string'],
+                        'description'  => ['type' => 'string'],
+                        'highlights'   => ['type' => 'array', 'items' => ['type' => 'string']],
+                        'is_featured'  => ['type' => 'boolean'],
+                        'is_active'    => ['type' => 'boolean'],
+                        'image_base64' => ['type' => 'string'],
+                        'image_url'    => ['type' => 'string'],
+                    ],
+                ],
+            ],
+            [
+                'name'        => 'project_update',
+                'description' => 'Update an existing project by id or slug.',
+                'inputSchema' => [
+                    'type'       => 'object',
+                    'properties' => [
+                        'id'           => ['type' => 'integer'],
+                        'slug'         => ['type' => 'string'],
+                        'title'        => ['type' => 'string'],
+                        'category'     => ['type' => 'string'],
+                        'year'         => ['type' => 'integer'],
+                        'client'       => ['type' => 'string'],
+                        'location'     => ['type' => 'string'],
+                        'period'       => ['type' => 'string'],
+                        'status'       => ['type' => 'string'],
+                        'summary'      => ['type' => 'string'],
+                        'description'  => ['type' => 'string'],
+                        'highlights'   => ['type' => 'array', 'items' => ['type' => 'string']],
+                        'is_featured'  => ['type' => 'boolean'],
+                        'is_active'    => ['type' => 'boolean'],
+                        'image_base64' => ['type' => 'string'],
+                        'image_url'    => ['type' => 'string'],
+                    ],
+                ],
+            ],
+            [
+                'name'        => 'project_delete',
+                'description' => 'Delete a project by id or slug.',
+                'inputSchema' => [
+                    'type'       => 'object',
+                    'properties' => ['id' => ['type' => 'integer'], 'slug' => ['type' => 'string']],
+                ],
+            ],
 
             // Settings
             'settings_get'        => $this->settingsGet($args),
@@ -1189,6 +1279,112 @@ class McpController extends Controller
     }
 
     // =========================================================================
+    // PROJECTS CRUD
+    // =========================================================================
+
+    private function projectsList(array $args): array
+    {
+        $limit = min(max((int) ($args['limit'] ?? 30), 1), 100);
+        $page  = max((int) ($args['page'] ?? 1), 1);
+
+        $q = Project::query();
+        if (!empty($args['search'])) {
+            $s = '%' . $args['search'] . '%';
+            $q->where(fn ($sub) => $sub->where('title', 'like', $s)->orWhere('client', 'like', $s)->orWhere('location', 'like', $s));
+        }
+        if (!empty($args['category'])) {
+            $q->where('category', $args['category']);
+        }
+        if (!empty($args['year'])) {
+            $q->where('year', (int) $args['year']);
+        }
+        if (array_key_exists('is_active', $args)) {
+            $q->where('is_active', (bool) $args['is_active']);
+        }
+
+        $p = $q->ordered()->paginate($limit, ['*'], 'page', $page);
+        return ['total' => $p->total(), 'page' => $p->currentPage(), 'items' => $p->items()];
+    }
+
+    private function projectGet(array $args): array
+    {
+        $proj = $this->findByIdOrSlug(Project::class, $args);
+        $data = $proj->toArray();
+        $data['public_url'] = route('projects.show', $proj->slug);
+        return $data;
+    }
+
+    private function projectCreate(array $args): array
+    {
+        $title = $this->requireString($args, 'title');
+        $slug  = $this->uniqueSlug(Project::class, $args['slug'] ?? $title);
+        $image = $this->handleImageInput($args, 'projects', $slug);
+
+        $proj = Project::create([
+            'title'         => $title,
+            'slug'          => $slug,
+            'category'      => $args['category'] ?? 'Maintenance',
+            'year'          => isset($args['year']) ? (int) $args['year'] : (int) date('Y'),
+            'client'        => $args['client'] ?? null,
+            'location'      => $args['location'] ?? null,
+            'period'        => $args['period'] ?? null,
+            'status'        => $args['status'] ?? 'Selesai',
+            'summary'       => $args['summary'] ?? null,
+            'description'   => $args['description'] ?? null,
+            'highlights'    => isset($args['highlights']) && is_array($args['highlights']) ? $args['highlights'] : [],
+            'image'         => $image ?? ($args['image'] ?? null),
+            'meta_title'    => $args['meta_title'] ?? null,
+            'meta_desc'     => $args['meta_desc'] ?? null,
+            'meta_keywords' => $args['meta_keywords'] ?? null,
+            'order'         => (int) ($args['order'] ?? 0),
+            'is_featured'   => (bool) ($args['is_featured'] ?? false),
+            'is_active'     => (bool) ($args['is_active'] ?? true),
+        ]);
+
+        return ['created' => true, 'project' => $proj->toArray(), 'public_url' => route('projects.show', $proj->slug)];
+    }
+
+    private function projectUpdate(array $args): array
+    {
+        $proj = $this->findByIdOrSlug(Project::class, $args);
+        $data = [];
+        foreach (['title', 'category', 'client', 'location', 'period', 'status', 'summary', 'description', 'meta_title', 'meta_desc', 'meta_keywords'] as $field) {
+            if (array_key_exists($field, $args)) {
+                $data[$field] = $args[$field];
+            }
+        }
+        foreach (['is_active', 'is_featured'] as $boolField) {
+            if (array_key_exists($boolField, $args)) {
+                $data[$boolField] = (bool) $args[$boolField];
+            }
+        }
+        if (array_key_exists('year', $args)) {
+            $data['year'] = $args['year'] !== null ? (int) $args['year'] : null;
+        }
+        if (array_key_exists('order', $args)) {
+            $data['order'] = (int) $args['order'];
+        }
+        if (array_key_exists('highlights', $args)) {
+            $data['highlights'] = is_array($args['highlights']) ? $args['highlights'] : [];
+        }
+        $image = $this->handleImageInput($args, 'projects', $proj->slug);
+        if ($image) {
+            $data['image'] = $image;
+        }
+
+        $proj->update($data);
+        return ['updated' => true, 'project' => $proj->fresh()->toArray()];
+    }
+
+    private function projectDelete(array $args): array
+    {
+        $proj = $this->findByIdOrSlug(Project::class, $args);
+        $id = $proj->id;
+        $proj->delete();
+        return ['deleted' => true, 'id' => $id];
+    }
+
+    // =========================================================================
     // SETTINGS READ / UPSERT
     // =========================================================================
 
@@ -1913,6 +2109,88 @@ class McpController extends Controller
                     'type'       => 'object',
                     'required'   => ['id'],
                     'properties' => ['id' => ['type' => 'integer']],
+                ],
+            ],
+
+            [
+                'name'        => 'projects_list',
+                'description' => 'List track record engineering projects with category, year, and search filters.',
+                'inputSchema' => [
+                    'type'       => 'object',
+                    'properties' => [
+                        'search'    => ['type' => 'string'],
+                        'category'  => ['type' => 'string'],
+                        'year'      => ['type' => 'integer'],
+                        'is_active' => ['type' => 'boolean'],
+                        'limit'     => ['type' => 'integer', 'default' => 30],
+                        'page'      => ['type' => 'integer', 'default' => 1],
+                    ],
+                ],
+            ],
+            [
+                'name'        => 'project_get',
+                'description' => 'Get full project details by id or slug.',
+                'inputSchema' => [
+                    'type'       => 'object',
+                    'properties' => ['id' => ['type' => 'integer'], 'slug' => ['type' => 'string']],
+                ],
+            ],
+            [
+                'name'        => 'project_create',
+                'description' => 'Create a new track record project item.',
+                'inputSchema' => [
+                    'type'       => 'object',
+                    'required'   => ['title'],
+                    'properties' => [
+                        'title'        => ['type' => 'string'],
+                        'slug'         => ['type' => 'string'],
+                        'category'     => ['type' => 'string'],
+                        'year'         => ['type' => 'integer'],
+                        'client'       => ['type' => 'string'],
+                        'location'     => ['type' => 'string'],
+                        'period'       => ['type' => 'string'],
+                        'status'       => ['type' => 'string'],
+                        'summary'      => ['type' => 'string'],
+                        'description'  => ['type' => 'string'],
+                        'highlights'   => ['type' => 'array', 'items' => ['type' => 'string']],
+                        'is_featured'  => ['type' => 'boolean'],
+                        'is_active'    => ['type' => 'boolean'],
+                        'image_base64' => ['type' => 'string'],
+                        'image_url'    => ['type' => 'string'],
+                    ],
+                ],
+            ],
+            [
+                'name'        => 'project_update',
+                'description' => 'Update an existing project by id or slug.',
+                'inputSchema' => [
+                    'type'       => 'object',
+                    'properties' => [
+                        'id'           => ['type' => 'integer'],
+                        'slug'         => ['type' => 'string'],
+                        'title'        => ['type' => 'string'],
+                        'category'     => ['type' => 'string'],
+                        'year'         => ['type' => 'integer'],
+                        'client'       => ['type' => 'string'],
+                        'location'     => ['type' => 'string'],
+                        'period'       => ['type' => 'string'],
+                        'status'       => ['type' => 'string'],
+                        'summary'      => ['type' => 'string'],
+                        'description'  => ['type' => 'string'],
+                        'highlights'   => ['type' => 'array', 'items' => ['type' => 'string']],
+                        'is_featured'  => ['type' => 'boolean'],
+                        'is_active'    => ['type' => 'boolean'],
+                        'image_base64' => ['type' => 'string'],
+                        'image_url'    => ['type' => 'string'],
+                    ],
+                ],
+            ],
+            [
+                'name'        => 'project_delete',
+                'description' => 'Delete a project by id or slug.',
+                'inputSchema' => [
+                    'type'       => 'object',
+                    'properties' => ['id' => ['type' => 'integer'], 'slug' => ['type' => 'string']],
                 ],
             ],
 

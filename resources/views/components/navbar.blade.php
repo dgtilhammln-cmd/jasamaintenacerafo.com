@@ -167,6 +167,30 @@
         $headerMenus = $updatedNavList;
     }
 
+    // Ensure Proyek (/projects) is present in header menus
+    $hasProjectsMenu = false;
+    foreach ($headerMenus as $m) {
+        if (str_contains(strtolower($m['url'] ?? ''), 'projects') || strtolower($m['label'] ?? '') === 'proyek') {
+            $hasProjectsMenu = true;
+            break;
+        }
+    }
+    if (!$hasProjectsMenu) {
+        $insertedProj = false;
+        $updatedNavList = [];
+        foreach ($headerMenus as $m) {
+            $updatedNavList[] = $m;
+            if (str_contains(strtolower($m['url'] ?? ''), 'equipment') || strtolower($m['label'] ?? '') === 'equipment') {
+                $updatedNavList[] = ['label' => 'Proyek', 'url' => route('projects.index'), 'show' => '1'];
+                $insertedProj = true;
+            }
+        }
+        if (!$insertedProj) {
+            $updatedNavList[] = ['label' => 'Proyek', 'url' => route('projects.index'), 'show' => '1'];
+        }
+        $headerMenus = $updatedNavList;
+    }
+
     $currentUrl = url()->current();
 
     $resolveNavUrl = function (?string $rawUrl): string {

@@ -16,6 +16,7 @@ class AdminRoleController extends Controller
         'services'           => 'Manajemen Layanan Trafo',
         'service_categories' => 'Kategori Layanan',
         'gallery'            => 'Galeri & Portofolio',
+        'projects'           => 'Track Record Proyek',
         'articles'           => 'Artikel & Blog',
         'testimonials'       => 'Testimoni Pelanggan',
         'clients'            => 'Client & Partner',

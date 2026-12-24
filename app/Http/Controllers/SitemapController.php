@@ -6,6 +6,7 @@ use App\Models\Service;
 use App\Models\ServiceCategory;
 use App\Models\Article;
 use App\Models\GalleryProject;
+use App\Models\Project;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -41,6 +42,7 @@ class SitemapController extends Controller
             [$base . '/about',    $fileModDate('about/index.blade.php'),    'monthly', '0.8'],
             [$base . '/product',  $fileModDate('services/index.blade.php'), 'daily',   '0.9'],
             [$base . '/gallery',  $fileModDate('gallery/index.blade.php'),  'weekly',  '0.8'],
+            [$base . '/projects', $fileModDate('projects/index.blade.php'), 'daily',   '0.9'],
             [$base . '/articles', $fileModDate('articles/index.blade.php'), 'daily',   '0.8'],
             [$base . '/contact',  $fileModDate('contact/index.blade.php'),  'monthly', '0.7'],
         ];
@@ -111,6 +113,24 @@ class SitemapController extends Controller
             }
         } catch (\Throwable $e) {
             Log::warning('Sitemap gallery fetch error: ' . $e->getMessage());
+        }
+
+        // 5. Track Record Projects
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('projects')) {
+                foreach (Project::active()->ordered()->get(['slug', 'updated_at']) as $pr) {
+                    if (!empty($pr->slug)) {
+                        $entries[] = [
+                            $base . '/projects/' . $pr->slug,
+                            optional($pr->updated_at)->toDateString() ?? $today,
+                            'monthly',
+                            '0.7',
+                        ];
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Sitemap projects fetch error: ' . $e->getMessage());
         }
 
         // ── Build XML string ─────────────────────────────────────────────────

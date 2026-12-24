@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Setting;
 use App\Models\Service;
 use App\Models\GalleryProject;
+use App\Models\Project;
 use App\Models\Article;
 use App\Models\Client;
 use App\Models\Testimonial;
@@ -44,6 +45,12 @@ class HomeController extends Controller
             $products = Service::active()->latest()->limit($limit)->get();
         }
         $gallery      = GalleryProject::active()->ordered()->limit(8)->get();
+        $featuredProjects = \Illuminate\Support\Facades\Schema::hasTable('projects')
+            ? Project::active()->ordered()->limit(6)->get()
+            : collect();
+        $totalProjectsCount = \Illuminate\Support\Facades\Schema::hasTable('projects')
+            ? Project::active()->count()
+            : 0;
         $articles     = Article::published()->latest()->limit(3)->get();
         $clients      = Client::active()->ordered()->get();
         $testimonials = Testimonial::active()->ordered()->get()->unique('name');
@@ -109,6 +116,6 @@ class HomeController extends Controller
             'canonical'   => route('home'),
         ];
 
-        return view('home.index', compact('settings', 'products', 'gallery', 'articles', 'clients', 'testimonials', 'wa', 'seo', 'heroSlides'));
+        return view('home.index', compact('settings', 'products', 'gallery', 'featuredProjects', 'totalProjectsCount', 'articles', 'clients', 'testimonials', 'wa', 'seo', 'heroSlides'));
     }
 }
