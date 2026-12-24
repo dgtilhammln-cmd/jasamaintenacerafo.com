@@ -5030,50 +5030,6 @@
         </section>
     @endif
 
-    {{-- ════ TRACK RECORD PROYEK (HOME THEME) ════ --}}
-    @if(isset($featuredProjects) && $featuredProjects->count() > 0)
-        <section id="proyek" style="background:#F8FAFC;padding:5.5rem 0;border-top:1px solid #E2E8F0;border-bottom:1px solid #E2E8F0;">
-            <div style="max-width:1240px;margin:0 auto;padding:0 1.5rem;">
-                <div class="cv-gallery-header">
-                    <div>
-                        <div class="cv-adv-section-label">PORTOFOLIO &amp; PROYEK</div>
-                        <h2 class="cv-adv-section-title" style="margin-top:0.75rem;">
-                            {{ number_format($totalProjectsCount) }}+ Track Record Proyek<br>Seluruh Indonesia
-                        </h2>
-                    </div>
-                    <a href="{{ route('projects.index') }}" class="btn-ghost" style="color:#0F172A;border-color:#E2E8F0;background:#FFFFFF;">
-                        Lihat Semua Proyek ({{ number_format($totalProjectsCount) }})
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <polyline points="9 18 15 12 9 6" />
-                        </svg>
-                    </a>
-                </div>
-
-                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1.5rem;">
-                    @foreach($featuredProjects as $proj)
-                        <a href="{{ route('projects.show', $proj->slug) }}"
-                           style="background:#FFFFFF;border:1px solid #E2E8F0;border-top:2px solid #DC2626;padding:1.6rem 1.75rem;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;"
-                           onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 24px rgba(15,23,42,0.07)';"
-                           onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='none';">
-                            <div>
-                                <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:0.7rem;">
-                                    <span style="font-size:0.85rem;font-weight:700;color:#DC2626;letter-spacing:-0.01em;">{{ $proj->category }}</span>
-                                    @if($proj->year)
-                                        <span style="font-size:0.85rem;font-weight:700;color:#475569;">{{ $proj->year }}</span>
-                                    @endif
-                                </div>
-                                <h3 style="font-size:1.06rem;font-weight:800;color:#0F172A;line-height:1.45;margin:0 0 0.85rem;">{{ $proj->title }}</h3>
-                            </div>
-                            <p style="font-size:0.86rem;color:#64748B;line-height:1.6;margin:0;font-weight:400;">
-                                {{ collect([$proj->client, $proj->location])->filter()->implode(' · ') }}
-                            </p>
-                        </a>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
     {{-- ════ TESTIMONIALS (PREMIUM) ════ --}}
     @include('components.testimonials')
 
