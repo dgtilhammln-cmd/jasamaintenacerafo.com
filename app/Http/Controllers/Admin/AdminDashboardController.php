@@ -31,14 +31,14 @@ class AdminDashboardController extends Controller
         }
 
         // Cache dashboard data for 60 seconds to ensure sub-10ms response times
-        $cacheKey = 'admin_db_stats_' . md5($from->toDateTimeString() . '_' . $to->toDateTimeString());
+        $cacheKey = 'admin_db_stats_v2_' . md5($from->toDateTimeString() . '_' . $to->toDateTimeString());
 
         $data = Cache::remember($cacheKey, 60, function () use ($from, $to) {
             $daysDiff = $from->diffInDays($to);
             if ($daysDiff > 60) $daysDiff = 60;
 
-            $visitorCount = AnalyticsEvent::ofType('pageview')->whereBetween('created_at', [$from, $to])->count();
-            $waClicks     = AnalyticsEvent::ofType('wa_click')->whereBetween('created_at', [$from, $to])->count();
+            $visitorCount = AnalyticsEvent::countUnique('pageview', $from, $to);
+            $waClicks     = AnalyticsEvent::countUnique('wa_click', $from, $to);
             $leadsCount   = Lead::whereBetween('created_at', [$from, $to])->count();
             $ctr          = $waClicks > 0 ? round(($leadsCount / $waClicks) * 100, 2) : 0;
 
@@ -54,17 +54,9 @@ class AdminDashboardController extends Controller
                 ->groupBy('date')->orderBy('date')
                 ->pluck('count', 'date');
 
-            $visitorChart = AnalyticsEvent::ofType('pageview')
-                ->whereBetween('created_at', [$from, $to])
-                ->selectRaw('DATE(created_at) as date, COUNT(*) as count')
-                ->groupBy('date')->orderBy('date')
-                ->pluck('count', 'date');
+            $visitorChart = AnalyticsEvent::dailyUnique('pageview', $from, $to);
 
-            $waChart = AnalyticsEvent::ofType('wa_click')
-                ->whereBetween('created_at', [$from, $to])
-                ->selectRaw('DATE(created_at) as date, COUNT(*) as count')
-                ->groupBy('date')->orderBy('date')
-                ->pluck('count', 'date');
+            $waChart = AnalyticsEvent::dailyUnique('wa_click', $from, $to);
 
             $labels = [];
             $values = [];

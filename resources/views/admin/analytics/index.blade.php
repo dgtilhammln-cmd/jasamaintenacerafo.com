@@ -55,8 +55,9 @@
         <svg width="24" height="24" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
       </div>
       <div>
-        <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;">Visitor</div>
+        <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;" title="Dihitung unik per pengunjung (anti-spam/refresh)">Visitor Unik</div>
         <div id="stat-pageview" style="font-size:1.5rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
+        <div style="font-size:.68rem;color:var(--text3);margin-top:.25rem;">Anti-F5 &amp; bot filter</div>
       </div>
     </div>
     
@@ -65,8 +66,9 @@
         <svg width="24" height="24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
       </div>
       <div>
-        <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;">Klik WA</div>
+        <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;" title="Dihitung unik 1x per pengunjung per hari">Klik WA Unik</div>
         <div id="stat-wa" style="font-size:1.5rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
+        <div style="font-size:.68rem;color:var(--text3);margin-top:.25rem;">1x per pengunjung / hari</div>
       </div>
     </div>
 
@@ -77,6 +79,7 @@
       <div>
         <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;">Leads</div>
         <div id="stat-leads" style="font-size:1.5rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
+        <div style="font-size:.68rem;color:var(--text3);margin-top:.25rem;">Form order masuk</div>
       </div>
     </div>
 
@@ -85,8 +88,9 @@
         <svg width="24" height="24" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
       </div>
       <div>
-        <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;">CTR Conversi Leads</div>
+        <div style="font-size:.75rem;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem;" title="Rumus: (Total Leads ÷ Klik WA Unik) × 100%">CTR Conversi Leads</div>
         <div id="stat-ctr" style="font-size:1.5rem;font-weight:800;color:var(--text1);line-height:1;">—</div>
+        <div style="font-size:.68rem;color:#64748B;margin-top:.25rem;font-weight:600;">Rumus: (Leads ÷ Klik WA Unik) × 100%</div>
       </div>
     </div>
 </div>
@@ -101,8 +105,8 @@
                 <div id="chart-period-label" style="font-size:1.35rem;font-weight:800;color:#1E293B;line-height:1;">30 Hari Terakhir</div>
               </div>
               <div style="display:flex;gap:.625rem;align-items:center;padding:.5rem .875rem;background:#F8FAFC;border-radius:100px;">
-                <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:10px;height:3px;background:#A3AED0;border-radius:2px;"></span>Visitor</div>
-                <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:10px;height:3px;background:#10B981;border-radius:2px;"></span>WA</div>
+                <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:10px;height:3px;background:#A3AED0;border-radius:2px;"></span>Visitor Unik</div>
+                <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:10px;height:3px;background:#10B981;border-radius:2px;"></span>WA Unik</div>
                 <div style="display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;color:#64748B;"><span style="display:inline-block;width:10px;height:3px;background:#3B82F6;border-radius:2px;"></span>Leads</div>
               </div>
             </div>
@@ -255,7 +259,7 @@ function renderData(data) {
             labels: data.labels,
             datasets: [
                 {
-                    label: 'Visitor',
+                    label: 'Visitor Unik',
                     data: data.visitorValues,
                     borderColor: '#A3AED0',
                     backgroundColor: gV,
@@ -269,7 +273,7 @@ function renderData(data) {
                     pointHoverBorderWidth: 2.5,
                 },
                 {
-                    label: 'WA Click',
+                    label: 'Klik WA Unik',
                     data: data.waValues,
                     borderColor: '#10B981',
                     backgroundColor: gW,

@@ -524,14 +524,14 @@
         {{-- 1-4: Summary KPI Cards (1 Row Monochrome) --}}
         <div class="kpi-grid">
             <div class="kpi-card">
-                <div class="kpi-label">Total Traffic</div>
+                <div class="kpi-label">Visitor Unik</div>
                 <div class="kpi-value">{{ number_format($totals['v']) }}</div>
-                <div class="kpi-sub">Halaman dikunjungi</div>
+                <div class="kpi-sub">Pengunjung unik (anti-F5 &amp; bot)</div>
             </div>
             <div class="kpi-card muted">
-                <div class="kpi-label">Total Klik WA</div>
+                <div class="kpi-label">Klik WA Unik</div>
                 <div class="kpi-value">{{ number_format($totals['w']) }}</div>
-                <div class="kpi-sub">Klik tombol WhatsApp</div>
+                <div class="kpi-sub">Klik WA unik per pengunjung</div>
             </div>
             <div class="kpi-card muted">
                 <div class="kpi-label">Total Leads</div>
@@ -541,7 +541,7 @@
             <div class="kpi-card">
                 <div class="kpi-label">CTR Conversi Leads</div>
                 <div class="kpi-value">{{ $totals['c'] }}%</div>
-                <div class="kpi-sub">Rasio Leads ÷ Klik WA</div>
+                <div class="kpi-sub">Rumus: (Leads ÷ Klik WA Unik) × 100%</div>
             </div>
         </div>
 
@@ -549,8 +549,8 @@
         <div class="section-card">
             <div class="section-head">
                 <div>
-                    <h2 class="section-title">Grafik Tren Traffic, Klik WA &amp; Leads</h2>
-                    <p class="section-sub">Pergerakan performa harian selama periode {{ $from->format('d/m/Y') }} – {{ $to->format('d/m/Y') }}</p>
+                    <h2 class="section-title">Grafik Tren Visitor Unik, Klik WA Unik &amp; Leads</h2>
+                    <p class="section-sub">Pergerakan performa harian unik selama periode {{ $from->format('d/m/Y') }} – {{ $to->format('d/m/Y') }}</p>
                 </div>
                 <div class="chart-pills no-print">
                     <button type="button" class="chart-pill active" onclick="filterTrend('all', this)">Semua</button>
@@ -669,15 +669,15 @@
             <div class="section-head">
                 <div>
                     <h2 class="section-title">Rincian Tabel Harian</h2>
-                    <p class="section-sub">Data harian Traffic, Klik WA, Leads, dan CTR Conversi Leads</p>
+                    <p class="section-sub">Data harian Visitor Unik, Klik WA Unik, Leads, dan CTR Conversi Leads</p>
                 </div>
             </div>
             <table class="daily-table">
                 <thead>
                     <tr>
                         <th>Tanggal</th>
-                        <th>Total Traffic</th>
-                        <th>Klik WA</th>
+                        <th>Visitor Unik</th>
+                        <th>Klik WA Unik</th>
                         <th>Leads</th>
                         <th>CTR Conversi Leads</th>
                     </tr>
@@ -725,7 +725,7 @@ const trendChart = new Chart(trendCtx, {
         labels: trendLabels,
         datasets: [
             {
-                label: 'Total Traffic',
+                label: 'Visitor Unik',
                 data: trendVisitor,
                 borderColor: '#0F172A',
                 backgroundColor: 'rgba(15, 23, 42, 0.08)',
@@ -736,7 +736,7 @@ const trendChart = new Chart(trendCtx, {
                 pointHoverRadius: 5,
             },
             {
-                label: 'Klik WA',
+                label: 'Klik WA Unik',
                 data: trendWa,
                 borderColor: '#475569',
                 backgroundColor: 'rgba(71, 85, 105, 0.08)',

@@ -12,13 +12,14 @@ class TrackPageView
     {
         $response = $next($request);
 
-        // Only track GET requests, skip admin, skip AJAX/assets
+        // Only track GET requests from real human browsers, skip admin, AJAX/assets, and bots
         if ($request->isMethod('GET')
             && !$request->is('admin*')
             && !$request->is('track*')
             && !$request->is('sitemap*')
             && !$request->ajax()
             && !$request->expectsJson()
+            && !AnalyticsEvent::isBotUserAgent($request->userAgent())
         ) {
             AnalyticsEvent::record('pageview', $request->fullUrl());
         }

@@ -309,7 +309,7 @@ $categories = [
 
 
 // Tracking endpoint
-Route::post('/track/{type}', [TrackingController::class, 'track'])->name('track');
+Route::post('/track/{type}', [TrackingController::class, 'track'])->middleware('throttle:30,1')->name('track');
 
 // OAuth 2.1 Discovery & Dynamic Client Registration for MCP (Gemini, Claude, ChatGPT)
 Route::get('/.well-known/oauth-protected-resource', [McpOAuthController::class, 'protectedResourceMetadata']);

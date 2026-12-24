@@ -53,6 +53,10 @@ class TrackingController extends Controller
             return response()->json(['ok' => true, 'ai_source' => $aiSource]);
         }
 
+        if (AnalyticsEvent::isBotUserAgent($request->userAgent())) {
+            return response()->json(['ok' => true, 'skipped' => 'bot']);
+        }
+
         AnalyticsEvent::record($type, $request->input('url', $request->header('referer')));
 
         return response()->json(['ok' => true]);
