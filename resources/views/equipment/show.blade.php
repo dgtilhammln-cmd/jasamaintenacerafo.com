@@ -1,6 +1,15 @@
 @extends('layouts.app')
 @section('content')
 
+@php
+    $_headerModel = \App\Models\Setting::get('header_model', 'model_1');
+    $_isModel2    = ($_headerModel === 'model_2');
+    $_ptDesk      = $_isModel2 ? '3.5rem' : 'calc(76px + 3.25rem)';
+    $_pbDesk      = '3.5rem';
+    $_ptMob       = $_isModel2 ? '2rem'   : 'calc(64px + 2rem)';
+    $_pbMob       = '2.5rem';
+@endphp
+
 <style>
     :root {
         --c-bg: #ffffff;
@@ -17,28 +26,33 @@
     .eqd-hero {
         background: #000000;
         color: #FFFFFF;
-        padding: 8.25rem 1.5rem 3.5rem;
+        padding: {{ $_ptDesk }} 1.5rem {{ $_pbDesk }};
         border-bottom: 3px solid var(--c-red);
+        width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
     }
-    .eqd-inner { max-width: 1100px; margin: 0 auto; }
+    .eqd-inner { max-width: 1100px; margin: 0 auto; min-width: 0; }
     .eqd-crumb {
-        display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem;
-        font-size: 0.78rem; color: rgba(255,255,255,0.72); margin-bottom: 1.25rem;
+        display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem;
+        font-size: 0.8rem; color: rgba(255,255,255,0.72); margin-bottom: 1.15rem;
+        overflow-wrap: anywhere;
     }
     .eqd-crumb a { color: rgba(255,255,255,0.78); text-decoration: none; }
     .eqd-crumb a:hover { color: #FFFFFF; }
     .eqd-badge {
         display: inline-block; background: var(--c-red); color: #FFFFFF;
         font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
-        letter-spacing: 0.08em; padding: 0.35rem 0.85rem; margin-bottom: 0.9rem;
+        letter-spacing: 0.08em; padding: 0.35rem 0.85rem; margin-bottom: 0.85rem;
     }
     .eqd-h1 {
-        font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 600;
-        letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 0.85rem; color: #FFFFFF;
+        font-size: clamp(1.45rem, 3vw, 2.3rem); font-weight: 600;
+        letter-spacing: -0.02em; line-height: 1.25; margin: 0 0 0.8rem; color: #FFFFFF;
+        overflow-wrap: anywhere;
     }
-    .eqd-lead { font-size: 0.98rem; color: rgba(255,255,255,0.84); line-height: 1.7; max-width: 740px; margin: 0; }
+    .eqd-lead { font-size: 0.96rem; color: rgba(255,255,255,0.84); line-height: 1.7; max-width: 740px; margin: 0; overflow-wrap: anywhere; }
 
-    .eqd-body { max-width: 1100px; margin: 0 auto; padding: 3.25rem 1.5rem; box-sizing: border-box; }
+    .eqd-body { max-width: 1100px; width: 100%; margin: 0 auto; padding: 3rem 1.5rem 3.5rem; box-sizing: border-box; }
     .eqd-body *, .eqd-body *::before, .eqd-body *::after { box-sizing: border-box; }
 
     .eqd-grid {
@@ -47,19 +61,23 @@
         gap: 2.25rem;
         align-items: start;
     }
+    .eqd-grid > * { min-width: 0; max-width: 100%; }
+
     .eqd-photo-box {
         border: 1px solid var(--c-border);
         border-top: 3px solid var(--c-red);
         background: var(--c-surface);
         overflow: hidden;
+        width: 100%;
+        aspect-ratio: 3 / 2;
     }
     .eqd-photo-box img {
-        width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block;
+        width: 100%; height: 100%; object-fit: cover; display: block;
     }
 
-    .eqd-dl { background: #FFFFFF; border: 1px solid var(--c-border); margin: 0 0 1.5rem; }
+    .eqd-dl { background: #FFFFFF; border: 1px solid var(--c-border); margin: 0 0 1.5rem; width: 100%; }
     .eqd-dl-row {
-        display: grid; grid-template-columns: 145px minmax(0, 1fr);
+        display: grid; grid-template-columns: 150px minmax(0, 1fr);
         border-bottom: 1px solid var(--c-border);
     }
     .eqd-dl-row:last-child { border-bottom: none; }
@@ -72,8 +90,15 @@
         padding: 0.9rem 1rem; margin: 0; font-size: 0.92rem; font-weight: 500;
         color: var(--c-text); overflow-wrap: anywhere;
     }
+    .eqd-back-btn {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        font-size: 0.85rem; font-weight: 600; color: #0F172A;
+        text-decoration: none; border: 1px solid #CBD5E1; padding: 0.72rem 1.2rem;
+        max-width: 100%;
+    }
+    .eqd-back-btn:hover { border-color: var(--c-red); color: var(--c-red); }
 
-    .eqd-rel-wrap { max-width: 1100px; margin: 0 auto; padding: 3.25rem 1.5rem 4.25rem; box-sizing: border-box; }
+    .eqd-rel-wrap { max-width: 1100px; width: 100%; margin: 0 auto; padding: 3.25rem 1.5rem 4.25rem; box-sizing: border-box; }
     .eqd-rel-grid {
         display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 1.25rem; margin-top: 1.25rem;
@@ -84,11 +109,21 @@
         transition: transform 0.25s, box-shadow 0.25s;
     }
     .eqd-rel-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(15,23,42,0.06); }
-    .eqd-rel-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+    .eqd-rel-img {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        background: var(--c-surface);
+        overflow: hidden;
+        border-bottom: 1px solid #F1F5F9;
+        flex-shrink: 0;
+    }
+    .eqd-rel-img img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+    }
 
     .eqd-cta-band { background: #000000; color: #FFFFFF; width: 100%; padding: 3.5rem 1.5rem; box-sizing: border-box; }
     .eqd-cta-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-    .eqd-cta-title { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 400; letter-spacing: -0.02em; color: #FFFFFF; margin: 0 0 0.5rem; }
+    .eqd-cta-title { font-size: clamp(1.35rem, 2.6vw, 2rem); font-weight: 400; letter-spacing: -0.02em; color: #FFFFFF; margin: 0 0 0.5rem; }
     .eqd-cta-title strong { font-weight: 700; }
     .eqd-cta-desc { font-size: 0.94rem; color: #A1A1AA; margin: 0; line-height: 1.65; }
     .eqd-btn-cta {
@@ -104,16 +139,18 @@
     }
 
     @media (max-width: 960px) {
-        .eqd-grid { grid-template-columns: minmax(0, 1fr); }
+        .eqd-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
         .eqd-rel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .eqd-cta-inner { flex-direction: column; align-items: flex-start; gap: 1.35rem; }
     }
     @media (max-width: 640px) {
-        .eqd-hero { padding: 6.5rem 1rem 2.75rem; }
-        .eqd-body, .eqd-rel-wrap { padding: 2.25rem 1rem 3rem; }
+        .eqd-hero { padding: {{ $_ptMob }} 1rem {{ $_pbMob }}; }
+        .eqd-body, .eqd-rel-wrap { padding: 2rem 1rem 2.75rem; }
         .eqd-dl-row { grid-template-columns: minmax(0, 1fr); }
-        .eqd-dl dt { padding-bottom: 0.3rem; }
-        .eqd-rel-grid { grid-template-columns: minmax(0, 1fr); }
+        .eqd-dl dt { padding: 0.75rem 0.9rem 0.25rem; }
+        .eqd-dl dd { padding: 0.25rem 0.9rem 0.85rem; }
+        .eqd-back-btn { width: 100%; justify-content: center; }
+        .eqd-rel-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
         .eqd-cta-band { padding: 2.5rem 1rem; }
         .eqd-btn-cta { width: 100%; max-width: 100%; white-space: normal; text-align: left; }
     }
@@ -141,7 +178,7 @@
     <div class="eqd-grid">
         @if(!empty($equipment->image))
             <div class="eqd-photo-box">
-                <img src="{{ $imgUrl }}" alt="{{ $equipment->name }}" width="720" height="480">
+                <img src="{{ $imgUrl }}" alt="{{ $equipment->name }}" loading="eager" decoding="async">
             </div>
         @endif
 
@@ -162,7 +199,7 @@
                 <div class="eqd-dl-row"><dt>Kepemilikan</dt><dd>{{ $equipment->ownership ?: 'Milik Sendiri (PT. Mardika Sarana Engineering)' }}</dd></div>
             </dl>
 
-            <a href="{{ route('equipment', ['category' => $equipment->category]) }}" style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.85rem;font-weight:600;color:#0F172A;text-decoration:none;border:1px solid #CBD5E1;padding:0.7rem 1.15rem;">
+            <a href="{{ route('equipment', ['category' => $equipment->category]) }}" class="eqd-back-btn">
                 &larr; Lihat Semua {{ $equipment->category }}
             </a>
         </div>
@@ -198,10 +235,12 @@
                         : asset((str_starts_with($rRaw, 'images/') || str_starts_with($rRaw, 'storage/')) ? $rRaw : 'storage/' . ltrim($rRaw, '/'));
                 @endphp
                 <a href="{{ route('equipment.show', $rel->slug) }}" class="eqd-rel-card">
-                    <img src="{{ $rSrc }}" alt="{{ $rel->name }}" width="720" height="480" loading="lazy">
-                    <div style="padding:1.1rem 1.2rem;">
+                    <div class="eqd-rel-img">
+                        <img src="{{ $rSrc }}" alt="{{ $rel->name }}" loading="lazy" decoding="async">
+                    </div>
+                    <div style="padding:1.15rem 1.25rem;min-width:0;">
                         <div style="font-size:0.8rem;font-weight:600;color:#DC2626;margin-bottom:0.35rem;">{{ $rel->category }}</div>
-                        <div style="font-size:0.95rem;font-weight:600;color:#0F172A;line-height:1.4;">{{ $rel->name }}</div>
+                        <div style="font-size:0.95rem;font-weight:600;color:#0F172A;line-height:1.4;overflow-wrap:anywhere;">{{ $rel->name }}</div>
                     </div>
                 </a>
             @endforeach

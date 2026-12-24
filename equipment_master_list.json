@@ -164,7 +164,7 @@
     "category": "Perlengkapan Perawatan",
     "specs": "5.000 liter",
     "description": "Pemurni oli vakum tinggi KATO 5.000 liter (5.000 liter). Peralatan milik PT Mardika Sarana Engineering, Surabaya.",
-    "image": "images/equipment/mse-alat-63.webp",
+    "image": "images/equipment/machine-Vacumm_Kato.webp",
     "detail_url": "https://mse.co.id/kato-5000-ltr-maintenance-supplies",
     "has_card_photo": true
   },
@@ -398,7 +398,7 @@
     "category": "Alat Uji",
     "specs": "Waktu buka-tutup",
     "description": "Uji waktu kerja pemutus tenaga (Waktu buka-tutup). Peralatan milik PT Mardika Sarana Engineering, Surabaya.",
-    "image": "images/equipment/mse-alat-84.webp",
+    "image": "images/equipment/machine-28e_CB_Timing_Trip_-_Vanguard.webp",
     "detail_url": "https://mse.co.id/cb-timing-trip-testing-equipment",
     "has_card_photo": true
   },
@@ -411,7 +411,7 @@
     "category": "Alat Uji",
     "specs": "Injeksi arus primer",
     "description": "Uji injeksi primer ISA T3000 (Injeksi arus primer). Peralatan milik PT Mardika Sarana Engineering, Surabaya.",
-    "image": "images/equipment/mse-alat-85.webp",
+    "image": "images/equipment/machine-29e_Primary_Injection_-_ISA.webp",
     "detail_url": "https://mse.co.id/primary-injection-testing-equipment",
     "has_card_photo": true
   },
@@ -450,7 +450,7 @@
     "category": "Alat Uji",
     "specs": "Kapasitas baterai",
     "description": "Uji beban baterai (Kapasitas baterai) — Peralatan operasional terkalibrasi milik PT. Mardika Sarana Engineering.",
-    "image": "images/equipment/mse-alat-89.webp",
+    "image": "images/equipment/machine-33e_Battery_Load_Test_-_ISA.webp",
     "detail_url": "https://mse.co.id/battery-load-test-testing-equipment",
     "has_card_photo": true
   },
@@ -489,7 +489,7 @@
     "category": "Alat Uji",
     "specs": "DGA",
     "description": "Uji gas terlarut KELMAN TRANSPORT X (DGA) — Peralatan operasional terkalibrasi milik PT. Mardika Sarana Engineering.",
-    "image": "images/equipment/mse-alat-95.webp",
+    "image": "images/equipment/machine-37e_DGA_-_Kelman.webp",
     "detail_url": "https://mse.co.id/dga-kelman-testing-equipment",
     "has_card_photo": true
   },
