@@ -50,7 +50,7 @@
         background: var(--c-red);
         color: #FFFFFF;
         font-size: 0.72rem;
-        font-weight: 800;
+        font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         padding: 0.35rem 0.85rem;
@@ -59,13 +59,14 @@
         background: rgba(255, 255, 255, 0.12);
         color: #FFFFFF;
         font-size: 0.72rem;
-        font-weight: 700;
+        font-weight: 500;
         padding: 0.35rem 0.85rem;
     }
     .prd-h1 {
-        font-size: clamp(1.6rem, 3.2vw, 2.5rem);
-        font-weight: 800;
+        font-size: clamp(1.55rem, 3vw, 2.35rem);
+        font-weight: 600;
         line-height: 1.25;
+        letter-spacing: -0.02em;
         margin: 0 0 1rem;
         color: #FFFFFF;
     }
@@ -96,11 +97,13 @@
         margin-bottom: 1.5rem;
     }
     .prd-sec-title {
-        font-size: 1.15rem;
-        font-weight: 800;
+        font-size: 1.18rem;
+        font-weight: 400;
+        letter-spacing: -0.015em;
         color: var(--c-text);
         margin: 0 0 1rem;
     }
+    .prd-sec-title strong { font-weight: 700; }
     .prd-ul {
         list-style: none;
         padding: 0;
@@ -134,8 +137,8 @@
     .prd-dl dt {
         background: var(--c-surface);
         padding: 0.9rem 1rem;
-        font-size: 0.78rem;
-        font-weight: 800;
+        font-size: 0.76rem;
+        font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: var(--c-muted);
@@ -144,7 +147,7 @@
         padding: 0.9rem 1rem;
         margin: 0;
         font-size: 0.9rem;
-        font-weight: 600;
+        font-weight: 500;
         color: var(--c-text);
         word-break: break-word;
     }
@@ -169,12 +172,13 @@
     }
     .prd-cta-title {
         font-size: clamp(1.45rem, 2.7vw, 2.05rem);
-        font-weight: 800;
+        font-weight: 400;
         color: #FFFFFF;
         letter-spacing: -0.02em;
         line-height: 1.22;
         margin: 0 0 0.55rem;
     }
+    .prd-cta-title strong { font-weight: 700; }
     .prd-cta-desc {
         font-size: 0.95rem;
         font-weight: 400;
@@ -193,7 +197,7 @@
         padding: 0.45rem 0.45rem 0.45rem 1.4rem;
         font-family: var(--font);
         font-size: 0.78rem;
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         white-space: nowrap;
@@ -294,7 +298,7 @@
             @endif
 
             <div class="prd-box">
-                <h2 class="prd-sec-title">Detail &amp; Ruang Lingkup Proyek</h2>
+                <h2 class="prd-sec-title">Detail &amp; <strong>Ruang Lingkup Proyek</strong></h2>
                 <p style="font-size:0.95rem;color:#334155;line-height:1.75;margin:0;">
                     {{ $project->summary ?: ($project->description ?: "Proyek {$project->title} — Kategori {$project->category}, klien {$project->client}, lokasi {$project->location}.") }}
                 </p>
@@ -309,7 +313,7 @@
                 </ul>
             </div>
 
-            <a href="{{ route('projects.index', ['category' => $project->category]) }}" style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.85rem;font-weight:700;color:#0F172A;text-decoration:none;border:1.5px solid #CBD5E1;padding:0.7rem 1.15rem;">
+            <a href="{{ route('projects.index', ['category' => $project->category]) }}" style="display:inline-flex;align-items:center;gap:0.45rem;font-size:0.85rem;font-weight:600;color:#0F172A;text-decoration:none;border:1.5px solid #CBD5E1;padding:0.7rem 1.15rem;">
                 &larr; Lihat Semua Proyek {{ $project->category }}
             </a>
         </div>
@@ -338,7 +342,7 @@
 <section class="prd-cta-band" aria-label="Konsultasi Proyek & Penawaran">
     <div class="prd-cta-inner">
         <div class="prd-cta-copy">
-            <h2 class="prd-cta-title">Butuh pekerjaan serupa di fasilitas Anda?</h2>
+            <h2 class="prd-cta-title">Butuh pekerjaan serupa <strong>di fasilitas Anda?</strong></h2>
             <p class="prd-cta-desc">Tim engineer dan laboratorium MSE siap membantu maintenance trafo, treatment oli, dan uji kelistrikan sesuai standar PLN &amp; IEC.</p>
         </div>
         <button type="button" onclick="openOrderModal('Proyek: ' + {{ json_encode($project->title) }})" class="prd-btn-cta">
@@ -354,17 +358,17 @@
 
 @if($related->count())
     <div class="prd-rel-wrap">
-        <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#DC2626;margin-bottom:0.35rem;">Portofolio Terkait</div>
-        <h2 style="font-size:1.4rem;font-weight:800;color:#0F172A;margin:0;">Proyek Lainnya</h2>
+        <div style="font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#DC2626;margin-bottom:0.35rem;">Portofolio Terkait</div>
+        <h2 style="font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:400;letter-spacing:-0.02em;color:#0F172A;margin:0;">Proyek <strong style="font-weight:700;">Lainnya</strong></h2>
         <div class="prd-rel-grid">
             @foreach($related as $rel)
                 <a href="{{ route('projects.show', $rel->slug) }}" class="prd-rel-card">
                     <div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.84rem;font-weight:700;margin-bottom:0.65rem;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.84rem;font-weight:600;margin-bottom:0.65rem;">
                             <span style="color:#DC2626;">{{ $rel->category }}</span>
-                            @if($rel->year)<span style="color:#475569;">{{ $rel->year }}</span>@endif
+                            @if($rel->year)<span style="color:#475569;font-weight:500;">{{ $rel->year }}</span>@endif
                         </div>
-                        <div style="font-size:1.02rem;font-weight:800;color:#0F172A;line-height:1.45;">{{ $rel->title }}</div>
+                        <div style="font-size:1rem;font-weight:600;color:#0F172A;line-height:1.45;">{{ $rel->title }}</div>
                     </div>
                     <div style="font-size:0.84rem;color:#64748B;line-height:1.55;">{{ collect([$rel->client, $rel->location])->filter()->implode(' · ') }}</div>
                 </a>

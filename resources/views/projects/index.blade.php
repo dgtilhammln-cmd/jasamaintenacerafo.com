@@ -17,7 +17,9 @@
         background: var(--c-bg);
         font-family: var(--font);
         color: var(--c-text);
+        font-weight: 400;
     }
+    .ph-title { font-weight: 500 !important; letter-spacing: -0.02em; }
 
     .pr-wrap {
         max-width: 1240px;
@@ -41,14 +43,14 @@
     }
     .pr-stat-val {
         font-size: 1.75rem;
-        font-weight: 800;
+        font-weight: 600;
         color: var(--c-text);
         line-height: 1.1;
         margin-bottom: 0.35rem;
     }
     .pr-stat-lbl {
         font-size: 0.78rem;
-        font-weight: 700;
+        font-weight: 500;
         color: var(--c-muted);
         text-transform: uppercase;
         letter-spacing: 0.08em;
@@ -88,7 +90,7 @@
         border: 1.5px solid #CBD5E1;
         background: #FFFFFF;
         font-size: 0.875rem;
-        font-weight: 600;
+        font-weight: 500;
         font-family: var(--font);
         color: var(--c-text);
         border-radius: 0 !important;
@@ -101,7 +103,7 @@
         border: none;
         padding: 0.78rem 1.4rem;
         font-size: 0.85rem;
-        font-weight: 700;
+        font-weight: 600;
         font-family: var(--font);
         cursor: pointer;
         border-radius: 0 !important;
@@ -123,7 +125,7 @@
         gap: 0.4rem;
         padding: 0.5rem 0.9rem;
         font-size: 0.78rem;
-        font-weight: 700;
+        font-weight: 500;
         border: 1.5px solid var(--c-border);
         background: #FFFFFF;
         color: #334155;
@@ -178,18 +180,18 @@
     }
     .pr-badge-cat {
         font-size: 0.85rem;
-        font-weight: 700;
+        font-weight: 600;
         color: #DC2626;
         letter-spacing: -0.01em;
     }
     .pr-badge-year {
         font-size: 0.85rem;
-        font-weight: 700;
+        font-weight: 500;
         color: #475569;
     }
     .pr-card-title {
-        font-size: 1.06rem;
-        font-weight: 800;
+        font-size: 1.04rem;
+        font-weight: 600;
         color: #0F172A;
         line-height: 1.45;
         margin: 0 0 0.85rem;
@@ -222,7 +224,7 @@
     }
     .pr-faq-item summary {
         padding: 1.1rem 1.25rem;
-        font-weight: 700;
+        font-weight: 600;
         font-size: 0.95rem;
         cursor: pointer;
         list-style: none;
@@ -326,7 +328,7 @@
             @if($category) pada kategori <strong>{{ $category }}</strong>@endif
             @if($year) tahun <strong>{{ $year }}</strong>@endif
         </div>
-        <button type="button" onclick="openOrderModal('Konsultasi Proyek & Penawaran')" style="background:#DC2626;color:#FFF;border:none;padding:0.65rem 1.25rem;font-weight:700;font-size:0.82rem;cursor:pointer;">
+        <button type="button" onclick="openOrderModal('Konsultasi Proyek & Penawaran')" style="background:#DC2626;color:#FFF;border:none;padding:0.65rem 1.25rem;font-weight:600;font-size:0.82rem;cursor:pointer;">
             Konsultasi Proyek Serupa
         </button>
     </div>
@@ -364,8 +366,8 @@
 
     {{-- AEO FAQ Section --}}
     <div class="pr-faq-sec">
-        <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.12em;color:#DC2626;margin-bottom:0.5rem;">AEO • Informasi Teknis Proyek</div>
-        <h2 style="font-size:1.5rem;font-weight:800;color:#0F172A;margin:0 0 1.5rem;">Pertanyaan Umum Seputar Pengalaman Proyek MSE</h2>
+        <div style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.12em;color:#DC2626;margin-bottom:0.5rem;">AEO • Informasi Teknis Proyek</div>
+        <h2 style="font-size:clamp(1.4rem,2.6vw,2rem);font-weight:400;color:#0F172A;letter-spacing:-0.02em;margin:0 0 1.5rem;">Pertanyaan Umum <strong style="font-weight:700;">Seputar Proyek MSE</strong></h2>
         @foreach($faqs as $f)
             <details class="pr-faq-item">
                 <summary>

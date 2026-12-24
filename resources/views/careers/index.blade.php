@@ -12,24 +12,26 @@
         --font: 'Montserrat', sans-serif;
     }
 
-    body { background: var(--c-bg); font-family: var(--font); color: var(--c-text); }
+    body { background: var(--c-bg); font-family: var(--font); color: var(--c-text); font-weight: 400; }
+    .ph-title { font-weight: 500 !important; letter-spacing: -0.02em; }
 
     .kr-wrap { max-width: 1200px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
 
     .kr-intro { max-width: 820px; margin-bottom: 3.5rem; }
     .kr-eyebrow {
-        font-size: 0.74rem; font-weight: 800; letter-spacing: 0.14em;
+        font-size: 0.74rem; font-weight: 600; letter-spacing: 0.14em;
         text-transform: uppercase; color: var(--c-red); margin-bottom: 0.65rem;
         display: inline-flex; align-items: center; gap: 0.5rem;
     }
     .kr-eyebrow::before { content: ''; width: 18px; height: 2px; background: var(--c-red); }
-    .kr-h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); font-weight: 800; line-height: 1.25; color: var(--c-text); margin: 0 0 1rem; }
-    .kr-p { font-size: 0.98rem; line-height: 1.8; color: #475569; margin: 0 0 1rem; }
+    .kr-h2 { font-size: clamp(1.5rem, 2.8vw, 2.15rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.22; color: var(--c-text); margin: 0 0 1rem; }
+    .kr-h2 strong { font-weight: 700; }
+    .kr-p { font-size: 0.98rem; line-height: 1.8; color: #475569; margin: 0 0 1rem; font-weight: 400; }
 
     .kr-btn {
         display: inline-flex; align-items: center; gap: 0.5rem;
         background: var(--c-red); color: #FFFFFF; border: none;
-        padding: 0.9rem 1.65rem; font-size: 0.88rem; font-weight: 700;
+        padding: 0.9rem 1.65rem; font-size: 0.88rem; font-weight: 600;
         text-decoration: none !important; cursor: pointer;
         transition: background 0.2s, transform 0.2s;
     }
@@ -55,7 +57,7 @@
     .kr-dl-row:last-child { border-bottom: none; }
     .kr-dl dt {
         background: var(--c-surface); padding: 1rem 1.1rem;
-        font-size: 0.82rem; font-weight: 800; color: var(--c-text);
+        font-size: 0.84rem; font-weight: 600; color: var(--c-text);
     }
     .kr-dl dd {
         padding: 1rem 1.15rem; margin: 0; font-size: 0.88rem; color: #475569; line-height: 1.6;
@@ -76,9 +78,9 @@
     .kr-job-top {
         display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.7rem;
     }
-    .kr-job-div { font-size: 0.82rem; font-weight: 700; color: var(--c-red); }
-    .kr-job-close { font-size: 0.8rem; font-weight: 700; color: #475569; }
-    .kr-job-title { font-size: 1.12rem; font-weight: 800; color: var(--c-text); margin: 0 0 0.65rem; transition: color 0.2s; }
+    .kr-job-div { font-size: 0.82rem; font-weight: 600; color: var(--c-red); }
+    .kr-job-close { font-size: 0.8rem; font-weight: 500; color: #475569; }
+    .kr-job-title { font-size: 1.08rem; font-weight: 600; color: var(--c-text); margin: 0 0 0.65rem; transition: color 0.2s; }
     .kr-job-card:hover .kr-job-title { color: var(--c-red); }
     .kr-job-sub { font-size: 0.86rem; color: var(--c-muted); margin: 0; line-height: 1.6; }
 
@@ -99,7 +101,7 @@
     /* FAQ */
     .kr-faq-item { background: var(--c-surface); border: 1.5px solid var(--c-border); margin-bottom: 0.75rem; }
     .kr-faq-item summary {
-        padding: 1.1rem 1.25rem; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+        padding: 1.1rem 1.25rem; font-weight: 600; font-size: 0.95rem; cursor: pointer;
         list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     }
     .kr-faq-item summary::-webkit-details-marker { display: none; }
@@ -131,7 +133,7 @@
     {{-- Pembuka --}}
     <div class="kr-intro">
         <div class="kr-eyebrow">Karir PT. Mardika Sarana Engineering</div>
-        <h2 class="kr-h2">Listrik Menyala Karena Ada yang Menjaganya</h2>
+        <h2 class="kr-h2">Listrik Menyala <strong>Karena Ada yang Menjaganya</strong></h2>
         <p class="kr-p">
             Rumah sakit, pabrik, dan rumah keluarga kita bergantung pada jaringan listrik yang andal. Membangun dan merawatnya adalah pekerjaan MSE sejak 1982, lewat ratusan proyek kelistrikan dan perawatan transformator untuk industri dan utilitas di seluruh Indonesia.
         </p>
@@ -152,7 +154,7 @@
         </div>
         <div>
             <div class="kr-eyebrow">Divisi di MSE</div>
-            <h2 class="kr-h2" style="font-size:1.6rem;">Teknis atau administrasi, setiap divisi punya peran.</h2>
+            <h2 class="kr-h2" style="font-size:1.6rem;">Teknis atau administrasi, <strong>setiap divisi punya peran.</strong></h2>
             <dl class="kr-dl">
                 @foreach($divisions as $div)
                     <div class="kr-dl-row">
@@ -170,7 +172,7 @@
     {{-- Lowongan Aktif --}}
     <div class="kr-sec" id="lowongan">
         <div class="kr-eyebrow">Posisi Dibuka</div>
-        <h2 class="kr-h2" style="font-size:1.65rem;margin-bottom:0.35rem;">Lowongan Tersedia</h2>
+        <h2 class="kr-h2" style="font-size:1.65rem;margin-bottom:0.35rem;">Lowongan <strong>Tersedia</strong></h2>
         <p class="kr-p" style="margin-bottom:0;">Klik posisi di bawah ini untuk melihat uraian tugas, persyaratan, dan pengiriman lamaran.</p>
 
         @if($careers->count())
@@ -200,7 +202,7 @@
     {{-- Cara Melamar --}}
     <div class="kr-sec" id="melamar">
         <div class="kr-eyebrow">Prosedur Rekrutmen</div>
-        <h2 class="kr-h2" style="font-size:1.65rem;">Cara Melamar</h2>
+        <h2 class="kr-h2" style="font-size:1.65rem;">Cara <strong>Melamar</strong></h2>
         <ol class="kr-steps">
             <li><strong>Siapkan CV dalam satu berkas PDF.</strong> Tulis divisi yang Anda tuju, pendidikan, pengalaman kerja, dan sertifikat bila ada.</li>
             <li><strong>Kirim ke <a href="mailto:office@mse.co.id?subject=Lamaran%20-%20Divisi%20-%20Nama%20Anda">office@mse.co.id</a></strong> dengan subjek <em>“Lamaran - Divisi - Nama Anda”</em>.</li>
@@ -214,9 +216,9 @@
 
     {{-- Anti-Penipuan --}}
     <div class="kr-notice">
-        <h2 style="font-size:1.25rem;font-weight:800;margin:0 0 0.65rem;color:var(--c-text);">Melamar di MSE Tidak Dipungut Biaya</h2>
+        <h2 style="font-size:1.22rem;font-weight:600;margin:0 0 0.65rem;color:var(--c-text);">Melamar di MSE Tidak Dipungut Biaya</h2>
         <p class="kr-p" style="font-size:0.92rem;margin-bottom:0.65rem;">
-            MSE tidak meminta uang dalam bentuk apa pun kepada pelamar, termasuk untuk seragam, pelatihan, tiket, atau pemeriksaan kesehatan. Bila ada yang memintanya atas nama MSE, jangan dibayar dan laporkan ke <a href="mailto:office@mse.co.id" style="color:var(--c-red);font-weight:700;">office@mse.co.id</a>.
+            MSE tidak meminta uang dalam bentuk apa pun kepada pelamar, termasuk untuk seragam, pelatihan, tiket, atau pemeriksaan kesehatan. Bila ada yang memintanya atas nama MSE, jangan dibayar dan laporkan ke <a href="mailto:office@mse.co.id" style="color:var(--c-red);font-weight:600;">office@mse.co.id</a>.
         </p>
         <p class="kr-p" style="font-size:0.92rem;margin:0;">
             Jangan kirim KTP, Kartu Keluarga, ijazah, atau nomor rekening bersama CV. Data lamaran hanya kami pakai untuk proses penerimaan karyawan.
@@ -226,7 +228,7 @@
     {{-- FAQ / AEO --}}
     <div class="kr-sec" style="padding-top:0;border-top:none;margin-bottom:0;">
         <div class="kr-eyebrow">AEO • Informasi Pelamar</div>
-        <h2 class="kr-h2" style="font-size:1.55rem;margin-bottom:1.25rem;">Pertanyaan Calon Pelamar</h2>
+        <h2 class="kr-h2" style="font-size:1.55rem;margin-bottom:1.25rem;">Pertanyaan <strong>Calon Pelamar</strong></h2>
 
         <details class="kr-faq-item" open>
             <summary><span>Apakah lulusan nonteknik bisa melamar?</span></summary>
