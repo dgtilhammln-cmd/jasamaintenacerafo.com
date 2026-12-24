@@ -15,7 +15,7 @@
     body { background: var(--c-bg); font-family: var(--font); color: var(--c-text); font-weight: 400; }
 
     .eqd-hero {
-        background: #0F172A;
+        background: #000000;
         color: #FFFFFF;
         padding: 8.25rem 1.5rem 3.5rem;
         border-bottom: 3px solid var(--c-red);

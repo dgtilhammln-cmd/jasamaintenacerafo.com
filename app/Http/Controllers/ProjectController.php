@@ -57,7 +57,28 @@ class ProjectController extends Controller
         $minYear  = Project::active()->whereNotNull('year')->min('year') ?: 1993;
         $maxYear  = Project::active()->whereNotNull('year')->max('year') ?: (int) date('Y');
 
+        $clientCount = Project::active()
+            ->whereNotNull('client')
+            ->where('client', '!=', '')
+            ->distinct('client')
+            ->count('client');
+
+        $provinceCount = Project::active()
+            ->whereNotNull('location')
+            ->where('location', '!=', '')
+            ->pluck('location')
+            ->map(function ($loc) {
+                $parts = explode(',', (string) $loc);
+                return strtoupper(trim((string) end($parts)));
+            })
+            ->filter()
+            ->unique()
+            ->count();
+
         $settings = Setting::getAllAsArray();
+        $statsHoverBg = !empty($settings['about_stats_hover_bg'])
+            ? asset('storage/' . $settings['about_stats_hover_bg'])
+            : asset('images/stats-hover-bg-default.jpg');
         $comp     = Setting::get('company_name', 'PT. Mardika Sarana Engineering');
         $appUrl   = rtrim(config('app.url', 'https://jasamaintenancetrafo.com'), '/');
 
@@ -149,6 +170,9 @@ class ProjectController extends Controller
             'year',
             'search',
             'totalAll',
+            'clientCount',
+            'provinceCount',
+            'statsHoverBg',
             'minYear',
             'maxYear',
             'faqs',

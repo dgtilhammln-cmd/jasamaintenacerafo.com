@@ -30,36 +30,115 @@
     }
     .pr-wrap *, .pr-wrap *::before, .pr-wrap *::after { box-sizing: border-box; }
 
-    /* Stats Strip (Home Theme) */
+    /* Stats Strip (100% matching MSE Home Shield/Wings Geometric Grid) */
     .pr-stats {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1.25rem;
+        border: 1px solid #E5E7EB;
+        background: #FFFFFF;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
         margin-bottom: 2.5rem;
+        width: 100%;
     }
     .pr-stat-card {
-        background: var(--c-surface);
-        border: 1.5px solid var(--c-border);
-        border-left: 4px solid var(--c-red);
-        padding: 1.35rem 1.5rem;
-        border-radius: 0 !important;
+        background: #FFFFFF;
+        padding: 2.25rem 1.25rem 2rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        border-right: 1px solid #E5E7EB;
+        overflow: hidden;
         min-width: 0;
-        overflow-wrap: anywhere;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.4s ease;
     }
+    .pr-stat-card:last-child { border-right: none; }
+    .pr-stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+        z-index: 10;
+    }
+    .pr-stat-card-bg {
+        position: absolute;
+        inset: 0;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transform: scale(1.08);
+        transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 0;
+        pointer-events: none;
+    }
+    .pr-stat-card-bg::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.88);
+    }
+    .pr-stat-card:hover .pr-stat-card-bg { opacity: 1; transform: scale(1); }
+    .pr-stat-card::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background: repeating-linear-gradient(-45deg, #F97316, #F97316 8px, #000000 8px, #000000 16px);
+        transform: scaleX(0);
+        transform-origin: left;
+        opacity: 0;
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        z-index: 5;
+    }
+    .pr-stat-card:hover::after { opacity: 1; transform: scaleX(1); }
+    .pr-stat-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+    .pr-badge-wrap {
+        position: relative;
+        width: 70px;
+        height: 60px;
+        margin: 0 auto 1.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .pr-badge-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+    .pr-badge-wings { fill: #DC2626; transition: fill 0.4s ease; }
+    .pr-badge-shield { fill: #000000; transition: fill 0.4s ease; }
+    .pr-badge-icon { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; margin-top: -3px; transition: transform 0.4s ease; }
+    .pr-stat-card:hover .pr-badge-icon { transform: scale(1.08); }
+    .pr-stat-card:hover .pr-badge-wings { fill: #FFFFFF; }
+    .pr-stat-card:hover .pr-badge-shield { fill: #DC2626; }
     .pr-stat-val {
-        font-size: 1.75rem;
-        font-weight: 600;
-        color: var(--c-text);
-        line-height: 1.1;
-        margin-bottom: 0.35rem;
+        font-family: var(--font);
+        font-size: clamp(1.85rem, 2.4vw, 2.3rem);
+        font-weight: 700;
+        color: #DC2626;
+        line-height: 1;
+        margin: 0 0 0.5rem;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        transition: color 0.4s ease, transform 0.4s ease;
     }
+    .pr-stat-card:hover .pr-stat-val { color: #FFFFFF; transform: scale(1.05); }
     .pr-stat-lbl {
-        font-size: 0.78rem;
+        font-family: var(--font);
+        font-size: 0.88rem;
         font-weight: 500;
-        color: var(--c-muted);
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
+        color: #374151;
+        line-height: 1.35;
+        margin: 0;
+        transition: color 0.4s ease;
     }
+    .pr-stat-card:hover .pr-stat-lbl { color: #FFFFFF; }
 
     /* Filter Toolbar */
     .pr-filter-box {
@@ -253,14 +332,17 @@
 
     @media (max-width: 1024px) {
         .pr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .pr-stat-card:nth-child(2) { border-right: none; }
+        .pr-stat-card:nth-child(1), .pr-stat-card:nth-child(2) { border-bottom: 1px solid #E5E7EB; }
         .pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
         .pr-wrap { padding: 2.25rem 1rem 3.5rem; }
-        .pr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-        .pr-stat-card { padding: 0.9rem; }
-        .pr-stat-val { font-size: 1.25rem; }
-        .pr-stat-lbl { font-size: 0.7rem; letter-spacing: 0.04em; }
+        .pr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .pr-stat-card { padding: 1.5rem 0.75rem 1.35rem; }
+        .pr-badge-wrap { width: 58px; height: 50px; margin-bottom: 0.9rem; }
+        .pr-stat-val { font-size: 1.65rem; }
+        .pr-stat-lbl { font-size: 0.8rem; }
         .pr-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
         .pr-cats-scroll { flex-wrap: wrap; }
         .pr-year-select, .pr-btn-filter { width: 100%; }
@@ -278,23 +360,107 @@
 
 <div class="pr-wrap">
 
-    {{-- Stats Bar --}}
-    <div class="pr-stats">
+    {{-- Stats Bar (MSE Shield/Wings + Count-Up Animation) --}}
+    <div class="pr-stats" id="prStatsGrid">
+        {{-- Card 1: Total Proyek --}}
         <div class="pr-stat-card">
-            <div class="pr-stat-val">{{ number_format($totalAll) }}+</div>
-            <div class="pr-stat-lbl">Proyek Terdokumentasi</div>
+            <div class="pr-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
+            <div class="pr-stat-content">
+                <div class="pr-badge-wrap">
+                    <svg class="pr-badge-svg" viewBox="0 0 80 68" width="70" height="60" aria-hidden="true">
+                        <path class="pr-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
+                        <path class="pr-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
+                    </svg>
+                    <div class="pr-badge-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2" />
+                            <path d="M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2" />
+                            <path d="M4 22h16" />
+                            <path d="M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34" />
+                            <path d="M6 3h12v7a6 6 0 0 1-12 0V3z" />
+                            <polygon points="12 6.5 13.09 8.7 15.5 9.06 13.75 10.77 14.16 13.17 12 12.03 9.84 13.17 10.25 10.77 8.5 9.06 10.91 8.7 12 6.5" fill="#FFFFFF" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="pr-stat-val" data-counter="{{ $totalAll }}+">{{ $totalAll }}+</div>
+                <div class="pr-stat-lbl">Proyek Terdokumentasi</div>
+            </div>
         </div>
+
+        {{-- Card 2: Pemberi Kerja --}}
         <div class="pr-stat-card">
-            <div class="pr-stat-val">{{ $minYear }}–{{ $maxYear }}</div>
-            <div class="pr-stat-lbl">Rentang Tahun Proyek</div>
+            <div class="pr-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
+            <div class="pr-stat-content">
+                <div class="pr-badge-wrap">
+                    <svg class="pr-badge-svg" viewBox="0 0 80 68" width="70" height="60" aria-hidden="true">
+                        <path class="pr-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
+                        <path class="pr-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
+                    </svg>
+                    <div class="pr-badge-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v4" />
+                            <rect x="10" y="2" width="10" height="7" rx="1" />
+                            <line x1="12" y1="4.5" x2="16" y2="4.5" />
+                            <path d="m11 14 2 2 4-4" />
+                            <path d="m4 17 4-4 2.5 2.5a2 2 0 0 0 2.8 0L17 12" />
+                            <path d="m20 17-3-3" />
+                            <path d="M4 21l3.5-3.5" />
+                            <path d="M20 21l-3.5-3.5" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="pr-stat-val" data-counter="{{ $clientCount }}+">{{ $clientCount }}+</div>
+                <div class="pr-stat-lbl">Pemberi Kerja</div>
+            </div>
         </div>
+
+        {{-- Card 3: Kategori Spesialisasi --}}
         <div class="pr-stat-card">
-            <div class="pr-stat-val">{{ $categories->count() }}</div>
-            <div class="pr-stat-lbl">Kategori Spesialisasi</div>
+            <div class="pr-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
+            <div class="pr-stat-content">
+                <div class="pr-badge-wrap">
+                    <svg class="pr-badge-svg" viewBox="0 0 80 68" width="70" height="60" aria-hidden="true">
+                        <path class="pr-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
+                        <path class="pr-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
+                    </svg>
+                    <div class="pr-badge-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 12.8 3.8 14.8 4.1 13.4 5.5 13.7 7.5 12 6.5 10.3 7.5 10.6 5.5 9.2 4.1 11.2 3.8 12 2" fill="#FFFFFF" />
+                            <polygon points="6 4 6.6 5.3 8.1 5.5 7 6.6 7.3 8 6 7.3 4.7 8 5 6.6 3.9 5.5 5.4 5.3 6 4" fill="#FFFFFF" />
+                            <polygon points="18 4 18.6 5.3 20.1 5.5 19 6.6 19.3 8 18 7.3 16.7 8 17 6.6 15.9 5.5 17.4 5.3 18 4" fill="#FFFFFF" />
+                            <circle cx="12" cy="11.5" r="2.5" />
+                            <path d="M7 21v-2a4 4 0 0 1 8 0v2" />
+                            <circle cx="4.5" cy="13.5" r="1.8" />
+                            <path d="M1 21v-1.5a3 3 0 0 1 4.5-2.2" />
+                            <circle cx="19.5" cy="13.5" r="1.8" />
+                            <path d="M23 21v-1.5a3 3 0 0 0-4.5-2.2" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="pr-stat-val" data-counter="{{ $categories->count() }}">{{ $categories->count() }}</div>
+                <div class="pr-stat-lbl">Kategori Spesialisasi</div>
+            </div>
         </div>
+
+        {{-- Card 4: Provinsi Terlayani --}}
         <div class="pr-stat-card">
-            <div class="pr-stat-val">Seluruh RI</div>
-            <div class="pr-stat-lbl">PLN, Pembangkit &amp; Industri</div>
+            <div class="pr-stat-card-bg" style="background-image: url('{{ $statsHoverBg }}');"></div>
+            <div class="pr-stat-content">
+                <div class="pr-badge-wrap">
+                    <svg class="pr-badge-svg" viewBox="0 0 80 68" width="70" height="60" aria-hidden="true">
+                        <path class="pr-badge-wings" d="M 4 8 L 76 8 L 62 26 L 18 26 Z" />
+                        <path class="pr-badge-shield" d="M 16 8 L 64 8 L 64 45 L 48 62 L 32 62 L 16 45 Z" />
+                    </svg>
+                    <div class="pr-badge-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+                            <circle cx="12" cy="9" r="3" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="pr-stat-val" data-counter="{{ $provinceCount }}">{{ $provinceCount }}</div>
+                <div class="pr-stat-lbl">Provinsi Terlayani</div>
+            </div>
         </div>
     </div>
 
@@ -392,5 +558,75 @@
     </div>
 
 </div>
+
+<script>
+(function () {
+    function startProjectsCounter() {
+        var grid = document.getElementById('prStatsGrid');
+        if (!grid) return;
+
+        var counters = grid.querySelectorAll('.pr-stat-val[data-counter]');
+        var targets = [];
+        counters.forEach(function (el) {
+            var rawVal = (el.getAttribute('data-counter') || el.textContent).trim();
+            var match = rawVal.match(/^([^\d]*)([\d,.]+)([^\d]*)$/);
+            if (!match) return;
+            var prefix = match[1] || '';
+            var target = parseFloat(match[2].replace(/,/g, ''));
+            var suffix = match[3] || '';
+            if (isNaN(target)) return;
+            el.textContent = prefix + '0' + suffix;
+            targets.push({ el: el, rawVal: rawVal, prefix: prefix, target: target, suffix: suffix });
+        });
+
+        var animated = false;
+        function runCountUp() {
+            if (animated || !targets.length) return;
+            animated = true;
+            var duration = 2200;
+            var startTime = null;
+            function step(ts) {
+                if (!startTime) startTime = ts;
+                var progress = Math.min((ts - startTime) / duration, 1);
+                var easeOut = 1 - Math.pow(1 - progress, 3);
+                targets.forEach(function (t) {
+                    if (progress < 1) {
+                        var current = Math.floor(easeOut * t.target);
+                        t.el.textContent = t.prefix + current.toLocaleString('id-ID') + t.suffix;
+                    } else {
+                        t.el.textContent = t.rawVal;
+                    }
+                });
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+            requestAnimationFrame(step);
+        }
+
+        function triggerWhenReady() {
+            if (document.body.classList.contains('loaded') || !document.getElementById('cv-preloader')) {
+                setTimeout(runCountUp, 120);
+                return true;
+            }
+            return false;
+        }
+
+        if (!triggerWhenReady()) {
+            var mo = new MutationObserver(function () {
+                if (triggerWhenReady()) mo.disconnect();
+            });
+            mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            setTimeout(function () { mo.disconnect(); runCountUp(); }, 2700);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startProjectsCounter);
+    } else {
+        startProjectsCounter();
+    }
+})();
+</script>
 
 @endsection

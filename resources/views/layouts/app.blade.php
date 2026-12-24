@@ -96,22 +96,17 @@
         @else
         #cv-preloader {
             position: fixed; inset: 0; z-index: 99999;
-            display: flex; align-items: center; justify-content: center;
-            background: {{ ($preloaderStyle ?? 'option_2') === 'option_1' ? '#ffffff' : '#090E17' }};
+            display: grid; place-items: center;
+            background: #ffffff;
             opacity: 1; visibility: visible;
-            transition: opacity 0.45s ease, visibility 0.45s ease;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        #cv-preloader img {
+            width: min(240px, 55vw);
+            height: auto;
+            display: block;
         }
         body.loaded #cv-preloader { opacity: 0; visibility: hidden; pointer-events: none; }
-        .cv-preloader-op1 {
-            background: #ffffff; width: 100%; height: 100%;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-        }
-        .cv-op1-logo-wrap { position: relative; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: center; }
-        .cv-op1-logo { max-width: 170px; max-height: 85px; object-fit: contain; animation: op1-pulse 1.6s ease-in-out infinite; }
-        .cv-op1-bar { width: 180px; height: 3px; background: #F1F5F9; position: relative; overflow: hidden; }
-        .cv-op1-bar-fill { position: absolute; left: 0; top: 0; height: 100%; width: 50%; background: var(--preloader-accent, #0F172A); animation: op1-slide 1.2s ease-in-out infinite; }
-        @keyframes op1-pulse { 0%, 100% { opacity: 0.88; transform: scale(1); } 50% { opacity: 1; transform: scale(1.03); } }
-        @keyframes op1-slide { 0% { left: -50%; } 100% { left: 100%; } }
         @endif
         @if($breadcrumbBg)
         .page-hero {
@@ -160,65 +155,14 @@
     @endif
     {{-- Preloader --}}
     @if(($preloaderEnable ?? '1') !== '0')
-    <div id="cv-preloader">
-        @if($preloaderStyle === 'option_1')
-            {{-- OPSI 1: KLASIK MINIMALIS --}}
-            <div class="cv-preloader-op1">
-                <div class="cv-op1-logo-wrap">
-                    @if($preloaderLogo)
-                        <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="{{ $companyName }}" class="cv-op1-logo" loading="eager" fetchpriority="high">
-                    @else
-                        <div style="font-family:'Montserrat',sans-serif;font-size:1.4rem;font-weight:800;color:#0F172A;">{{ strtoupper($companyName) }}</div>
-                    @endif
-                </div>
-                <div class="cv-op1-bar">
-                    <div class="cv-op1-bar-fill"></div>
-                </div>
-            </div>
-        @else
-            {{-- OPSI 2: ENGINEERING / TEKNIK TELEMETRY --}}
-            <div class="cv-preloader-op2">
-                <div class="cv-op2-grid"></div>
-                <div class="cv-op2-box">
-                    <div class="cv-op2-corner cv-op2-corner-tl"></div>
-                    <div class="cv-op2-corner cv-op2-corner-tr"></div>
-                    <div class="cv-op2-corner cv-op2-corner-bl"></div>
-                    <div class="cv-op2-corner cv-op2-corner-br"></div>
-
-                    <div class="cv-op2-badge">
-                        <span class="cv-op2-badge-dot"></span>
-                        HIGH-VOLTAGE ENGINEERING TELEMETRY
-                    </div>
-
-                    @if($preloaderLogo)
-                        <img src="{{ asset('storage/'.$preloaderLogo) }}" alt="{{ $companyName }}" class="cv-op2-logo" loading="eager" fetchpriority="high">
-                    @else
-                        <div style="font-size:1.25rem;font-weight:800;color:#FFFFFF;letter-spacing:-0.02em;margin-bottom:1rem;">
-                            {{ strtoupper($companyName) }}
-                        </div>
-                    @endif
-
-                    <svg class="cv-op2-wave" viewBox="0 0 200 24">
-                        <path d="M0,12 L50,12 L65,2 L80,22 L95,8 L105,16 L115,12 L200,12" />
-                    </svg>
-
-                    <div class="cv-op2-telemetry">
-                        <div>FREQUENCY: <strong>50.0 Hz AC</strong> &bull; STATUS: <strong style="color:#22C55E;">ACTIVE</strong></div>
-                        <div>CALIBRATION: <strong>IEC 60422 / SPLN</strong></div>
-                    </div>
-
-                    <div class="cv-op2-track">
-                        <div class="cv-op2-fill"></div>
-                    </div>
-                </div>
-            </div>
-        @endif
+    <div id="cv-preloader" aria-hidden="true">
+        <img src="{{ asset('images/mse-loading.webp') }}" alt="{{ $companyName }}" width="240" height="240" loading="eager" fetchpriority="high" decoding="async">
     </div>
 
     <script>
         (function() {
             var startTime = Date.now();
-            var minVisibleMs = 450;
+            var minVisibleMs = 1100;
             var hidden = false;
 
             function hidePreloader() {
@@ -232,7 +176,7 @@
                     if (p) {
                         setTimeout(function() {
                             if (p && p.parentNode) p.parentNode.removeChild(p);
-                        }, 500);
+                        }, 450);
                     }
                 }, wait);
             }
@@ -241,8 +185,7 @@
                 hidePreloader();
             } else {
                 window.addEventListener('load', hidePreloader);
-                // Fallback max wait so slow external scripts never trap the preloader
-                setTimeout(hidePreloader, 2200);
+                setTimeout(hidePreloader, 2600);
             }
         })();
     </script>

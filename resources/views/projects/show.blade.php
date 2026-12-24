@@ -20,7 +20,7 @@
 
     .prd-hero {
         position: relative;
-        background: #0F172A;
+        background: #000000;
         color: #FFFFFF;
         padding: 8.5rem 1.5rem 4rem;
         border-bottom: 3px solid var(--c-red);

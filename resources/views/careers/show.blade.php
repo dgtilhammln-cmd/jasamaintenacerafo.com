@@ -6,7 +6,7 @@
     body { background: var(--c-bg); font-family: var(--font); color: var(--c-text); }
 
     .krd-hero {
-        background: #0F172A; color: #FFFFFF; padding: 8.5rem 1.5rem 3.5rem;
+        background: #000000; color: #FFFFFF; padding: 8.5rem 1.5rem 3.5rem;
         border-bottom: 3px solid var(--c-red);
     }
     .krd-inner { max-width: 960px; margin: 0 auto; }

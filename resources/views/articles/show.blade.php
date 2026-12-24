@@ -45,7 +45,7 @@
         .sv-hero-premium {
             position: relative;
             padding: calc(76px + 3rem) 1.5rem 3.5rem;
-            background: #0F172A;
+            background: #000000;
             overflow: hidden;
             border-bottom: 2px solid #DC2626;
         }
