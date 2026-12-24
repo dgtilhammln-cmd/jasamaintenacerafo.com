@@ -71,6 +71,9 @@
 
     {{-- Dynamic Theme Variables & Scrollbar --}}
     <style>
+        html, body { max-width: 100% !important; overflow-x: clip !important; }
+        main { max-width: 100%; overflow-x: clip; }
+        *, *::before, *::after { box-sizing: border-box; }
         :root {
             --brand: {{ $brandColor }};
             --brand-dark: {{ $brandColor }};

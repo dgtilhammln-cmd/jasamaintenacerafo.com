@@ -10,145 +10,174 @@ use Illuminate\Support\Str;
 
 class EquipmentController extends Controller
 {
-    public function index(Request $request)
+    private function fetchAllActive()
     {
-        // 1. Fetch equipments safely with auto-seed & fallback
         try {
             if (Schema::hasTable('equipments')) {
-                // Auto seed if table is completely empty
                 if (Equipment::count() === 0) {
                     try {
-                        $seeder = new \Database\Seeders\EquipmentSeeder();
-                        $seeder->run();
+                        (new \Database\Seeders\EquipmentSeeder())->run();
                     } catch (\Throwable $seederErr) {
-                        // ignore seeder failure and proceed
                     }
                 }
-
-                $query = Equipment::where('is_active', true)->orderBy('order', 'asc');
-
-                $search = trim($request->get('q', ''));
-                if (!empty($search)) {
-                    $query->where(function ($w) use ($search) {
-                        $w->where('name', 'like', "%{$search}%")
-                            ->orWhere('brand', 'like', "%{$search}%")
-                            ->orWhere('model_type', 'like', "%{$search}%")
-                            ->orWhere('category', 'like', "%{$search}%")
-                            ->orWhere('specs', 'like', "%{$search}%")
-                            ->orWhere('description', 'like', "%{$search}%");
-                    });
+                $rows = Equipment::where('is_active', true)->orderBy('order', 'asc')->orderBy('id', 'asc')->get();
+                if ($rows->isNotEmpty()) {
+                    return $rows;
                 }
-
-                $selectedCategory = trim($request->get('category', 'all'));
-                if (!empty($selectedCategory) && $selectedCategory !== 'all') {
-                    $query->where('category', $selectedCategory);
-                }
-
-                $selectedBrand = trim($request->get('brand', 'all'));
-                if (!empty($selectedBrand) && $selectedBrand !== 'all') {
-                    $query->where('brand', $selectedBrand);
-                }
-
-                $equipments = $query->get();
-
-                if ($equipments->isEmpty() && empty($search) && $selectedCategory === 'all' && $selectedBrand === 'all') {
-                    $equipments = Equipment::getStaticFallbackList();
-                }
-            } else {
-                $equipments = Equipment::getStaticFallbackList();
             }
         } catch (\Throwable $e) {
-            $equipments = Equipment::getStaticFallbackList();
         }
 
-        // Apply filters to collection if fallback was used
-        if ($equipments instanceof \Illuminate\Support\Collection) {
-            $search = trim($request->get('q', ''));
-            if (!empty($search)) {
-                $s = strtolower($search);
-                $equipments = $equipments->filter(function ($item) use ($s) {
-                    return str_contains(strtolower($item->name ?? ''), $s)
-                        || str_contains(strtolower($item->brand ?? ''), $s)
-                        || str_contains(strtolower($item->model_type ?? ''), $s)
-                        || str_contains(strtolower($item->category ?? ''), $s)
-                        || str_contains(strtolower($item->specs ?? ''), $s)
-                        || str_contains(strtolower($item->description ?? ''), $s);
-                });
-            }
+        return Equipment::getStaticFallbackList();
+    }
 
-            $selectedCategory = trim($request->get('category', 'all'));
-            if (!empty($selectedCategory) && $selectedCategory !== 'all') {
-                $equipments = $equipments->where('category', $selectedCategory);
-            }
+    public function index(Request $request)
+    {
+        $allEquipments = $this->fetchAllActive();
 
-            $selectedBrand = trim($request->get('brand', 'all'));
-            if (!empty($selectedBrand) && $selectedBrand !== 'all') {
-                $equipments = $equipments->where('brand', $selectedBrand);
-            }
+        $search = trim((string) $request->get('q', ''));
+        $selectedCategory = trim((string) $request->get('category', 'all'));
+        $selectedBrand = trim((string) $request->get('brand', 'all'));
+
+        // Category counts across all active items
+        $categoryCounts = $allEquipments
+            ->filter(fn($item) => !empty($item->category))
+            ->groupBy('category')
+            ->map(fn($group) => $group->count());
+
+        $preferredOrder = [
+            'Perlengkapan Perawatan',
+            'Alat Uji',
+            'Alat Kabel',
+            'Transmisi',
+            'Alat Perawatan',
+            'Las',
+            'Mesin Oli dan Vakum',
+            'Tangki',
+            'Genset',
+        ];
+        $categories = collect($preferredOrder)
+            ->filter(fn($cat) => $categoryCounts->has($cat))
+            ->merge($categoryCounts->keys()->diff($preferredOrder))
+            ->map(fn($cat) => (object) ['name' => $cat, 'total' => $categoryCounts->get($cat)])
+            ->values();
+
+        // Filter items
+        $equipments = $allEquipments;
+        if ($search !== '') {
+            $s = mb_strtolower($search);
+            $equipments = $equipments->filter(function ($item) use ($s) {
+                return str_contains(mb_strtolower((string) ($item->name ?? '')), $s)
+                    || str_contains(mb_strtolower((string) ($item->brand ?? '')), $s)
+                    || str_contains(mb_strtolower((string) ($item->model_type ?? '')), $s)
+                    || str_contains(mb_strtolower((string) ($item->category ?? '')), $s)
+                    || str_contains(mb_strtolower((string) ($item->specs ?? '')), $s)
+                    || str_contains(mb_strtolower((string) ($item->description ?? '')), $s);
+            });
+        }
+        if ($selectedCategory !== '' && strtolower($selectedCategory) !== 'all') {
+            $equipments = $equipments->filter(fn($item) => strcasecmp((string) $item->category, $selectedCategory) === 0);
+        }
+        if ($selectedBrand !== '' && strtolower($selectedBrand) !== 'all') {
+            $equipments = $equipments->filter(fn($item) => strcasecmp((string) $item->brand, $selectedBrand) === 0);
         }
 
-        // 2. Extract unique categories & brands for filter pills
-        try {
-            if (Schema::hasTable('equipments') && Equipment::count() > 0) {
-                $categories = Equipment::where('is_active', true)->whereNotNull('category')->pluck('category')->unique()->filter()->values();
-                $brands = Equipment::where('is_active', true)->whereNotNull('brand')->pluck('brand')->unique()->filter()->values();
-            } else {
-                $allEquipments = Equipment::getStaticFallbackList();
-                $categories = $allEquipments->pluck('category')->unique()->filter()->values();
-                $brands = $allEquipments->pluck('brand')->unique()->filter()->values();
-            }
-        } catch (\Throwable $e) {
-            $allEquipments = Equipment::getStaticFallbackList();
-            $categories = $allEquipments->pluck('category')->unique()->filter()->values();
-            $brands = $allEquipments->pluck('brand')->unique()->filter()->values();
-        }
+        $equipments = $equipments->values();
+        $cardItems  = $equipments->filter(fn($item) => !empty(trim((string) ($item->image ?? ''))))->values();
+        $listItems  = $equipments->filter(fn($item) => empty(trim((string) ($item->image ?? ''))))->values();
+        $totalAll   = $allEquipments->count();
 
-        // 3. Settings & Meta
-        $settings = Setting::getAllAsArray();
-        $comp = Setting::get('company_name', config('app.name', 'PT. Mardika Sarana Engineering'));
-        $pageTitle = 'Peralatan Modern & Terkalibrasi - ' . $comp;
-        $pageDesc = 'Kami memiliki perangkat pengujian transformator milik sendiri yang terkalibrasi secara berkala untuk kecepatan, efisiensi biaya, dan hasil yang sangat akurat tanpa perlu menyewa alat.';
-
-        $ogImg = asset('images/equipment/machine-12a_Eart_Tester_-_Constant_25ER.webp');
-        if (!empty($settings['og_image_default'])) {
-            $ogImg = asset('storage/' . $settings['og_image_default']);
-        }
+        $settings  = Setting::getAllAsArray();
+        $comp      = Setting::get('company_name', config('app.name', 'PT. Mardika Sarana Engineering'));
+        $pageTitle = 'Peralatan Maintenance & Uji Trafo | ' . $comp;
+        $pageDesc  = "Mesin pemurni oli trafo, alat uji trafo, dan alat uji proteksi milik {$comp} ({$totalAll} unit terkalibrasi berkala).";
+        $firstImg  = optional($cardItems->first())->image;
+        $ogImg     = $firstImg ? asset($firstImg) : asset('mse-icon.png');
 
         $seo = [
             'title'       => $pageTitle,
             'description' => $pageDesc,
-            'keywords'    => 'peralatan pengujian trafo, alat uji transformator, omicron, fluke, kyoritsu, megger, hioki, tettex, jasa maintenance trafo surabaya',
+            'keywords'    => 'peralatan pengujian trafo, alat uji transformator, pemurni oli trafo, kato klvc, megger, tettex midas, omicron, isa, ' . strtolower($comp),
             'og_image'    => $ogImg,
             'canonical'   => route('equipment'),
         ];
 
-        // Schema JSON-LD ItemList
         $schema = json_encode([
             '@context'        => 'https://schema.org',
             '@type'           => 'ItemList',
-            'name'            => 'Peralatan Pengujian Transformator ' . $comp,
+            'name'            => 'Peralatan ' . $comp,
             'description'     => $pageDesc,
             'url'             => route('equipment'),
             'numberOfItems'   => $equipments->count(),
-            'itemListElement' => $equipments->values()->map(function ($item, $idx) {
-                return [
-                    '@type'    => 'ListItem',
-                    'position' => $idx + 1,
-                    'name'     => ($item->brand ?? '') . ' - ' . ($item->name ?? '') . ' ' . ($item->model_type ?? ''),
-                    'description' => Str::limit($item->description ?? $item->specs ?? 'Perangkat pengujian transformator terkalibrasi berkala', 150),
+            'itemListElement' => $equipments->map(function ($item, $idx) {
+                $el = [
+                    '@type'       => 'ListItem',
+                    'position'    => $idx + 1,
+                    'name'        => $item->name,
+                    'url'         => route('equipment.show', $item->slug),
+                    'description' => Str::limit($item->description ?? $item->specs ?? 'Peralatan operasional milik MSE terkalibrasi berkala.', 160),
                 ];
+                if (!empty($item->image)) {
+                    $el['image'] = asset($item->image);
+                }
+                return $el;
             })->toArray(),
         ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
         return view('equipment.index', compact(
             'equipments',
+            'cardItems',
+            'listItems',
             'categories',
-            'brands',
+            'totalAll',
+            'search',
+            'selectedCategory',
             'settings',
             'seo',
             'schema',
             'pageTitle',
             'pageDesc'
         ));
+    }
+
+    public function show(string $slug)
+    {
+        $allEquipments = $this->fetchAllActive();
+        $equipment = $allEquipments->firstWhere('slug', $slug);
+        if (!$equipment) {
+            abort(404);
+        }
+
+        $related = $allEquipments
+            ->filter(fn($item) => $item->slug !== $equipment->slug && !empty(trim((string) ($item->image ?? ''))))
+            ->sortByDesc(fn($item) => strcasecmp((string) $item->category, (string) $equipment->category) === 0 ? 1 : 0)
+            ->take(4)
+            ->values();
+
+        $comp   = Setting::get('company_name', 'PT. Mardika Sarana Engineering');
+        $appUrl = rtrim(config('app.url', 'https://jasamaintenancetrafo.com'), '/');
+        $imgUrl = !empty($equipment->image)
+            ? (str_starts_with($equipment->image, 'http') ? $equipment->image : asset(str_starts_with($equipment->image, 'images/') || str_starts_with($equipment->image, 'storage/') ? $equipment->image : 'storage/' . $equipment->image))
+            : asset('mse-icon.png');
+
+        $seo = [
+            'title'       => "{$equipment->name} | Peralatan {$comp}",
+            'description' => Str::limit($equipment->description ?: "{$equipment->name} ({$equipment->specs}) milik {$comp}, siap mendukung proyek maintenance dan pengujian trafo.", 155),
+            'canonical'   => route('equipment.show', $equipment->slug),
+            'og_image'    => $imgUrl,
+        ];
+
+        $schema = json_encode([
+            '@context' => 'https://schema.org',
+            '@type'    => 'Product',
+            'name'     => $equipment->name,
+            'category' => $equipment->category,
+            'image'    => $imgUrl,
+            'brand'    => ['@type' => 'Brand', 'name' => $equipment->brand ?: 'MSE'],
+            'description' => $seo['description'],
+            'provider' => ['@type' => 'Organization', 'name' => $comp, 'url' => $appUrl],
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+        return view('equipment.show', compact('equipment', 'related', 'seo', 'schema', 'imgUrl'));
     }
 }

@@ -80,15 +80,19 @@
 
     .prd-body {
         max-width: 1100px;
+        width: 100%;
+        box-sizing: border-box;
         margin: 0 auto;
         padding: 3.5rem 1.5rem 3.5rem;
     }
+    .prd-body *, .prd-body *::before, .prd-body *::after { box-sizing: border-box; }
     .prd-grid {
         display: grid;
-        grid-template-columns: 1.45fr 1fr;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
         gap: 2.25rem;
         align-items: start;
     }
+    .prd-grid > * { min-width: 0; max-width: 100%; }
     .prd-box {
         background: var(--c-surface);
         border: 1.5px solid var(--c-border);
@@ -157,6 +161,7 @@
         background: #000000;
         color: #FFFFFF;
         width: 100%;
+        box-sizing: border-box;
         padding: 3.75rem 1.5rem;
     }
     .prd-cta-inner {
@@ -228,7 +233,7 @@
 
     .prd-rel-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1.25rem;
         margin-top: 1.5rem;
     }
@@ -244,22 +249,25 @@
         flex-direction: column;
         justify-content: space-between;
         gap: 0.75rem;
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
     .prd-rel-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15,23,42,0.07); }
 
     @media (max-width: 900px) {
-        .prd-grid { grid-template-columns: 1fr; }
-        .prd-rel-grid { grid-template-columns: repeat(2, 1fr); }
+        .prd-grid { grid-template-columns: minmax(0, 1fr); }
+        .prd-rel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .prd-cta-inner { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
     }
     @media (max-width: 640px) {
         .prd-hero { padding: 6.5rem 1rem 3rem; }
         .prd-body { padding: 2.25rem 1rem 2.75rem; }
         .prd-cta-band { padding: 2.75rem 1rem; }
+        .prd-btn-cta { width: 100%; max-width: 100%; white-space: normal; text-align: left; }
         .prd-rel-wrap { padding: 2.5rem 1rem 3.5rem; }
-        .prd-dl-row { grid-template-columns: 1fr; }
+        .prd-dl-row { grid-template-columns: minmax(0, 1fr); }
         .prd-dl dt { padding-bottom: 0.35rem; }
-        .prd-rel-grid { grid-template-columns: 1fr; }
+        .prd-rel-grid { grid-template-columns: minmax(0, 1fr); }
     }
 </style>
 

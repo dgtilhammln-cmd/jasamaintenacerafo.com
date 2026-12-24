@@ -15,7 +15,8 @@
     body { background: var(--c-bg); font-family: var(--font); color: var(--c-text); font-weight: 400; }
     .ph-title { font-weight: 500 !important; letter-spacing: -0.02em; }
 
-    .kr-wrap { max-width: 1200px; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+    .kr-wrap { max-width: 1200px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+    .kr-wrap *, .kr-wrap *::before, .kr-wrap *::after { box-sizing: border-box; }
 
     .kr-intro { max-width: 820px; margin-bottom: 3.5rem; }
     .kr-eyebrow {
@@ -39,19 +40,20 @@
 
     /* Divisions split grid matching mse.co.id/karir + Home */
     .kr-div-grid {
-        display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 2.5rem;
+        display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); gap: 2.5rem;
         align-items: start; margin-bottom: 4rem; padding-top: 3rem;
         border-top: 1px solid var(--c-border);
     }
+    .kr-div-grid > * { min-width: 0; max-width: 100%; }
     .kr-div-photos img {
         width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block;
         border: 1.5px solid var(--c-border);
     }
     .kr-div-photos img + img { margin-top: 1rem; }
 
-    .kr-dl { background: #FFFFFF; border: 1px solid var(--c-border); margin: 1.25rem 0 1.5rem; }
+    .kr-dl { background: #FFFFFF; border: 1px solid var(--c-border); margin: 1.25rem 0 1.5rem; max-width: 100%; }
     .kr-dl-row {
-        display: grid; grid-template-columns: 200px 1fr;
+        display: grid; grid-template-columns: 200px minmax(0, 1fr);
         border-bottom: 1px solid var(--c-border);
     }
     .kr-dl-row:last-child { border-bottom: none; }
@@ -61,17 +63,18 @@
     }
     .kr-dl dd {
         padding: 1rem 1.15rem; margin: 0; font-size: 0.88rem; color: #475569; line-height: 1.6;
+        overflow-wrap: anywhere;
     }
 
     /* Job Cards (Clean Editorial Image-2 Style) */
     .kr-sec { margin-bottom: 4rem; padding-top: 3rem; border-top: 1px solid var(--c-border); }
     .kr-jobs-grid {
-        display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 1.5rem;
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem;
     }
     .kr-job-card {
         background: #FFFFFF; border: 1px solid var(--c-border); border-top: 2px solid var(--c-red);
         padding: 1.6rem 1.75rem; display: flex; flex-direction: column; justify-content: space-between;
-        text-decoration: none !important; color: inherit;
+        text-decoration: none !important; color: inherit; min-width: 0; overflow-wrap: anywhere;
         transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .kr-job-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.07); }
@@ -108,14 +111,15 @@
     .kr-faq-ans { padding: 0 1.25rem 1.15rem; font-size: 0.9rem; color: #475569; line-height: 1.7; }
 
     @media (max-width: 960px) {
-        .kr-div-grid { grid-template-columns: 1fr; }
+        .kr-div-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 640px) {
         .kr-wrap { padding: 2.5rem 1rem 3.5rem; }
-        .kr-dl-row { grid-template-columns: 1fr; }
+        .kr-dl-row { grid-template-columns: minmax(0, 1fr); }
         .kr-dl dt { padding-bottom: 0.35rem; }
-        .kr-jobs-grid { grid-template-columns: 1fr; }
+        .kr-jobs-grid { grid-template-columns: minmax(0, 1fr); }
         .kr-notice { padding: 1.25rem; }
+        .kr-p, .kr-steps, .kr-faq-ans { overflow-wrap: anywhere; }
     }
 </style>
 

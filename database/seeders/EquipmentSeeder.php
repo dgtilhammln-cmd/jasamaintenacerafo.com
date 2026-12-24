@@ -3,15 +3,13 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 class EquipmentSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $jsonPath = base_path('equipment_master_list.json');
@@ -25,30 +23,48 @@ class EquipmentSeeder extends Seeder
         }
 
         $now = now();
+        $usedSlugs = [];
         foreach ($raw as $idx => $item) {
-            $brand = $item['brand'] ?? '';
-            $name = $item['name'] ?? '';
-            $modelType = $item['model_type'] ?? '';
-            $slug = Str::slug($brand . '-' . $name . '-' . $modelType);
+            $name = trim((string) ($item['name'] ?? ''));
+            if ($name === '') {
+                continue;
+            }
+            $brand = trim((string) ($item['brand'] ?? ''));
+            $modelType = trim((string) ($item['model_type'] ?? ''));
+            $slug = trim((string) ($item['slug'] ?? ''));
+            if ($slug === '') {
+                $slug = Str::slug($brand . '-' . $name . '-' . $modelType);
+            }
+            $base = $slug;
+            $n = 1;
+            while (isset($usedSlugs[$slug])) {
+                $slug = $base . '-' . $n++;
+            }
+            $usedSlugs[$slug] = true;
+
+            $img = trim((string) ($item['image'] ?? ''));
 
             DB::table('equipments')->updateOrInsert(
                 ['slug' => $slug],
                 [
                     'name'               => $name,
-                    'brand'              => $brand,
-                    'model_type'         => $modelType,
-                    'category'           => $item['category'] ?? 'Testing Equipment',
-                    'specs'              => $item['specs'] ?? null,
-                    'description'        => $item['description'] ?? null,
-                    'image'              => $item['image'] ?? null,
+                    'brand'              => $brand !== '' ? $brand : null,
+                    'model_type'         => $modelType !== '' ? $modelType : null,
+                    'category'           => trim((string) ($item['category'] ?? 'Alat Uji')),
+                    'specs'              => !empty($item['specs']) ? trim((string) $item['specs']) : null,
+                    'description'        => !empty($item['description']) ? trim((string) $item['description']) : null,
+                    'image'              => $img !== '' ? $img : null,
                     'calibration_status' => 'Terkalibrasi Berkala',
                     'ownership'          => 'Milik Sendiri (In-House)',
-                    'order'              => $idx + 1,
+                    'order'              => (int) ($item['order'] ?? ($idx + 1)),
                     'is_active'          => true,
-                    'is_featured'        => ($idx < 6),
+                    'is_featured'        => ($idx < 8),
+                    'created_at'         => $now,
                     'updated_at'         => $now,
                 ]
             );
         }
+
+        Cache::forget('equipment_all');
     }
 }

@@ -63,14 +63,16 @@ class Equipment extends Model
                     $eq->name = $item['name'] ?? '';
                     $eq->brand = $item['brand'] ?? '';
                     $eq->model_type = $item['model_type'] ?? '';
-                    $eq->category = $item['category'] ?? 'Testing Equipment';
+                    $eq->category = $item['category'] ?? 'Alat Uji';
                     $eq->specs = $item['specs'] ?? '';
                     $eq->description = $item['description'] ?? '';
-                    $eq->image = $item['image'] ?? 'images/equipment/machine-12a_Eart_Tester_-_Constant_25ER.webp';
+                    $eq->image = $item['image'] ?? null;
                     $eq->calibration_status = 'Terkalibrasi Berkala';
                     $eq->ownership = 'Milik Sendiri (In-House)';
-                    $eq->slug = Str::slug(($item['brand'] ?? '') . '-' . ($item['name'] ?? '') . '-' . ($item['model_type'] ?? ''));
-                    $eq->order = $idx + 1;
+                    $eq->slug = !empty($item['slug'])
+                        ? $item['slug']
+                        : Str::slug(($item['brand'] ?? '') . '-' . ($item['name'] ?? '') . '-' . ($item['model_type'] ?? ''));
+                    $eq->order = $item['order'] ?? ($idx + 1);
                     $eq->is_active = true;
                     return $eq;
                 });

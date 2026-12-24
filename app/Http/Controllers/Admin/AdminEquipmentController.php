@@ -49,7 +49,7 @@ class AdminEquipmentController extends Controller
     {
         $v = $request->validate([
             'name'               => 'required|max:200',
-            'brand'              => 'required|max:100',
+            'brand'              => 'nullable|max:100',
             'model_type'         => 'nullable|max:100',
             'category'           => 'required|max:100',
             'specs'              => 'nullable|max:1000',
@@ -69,7 +69,7 @@ class AdminEquipmentController extends Controller
         $v['calibration_status'] = $v['calibration_status'] ?? 'Terkalibrasi Berkala';
 
         // Generate slug
-        $slug = Str::slug($v['name'] . '-' . $v['brand']);
+        $slug = Str::slug(trim($v['name'] . ' ' . ($v['brand'] ?? '')));
         $base = $slug; $i = 1;
         while (Equipment::where('slug', $slug)->exists()) { $slug = $base . '-' . $i++; }
         $v['slug'] = $slug;
@@ -94,7 +94,7 @@ class AdminEquipmentController extends Controller
     {
         $v = $request->validate([
             'name'               => 'required|max:200',
-            'brand'              => 'required|max:100',
+            'brand'              => 'nullable|max:100',
             'model_type'         => 'nullable|max:100',
             'category'           => 'required|max:100',
             'specs'              => 'nullable|max:1000',

@@ -23,14 +23,17 @@
 
     .pr-wrap {
         max-width: 1240px;
+        width: 100%;
+        box-sizing: border-box;
         margin: 0 auto;
         padding: 3.5rem 1.5rem 5rem;
     }
+    .pr-wrap *, .pr-wrap *::before, .pr-wrap *::after { box-sizing: border-box; }
 
     /* Stats Strip (Home Theme) */
     .pr-stats {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 1.25rem;
         margin-bottom: 2.5rem;
     }
@@ -40,6 +43,8 @@
         border-left: 4px solid var(--c-red);
         padding: 1.35rem 1.5rem;
         border-radius: 0 !important;
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
     .pr-stat-val {
         font-size: 1.75rem;
@@ -65,16 +70,20 @@
         display: flex;
         flex-direction: column;
         gap: 1rem;
+        max-width: 100%;
+        min-width: 0;
     }
     .pr-filter-row {
         display: flex;
         gap: 0.85rem;
         flex-wrap: wrap;
         align-items: center;
+        min-width: 0;
     }
     .pr-search-input {
-        flex: 1;
-        min-width: 220px;
+        flex: 1 1 200px;
+        min-width: 0;
+        width: 100%;
         padding: 0.75rem 1rem;
         border: 1.5px solid #CBD5E1;
         background: #FFFFFF;
@@ -113,11 +122,10 @@
 
     .pr-cats-scroll {
         display: flex;
+        flex-wrap: wrap;
         gap: 0.5rem;
-        overflow-x: auto;
-        padding-bottom: 0.25rem;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
+        max-width: 100%;
+        min-width: 0;
     }
     .pr-cat-pill {
         display: inline-flex;
@@ -148,7 +156,7 @@
     /* Project Cards Grid (Clean Editorial Style matching Image 2) */
     .pr-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1.5rem;
     }
     .pr-card {
@@ -159,6 +167,8 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        min-width: 0;
+        overflow-wrap: anywhere;
         text-decoration: none !important;
         color: inherit;
         transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s ease;
@@ -242,15 +252,17 @@
     }
 
     @media (max-width: 1024px) {
-        .pr-stats { grid-template-columns: repeat(2, 1fr); }
-        .pr-grid { grid-template-columns: repeat(2, 1fr); }
+        .pr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
         .pr-wrap { padding: 2.25rem 1rem 3.5rem; }
-        .pr-stats { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-        .pr-stat-card { padding: 1rem; }
-        .pr-stat-val { font-size: 1.35rem; }
-        .pr-grid { grid-template-columns: 1fr; gap: 1rem; }
+        .pr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+        .pr-stat-card { padding: 0.9rem; }
+        .pr-stat-val { font-size: 1.25rem; }
+        .pr-stat-lbl { font-size: 0.7rem; letter-spacing: 0.04em; }
+        .pr-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+        .pr-cats-scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 0.25rem; -webkit-overflow-scrolling: touch; }
         .pr-year-select, .pr-btn-filter { width: 100%; }
     }
 </style>

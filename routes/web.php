@@ -86,6 +86,7 @@ Route::middleware(['track.pageview'])->group(function () {
     Route::get('/career', function () { return redirect()->route('careers.index', [], 301); });
     Route::get('/careers', function () { return redirect()->route('careers.index', [], 301); });
     Route::get('/equipment', [EquipmentController::class, 'index'])->name('equipment');
+    Route::get('/equipment/{slug}', [EquipmentController::class, 'show'])->name('equipment.show');
     Route::get('/equipments', function () { return redirect()->route('equipment', [], 301); });
     Route::get('/articles', [ArticleController::class, 'index'])->name('articles');
     Route::get('/articles/{slug}', [ArticleController::class, 'show'])->name('articles.show');

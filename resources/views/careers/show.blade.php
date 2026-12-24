@@ -17,8 +17,9 @@
     .krd-meta { font-size: 0.9rem; color: #FCA5A5; font-weight: 500; margin-bottom: 1rem; }
     .krd-lead { font-size: 1rem; color: rgba(255,255,255,0.86); line-height: 1.7; max-width: 720px; margin: 0; }
 
-    .krd-body { max-width: 960px; margin: 0 auto; padding: 3.25rem 1.5rem 4.5rem; }
-    .krd-card { background: var(--c-surface); border: 1.5px solid var(--c-border); border-left: 4px solid var(--c-red); padding: 1.75rem; margin-bottom: 1.5rem; }
+    .krd-body { max-width: 960px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 3.25rem 1.5rem 4.5rem; }
+    .krd-body *, .krd-body *::before, .krd-body *::after { box-sizing: border-box; }
+    .krd-card { background: var(--c-surface); border: 1.5px solid var(--c-border); border-left: 4px solid var(--c-red); padding: 1.75rem; margin-bottom: 1.5rem; overflow-wrap: anywhere; }
     .krd-card h2 { font-size: 1.15rem; font-weight: 600; color: var(--c-text); margin: 0 0 1rem; }
     .krd-ul { margin: 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.95rem; color: #334155; line-height: 1.65; }
 
@@ -29,14 +30,15 @@
     }
     .krd-btn:hover { background: #B91C1C; color: #FFFFFF; }
 
-    .krd-other-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
+    .krd-other-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
     .krd-other-card {
         background: #FFFFFF; border: 1px solid var(--c-border); border-top: 2px solid var(--c-red);
         padding: 1.25rem; text-decoration: none !important; color: inherit; display: block;
+        min-width: 0; overflow-wrap: anywhere;
     }
     .krd-other-card:hover { box-shadow: 0 10px 20px rgba(15,23,42,0.06); }
 
-    @media (max-width: 768px) { .krd-other-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .krd-other-grid { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 640px) {
         .krd-hero { padding: 6.5rem 1rem 2.75rem; }
         .krd-body { padding: 2.25rem 1rem 3.5rem; }

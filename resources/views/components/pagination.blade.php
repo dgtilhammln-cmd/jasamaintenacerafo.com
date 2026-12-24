@@ -1,29 +1,29 @@
 @if ($paginator->hasPages())
-<nav aria-label="Navigasi Halaman" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:2rem;">
+<nav aria-label="Navigasi Halaman" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.85rem;margin-top:2rem;max-width:100%;">
 
     {{-- Info hasil --}}
-    <div style="font-size:0.8125rem;color:#71717A;">
+    <div style="font-size:0.8125rem;color:#64748B;">
         Menampilkan
-        <strong style="color:#D4D4D8;">{{ $paginator->firstItem() }}</strong>
+        <strong style="color:#0F172A;font-weight:600;">{{ $paginator->firstItem() }}</strong>
         –
-        <strong style="color:#D4D4D8;">{{ $paginator->lastItem() }}</strong>
+        <strong style="color:#0F172A;font-weight:600;">{{ $paginator->lastItem() }}</strong>
         dari
-        <strong style="color:#D4D4D8;">{{ $paginator->total() }}</strong>
-        artikel
+        <strong style="color:#0F172A;font-weight:600;">{{ $paginator->total() }}</strong>
+        data
     </div>
 
     {{-- Tombol Halaman --}}
-    <div style="display:flex;align-items:center;gap:0.375rem;">
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.35rem;max-width:100%;">
 
         {{-- Prev --}}
         @if ($paginator->onFirstPage())
-            <span style="display:inline-flex;align-items:center;gap:0.375rem;padding:0.5rem 1rem;border:1px solid rgba(255,255,255,0.08);color:#3F3F46;border-radius:3px;font-size:0.8125rem;font-weight:600;cursor:not-allowed;user-select:none;">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            <span style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.45rem 0.85rem;border:1px solid #E2E8F0;background:#F8FAFC;color:#94A3B8;font-size:0.8125rem;font-weight:500;cursor:not-allowed;user-select:none;">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
                 Prev
             </span>
         @else
-            <a href="{{ $paginator->previousPageUrl() }}" style="display:inline-flex;align-items:center;gap:0.375rem;padding:0.5rem 1rem;border:1px solid rgba(255,255,255,0.12);color:#A1A1AA;border-radius:3px;font-size:0.8125rem;font-weight:600;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.borderColor='#F5A623';this.style.color='#F5A623';" onmouseout="this.style.borderColor='rgba(255,255,255,0.12)';this.style.color='#A1A1AA';">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            <a href="{{ $paginator->previousPageUrl() }}" style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.45rem 0.85rem;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:0.8125rem;font-weight:600;text-decoration:none;transition:all 0.2s;">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
                 Prev
             </a>
         @endif
@@ -31,14 +31,14 @@
         {{-- Nomor Halaman --}}
         @foreach ($elements as $element)
             @if (is_string($element))
-                <span style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;color:#3F3F46;font-size:0.8125rem;">…</span>
+                <span style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;color:#64748B;font-size:0.8125rem;">…</span>
             @endif
             @if (is_array($element))
                 @foreach ($element as $page => $url)
                     @if ($page == $paginator->currentPage())
-                        <span style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;background:#F5A623;color:#000;border-radius:3px;font-size:0.8125rem;font-weight:700;">{{ $page }}</span>
+                        <span style="display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;padding:0 0.4rem;background:#DC2626;color:#FFFFFF;font-size:0.8125rem;font-weight:600;">{{ $page }}</span>
                     @else
-                        <a href="{{ $url }}" style="display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:1px solid rgba(255,255,255,0.08);color:#71717A;border-radius:3px;font-size:0.8125rem;font-weight:600;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.borderColor='#F5A623';this.style.color='#F5A623';" onmouseout="this.style.borderColor='rgba(255,255,255,0.08)';this.style.color='#71717A';">{{ $page }}</a>
+                        <a href="{{ $url }}" style="display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;padding:0 0.4rem;border:1px solid #E2E8F0;background:#FFFFFF;color:#334155;font-size:0.8125rem;font-weight:500;text-decoration:none;transition:all 0.2s;">{{ $page }}</a>
                     @endif
                 @endforeach
             @endif
@@ -46,14 +46,14 @@
 
         {{-- Next --}}
         @if ($paginator->hasMorePages())
-            <a href="{{ $paginator->nextPageUrl() }}" style="display:inline-flex;align-items:center;gap:0.375rem;padding:0.5rem 1rem;border:1px solid rgba(255,255,255,0.12);color:#A1A1AA;border-radius:3px;font-size:0.8125rem;font-weight:600;text-decoration:none;transition:all 0.2s;" onmouseover="this.style.borderColor='#F5A623';this.style.color='#F5A623';" onmouseout="this.style.borderColor='rgba(255,255,255,0.12)';this.style.color='#A1A1AA';">
+            <a href="{{ $paginator->nextPageUrl() }}" style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.45rem 0.85rem;border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;font-size:0.8125rem;font-weight:600;text-decoration:none;transition:all 0.2s;">
                 Next
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
         @else
-            <span style="display:inline-flex;align-items:center;gap:0.375rem;padding:0.5rem 1rem;border:1px solid rgba(255,255,255,0.08);color:#3F3F46;border-radius:3px;font-size:0.8125rem;font-weight:600;cursor:not-allowed;user-select:none;">
+            <span style="display:inline-flex;align-items:center;gap:0.3rem;padding:0.45rem 0.85rem;border:1px solid #E2E8F0;background:#F8FAFC;color:#94A3B8;font-size:0.8125rem;font-weight:500;cursor:not-allowed;user-select:none;">
                 Next
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
             </span>
         @endif
 

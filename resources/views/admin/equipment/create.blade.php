@@ -59,8 +59,8 @@
           <div style="font-size:1rem;font-weight:800;color:#1E293B;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid #F1F5F9;">Informasi Dasar</div>
 
           <div style="margin-bottom:1rem;">
-            <label class="eq-form-label">Brand / Merek <span style="color:#DC2626">*</span></label>
-            <input type="text" name="brand" class="eq-form-input" value="{{ old('brand') }}" placeholder="mis. KYORITSU, OMICRON, FLUKE" required>
+            <label class="eq-form-label">Brand / Merek</label>
+            <input type="text" name="brand" class="eq-form-input" value="{{ old('brand') }}" placeholder="mis. KYORITSU, OMICRON, FLUKE">
             @error('brand')<div class="eq-form-error">{{ $message }}</div>@enderror
           </div>
 

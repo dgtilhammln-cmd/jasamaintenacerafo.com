@@ -8,6 +8,7 @@ use App\Models\Article;
 use App\Models\GalleryProject;
 use App\Models\Project;
 use App\Models\Career;
+use App\Models\Equipment;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -43,8 +44,9 @@ class SitemapController extends Controller
             [$base . '/about',    $fileModDate('about/index.blade.php'),    'monthly', '0.8'],
             [$base . '/product',  $fileModDate('services/index.blade.php'), 'daily',   '0.9'],
             [$base . '/gallery',  $fileModDate('gallery/index.blade.php'),  'weekly',  '0.8'],
-            [$base . '/projects', $fileModDate('projects/index.blade.php'), 'daily',   '0.9'],
-            [$base . '/karir',    $fileModDate('careers/index.blade.php'),  'weekly',  '0.8'],
+            [$base . '/projects',  $fileModDate('projects/index.blade.php'),  'daily',   '0.9'],
+            [$base . '/equipment', $fileModDate('equipment/index.blade.php'), 'weekly',  '0.8'],
+            [$base . '/karir',     $fileModDate('careers/index.blade.php'),   'weekly',  '0.8'],
             [$base . '/articles', $fileModDate('articles/index.blade.php'), 'daily',   '0.8'],
             [$base . '/contact',  $fileModDate('contact/index.blade.php'),  'monthly', '0.7'],
         ];
@@ -151,6 +153,24 @@ class SitemapController extends Controller
             }
         } catch (\Throwable $e) {
             Log::warning('Sitemap careers fetch error: ' . $e->getMessage());
+        }
+
+        // 7. Equipments
+        try {
+            if (\Illuminate\Support\Facades\Schema::hasTable('equipments')) {
+                foreach (Equipment::where('is_active', true)->orderBy('order')->get(['slug', 'updated_at']) as $eq) {
+                    if (!empty($eq->slug)) {
+                        $entries[] = [
+                            $base . '/equipment/' . $eq->slug,
+                            optional($eq->updated_at)->toDateString() ?? $today,
+                            'monthly',
+                            '0.6',
+                        ];
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            Log::warning('Sitemap equipment fetch error: ' . $e->getMessage());
         }
 
         // ── Build XML string ─────────────────────────────────────────────────
